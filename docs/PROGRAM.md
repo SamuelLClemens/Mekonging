@@ -152,7 +152,8 @@ dropped silently: dropped items are listed in 4.7 with their evidence, and items
 | A second tester for the Market's live checks (`docs/EXCHANGE.md` §16) | M4b-2, M4c, M5, L5 | open |
 | Legal, for Omer Hanegbi or Omri Siri (decision 8): `docs/EXCHANGE.md` §14, the terms of use and privacy policy (listings are public; L5 stores conversation text), the dispensary question | M9 (terms, privacy), M10 (cash swap), any dispensary record | open |
 | M7: GitHub secret-scanning push protection | M7 | open |
-| After PR 167 merges: run the `supabase-keepalive` workflow by hand (Actions, Run workflow) and read three `closed: HTTP 400 market_closed` rows in its summary | the keep-alive | open |
+| After PR 167 merges: run the `supabase-keepalive` workflow by hand (Actions, Run workflow) and read three `closed: HTTP 400 market_closed` rows in its summary | the keep-alive | **done 2026-11-24:** PR 167 merged as `d0aa2bb` (03:46 UTC); the manual run 45321934502 (03:47 UTC) passed with three rows `closed: HTTP 400 market_closed`. The 11 scheduled runs after it, to 2026-11-29 14:18 UTC, all succeeded |
+| Check that GitHub's notification settings email failed Actions runs (the script fails the run on a bad answer, and that email is how the owner hears of it) | the keep-alive | open |
 | By 2026-12-22: confirm no second Supabase pause warning email arrived (the keep-alive's only proof; if one did, add `market_ping()`, `docs/EXCHANGE.md` 17) | the keep-alive | open |
 | At the first sign-in after the restore of 2026-11-24: the first email proves SMTP, the Turnstile secret and the templates survived (only the public Auth settings were read, and they match 2026-10-19) | M4b-2's live check | open |
 | M8: generate the VAPID key pair; the private half stored as a secret only | M8 | open |
