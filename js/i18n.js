@@ -275,7 +275,7 @@ export function ensureUiStrings(code) {
 // router fetches only when a safety screen opens in that language (js/main.js render(), ensureSafetyText). The
 // entries are merged into the active dictionary, so the DOM pass and t() find them with no change to a screen.
 // A file that cannot be fetched leaves English, the same fallback as a missing dictionary key.
-const SAFETY_LANGS = new Set(['th', 'vi', 'km', 'lo', 'he', 'ar', 'fa', 'ur', 'es', 'fr', 'de', 'pt', 'it', 'ru', 'bn', 'hi', 'ja', 'ko', 'zh-CN', 'zh-TW', 'id', 'ms', 'cs', 'pl', 'nl', 'sv', 'tr', 'uk']);
+const SAFETY_LANGS = new Set(['th', 'vi', 'km', 'lo', 'he', 'ar', 'fa', 'ur', 'es', 'fr', 'de', 'pt', 'it', 'ru', 'bn', 'hi', 'ja', 'ko', 'zh-CN', 'zh-TW', 'id', 'ms', 'cs', 'pl', 'nl', 'sv', 'tr', 'uk', 'tl']);
 const SAFETY_DONE = new Set();
 const SAFETY_PENDING = Object.create(null);
 
@@ -436,6 +436,7 @@ function buildPatterns(d) {
     const first = lits[0], last = lits[lits.length - 1];
     const open = first.trim(), fixed = lits.join('');
     const anywhere = (open.length > 0 && (/[^\p{L}\p{N}\s]/u.test(open) || (wordCount(open) >= 1 && wordCount(fixed) >= 2)))
+      || (open.length === 0 && wordCount(fixed) >= 2)                // a slot-first line with two words of fixed text: "{0} of {1} done"
       || (fixed.trim().length >= 14 && wordCount(fixed) >= 3);   // a long, distinctive tail, however the string opens
     const p = { re: new RegExp('^' + lits.map(reEscape).join('([\\s\\S]*?)') + '$'), slots, value: v, weight: lits.join('').length, anywhere };
     // Found by the first character of a string that opens with fixed text, else by the last character of one that ends with it; a

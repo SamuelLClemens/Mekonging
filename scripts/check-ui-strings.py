@@ -63,7 +63,8 @@ STRINGS_GLOB = 'js/data/ui-strings.*.js'
 # and several Latin-script languages spell country names exactly as English does.
 ALLOWED_IDENTICAL = {
     'tl': {'Home', 'Online', 'Offline', 'Emergency', 'Accessibility', 'Thailand', 'Vietnam',
-           'Cambodia', 'Laos', 'Tourist Police', 'Budget'},
+           'Cambodia', 'Laos', 'Tourist Police', 'Budget',
+           'Maternity', 'Recovery position', 'Shock', 'Stroke — FAST', 'Cambodia ↔ Vietnam', 'Laos ↔ Cambodia', 'Laos ↔ China', 'Laos ↔ Vietnam', 'Thailand ↔ Cambodia', 'Thailand ↔ Laos', 'Thailand ↔ Malaysia', 'Thailand ↔ Myanmar'},   # s0/s1 clinical labels and d0 country pairs (owner, 2026-11-29)
     'vi': {'Khmer'},   # the language's own name for the Khmer language and people (F5c)
     'he': {'SIM / e-SIM'}, 'ar': {'SIM / e-SIM'}, 'ur': {'SIM / e-SIM'},   # a brand term, kept in Latin (L2a)
 }
@@ -124,7 +125,7 @@ def safety_set(problems, tag, pattern, export, sources):
                 continue   # F5d: a null is a gap, English shows (the ruling of 2026-10-24 for the dictionaries); counted below
             if v is None or not v.strip():
                 problems.append(f'{tag} {code}: empty value for {k[:60]!r}')
-            elif v == k:
+            elif v == k and k not in ALLOWED_IDENTICAL.get(code, ()):
                 problems.append(f'{tag} {code}: {k[:60]!r} is identical to the English')
     for k in sorted(canon):
         if _plain(k) not in source:
