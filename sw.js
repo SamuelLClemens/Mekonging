@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.674.0';
+const CACHE_VERSION = 'mk-v0.675.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -556,6 +556,8 @@ const MANIFEST = {
   'js/data/safety-data.ru.js': '29f04487',
   'js/data/safety-data.sv.js': 'c4738a5f',
   'js/data/safety-data.th.js': '5eb2f27b',
+  'js/data/safety-data.tr.js': '74b5281a',
+  'js/data/safety-data.uk.js': '5ad308cd',
   'js/data/safety-data.ur.js': '40f69ce4',
   'js/data/safety-data.vi.js': 'ac6f79b6',
   'js/data/safety-data.zh-CN.js': '65452bfc',
@@ -582,6 +584,8 @@ const MANIFEST = {
   'js/data/safety-text.ru.js': '2d739080',
   'js/data/safety-text.sv.js': '9662f47e',
   'js/data/safety-text.th.js': 'f12a0c8a',
+  'js/data/safety-text.tr.js': '0f98b3e4',
+  'js/data/safety-text.uk.js': 'd99775ad',
   'js/data/safety-text.ur.js': '913306a6',
   'js/data/safety-text.vi.js': '807f27e9',
   'js/data/safety-text.zh-CN.js': '56aa205e',
@@ -610,7 +614,7 @@ const MANIFEST = {
   'js/data/ui-strings.id.js': 'ea973286',
   'js/data/ui-strings.it.js': '6e26a049',
   'js/data/ui-strings.ja.js': 'aacc0b1d',
-  'js/data/ui-strings.js': '70dfbaff',
+  'js/data/ui-strings.js': 'aae82772',
   'js/data/ui-strings.km.js': '588001d1',
   'js/data/ui-strings.ko.js': 'e1ecba4a',
   'js/data/ui-strings.lo.js': '67fd8863',
@@ -622,8 +626,8 @@ const MANIFEST = {
   'js/data/ui-strings.sv.js': '28e366cb',
   'js/data/ui-strings.th.js': '37f57c00',
   'js/data/ui-strings.tl.js': '158b48e9',
-  'js/data/ui-strings.tr.js': 'cc07c058',
-  'js/data/ui-strings.uk.js': 'fe44df9c',
+  'js/data/ui-strings.tr.js': '0522278a',
+  'js/data/ui-strings.uk.js': '692e60ce',
   'js/data/ui-strings.ur.js': '54a68976',
   'js/data/ui-strings.vi.js': 'fb5610b8',
   'js/data/ui-strings.zh-CN.js': '34377880',
@@ -640,7 +644,7 @@ const MANIFEST = {
   'js/fix-place.js': 'd7ca920d',
   'js/fix-refresh.js': '95c3fac3',
   'js/gamify.js': '235c330e',
-  'js/i18n.js': '9e44f4c3',
+  'js/i18n.js': '32804643',
   'js/icons.js': '2538ab47',
   'js/idb.js': 'c5e4e32a',
   'js/journey-share.js': 'e859a00d',
@@ -648,7 +652,7 @@ const MANIFEST = {
   'js/journey.js': '4504e265',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': 'ab3ae5a2',
+  'js/main.js': 'ddcdc42f',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'baf60785',
   'js/market-api.js': '0f0d76c5',

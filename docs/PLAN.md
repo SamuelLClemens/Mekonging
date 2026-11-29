@@ -180,10 +180,10 @@ The owner listed five fixes "we need to make for sure", then widened the languag
   - It needs a connection. Offline, it says so and offers the phrasebook. Where a phone has no speech recognition for a language, that half offers typing only, and says so.
 - **Done when.** In Safari, and on the owner's iPhone, a four-turn exchange between English and Thai works both ways by typing, and by voice where the phone supports it. Both halves are readable at 375 px in portrait. 0 console errors. All guards pass.
 
-### L2: the other 25 interface languages filled (L2a he ar fa ur merged, PR 155; L2b es fr de pt it ru merged, PR 156; L2c-1 bn hi merged, PR 157; L2c-2 ja ko merged, PR 158; L2c-2b zh-CN zh-TW merged, PR 159; L2c-3a id ms merged, PR 160; L2c-3b cs pl merged, PR 161; L2c-3c nl sv built; then L2c-3d tr uk, L2c-3e tl next)
+### L2: the other 25 interface languages filled (L2a he ar fa ur merged, PR 155; L2b es fr de pt it ru merged, PR 156; L2c-1 bn hi merged, PR 157; L2c-2 ja ko merged, PR 158; L2c-2b zh-CN zh-TW merged, PR 159; L2c-3a id ms merged, PR 160; L2c-3b cs pl merged, PR 161; L2c-3c nl sv merged, PR 162; L2c-3d tr uk built, PR 168; then L2c-3e tl next)
 - **Scope.** Drive F5's `null` entries to 0 for the other 25 languages, in the same way: machine-made, recorded in the review register, with the safety screens first. Check right-to-left layout for Hebrew, Arabic, Persian and Urdu. Split by language group if one session cannot finish.
 - **Done when.** The F5 check shows 0 untranslated interface strings in every language on every route, with no clipping, overflow or missing glyphs. All guards pass.
-- **L2d (placed by the owner, 2026-11-17, right after L2c-3e).** The top-up for the 25 interface keys F8 added, which are `null` in the 22 machine languages other than th, vi, km and lo until then (`docs/PROGRAM.md` 4.1). tl, tr and uk get those keys in L2c-3d and L2c-3e, from a key list regenerated at 1,656 keys.
+- **L2d (placed by the owner, 2026-11-17, right after L2c-3e).** The top-up for the 25 interface keys F8 added, which are `null` in the 22 machine languages other than th, vi, km and lo until then (`docs/PROGRAM.md` 4.1). tr and uk got them in L2c-3d; tl gets them in L2c-3e, from a key list regenerated at 1,661 keys.
 
 ### L3: local languages with 1 million or more speakers, and the language map
 - **Scope.**

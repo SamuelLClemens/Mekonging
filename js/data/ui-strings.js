@@ -110,4 +110,6 @@ export const UI_STRING_MACHINE = [
   'pl',
   'nl',
   'sv',
+  'tr',
+  'uk',
 ];
