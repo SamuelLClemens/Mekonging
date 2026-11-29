@@ -34,7 +34,7 @@ Headless Chrome over CDP, fresh profiles, 375 px, `document.hidden` false on eve
 ## Open decisions (need the user)
 1. Should leaving the app for a while, and not only swiping it away, also end a hold? Recommended: no, as ruled. The owner's phone check below says first what a swipe does on the phone.
 2. When to run step 4 of the F8 phone check (about five minutes: Emergency, `Update my location`, Allow, close and reopen). Recommended: in the same sitting as F6's phone check below, which uses the same Settings card. No code can settle it.
-3. The first-aid line `Alone with no phone: ...` (`js/data/firstaid.js:229`): which wording is right? Recommended: take it from a first-aid source you trust (a Red Cross or European Resuscitation Council page), then one slice changes the English and its key in all 28 `safety-text.<code>.js` files together.
+3. **Answered (owner, 2026-11-29): wait for a source.** The first-aid line `Alone with no phone: ...` (`js/data/firstaid.js:229`) stays as it is until the owner supplies a wording from a first-aid source they trust (a Red Cross or European Resuscitation Council page). Then one slice changes the English and its key in all 28 `safety-text.<code>.js` files together.
 
 ## Owner checks for the keep-alive (PR 167)
 - [x] **Merge PR 167.** Done: merged as `d0aa2bb` on 2026-11-24 (03:46 UTC).
