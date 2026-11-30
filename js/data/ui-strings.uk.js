@@ -1115,6 +1115,7 @@ export const STRINGS = {
     '📍 Showing {0}, your pick.': '📍 Показано: {0}, ваш вибір.',
     '📍 Your location is old. Tap to update.': '📍 Ваше місцезнаходження застаріло. Торкніться, щоб оновити.',
     '📍 Your location is {0} old ({1}). Tap to update.': '📍 Вашому місцезнаходженню вже {0} ({1}). Торкніться, щоб оновити.',
+    'In {0}:': null, '{0} guide': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

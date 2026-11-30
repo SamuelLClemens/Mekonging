@@ -889,6 +889,7 @@ export const STRINGS = {
     '📍 Showing {0}, your pick.': null, 'You are near {0}.': null, 'Holds until you close the app.': null,
     'Your pick of {0} ended. Showing {1}.': null,
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': null,
+    'In {0}:': null, '{0} guide': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

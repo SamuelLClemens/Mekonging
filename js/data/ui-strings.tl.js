@@ -971,7 +971,7 @@ export const STRINGS = {
     'Filter nearby picks by price': 'I-filter ang mga kalapit na rekomendasyon ayon sa presyo',
     'Find your embassy in {0} ↗': 'Hanapin ang embahada mo sa {0} ↗',
     'Find your embassy near me ↗': 'Hanapin ang embahada mo malapit sa akin ↗', 'First words': 'Mga unang salita',
-    'Forecast: {0}': 'Forecast: {0}', 'Fri': 'Biy',
+    'Forecast: {0}': 'Pagtataya: {0}', 'Fri': 'Biy',
     'From OpenStreetMap — name and location only. Telephone ahead if you can.': 'Mula sa OpenStreetMap — pangalan at lokasyon lang. Tumawag muna kung maaari.',
     'From your last location': 'Mula sa huling lokasyon mo',
     'Full arrival guide — airport→town, cash, SIM': 'Buong gabay sa pagdating — airport→bayan, cash, SIM',
@@ -1148,6 +1148,7 @@ export const STRINGS = {
     '📍 Showing {0}, your pick.': '📍 Ipinapakita ang {0}, ang pinili mo.',
     '📍 Your location is old. Tap to update.': '📍 Luma na ang lokasyon mo. I-tap para i-update.',
     '📍 Your location is {0} old ({1}). Tap to update.': '📍 Ang lokasyon mo ay {0} na ang tagal ({1}). I-tap para i-update.',
+    'In {0}:': 'Sa {0}:', '{0} guide': 'Gabay sa {0}',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',
