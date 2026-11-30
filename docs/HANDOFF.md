@@ -3,8 +3,8 @@
 Every open item lives in `docs/PROGRAM.md` section 4. The previous handoff is in git history.
 
 ## Shipped
-- **Q5**: branch `feat/q5-targets`, version `mk-v0.682.0`, CSS only (end block of `css/style.css`): 44 px on chips, id star/play, phrasebook pin/hide, plan steps, tiny buttons, route-ops links, map layer and style toggles, MapLibre zoom/compass/geolocate, weather marker chips, numbered pins (hit area).
-- Stacked on Q4 (PR 174, `mk-v0.681.0`, which now clashes with L3 on the version line: Q4 needs its own bump when merged) and L3 (PR 173).
+- **Q5**: branch `feat/q5-targets`, version `mk-v0.683.0`, CSS only (end block of `css/style.css`): 44 px on chips, id star/play, phrasebook pin/hide, plan steps, tiny buttons, route-ops links, map layer and style toggles, MapLibre zoom/compass/geolocate, weather marker chips, numbered pins (hit area).
+- Stacked on Q4 (PR 174, `mk-v0.682.0`) and L3 (PR 173, merged).
 
 ## Verified
 - Audit driver on 8 routes: overflow 0, console errors 0. Remaining under 44 px: `span.u-tap` unit toggles (inline, exempt), attribution button (Q7), dense overlapping pins on `#places`. All named in `docs/PROGRAM.md`.
