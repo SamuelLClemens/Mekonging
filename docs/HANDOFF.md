@@ -3,6 +3,7 @@
 Every open item lives in `docs/PROGRAM.md` section 4. The previous handoff is in git history.
 
 ## Shipped
+- **Q4**: branch `feat/q4-topbar-fields`, version `mk-v0.682.0`, CSS only (end block of `css/style.css`): 44 px minimum on form fields and checkbox labels. Fields under 44 px 26 to 0 on 9 routes. Topbar width left as an accepted trade-off (decision 10). The full audit was not re-run.
 - Docs only: L4 marked blocked in `docs/PROGRAM.md`. No code, no version bump.
 - Earlier today: L2d [PR 171](https://github.com/SamuelLClemens/Mekonging/pull/171), L3 [PR 173](https://github.com/SamuelLClemens/Mekonging/pull/173) (`mk-v0.681.0`, merged).
 
