@@ -4482,3 +4482,16 @@ details.fy-controls > summary,
 .screen-hint > summary { min-height: var(--hit, 44px); box-sizing: border-box; }
 .screen-hint > summary { min-width: var(--hit, 44px); justify-content: center; }
 details.card:not(.foldcard) > summary { display: flex; align-items: center; min-height: var(--hit, 44px); }
+
+/* Q4: form fields and the labels around checkboxes meet the 44 px target (--hit). A native
+   checkbox stays small; its label is the hit area, so the label gets the height. The topbar's
+   narrow icons are NOT changed here: widening five icons to 44 px would take the title column
+   (102 px at 375 px) to nothing. Recorded as an accepted trade-off until owner decision 10. */
+.fx-line input,
+.fx-line select,
+.prices-in select,
+.row-between > select,
+.name-entry-card input { min-height: var(--hit, 44px); box-sizing: border-box; }
+.qc-choice,
+.exp-monthly-toggle,
+.layer-pick-row { min-height: var(--hit, 44px); }
