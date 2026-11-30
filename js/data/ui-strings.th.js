@@ -1083,6 +1083,7 @@ export const STRINGS = {
     'Holds until you close the app.': 'คงไว้จนกว่าคุณจะปิดแอป',
     'Your pick of {0} ended. Showing {1}.': 'การเลือก {0} ของคุณสิ้นสุดแล้ว กำลังแสดง {1}',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'ไม่ถูกต้อง หรือ GPS ใช้ไม่ได้ใช่ไหม เลือกสถานที่แทน ที่เลือกจะคงไว้จนกว่าคุณจะปิดแอปหรือแตะ ใช้ตำแหน่งของฉัน:',
+    'In {0}:': null, '{0} guide': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

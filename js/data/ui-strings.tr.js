@@ -351,8 +351,8 @@ export const STRINGS = {
     'What is this dish, fruit or bird?': 'Bu yemek, meyve ya da kuş nedir?',
     'Where next, when, and how': 'Sırada nereye, ne zaman ve nasıl',
     'Worth your time nearby': 'Yakında görülmeye değer yerler', 'Your dictionary': 'Sözlüğünüz',
-    'Your journal, photos and saves': 'Günlük, fotoğraf, kaydedilenler',
-    'Your journey': 'Yolculuğunuz', '2–3 weeks': '2–3 hafta', 'Couple': 'Çift', 'Group': 'Grup',
+    'Your journal, photos and saves': 'Günlük, fotoğraf, kaydedilenler', 'Your journey': 'Yolculuğunuz',
+    '2–3 weeks': '2–3 hafta', 'Couple': 'Çift', 'Group': 'Grup',
     'A few quick taps and Home fits you — or skip and explore. Everything stays on your device.': 'Birkaç hızlı dokunuşla Ana sayfa size göre şekillenir — ya da atlayıp keşfedin. Her şey cihazınızda kalır.',
     'Next →': 'İleri →',
     'Not right, or GPS unavailable? Set your city instead — used for weather and distances until GPS updates it:': 'Konum doğru değil mi ya da GPS kullanılamıyor mu? Bunun yerine şehrinizi ayarlayın — GPS güncelleyene kadar hava durumu ve mesafeler için kullanılır:',
@@ -1112,6 +1112,7 @@ export const STRINGS = {
     '📍 Showing {0}, your pick.': '📍 {0} gösteriliyor, seçiminiz.',
     '📍 Your location is old. Tap to update.': '📍 Konumunuz eski. Güncellemek için dokunun.',
     '📍 Your location is {0} old ({1}). Tap to update.': '📍 Konumunuz {0} önce alındı ({1}). Güncellemek için dokunun.',
+    'In {0}:': null, '{0} guide': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
