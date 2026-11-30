@@ -3,7 +3,7 @@
 Every open item lives in `docs/PROGRAM.md` section 4. The previous handoff is in git history (`git log -p -- docs/HANDOFF.md`).
 
 ## Shipped
-- **L3**: branch `feat/l3-language-map`, stacked on `feat/l2d-topup` ([PR 171](https://github.com/SamuelLClemens/Mekonging/pull/171)); both touch the version line. Version `mk-v0.680.0`; manifest rebuilt.
+- **L3**: branch `feat/l3-language-map`, cut from the tip after PRs 171 (L2d) and 172 (Q3) merged. Version `mk-v0.681.0`; manifest rebuilt.
   - Card "Local languages on the map" at the end of Talk (`js/screens/language-map.js`, mounted in `js/screens/phrasebook.js` after the language guide). Closed by default, loads on open, inline SVG, works offline.
   - `js/data/language-map.js`: 8 languages of 1M+ speakers, each with figure, year, family and a cited page (Isan, Northern Thai, Southern Thai, Northern Khmer, Pattani Malay in Thailand; Tay, Muong, Nung in Vietnam), plus the "left out, and why" list.
   - `js/data/language-map-geo.js`: 181 province outlines (63 KB), built by `tools/language-map/build.py` from Natural Earth 10m admin-1 (public domain; download it into a new directory, never commit it).
