@@ -282,3 +282,25 @@ a.rc-top-row:hover, a.rc-top-row:focus-visible { border-color: var(--ink-soft); 
 :root[data-skin="tropical"][data-theme="light"] { --viz-1: #892D00; --viz-2: #D270B8; --viz-3: #835B00; --viz-4: #00A198; --viz-5: #1E4CA4; --viz-6: #46A34F; --viz-7: #603493; --viz-8: #D2748B; }
 :root[data-skin="psych"][data-theme="light"] { --viz-1: #892D00; --viz-2: #C867AF; --viz-3: #835B00; --viz-4: #009B92; --viz-5: #1E4CA4; --viz-6: #409D49; --viz-7: #603493; --viz-8: #CB6E85; }
 /* ==== END GENERATED VIZ ==== */
+
+/* ---- Language map (L3): js/screens/language-map.js. Series colours --viz-1 to --viz-8 by language; names stay in ink. ---- */
+.lm-svg { width: 100%; height: auto; display: block; max-height: 70vh; margin: var(--sp-2) 0; }
+.lm-none { fill: var(--surface-2, var(--line)); }
+.lm-prov path { stroke: var(--surface, #fff); stroke-width: 0.8; stroke-linejoin: round; cursor: pointer; }
+.lm-prov.lm-dim { opacity: 0.25; }
+.lm-hbg { fill: transparent; }
+.lm-fill, .lm-sw { fill: var(--lm-k); background: var(--lm-k); }
+.lm-c1 { --lm-k: var(--viz-1); } .lm-c2 { --lm-k: var(--viz-2); } .lm-c3 { --lm-k: var(--viz-3); } .lm-c4 { --lm-k: var(--viz-4); }
+.lm-c5 { --lm-k: var(--viz-5); } .lm-c6 { --lm-k: var(--viz-6); } .lm-c7 { --lm-k: var(--viz-7); } .lm-c8 { --lm-k: var(--viz-8); }
+.lm-over { fill-opacity: 1; }
+.lm-legend { display: flex; flex-direction: column; gap: var(--sp-1); }
+.lm-key { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: 0 var(--sp-3); text-align: left; color: var(--ink);
+  background: transparent; border: 1px solid var(--line); border-radius: var(--r-sm); font: inherit; }
+.lm-key[aria-pressed="true"] { border-color: var(--ink); background: var(--surface-2, transparent); }
+.lm-sw { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 4px; }
+.lm-info { margin-top: var(--sp-3); overflow-wrap: anywhere; }
+.lm-h { margin: 0 0 var(--sp-1); font-size: var(--fs-h3); }
+.lm-left { margin-top: var(--sp-3); }
+.lm-left > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.lm-card > summary { cursor: pointer; font-weight: 700; font-size: var(--fs-h3); list-style: none; padding: var(--sp-1) 0; }
+.lm-card > summary::-webkit-details-marker { display: none; }
