@@ -36,6 +36,7 @@ import { scriptLang, phraseSlug, phraseKey, copyText, showBigPhrase } from '../p
 import { field, selectEl, openModal, confirmAction, online, netMode, setNetMode, screenHint } from '../ui-widgets.js';
 import { hasVoiceFor, canSay, audioSupport, phrasePlayer } from '../tts.js';
 import { audioPacksCard } from '../audio-packs.js';
+import { languageMapSection } from './language-map.js';
 import { translate, TranslateAborted } from '../translate.js';
 import { startTask, stopTask, stopPlayback } from '../audio-control.js';
 import { joinSpeechResults } from '../speech-input.js';
@@ -687,6 +688,7 @@ export function phrasebookScreen(lang) {
   // Last on the screen and closed by default: the phrasebook above gives a traveller
   // sentences to point at, and this gives them some idea what they are looking at.
   wrap.append(languageGuideSection(book));
+  wrap.append(languageMapSection());
 
   mount(wrap, '#phrasebook');
 }

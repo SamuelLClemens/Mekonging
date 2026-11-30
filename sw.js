@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.679.0';
+const CACHE_VERSION = 'mk-v0.680.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -407,7 +407,7 @@ const PRECACHE = [
 // ---- BEGIN GENERATED MANIFEST — scripts/build-sw-manifest.py ----
 const MANIFEST = {
   'css/market.css': 'd4a46cd8',
-  'css/refined.css': '77b44e70',
+  'css/refined.css': '726a966b',
   'css/style.css': 'e7ba5ca0',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
@@ -488,6 +488,8 @@ const MANIFEST = {
   'js/data/islands.js': 'c48089b7',
   'js/data/itineraries.js': '8692b355',
   'js/data/language-guides.js': '0701a610',
+  'js/data/language-map-geo.js': 'f06ecc45',
+  'js/data/language-map.js': '86c7eae8',
   'js/data/local.kh.js': '96629845',
   'js/data/local.la.js': '83060622',
   'js/data/local.th.js': 'c852008a',
@@ -654,7 +656,7 @@ const MANIFEST = {
   'js/journey.js': '4504e265',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '2a0cf7a0',
+  'js/main.js': 'aaf8d211',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'baf60785',
   'js/market-api.js': '0f0d76c5',
@@ -705,6 +707,7 @@ const MANIFEST = {
   'js/screens/home.js': '207c66ce',
   'js/screens/journal.js': '65e3e147',
   'js/screens/journey-edit.js': '2ab9426e',
+  'js/screens/language-map.js': '1a48b9d1',
   'js/screens/map.js': '69c5faff',
   'js/screens/market-account.js': '7024bb25',
   'js/screens/market-home.js': 'd0289385',
@@ -713,7 +716,7 @@ const MANIFEST = {
   'js/screens/medical.js': '6be47c5a',
   'js/screens/nearby.js': 'edfe911a',
   'js/screens/nextstop.js': '657c8d05',
-  'js/screens/phrasebook.js': '355e2b65',
+  'js/screens/phrasebook.js': 'b23c45ac',
   'js/screens/places.js': '38a54b96',
   'js/screens/produce.js': '31aeadd6',
   'js/screens/schedules.js': 'e04d0ae5',
