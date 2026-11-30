@@ -112,6 +112,32 @@ const ATM_TIER_COLOR = ['match', ['get', 'tier'], 'free', '#34C759', 'low', '#FF
 const WEATHER_TEMP_COLOR = ['interpolate', ['linear'], ['get', 'temp'],
   10, '#0A84FF', 20, '#34C759', 28, '#FFD60A', 33, '#FF9500', 38, '#FF3B30'];
 
+// MapLibre paints its compact attribution EXPANDED on first paint (it sets maplibregl-compact-show), and on a
+// phone-width map the open plate covers a tenth to a sixth of the map and its pins. Close it to the (i) it is
+// meant to be. The credit stays one tap away.
+function collapseCredits(map, containerEl) {
+  let touched = false;           // once the traveller taps the (i), the control is theirs
+  const close = () => {
+    if (touched) return;
+    try {
+      containerEl.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show')
+        .forEach((el) => el.classList.remove('maplibregl-compact-show'));
+    } catch { /* noop */ }
+  };
+  try { containerEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.maplibregl-ctrl-attrib-button')) touched = true; }, true); } catch { /* noop */ }
+  close();
+  // MapLibre re-opens the compact plate on every resize of a narrow map, so close it on load, idle and resize.
+  map.on('load', close);
+  map.on('idle', close);
+  map.on('resize', close);
+  // The events above are not the only path (the control also re-opens after a style swap), so watch the class.
+  try {
+    const mo = new MutationObserver(close);
+    mo.observe(containerEl, { attributes: true, attributeFilter: ['class'], subtree: true });
+    map.on('remove', () => mo.disconnect());
+  } catch { /* no MutationObserver: the events above still apply */ }
+}
+
 function atmsFC(rows) {
   return {
     type: 'FeatureCollection',
@@ -627,15 +653,10 @@ export async function initVisitMap(containerEl, points) {
   // still transitioning when the observer first fires.
   map.once('load', () => {
     try { map.resize(); } catch { /* noop */ }
-    // MapLibre renders the compact attribution EXPANDED on first paint, which on a phone-width
-    // map covers a third of the world. Collapse it to the ⓘ it is meant to be — the credit is
-    // still one tap away, and the visitors screen also prints a permanent credit line beneath
-    // the map, so nothing is hidden.
-    try {
-      containerEl.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show')
-        .forEach((el) => el.classList.remove('maplibregl-compact-show'));
-    } catch { /* noop */ }
   });
+  // The credit stays one tap away, and the visitors screen also prints a permanent credit line beneath
+  // the map, so nothing is hidden.
+  collapseCredits(map, containerEl);
 
   return {
     map,
@@ -835,10 +856,9 @@ export async function initWeatherMap(containerEl, opts = {}) {
   map.on('style.load', fillDots);
   map.once('load', () => {
     try { map.resize(); } catch { /* noop */ }
-    // Collapse the attribution to its ⓘ, as the other maps do.
-    try { containerEl.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show').forEach((el) => el.classList.remove('maplibregl-compact-show')); } catch { /* noop */ }
     fillDots();
   });
+  collapseCredits(map, containerEl);
   const fitTo = (list, animate) => {
     const pts = list.filter((d) => Number.isFinite(d.lng) && Number.isFinite(d.lat));
     if (!pts.length) return;
@@ -905,8 +925,9 @@ export async function initMap(containerEl, opts = {}) {
     // The far end of the same idea: stop the pinch where the imagery stops being real, so a
     // traveller cannot zoom past the data into a magnified blur. See SATELLITE_MAXZOOM.
     maxZoom: MAP_MAXZOOM,
-    attributionControl: true,
+    attributionControl: { compact: true },
   });
+  collapseCredits(map, containerEl);
   // Compass enabled so the map can be rotated and reset to north for orientation; a metric
   // scale bar so distances can be judged offline (both glyph-free, no fetch). Full mode keeps
   // the scale top-left (clear of the toolbar above); embed mode keeps it bottom-left — each
@@ -1457,6 +1478,7 @@ export async function initMap(containerEl, opts = {}) {
       maybeRefreshWeather(spot).then((r) => { if (r && popup.isOpen()) paintStrip(r); });
     });
   }
+  let disposed = false; // set by dispose(); a late weather fetch must not touch a removed map
   function setWeather(on) {
     // Same style.load race as every other layer here — see setHospitals's comment.
     const apply = () => {
@@ -1465,6 +1487,7 @@ export async function initMap(containerEl, opts = {}) {
         return Promise.resolve();
       }
       return maybeRefreshMany(allHubSpots()).then(() => {
+        if (disposed) return;
         const src = map.getSource('mk-weather');
         if (src) src.setData(weatherFC());
         if (map.getLayer('mk-weather-points')) map.setLayoutProperty('mk-weather-points', 'visibility', 'visible');
@@ -2304,6 +2327,7 @@ export async function initMap(containerEl, opts = {}) {
     // call when leaving the screen. Without this, each visit leaks a context and the
     // map dies after ~8-16, or the observer keeps firing against a removed container.
     dispose: () => {
+      disposed = true;
       try { if (ro) ro.disconnect(); } catch { /* noop */ }
       try { map.remove(); } catch { /* already gone */ }
       if (window.__mkMap === map) { try { window.__mkMap = null; } catch { /* noop */ } }
