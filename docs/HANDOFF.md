@@ -3,7 +3,7 @@
 Every open item lives in `docs/PROGRAM.md` section 4. The previous handoff is in git history.
 
 ## Shipped
-- **Q3**: branch `feat/q3-disclosure-targets`, version `mk-v0.679.0`, manifest rebuilt (358 files). CSS only: one block at the end of `css/style.css` gives every disclosure summary `min-height: var(--hit, 44px)`.
+- **Q3**: branch `feat/q3-disclosure-targets`, version `mk-v0.680.0`, manifest rebuilt (358 files). CSS only: one block at the end of `css/style.css` gives every disclosure summary `min-height: var(--hit, 44px)`.
 
 ## Verified
 - Audit driver (`tools/audit-375/run.py`, 78 routes, both themes, `document.hidden` false): summaries under 44 px 294 to 0 per theme (59 routes). Overflow 0, console errors 0. Baseline `~/Library/Caches/mk-q3/base`, after `~/Library/Caches/mk-q3/after` (plus `after2`, the `#help` fix).
