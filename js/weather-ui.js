@@ -84,9 +84,9 @@ export function wxMetricColor(metric, v, lo, hi) {
   if (v == null) return 'rgba(140,140,150,0.20)';
   if (metric === 'uv') return wxUvColor(v);
   const t = hi > lo ? Math.max(0, Math.min(1, (v - lo) / (hi - lo))) : 0.5;
-  if (metric === 'rain' || metric === 'hum') return `hsl(205, ${35 + t * 55}%, ${90 - t * 48}%)`;
-  if (metric === 'wind') return `hsl(${140 - t * 110}, 62%, ${68 - t * 20}%)`;
-  return `hsl(${(1 - t) * 214}, 72%, ${61 - t * 7}%)`;   // temp / feels: blue → red
+  if (metric === 'rain' || metric === 'hum') return `hsl(205, ${35 + t * 55}%, ${90 - t * 30}%)`;
+  if (metric === 'wind') return `hsl(${140 - t * 110}, 62%, ${68 - t * 12}%)`;
+  return `hsl(${(1 - t) * 214}, 72%, ${68 - t * 6}%)`;   // temp / feels: blue → red
 }
 
 export function wxArcWedge(cx, cy, rIn, rOut, a0, a1) {

@@ -259,6 +259,130 @@ def hex_stops(value):
     return re.findall(r'#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b', value or '')
 
 
+# ---- Composed colours (slice Q6) --------------------------------------------------------------------------
+# The sweep above grades `color: var(--token)` on the card and the page. docs/AUDIT_375.md found failures it
+# cannot see because the colour is composed: a placeholder the browser greys, text softened by `opacity`, a
+# literal hex on a fixed fill, a colour scale computed in JS, a label whose fill is a different token.
+HEAT_TEXT = '#1e1e1e'          # .wx-cal-num / .wx-cal-v colour; asserted against the CSS below
+
+
+def blend(fg, bg, alpha):
+    """fg at `alpha` over bg, both #rrggbb."""
+    def ch(h):
+        h = h.lstrip('#')
+        return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    a, b = ch(fg), ch(bg)
+    return '#' + ''.join(f'{round(x * alpha + y * (1 - alpha)):02x}' for x, y in zip(a, b))
+
+
+def hsl_hex(h, s_, l_):
+    import colorsys
+    r, g, b = colorsys.hls_to_rgb((h % 360) / 360, l_ / 100, s_ / 100)
+    return '#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
+
+
+def composed_checks(surfaces, rules):
+    """-> (failures, count). failures use the same tuple shape as main()."""
+    failures, count = [], 0
+
+    def judge(what, token, where, fg, bg, need, why):
+        nonlocal count
+        ratio = contrast(fg, bg) if fg and bg else None
+        if ratio is None:
+            failures.append((what, token, where, 0.0, need, str(fg), str(bg), 'missing or not a hex value: ' + why))
+            return
+        count += 1
+        if ratio + 0.005 < need:
+            failures.append((what, token, where, ratio, need, fg, bg, why))
+
+    # 1. The placeholder: a rule must colour ::placeholder from a token, at opacity 1, on every surface
+    #    (the browser default is #757575 at 4.31:1 on the cream card).
+    ph = [(sel, body) for sel, body in rules if '::placeholder' in sel and 'data-theme' not in sel]   # must reach light too
+    ph_tokens = [re.search(r'color:\s*var\(--([a-z0-9-]+)\)', b) for _, b in ph]
+    ph_tokens = [m.group(1) for m in ph_tokens if m]
+    if not ph_tokens or not any(re.search(r'opacity:\s*1\b', b) for _, b in ph):
+        failures.append(('placeholder', '::placeholder', 'css', 0.0, AA_TEXT, '-', '-',
+                         'no ::placeholder rule with a token colour and opacity: 1 (browser default is 4.31:1)'))
+    else:
+        for name, (toks, mode) in surfaces.items():
+            for ground in ('card', 'bg'):
+                judge('placeholder text', ph_tokens[-1], f'{name} on {ground}',
+                      toks.get(ph_tokens[-1]), toks.get(ground), AA_TEXT, 'placeholder')
+
+    # 2. Text softened by opacity: blend the token colour over the card and grade the result.
+    for sel, body in rules:
+        mo = re.search(r'(?<![-a-z])opacity:\s*(0?\.\d+)', body)
+        mc = re.search(r'(?<![-a-z])color:\s*var\(--([a-z0-9-]+)\)', body)
+        if not (mo and mc) or mc.group(1) in NOT_TEXT or '::placeholder' in sel:
+            continue
+        if not re.search(r'font-size|font-weight|text-transform|letter-spacing', body):
+            continue                       # an opacity on a non-text box (a divider, an icon) is not text
+        alpha = float(mo.group(1))
+        for name, (toks, mode) in surfaces.items():
+            fg, bg = toks.get(mc.group(1)), toks.get('card')
+            if fg and bg and fg.startswith('#') and bg.startswith('#'):
+                judge('text at opacity', mc.group(1), f'{sel.strip()[:30]} @ {alpha} · {name}',
+                      blend(fg, bg, alpha), bg, AA_TEXT, 'opacity softens the text')
+
+    # 3. Literal-hex text rules: `.aqi-line.mod { color: #hex }`, graded on the card of the surfaces it applies to.
+    dark_literal = {}
+    for sel, body in rules:
+        m = re.search(r'(?<![-a-z])color:\s*(#[0-9a-fA-F]{6})\b', body)
+        if m and re.match(r'(html)?\[data-theme="dark"\] \.aqi-line', sel.strip()):
+            dark_literal[sel.strip().split(' ', 1)[1]] = m.group(1)
+    for sel, body in rules:
+        m = re.search(r'(?<![-a-z])color:\s*(#[0-9a-fA-F]{6})\b', body)
+        if not (m and re.match(r'\.aqi-line\.[a-z]+$', sel.strip())):
+            continue
+        for name, (toks, mode) in surfaces.items():
+            fg = dark_literal.get(sel.strip(), m.group(1)) if mode == 'dark' else m.group(1)
+            judge('air-quality line', sel.strip(), f'{name} on card', fg, toks.get('card'), AA_TEXT, 'literal hex text')
+
+    # 4. Etiquette badges: white label on a colour that lives in js/etiquette.js.
+    for lv in re.finditer(r"(\w+):\s*\{\s*label:\s*'([^']+)'[^}]*color:\s*'(#[0-9A-Fa-f]{6})'", read('js/data/etiquette.js')):
+        judge('etiquette badge', lv.group(2), 'white label on fill', '#FFFFFF', lv.group(3), AA_TEXT, 'label on fill')
+
+    # 5. The weather calendar heat cells: dark text on a colour scale computed in js/weather-ui.js, every step.
+    ui = read('js/weather-ui.js')
+    cal_text = re.search(r'\.wx-cal-(?:num|v)\s*\{[^}]*?(?<![-a-z])color:\s*(#[0-9a-fA-F]{6})', css_text_for_heat(rules))
+    ink = cal_text.group(1) if cal_text else HEAT_TEXT
+    scales = re.findall(r'`hsl\(([^`]+)\)`', ui)
+    if len(scales) < 3:
+        failures.append(('heat cells', 'wxMetricColor', 'js/weather-ui.js', 0.0, AA_TEXT, '-', '-',
+                         f'found {len(scales)} hsl() scales, expected 3: update this guard'))
+    for sc in scales:
+        parts = [x.strip() for x in sc.split(',')]
+        worst, at = 99.0, 0
+        for i in range(21):
+            t = i / 20
+            vals = []
+            for part in parts:
+                expr = re.sub(r'\$\{([^}]*)\}', r'\1', part).replace('%', '')
+                vals.append(float(eval(expr, {'__builtins__': {}}, {'t': t})))
+            r = contrast(ink, hsl_hex(*vals))
+            if r < worst:
+                worst, at = r, t
+        count += 1
+        if worst + 0.005 < AA_TEXT:
+            failures.append(('heat cells', sc[:28], f'scale, worst at t={at:.2f}', worst, AA_TEXT, ink, 'scale', 'cell text on its computed fill'))
+
+    # 5b. Selected fills that carry white in light: the dark skins need a --bg label rule (white on cream is 1.2:1).
+    for needle in ('html[data-theme="dark"] .cal-cell.cal-sel', 'html[data-theme="dark"] .jr-tog[aria-pressed="true"]'):
+        count += 1
+        if not any(needle in sel for sel, _ in rules):
+            failures.append(('selected fill', needle, 'css', 0.0, AA_TEXT, '-', '-',
+                             'dark rule missing: white on the bright dark-skin --orange fails'))
+    # 6. A selected calendar day: white (light) or --bg (dark) on --orange, on every surface.
+    for name, (toks, mode) in surfaces.items():
+        label = toks.get('bg') if mode == 'dark' else '#ffffff'   # dark: --bg; light: white (see .cal-sel in style.css)
+        judge('selected day', 'bg' if mode == 'dark' else '#fff', f'{name} on --orange', label, toks.get('orange'), AA_TEXT, '.cal-cell.cal-sel')
+    return failures, count
+
+
+def css_text_for_heat(rules):
+    return '\n'.join(f'{sel} {{{body}}}' for sel, body in rules if 'wx-cal-' in sel)
+
+
 def main():
     show_all = '--all' in sys.argv
     raw = read(CSS)
@@ -394,8 +518,11 @@ def main():
             if ratio + 0.005 < need:
                 failures.append((what, token, f'{name} on card', ratio, need, fg, card, 'graphic' if need == AA_GRAPHIC else 'text'))
 
+    comp_failures, comp_checked = composed_checks(surfaces, rules)
+    failures.extend(comp_failures)
+
     print(f'{checked} selector/surface colour pairs, {label_checked} label-on-fill stops, {country_checked} '
-          f'country colours and {viz_checked} chart colours checked across {len(surfaces)} surfaces ({len(EXCEPTIONS)} accepted exceptions).')
+          f'country colours, {viz_checked} chart colours and {comp_checked} composed colours checked across {len(surfaces)} surfaces ({len(EXCEPTIONS)} accepted exceptions).')
     print(f'  skipped: {skipped["label token"]} rules whose colour is a label on a fill (checked above), '
           f'{skipped["no hex value"]} pairs with a non-hex value; '
           f'ids awaiting a palette: {", ".join(sorted(pending)) or "none"}.')
