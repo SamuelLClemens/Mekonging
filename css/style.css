@@ -4451,3 +4451,34 @@ html:lang(km) :is(.attr-tag, .swap-calc) { line-height: 1.45; }
 .ft-mid .btn { flex: 1; justify-content: center; min-height: 44px; }
 @media (prefers-reduced-motion: no-preference) { .ft-mic.is-listening { animation: talk-listening 1.4s ease-in-out infinite; } }
 
+
+
+/* Q3: every disclosure summary meets the 44 px target (--hit, refined.css; 44 px fallback here).
+   Full width stays the hit area. Flex centres the label in the taller row. Left out on purpose:
+   the MapLibre credits button (Q7), the Places card summary that wraps its own buttons (Q5),
+   and icon-only info tips, which sit inside a sentence (WCAG 2.5.8). */
+details.route-ops > summary,
+details.wx-cal-fold > summary,
+details.fy-controls > summary,
+.arrival-fold > summary,
+.near-afield > summary,
+.local-secrets > summary,
+.arrival-item > summary,
+.hidden-reveal > summary,
+.budget-set > summary,
+.todo-plan-d > summary,
+.jelly-reports .jelly-form > summary,
+.acc > summary,
+.map-key > summary { display: flex; align-items: center; min-height: var(--hit, 44px); }
+.foldcard > summary,
+.home-group-d > summary,
+.place-cat-summary,
+.phrase-cat-summary,
+.rn-filter-fold > summary,
+.recap-detail > summary,
+.lg-card > summary,
+.lg-sec > summary { min-height: var(--hit, 44px); box-sizing: border-box; }
+.filters-collapse > summary,
+.screen-hint > summary { min-height: var(--hit, 44px); box-sizing: border-box; }
+.screen-hint > summary { min-width: var(--hit, 44px); justify-content: center; }
+details.card:not(.foldcard) > summary { display: flex; align-items: center; min-height: var(--hit, 44px); }
