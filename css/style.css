@@ -4495,3 +4495,20 @@ details.card:not(.foldcard) > summary { display: flex; align-items: center; min-
 .qc-choice,
 .exp-monthly-toggle,
 .layer-pick-row { min-height: var(--hit, 44px); }
+
+/* Q5: buttons, chips, toggles, links and map controls meet the 44 px target (--hit).
+   Exempt on purpose, WCAG 2.5.8 (inline in a sentence): the unit toggles .u-tap.
+   Left for Q7: the MapLibre credits button. */
+.chip { min-width: var(--hit, 44px); }
+.id-star, .id-play { min-width: var(--hit, 44px); min-height: var(--hit, 44px); display: inline-flex; align-items: center; justify-content: center; }
+.speak.pin, .speak.hide, .phrase-ctrls .speak[title="Move up"], .phrase-ctrls .speak[title="Move down"], .phrase-ctrls .speak[title="Restore"] { width: var(--hit, 44px); height: var(--hit, 44px); }
+.plan-step, .plan-drop { min-width: var(--hit, 44px); min-height: var(--hit, 44px); }
+.mk-layer-toggle, .jr-tog, .tiny-btn, .swap-btn, .layer-pick-list > .btn { min-height: var(--hit, 44px); }
+.pqr-star, .pqr-compare { min-width: var(--hit, 44px); min-height: var(--hit, 44px); display: inline-flex; align-items: center; justify-content: center; }
+.svg-zoom-btn, .fx-eq, .fx-line-single .fx-eq { width: var(--hit, 44px); height: var(--hit, 44px); }
+.route-ops a { min-width: var(--hit, 44px); display: inline-flex; align-items: center; min-height: var(--hit, 44px); }
+.maplibregl-ctrl.maplibregl-ctrl-group button { width: var(--hit, 44px); height: var(--hit, 44px); }
+.mk-numpin::before, .wx-mchip::before { content: ''; position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; min-width: 100%; min-height: 100%; transform: translate(-50%, -50%); }
+
+.mk-style-toggle button { width: var(--hit, 44px); height: var(--hit, 44px); }
+.wx-mchip { min-height: var(--hit, 44px); }
