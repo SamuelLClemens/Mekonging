@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.683.0';
+const CACHE_VERSION = 'mk-v0.684.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -408,7 +408,7 @@ const PRECACHE = [
 const MANIFEST = {
   'css/market.css': 'd4a46cd8',
   'css/refined.css': '726a966b',
-  'css/style.css': '379199b5',
+  'css/style.css': 'fc0a7af0',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
   'icons/ui.svg': '8b29a252',
@@ -443,7 +443,7 @@ const MANIFEST = {
   'js/data/emergency-world.oceania.js': '159b4d11',
   'js/data/emergency.js': '5bec3690',
   'js/data/essentials.js': '090595cc',
-  'js/data/etiquette.js': '57015c39',
+  'js/data/etiquette.js': '2327452b',
   'js/data/events.kh.js': '0ed577a7',
   'js/data/events.la.js': '97150590',
   'js/data/events.th.js': '5d9a7ad5',
@@ -656,7 +656,7 @@ const MANIFEST = {
   'js/journey.js': '4504e265',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '646647cc',
+  'js/main.js': '5edc8ad0',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'baf60785',
   'js/market-api.js': '0f0d76c5',
@@ -749,7 +749,7 @@ const MANIFEST = {
   'js/visits.js': '523454b2',
   'js/walk-route.js': '596e9417',
   'js/walk-ui.js': '2d832965',
-  'js/weather-ui.js': '713a3bc0',
+  'js/weather-ui.js': 'bdedf824',
   'js/weather.js': 'ea2ec858',
   'lib/fonts/bevietnampro-700-latin.woff2': 'a193dd87',
   'lib/fonts/bevietnampro-700-vietnamese.woff2': '4f58af2d',

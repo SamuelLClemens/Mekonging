@@ -39,9 +39,9 @@ export const ETIQUETTE_GROUPS = [
 
 export const LEVELS = {
   law: { label: 'Against the law', emoji: '⚖️', color: '#C0392B' },
-  never: { label: 'Never', emoji: '🚫', color: '#E0663A' },
-  avoid: { label: 'Rude', emoji: '⚠️', color: '#C89B2A' },
-  do: { label: 'Do this', emoji: '✓', color: '#2F8F5B' },
+  never: { label: 'Never', emoji: '🚫', color: '#B5400F' },
+  avoid: { label: 'Rude', emoji: '⚠️', color: '#8F6A00' },
+  do: { label: 'Do this', emoji: '✓', color: '#1F7A48' },
 };
 
 // True in all four countries. Shown on every country's screen so a traveller crossing a
