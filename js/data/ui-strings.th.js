@@ -1084,6 +1084,7 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': 'การเลือก {0} ของคุณสิ้นสุดแล้ว กำลังแสดง {1}',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'ไม่ถูกต้อง หรือ GPS ใช้ไม่ได้ใช่ไหม เลือกสถานที่แทน ที่เลือกจะคงไว้จนกว่าคุณจะปิดแอปหรือแตะ ใช้ตำแหน่งของฉัน:',
     'In {0}:': null, '{0} guide': null,
+    'You have unsaved text. Tap Refresh again to reload.': 'คุณมีข้อความที่ยังไม่ได้บันทึก แตะ รีเฟรช อีกครั้งเพื่อโหลดใหม่',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

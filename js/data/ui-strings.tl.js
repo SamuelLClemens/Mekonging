@@ -1148,7 +1148,7 @@ export const STRINGS = {
     '📍 Showing {0}, your pick.': '📍 Ipinapakita ang {0}, ang pinili mo.',
     '📍 Your location is old. Tap to update.': '📍 Luma na ang lokasyon mo. I-tap para i-update.',
     '📍 Your location is {0} old ({1}). Tap to update.': '📍 Ang lokasyon mo ay {0} na ang tagal ({1}). I-tap para i-update.',
-    'In {0}:': 'Sa {0}:', '{0} guide': 'Gabay sa {0}',
+    'In {0}:': 'Sa {0}:', '{0} guide': 'Gabay sa {0}', 'You have unsaved text. Tap Refresh again to reload.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',

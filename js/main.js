@@ -85,6 +85,7 @@ import * as personal from './personal.js';
 import * as gamify from './gamify.js';
 // Server-free reminders (per-entry lead time + daily journal nudge; in-app + best-effort notifications).
 import * as reminders from './reminders.js';
+import { showUpdateToast } from './update-toast.js';
 import { h, esc, money, range, mapsUrl, mapsDirUrl, debounce, geolocate, bearing, compass, fmtDistance, titleCase, fetchTimeout, regionNow, roundEstimate } from './util.js';
 import {
   haversineKm, distanceChip, driveLabel, estDriveMin, withinNear, withinDayTrip, DAYTRIP_MAX_MIN,
@@ -633,22 +634,7 @@ function showOfflineIncompleteToast(count) {
 // "not now" rather than "never": the offer returns after a cooling-off period. It still never
 // reloads on its own, which is the protection that removed the old controllerchange reload
 // after it wiped travellers' in-progress journal entries and staged photos.
-let updateToastShown = false;
-const UPDATE_REOFFER_MS = 30 * 60 * 1000;
-function showUpdateToast() {
-  if (updateToastShown) return;
-  updateToastShown = true;
-  const dismiss = () => {
-    toast.remove();
-    setTimeout(() => { updateToastShown = false; }, UPDATE_REOFFER_MS);
-  };
-  const toast = h('div', { class: 'update-toast', role: 'status' }, [
-    h('span', {}, 'A new version is ready.'),
-    h('button', { class: 'update-toast-btn', onclick: () => location.reload() }, 'Refresh'),
-    h('button', { class: 'update-toast-x', 'aria-label': 'Dismiss', onclick: dismiss }, '✕'),
-  ]);
-  document.body.append(toast);
-}
+// The toast itself, the reload it triggers and the typed-text check live in js/update-toast.js.
 
 // Sound and live-translation stop controls live on the button that started them (see
 // playCall() below and js/screens/phrasebook.js's wireSpeak) rather than in a floating
@@ -876,7 +862,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.699.0';
+export const APP_VERSION = 'mk-v0.700.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS

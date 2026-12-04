@@ -1081,7 +1081,7 @@ export const STRINGS = {
     'Holds until you close the app.': 'تا زمانی که برنامه را نبندید باقی می‌ماند.',
     'Your pick of {0} ended. Showing {1}.': 'انتخاب شما برای {0} پایان یافت. {1} نمایش داده می‌شود.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'درست نیست یا GPS در دسترس نیست؟ به‌جای آن یک مکان انتخاب کنید. تا زمانی که برنامه را نبندید یا روی «استفاده از موقعیت من» نزنید باقی می‌ماند:',
-    'In {0}:': null, '{0} guide': null,
+    'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
