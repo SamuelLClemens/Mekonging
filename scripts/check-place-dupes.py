@@ -61,6 +61,7 @@ ACCEPTED = {
     ('la-ext-plain-of-jars-2', 'la-ext-plain-of-jars-site-3'),
     ('la-ext-tad-faek', 'la-ext-tad-hua-khon'),
     ('la-ext-tad-fane', 'la-ext-tad-yuang'),
+    ('la-ext-tad-hang-waterfall', 'la-ext-tad-soung'),
     ('th-ext-chiangmai-saturday-walking-street', 'th-ext-chiangmai-sunday-walking-street'),
     ('th-ext-doi-inthanon', 'th-ext-doiinthanon-camping'),
     ('th-ext-mae-klang-waterfall', 'th-ext-mae-ya-waterfall'),
