@@ -60,7 +60,7 @@ export function etiquetteScreen(cc) {
   const c = getCountry(id);
   const { own, region } = etiquetteFor(id);
   const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar(c ? `${c.flag} Culture & etiquette` : 'Culture & etiquette', '#home'));
+  wrap.append(topbar('Culture & etiquette', '#home'));
   wrap.append(countryChips((next) => go(`#etiquette-${next}`)));
   wrap.append(screenHint(
     'What is rude, what is polite, and what is against the law — before you do it rather than after. Ordered by how much it costs you to get wrong.', 'About this screen'));

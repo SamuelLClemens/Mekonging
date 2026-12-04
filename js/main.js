@@ -1,6 +1,7 @@
 // Mekong app shell + hash router. Vanilla ES6, offline-first. Screens read all
 // content from js/data/regions.js so no destination is hard-coded here.
 
+import { planTarget } from './plan-state.js';
 import {
   store, save, resetAll, exportData, importData, isFavorite, toggleFavorite, prefersReducedMotion,
   ensureDurability, storageStatus, requestPersistence,
@@ -171,7 +172,7 @@ import * as Diet from './data/diet.js';
 // whether it triggers/awaits the load. NATURE_GROUPS itself is a plain mutable
 // binding (not a function) reassigned once loaded, for the same reason: every
 // existing reference to it (a plain array read, never a call) keeps working as-is.
-let NATURE_GROUPS = [];
+export let NATURE_GROUPS = [];
 let _natureMod = null;
 let _natureLoad = null;
 export function isNatureLoaded() { return !!_natureMod; }
@@ -183,8 +184,8 @@ export function loadNature() {
     .catch((err) => { _natureLoad = null; throw err; });
   return _natureLoad;
 }
-function allSpecies(filter = {}) { return _natureMod ? _natureMod.allSpecies(filter) : []; }
-function getSpecies(id) { return _natureMod ? _natureMod.getSpecies(id) : null; }
+export function allSpecies(filter = {}) { return _natureMod ? _natureMod.allSpecies(filter) : []; }
+export function getSpecies(id) { return _natureMod ? _natureMod.getSpecies(id) : null; }
 
 
 // ---- lazy screen modules ----------------------------------------------------
@@ -229,6 +230,16 @@ const SCREEN_LOADERS = {
   trip: (b) => import('./screens/trip.js' + b),
   bargain: (b) => import('./screens/bargain.js' + b),
   etiquette: (b) => import('./screens/etiquette.js' + b),
+  prices: (b) => import('./screens/prices.js' + b),
+  planroute: (b) => import('./screens/plan-route.js' + b),
+  saved: (b) => import('./screens/saved.js' + b),
+  pools: (b) => import('./screens/pools.js' + b),
+  events: (b) => import('./screens/events.js' + b),
+  species: (b) => import('./screens/species.js' + b),
+  identified: (b) => import('./screens/identified.js' + b),
+  danger: (b) => import('./screens/danger.js' + b),
+  bestofscreen: (b) => import('./screens/bestof.js' + b),
+  currencyscreen: (b) => import('./screens/currency-screen.js' + b),
   borders: (b) => import('./screens/borders.js' + b),
   worship: (b) => import('./screens/worship.js' + b),
   sos: (b) => import('./screens/sos.js' + b),
@@ -281,6 +292,18 @@ const ROUTE_SCREENS = {
   inbox: ['circle'], thread: ['circle'], msg: ['circle'],
   produce: ['produce'], pantry: ['produce'], schedules: ['schedules'], bargain: ['bargain'],
   etiquette: ['etiquette'],
+  prices: ['prices'],
+  route: ['planroute'],
+  saved: ['saved'],
+  collection: ['saved'],
+  pools: ['pools'],
+  events: ['events'],
+  event: ['events'],
+  species: ['species'],
+  identified: ['identified'],
+  danger: ['danger'],
+  bestof: ['bestofscreen'],
+  currency: ['currencyscreen'],
   crossings: ['borders'],
   worship: ['worship'],
   sos: ['sos'],
@@ -651,6 +674,17 @@ export function showUndoToast(message, undoFn) {
   undoToastTimer = setTimeout(close, 5000);
 }
 
+// F-20: an unknown or retired route lands on Home, and says so once instead of silently.
+function showMovedToast() {
+  document.querySelectorAll('.snack-toast').forEach((n) => n.remove());
+  const toast = h('div', { class: 'snack-toast', role: 'status' }, [
+    h('span', { class: 'grow' }, 'That page moved'),
+    h('button', { class: 'update-toast-x', 'aria-label': 'Dismiss', onclick: () => toast.remove() }, '\u2715'),
+  ]);
+  document.body.append(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+
 // ---- NOTHING FAILS SILENTLY -------------------------------------------------
 // render() has always wrapped the screen switch in a try/catch, so an error thrown while
 // PAINTING a screen was caught and shown. Nothing covered anything else. An error thrown
@@ -842,7 +876,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.695.0';
+export const APP_VERSION = 'mk-v0.696.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS
@@ -971,8 +1005,7 @@ const TABS = [
   { id: 'home', hash: '#home', label: 'Home', svg: ICON.home },
   { id: 'talk', hash: '#phrasebook', label: 'Talk', svg: ICON.chat },
   { id: 'you', hash: '#me', label: null, svg: ICON.me }, // label is computed live — see meTabLabel(); Settings lives inside this hub
-  { id: 'places', hash: '#places', label: 'Places', svg: ICON.map }, // Places + Map, merged into one section
-  { id: 'explore', hash: '#explore', label: 'Explore', svg: ICON.compass },
+  { id: 'places', hash: '#places', label: 'Places', svg: ICON.map }, // S10: Near me, Map and Explore (By country) in one section
   { id: 'market', hash: '#market', label: 'Market', svg: ICON.market }, // the traveller board; #exchange and #swap redirect here
 ];
 
@@ -1327,6 +1360,8 @@ export function setBlobThumb(img, key) {
 // per user request ("remove the help windows"); every destination it pointed at is
 // still reachable via the tabs/Help & FAQ themselves.
 
+// S10 (D-01): Places and Explore are ONE tab now. Every head that used to belong to Explore maps
+// to '#places' below; the tab opens on Near me and js/view-switch.js offers By country (#explore).
 // Which bottom tab owns each route head. Destination discovery + on-the-ground info group
 // under Places; trip planning, memories, money, social, safety and admin group under Home;
 // Settings now lives inside the YOU hub, so its route maps to #me. Anything unlisted → Home.
@@ -1345,12 +1380,12 @@ const TAB_FOR_HEAD = {
   // Explore = the geographic drill-down: country → region → city, plus the country-wide
   // reading (history, culture, country guide) reached by tapping into a country, plus every
   // country-wide reference screen re-triaged out of Places below.
-  explore: '#explore', country: '#explore', region: '#explore', history: '#explore', info: '#explore',
-  bestof: '#explore', bestlist: '#explore', food: '#explore', dish: '#explore', produce: '#explore',
-  nature: '#explore', sounds: '#explore', species: '#explore', pools: '#explore', events: '#explore',
-  event: '#explore', prices: '#explore', transport: '#explore', route: '#explore', crossings: '#explore',
-  schedules: '#explore', visa: '#explore', access: '#explore', baby: '#explore', family: '#explore',
-  streetfood: '#explore', board: '#explore', scams: '#explore',
+  explore: '#places', country: '#places', region: '#places', history: '#places', info: '#places',
+  bestof: '#places', bestlist: '#places', food: '#places', dish: '#places', produce: '#places',
+  nature: '#places', sounds: '#places', species: '#places', pools: '#places', events: '#places',
+  event: '#places', prices: '#places', transport: '#places', route: '#places', crossings: '#places',
+  schedules: '#places', visa: '#places', access: '#places', baby: '#places', family: '#places',
+  streetfood: '#places', board: '#places', scams: '#places',
   // Places = what is around you right now: the living map and its filtered list, one place's
   // own page, adding your own pin, the full offline map, setting where you are when GPS can't,
   // and the two screens tied to this exact moment (today's weather, today's picks) rather than
@@ -2759,7 +2794,7 @@ export function cityEssentials(cc, cityName, slug) {
     h('p', { class: 'muted', style: 'margin: 0 0 var(--sp-2)' }, `🕒 Right now: ${meta.tip}`),
   ]);
   card.append(h('div', { class: 'chips' }, [
-    isRouteNode(cityName) ? h('button', { class: 'chip', onclick: () => { planTo = canonicalRouteNode(cityName); go('#route'); } }, [chipIcon('route'), 'Get here']) : null,
+    isRouteNode(cityName) ? h('button', { class: 'chip', onclick: () => { planTarget.to = canonicalRouteNode(cityName); go('#route'); } }, [chipIcon('route'), 'Get here']) : null,
     getBoard(cc, slug) ? h('button', { class: 'chip', onclick: () => go(`#board-${cc}-${slug}`) }, [chipIcon('board'), 'Local finds']) : null,
     h('button', { class: 'chip', onclick: () => go(`#weather-${cc}`) }, [chipIcon('cloud'), 'Weather']),
     (c && c.lang) ? h('button', { class: 'chip', onclick: () => go(`#phrasebook-${c.lang}`) }, [chipIcon('chat'), 'Phrasebook']) : null,
@@ -4371,35 +4406,6 @@ export function fxConverterControl(fromDefault, toDefault, opts = {}) {
   return wrap;
 }
 
-function currencyScreen() {
-  // focusSpot(), not the last-viewed Explore tab — "the country the traveller is in or headed
-  // to," same resolver Places/Weather/Budget already anchor on, so this default is right even
-  // if the last country tab they browsed was a different one.
-  const fc = focusSpot().spot.country || getActiveCountry();
-  const c = getCountry(fc);
-  const local = c ? c.currency : 'THB';
-  const home = homeCurrency();
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar('Currency', '#home'));
-  wrap.append(h('div', { class: 'card' }, [fxConverterControl(home, local)]));
-
-  const quick = h('div', { class: 'card' }, [
-    h('h2', {}, `Quick guide: ${currencyFlag(home)} ${currencySymbol(home) || home} → ${currencyFlag(local)} ${currencySymbol(local) || local}`),
-  ]);
-  [1, 5, 10, 20, 50, 100].forEach((n) => {
-    const r = convert(n, home, local);
-    quick.append(h('div', { class: 'price-item row-between' }, [
-      h('span', {}, money(n, home)),
-      h('strong', { class: 'fair' }, r == null ? '—' : money(r, local)),
-    ]));
-  });
-  wrap.append(quick);
-
-  wrap.append(h('button', { class: 'btn ghost block', onclick: () => go('#market-cash') }, '🤝 Swap cash with a traveller (no fees)'));
-  wrap.append(h('button', { class: 'btn block', onclick: async () => { await refreshRates(); go('#currency'); } }, 'Refresh rates (needs internet)'));
-  wrap.append(h('p', { class: 'disclaimer' }, 'Indicative mid-market values for guidance; money changers and cards apply their own spread.'));
-  mount(wrap, '#home');
-}
 
 // The traveller's home currency (set in Settings; defaults to USD).
 export function homeCurrency() { return (store.profile && store.profile.homeCurrency) || 'USD'; }
@@ -4495,65 +4501,6 @@ export function profileIsSet() {
 // the old Places section but not actually Places logic (regionScreen and onboarding are their
 // only real callers) — confirmed against a fresh call graph, not the section's own old label.
 
-// ---- PRICES -----------------------------------------------------------------
-function pricesScreen(countryId) {
-  if (countryId) setActiveCountry(countryId);
-  const wrap = h('div', { class: 'screen' });
-  // Heading stays "Fair prices" (proven single-line at 375px) even though the Explore tile now
-  // reads "Money & prices" — "Money & prices" measured 3 lines here (task #176's regression
-  // threshold), and the converter card immediately below already makes the currency half obvious.
-  wrap.append(topbar('Fair prices', getCountry(getActiveCountry()) ? `#country-${getActiveCountry()}` : '#home'));
-  wrap.append(countryContextLine(getActiveCountry()));
-  wrap.append(countryChips((id) => go(`#prices-${id}`)));
-
-  const country = getCountry(getActiveCountry());
-  // Live converter — merged in from the old standalone "Currency" Explore tile (now one
-  // combined destination). The fuller currency screen (#currency: quick-reference table,
-  // cash-swap link, manual refresh) stays reachable from here and from Home Tools.
-  if (country) {
-    wrap.append(h('div', { class: 'card' }, [
-      h('h2', { style: 'margin: 0 0 var(--sp-2)' }, `💱 ${homeCurrency()} → ${country.currency}`),
-      fxConverterControl(homeCurrency(), country.currency, { compact: true }),
-      h('button', { class: 'btn ghost block btn-spaced', onclick: () => go('#currency') }, 'More currency tools →'),
-    ]));
-  }
-  wrap.append(h('h2', { class: 'cat-title', style: 'margin-top: var(--sp-4)' }, '🏷 Fair prices'));
-
-  const data = country && country.prices;
-  if (!data) {
-    wrap.append(h('p', { class: 'empty' }, `${country ? country.name : 'This country'} prices are coming soon. Thailand is fully covered in this build.`));
-    mount(wrap, '#prices'); return;
-  }
-  wrap.append(h('div', { class: 'banner' }, data.disclaimer));
-  const priceRow = (it) => h('div', { class: 'price-item' }, [
-    h('div', { class: 'row-between' }, [
-      h('strong', {}, it.label),
-      h('span', { class: 'fair' }, `${priceLine(it.fair.low, it.fair.high, data.currency)}`),
-    ]),
-    h('div', { class: 'muted' }, `${it.unit}${it.notes ? ' · ' + it.notes : ''}`),
-    it.scamNote ? h('div', { class: 'scam' }, `⚠ ${it.scamNote}`) : null,
-    it.betterOption ? h('div', { class: 'better' }, `✓ Better: ${it.betterOption}`) : null,
-  ]);
-  // Everyday costs first; the full price sheet is one tap away rather than a long scroll.
-  const ESSENTIALS = 8;
-  const lead = data.items.slice(0, ESSENTIALS), extra = data.items.slice(ESSENTIALS);
-  const card = h('div', { class: 'card' });
-  lead.forEach((it) => card.append(priceRow(it)));
-  wrap.append(card);
-  if (extra.length) {
-    const moreCard = h('div', { class: 'card' });
-    extra.forEach((it) => moreCard.append(priceRow(it)));
-    wrap.append(h('details', { class: 'filters-collapse' }, [
-      h('summary', {}, `All ${data.items.length} everyday prices · ${extra.length} more`),
-      moreCard,
-    ]));
-  }
-  const priceFresh = freshnessLine(data.verified, 'Prices', 365);
-  if (priceFresh) wrap.append(priceFresh);
-  wrap.append(factFooter(`prices_${countryId || getActiveCountry()}`, data.verified));
-  wrap.append(sourcesNote(data.sources, data.verified));
-  mount(wrap, '#prices');
-}
 
 
 
@@ -4561,8 +4508,7 @@ function pricesScreen(countryId) {
 // Point-to-point trip planning that chains the bundled route legs across towns and
 // borders (see js/journey.js). Fully offline; the only online part is the optional
 // "book on 12Go" deep link.
-const CAPITAL = { th: 'Bangkok', vi: 'Hanoi', kh: 'Phnom Penh', la: 'Vientiane' };
-let planFrom = '', planTo = '';
+export const CAPITAL = { th: 'Bangkok', vi: 'Hanoi', kh: 'Phnom Penh', la: 'Vientiane' };
 
 export function twelveGoUrl(from, to) {
   const slug = (s) => encodeURIComponent(String(s).toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''));
@@ -4608,170 +4554,17 @@ export function planCard(pl, primary) {
   return card;
 }
 
-function planRouteScreen() {
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar('Journey planner', '#home'));
-  wrap.append(screenHint('Chain buses, trains, boats and flights across Thailand, Laos, Cambodia and Vietnam — including overland border crossings. Times and fares are guidance and work offline.'));
-
-  const nodes = routeNodes();
-  const opts = [['', 'Choose…'], ...nodes.map((n) => [n, n])];
-  if (!planFrom) {
-    const near = nearestRouteNode(getLastFix());
-    if (near) planFrom = near;
-    else { const cap = CAPITAL[getActiveCountry()]; if (cap && nodes.includes(cap)) planFrom = cap; }
-  }
-
-  const results = h('div', { class: 'plan-results' });
-  const fromSel = selectEl(opts, planFrom, (v) => { planFrom = v; renderResults(); });
-  const toSel = selectEl(opts, planTo, (v) => { planTo = v; renderResults(); });
-  const swap = h('button', { class: 'btn ghost swap-btn', 'aria-label': 'Swap start and destination', title: 'Swap', onclick: () => {
-    const t = planFrom; planFrom = planTo; planTo = t;
-    fromSel.value = planFrom; toSel.value = planTo; renderResults();
-  } }, '⇅ Swap');
-
-  wrap.append(h('div', { class: 'card plan-picker' }, [
-    h('label', { class: 'plan-field' }, [h('span', { class: 'lbl' }, 'From'), fromSel]),
-    h('div', { style: 'text-align:center' }, swap),
-    h('label', { class: 'plan-field' }, [h('span', { class: 'lbl' }, 'To'), toSel]),
-  ]));
-  wrap.append(results);
-
-  function renderResults() {
-    results.innerHTML = '';
-    if (!planFrom || !planTo) { results.append(h('p', { class: 'muted' }, 'Choose where you are and where you want to go.')); return; }
-    if (planFrom === planTo) { results.append(h('p', { class: 'muted' }, 'Choose two different places.')); return; }
-    const plans = planRoutes(planFrom, planTo);
-    if (!plans.length) {
-      results.append(h('div', { class: 'card' }, [
-        h('p', { style: 'margin-top: 0' }, `No bundled overland route between ${planFrom} and ${planTo} yet.`),
-        ...closedLegNotice(planFrom, planTo).map((c) => h('div', { class: 'warn-note' }, [
-          `The ${c.name} land crossing is closed to travellers (as of ${c.checked}), so the planner leaves it out. Source: `,
-          h('a', { href: c.source, target: '_blank', rel: 'noopener' }, 'official travel advice'), '.'])),
-        h('p', { class: 'muted' }, 'Try planning via a major hub (Bangkok, Vientiane, Phnom Penh or Hanoi), or check live options:'),
-        h('a', { class: 'btn ghost block', href: twelveGoUrl(planFrom, planTo), target: '_blank', rel: 'noopener' }, 'Search 12Go for this trip ↗'),
-      ]));
-      return;
-    }
-    plans.forEach((pl, i) => results.append(planCard(pl, i === 0)));
-    results.append(h('p', { class: 'disclaimer' }, 'Routes are chained from guidance data and change with season and operator. Confirm each leg before travelling.'));
-  }
-  renderResults();
-  mount(wrap, '#home');
-}
 
 // infoScreen moved to js/screens/arrival-info.js.
 
-// ---- SAVED / COLLECTIONS ----------------------------------------------------
-function savedScreen() {
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar(ownTitle('saved places', 'Saved & collections')));
 
-  // favourites + every collection as a tappable row
-  const hub = h('div', { class: 'card' });
-  hub.append(collectionLinkRow('⭐', 'Favourites', store.favorites.length, () => go('#collection-favorites')));
-  for (const c of store.collections) {
-    hub.append(collectionLinkRow(c.emoji, c.name, c.itemIds.length, () => go(`#collection-${c.id}`)));
-  }
-  if (!store.collections.length && !store.favorites.length) {
-    hub.append(h('p', { class: 'muted' }, 'No collections yet. Create one below, then tap “＋ Save” on any place.'));
-  }
-  wrap.append(hub);
 
-  // create new + presets
-  const create = h('div', { class: 'card' }, [h('h2', {}, 'New collection')]);
-  const input = h('input', { class: 'search', type: 'text', 'aria-label': 'Search', placeholder: 'Name your theme…' });
-  create.append(input, h('button', { class: 'btn', onclick: () => {
-    if (input.value.trim()) { createCollection(input.value.trim(), '⭐'); render(); }
-  } }, 'Create'));
-  create.append(h('p', { class: 'muted', style: 'margin: var(--sp-3) 0 var(--sp-1)' }, 'Or pick a quick theme'));
-  create.append(h('div', { class: 'chips' }, COLLECTION_PRESETS
-    .filter((pr) => !store.collections.some((c) => c.name.toLowerCase() === pr.name.toLowerCase()))
-    .map((pr) => h('button', { class: 'chip', onclick: () => { createCollection(pr.name, pr.emoji); render(); } }, `${pr.emoji} ${pr.name}`))));
-  wrap.append(create);
-
-  // your pins
-  const pinsCard = h('div', { class: 'card' }, [
-    h('div', { class: 'row-between' }, [h('h2', {}, 'Your pins'), h('button', { class: 'btn ghost', onclick: () => go('#addpin') }, '＋ Add a place')]),
-  ]);
-  if (!store.pins.length) pinsCard.append(h('p', { class: 'muted' }, 'Mark places you find — from the map or by hand — and organise them into collections.'));
-  else store.pins.forEach((pin) => pinsCard.append(
-    h('button', { class: 'btn ghost block btn-spaced', style: 'justify-content:flex-start', onclick: () => go(`#place-${pin.id}`) }, `📌 ${pin.name}`)));
-  wrap.append(pinsCard);
-
-  // Places you have ticked off. This gives the near-me "done" control a home: the reset there
-  // clears them all at once, whereas here you can open a place or un-mark just one.
-  const doneIds = store.profile.prefs.doneSpots || [];
-  if (doneIds.length) {
-    const doneCard = h('div', { class: 'card' }, [h('h2', {}, `✓ Done · ${doneIds.length}`)]);
-    doneCard.append(h('p', { class: 'muted', style: 'margin: var(--sp-0h) 0 var(--sp-2)' }, 'Places you have ticked off — they no longer show in your near-me suggestions. Tap ↩ to put one back.'));
-    doneIds.slice().reverse().forEach((id) => {
-      const p = resolveItem(id);
-      const name = p ? p.name : id;
-      doneCard.append(h('div', { class: 'rn-item', style: 'margin-top: var(--sp-2)' }, [
-        h('button', { class: 'rn-open', onclick: () => go(`#place-${id}`) }, h('span', { class: 'near-name' }, `✓ ${name}`)),
-        h('div', { class: 'rn-actions' }, [
-          h('button', { class: 'rn-act', title: 'Undo — show it in suggestions again', 'aria-label': `Un-mark ${name} as done`, onclick: () => { toggleSpotDone(id); render(); } }, '↩'),
-        ]),
-      ]));
-    });
-    wrap.append(doneCard);
-  }
-
-  mount(wrap, '#saved');
-}
-
-function collectionLinkRow(emoji, name, count, onClick) {
-  return h('button', { class: 'btn ghost block', style: 'margin-bottom: var(--sp-2); justify-content:space-between', onclick: onClick }, [
-    h('span', {}, `${emoji} ${name}`), h('span', { class: 'muted' }, `${count}`),
-  ]);
-}
-
-function collectionScreen(id) {
-  const wrap = h('div', { class: 'screen' });
-  let title, emoji, itemIds, coll = null;
-  if (id === 'favorites') { title = 'Favourites'; emoji = '⭐'; itemIds = store.favorites; }
-  else {
-    coll = store.collections.find((c) => c.id === id);
-    if (!coll) { wrap.append(topbar('Collection', '#saved')); wrap.append(h('p', { class: 'empty' }, 'Collection not found.')); mount(wrap, '#saved'); return; }
-    title = coll.name; emoji = coll.emoji; itemIds = coll.itemIds;
-  }
-  wrap.append(topbar(`${emoji} ${title}`, '#saved'));
-  const items = itemIds.map(resolveItem).filter(Boolean);
-  if (!items.length) wrap.append(h('p', { class: 'empty' }, 'Nothing here yet. Tap “＋ Save” on a place to add it.'));
-  else items.forEach((p) => wrap.append(placeCard(p)));
-  if (items.length) {
-    wrap.append(h('div', { class: 'card' }, [
-      h('h3', {}, 'Share this list'),
-      h('p', { class: 'muted' }, 'Send this list of places to a friend — they can save it as a collection in their own app.'),
-      // Cap the shared item count — the payload travels base64-encoded inside the URL hash
-      // (MAX_PAYLOAD_URL, social.js) with no truncation-safe fallback if it runs over, so an
-      // uncapped map() over a very large collection could silently produce a link too long
-      // for some share targets (SMS, certain in-app browsers) to carry intact. 80 is well
-      // above any realistic saved-places list while staying comfortably inside the budget.
-      shareButton('📤 Share this list', `${title} — places to check out`, () => shareUrl('in', encodeShare('collection', { name: title, items: items.slice(0, 80).map((p) => ({ id: p.id, n: p.name })) }, ensureMe()))),
-    ]));
-  }
-  if (coll) {
-    wrap.append(h('div', { class: 'card stack-2' }, [
-      h('button', { class: 'btn ghost block',
-        onclick: () => { promptAction({ title: 'Rename collection', label: 'Name', value: coll.name, placeholder: 'e.g. Beaches worth the ferry', confirmLabel: 'Rename', maxLength: 40 }).then((name) => {
-          // null = cancelled; '' = cleared, which renameCollection treats as "keep the old
-          // name" rather than leaving the traveller with an unnamed, unfindable collection.
-          if (name == null || !name) return;
-          renameCollection(coll.id, name); go(`#collection-${coll.id}`);
-        }); } }, 'Rename collection'),
-      h('button', { class: 'btn ghost block danger-outline',
-        onclick: () => { confirmAction({ title: 'Delete collection?', body: `Delete the “${coll.name}” collection? Your places stay; only the grouping is removed.`, confirmLabel: 'Delete', danger: true }).then((ok) => { if (ok) { deleteCollection(coll.id); go('#saved'); } }); } }, 'Delete collection'),
-    ]));
-  }
-  mount(wrap, '#saved');
-}
 
 // ---- MAP (offline vector map + GPS + drop-a-pin) ----------------------------
 // Border crossings: open land/bridge/river crossings, grouped by country pair,
 // with guidance hours and visa notes. Reached from the Map screen and its markers.
 const POOL_TYPE_LABEL = { 'public': 'Public', 'hotel-daypass': 'Day pass', 'waterpark': 'Water park', 'natural': 'Natural' };
-function poolCard(p, ref) {
+export function poolCard(p, ref) {
   const km = (ref && p.coords) ? haversineKm(ref, p.coords) : null;
   const card = h('div', { class: 'card' }, [
     h('div', { class: 'row-between' }, [h('strong', {}, p.name), h('span', { class: 'cat-tag' }, POOL_TYPE_LABEL[p.type] || p.type)]),
@@ -4796,50 +4589,6 @@ function poolCard(p, ref) {
   return card;
 }
 
-function poolsScreen(arg) {
-  let cc = arg || '';
-  const wrap = h('div', { class: 'screen' });
-  // No explicit country? Anchor to where the traveller is, not a global dump.
-  if (!cc) { const f = focusSpot(); cc = (f.spot && f.spot.country) || ''; }
-  const country = cc ? getCountry(cc) : null;
-  const list = cc ? poolsForCountry(cc) : POOLS.slice();
-  wrap.append(topbar(country ? `${country.name} pools` : 'Public pools', cc ? `#country-${cc}` : '#home'));
-  wrap.append(screenHint('Public swimming pools, hotel & resort day passes, water parks and managed natural swimming spots. Prices are ranges in local currency and change often — guidance only, confirm locally.'));
-  if (!list.length) { wrap.append(h('p', { class: 'muted' }, 'No pools listed for this area yet.')); mount(wrap, '#home'); return; }
-
-  // Lead with what is NEAR the traveller (GPS, else their focused city), so a pool
-  // hundreds of km away never sits at the top. Only reorder on a real location signal;
-  // otherwise keep the plain city grouping.
-  const fix = getLastFix();
-  const fs = focusSpot(cc || undefined);
-  const spot = fs && fs.spot;
-  const spotCoords = spot ? (spot.coords || (spot.lat != null ? { lat: spot.lat, lng: spot.lng } : null)) : null;
-  const ref = fix || spotCoords;
-  const refCity = spot ? spot.city : null;
-  const hereFirst = !!ref && (!!fix || fs.source === 'gps' || fs.source === 'focus');
-
-  if (hereFirst) {
-    const withKm = list.filter((p) => p.coords).map((p) => ({ p, km: haversineKm(ref, p.coords) })).sort((a, b) => a.km - b.km);
-    const near = withKm.slice(0, 6);
-    const rest = withKm.slice(6).map((x) => x.p).concat(list.filter((p) => !p.coords));
-    wrap.append(h('h2', { class: 'cat-title', style: 'margin: var(--sp-3) var(--sp-0h) var(--sp-1h)' }, refCity ? `🏊 Nearest to ${refCity}` : '🏊 Nearest to you'));
-    near.forEach((x) => wrap.append(poolCard(x.p, ref)));
-    if (rest.length) {
-      wrap.append(h('details', { class: 'filters-collapse' }, [
-        h('summary', {}, `More pools across ${country ? country.name : 'the region'} · ${rest.length}`),
-        h('div', {}, rest.map((p) => poolCard(p, ref))),
-      ]));
-    }
-  } else {
-    const groups = {};
-    list.forEach((p) => { (groups[p.city] = groups[p.city] || []).push(p); });
-    Object.keys(groups).forEach((city) => {
-      wrap.append(h('h2', { style: 'margin: var(--sp-4) 0 var(--sp-1h)' }, city));
-      groups[city].forEach((p) => wrap.append(poolCard(p, null)));
-    });
-  }
-  mount(wrap, '#home');
-}
 
 
 
@@ -5000,13 +4749,13 @@ export function foodCard(d) {
 // Things the traveller pinned from the identify tools (dishes, market produce and
 // wildlife), gathered in the YOU hub the same way the personal phrasebook gathers
 // pinned phrases. Keys are "type:id"; the stored order IS the display order.
-const ID_TYPES = {
+export const ID_TYPES = {
   dish:    { label: 'Dishes',   emoji: '🍜', get: getDish,    name: (o) => o.name,       hash: (id) => `#dish-${id}` },
   produce: { label: 'Produce',  emoji: '🍈', get: getProduce, name: (o) => o.name,       hash: (id) => `#produce-${id}` },
   species: { label: 'Wildlife', emoji: '🦎', get: getSpecies, name: (o) => o.commonName, hash: (id) => `#species-${id}` },
 };
-function idPinList() { const p = store.profile.prefs; if (!Array.isArray(p.idPins)) p.idPins = []; return p.idPins; }
-function idPinKey(type, id) { return `${type}:${id}`; }
+export function idPinList() { const p = store.profile.prefs; if (!Array.isArray(p.idPins)) p.idPins = []; return p.idPins; }
+export function idPinKey(type, id) { return `${type}:${id}`; }
 function isIdPinned(type, id) { return idPinList().includes(idPinKey(type, id)); }
 function toggleIdPin(type, id) {
   const list = idPinList();
@@ -5020,12 +4769,12 @@ export function idPinCount() { return idPinList().length; }
 
 // ---- pin organisation: tags (the user's own categories) + notes + reorder --------
 function idPinMetaMap() { const p = store.profile.prefs; if (!p.idPinMeta || typeof p.idPinMeta !== 'object') p.idPinMeta = {}; return p.idPinMeta; }
-function idMetaGet(key) { const m = idPinMetaMap()[key]; return { tags: (m && Array.isArray(m.tags)) ? m.tags : [], note: (m && m.note) || '' }; }
+export function idMetaGet(key) { const m = idPinMetaMap()[key]; return { tags: (m && Array.isArray(m.tags)) ? m.tags : [], note: (m && m.note) || '' }; }
 function idMetaEnsure(key) { const map = idPinMetaMap(); if (!map[key] || typeof map[key] !== 'object') map[key] = { tags: [], note: '' }; if (!Array.isArray(map[key].tags)) map[key].tags = []; if (typeof map[key].note !== 'string') map[key].note = ''; return map[key]; }
 function idPruneMeta(key) { const map = idPinMetaMap(); const m = map[key]; if (m && (!m.tags || !m.tags.length) && !m.note) delete map[key]; }
 // Every tag currently in use across pinned items, de-duplicated (case-insensitive), in
 // first-seen (idPins) order — these are the user's custom categories.
-function idAllTags() {
+export function idAllTags() {
   const seen = new Map();
   idPinList().forEach((key) => idMetaGet(key).tags.forEach((t) => { const k = t.toLowerCase(); if (!seen.has(k)) seen.set(k, t); }));
   return [...seen.values()];
@@ -5309,12 +5058,11 @@ export function evShort(d) {
   catch { return d; }
 }
 // Compact festival date label: "13 Apr – 15 Apr 2026" or "24 Nov 2026".
-function evRange(e) {
+export function evRange(e) {
   const y = (e.start || '').slice(0, 4);
   if (e.end && e.end !== e.start) return `${evShort(e.start)} – ${evShort(e.end)} ${y}`;
   return `${evShort(e.start)} ${y}`;
 }
-function eventTypeLabel(t) { return t === 'holiday' ? 'Public holiday' : (t === 'observance' ? 'Observance' : 'Festival'); }
 
 // The window festivals are matched against: the span of the user's own calendar
 // entries if any exist, otherwise today through +90 days.
@@ -5341,117 +5089,8 @@ export function addEventToCalendar(e, btn) {
   if (btn) { btn.textContent = 'Added ✓'; btn.disabled = true; }
 }
 
-function eventCard(e) {
-  const addBtn = h('button', { class: 'btn ghost' }, 'Add to plan');
-  addBtn.addEventListener('click', () => addEventToCalendar(e, addBtn));
-  return h('div', { class: 'card' }, [
-    h('div', { class: 'row-between' }, [
-      h('strong', {}, `${e.flag || ''} ${e.name}`),
-      h('span', { class: 'cat-tag' }, eventTypeLabel(e.type)),
-    ]),
-    e.localName ? h('div', { class: 'native', lang: scriptLang(e.country) }, e.localName) : null,
-    h('div', { class: 'muted', style: 'margin: var(--sp-0h) 0' }, `${evRange(e)}${e.lunar ? ' · date varies yearly' : ''} · ${(e.regions && e.regions[0]) || e.countryName}`),
-    h('p', { style: 'margin: var(--sp-2) 0 var(--sp-1h)' }, e.blurb),
-    h('div', { class: 'row-between' }, [
-      h('button', { class: 'btn ghost', onclick: () => go(`#event-${e.id}`) }, 'Details'),
-      addBtn,
-    ]),
-  ]);
-}
 
-let eventsCountry = '';
-function eventsScreen(country) {
-  if (country) eventsCountry = country;
-  // First visit with no explicit country: anchor to where the traveller is, so festivals
-  // in their country lead instead of a four-country pile (they can still tap "All").
-  else if (!eventsCountry) { const f = focusSpot(); if (f.spot && getCountry(f.spot.country)) eventsCountry = f.spot.country; }
-  const wrap = h('div', { class: 'screen' });
-  // "Festivals" alone — matches the "🎉 N festivals" link that points here, and fits on one
-  // line; the full "Festivals & events" phrase 3-line-wrapped on mobile.
-  wrap.append(topbar('Festivals', getCountry(eventsCountry) ? `#country-${eventsCountry}` : '#home'));
-  wrap.append(screenHint('Major festivals and public holidays with 2026 dates. Movable (lunar) dates shift each year — confirm locally. Tap “Add to plan” to place one on your calendar.'));
 
-  const filters = [{ id: '', name: 'All', flag: '🌏' }].concat(COUNTRIES.map((c) => ({ id: c.id, name: c.name, flag: c.flag })));
-  const chips = h('div', { class: 'chips' }, filters.map((f) =>
-    h('button', { class: 'chip', 'aria-pressed': eventsCountry === f.id ? 'true' : 'false', dataset: { c: f.id },
-      onclick: () => { eventsCountry = f.id; chips.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x.dataset.c === f.id ? 'true' : 'false')); renderEvents(); } },
-      `${f.flag} ${f.name}`)));
-  wrap.append(chips);
-
-  const listEl = h('div', {});
-  wrap.append(listEl);
-  function renderEvents() {
-    listEl.innerHTML = '';
-    const today = todayISO();
-    let evs = eventsCountry
-      ? getEvents(eventsCountry).map((e) => { const c = getCountry(eventsCountry); return { ...e, country: c.id, countryName: c.name, flag: c.flag }; })
-      : allEvents();
-    evs = evs.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
-    const upcoming = evs.filter((e) => e.end >= today);
-    const past = evs.filter((e) => e.end < today);
-    // Lead with festivals that touch where the traveller is — their city or nationwide ones
-    // (which happen everywhere) — so city-specific events elsewhere in the country drop into
-    // a collapse instead of pushing the relevant ones down the page.
-    const fs = focusSpot(eventsCountry || undefined);
-    const focusCity = (fs.source === 'gps' || fs.source === 'focus') ? fs.spot.city : '';
-    const isHere = (e) => (e.regions || []).some((r) => /nation|countrywide|throughout|national/i.test(r))
-      || (!!focusCity && (e.regions || []).some((r) => r.toLowerCase().includes(focusCity.toLowerCase())));
-    if (focusCity && eventsCountry && upcoming.length) {
-      const hereUp = upcoming.filter(isHere);
-      const restUp = upcoming.filter((e) => !hereUp.includes(e));
-      if (hereUp.length) {
-        listEl.append(h('h2', { class: 'cat-title' }, `📍 Around ${focusCity} & nationwide`));
-        hereUp.forEach((e) => listEl.append(eventCard(e)));
-        if (restUp.length) {
-          listEl.append(h('details', { class: 'filters-collapse' }, [
-            h('summary', {}, `More upcoming across ${getCountry(eventsCountry).name} · ${restUp.length}`),
-            h('div', {}, restUp.map((e) => eventCard(e))),
-          ]));
-        }
-      } else {
-        listEl.append(h('h2', { class: 'cat-title' }, 'Upcoming'));
-        upcoming.forEach((e) => listEl.append(eventCard(e)));
-      }
-    } else if (upcoming.length) {
-      listEl.append(h('h2', { class: 'cat-title' }, 'Upcoming'));
-      upcoming.forEach((e) => listEl.append(eventCard(e)));
-    }
-    // Not 'Earlier in 2026'. That literal was hard-coded, so from 1 January it labels this
-    // year's past festivals with last year's number — and it would have needed re-translating
-    // in 29 dictionaries every January. Each card carries its own date, so the year is
-    // redundant here anyway.
-    if (past.length) { listEl.append(h('h2', { class: 'cat-title' }, 'Earlier this year')); past.forEach((e) => listEl.append(eventCard(e))); }
-    if (!evs.length) listEl.append(h('p', { class: 'empty' }, 'No festivals listed.'));
-  }
-  renderEvents();
-  mount(wrap, '#home');
-}
-
-function eventScreen(id) {
-  const e = getEvent(id);
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar(e ? e.name : 'Festival', '#events'));
-  if (!e) { wrap.append(h('p', { class: 'empty' }, 'Not found.')); mount(wrap, '#home'); return; }
-  const card = h('div', { class: 'card' }, [
-    h('div', { class: 'row-between' }, [
-      h('strong', {}, `${e.flag || ''} ${e.name}`),
-      h('span', { class: 'cat-tag' }, eventTypeLabel(e.type)),
-    ]),
-    e.localName ? h('div', { class: 'native', lang: scriptLang(e.country) }, e.localName) : null,
-    h('div', { class: 'muted', style: 'margin: var(--sp-1) 0' }, `${evRange(e)} · ${e.countryName}`),
-    e.lunar ? h('div', { class: 'muted' }, '↻ Movable date — shifts each year.') : null,
-    h('p', {}, e.blurb),
-  ]);
-  card.append(h('h3', {}, 'When'), h('p', {}, e.rule));
-  card.append(h('h3', {}, 'Where'), h('p', {}, (e.regions || []).join(' · ')));
-  card.append(h('h3', {}, 'What it means for you'), h('p', {}, e.impact));
-  if (e.sources && e.sources.length) card.append(h('p', { class: 'muted', style: 'margin-top: var(--sp-3)' }, `Sources: ${e.sources.join('; ')}`));
-  wrap.append(card);
-  const addBtn = h('button', { class: 'btn block' }, 'Add to my calendar');
-  addBtn.addEventListener('click', () => addEventToCalendar(e, addBtn));
-  wrap.append(addBtn);
-  mount(wrap, '#home');
-}
 
 // ---- NATURE FIELD GUIDE -----------------------------------------------------
 let natureQuery = '';
@@ -5507,7 +5146,7 @@ export function imageSearch(q) { return 'https://www.google.com/search?tbm=isch&
 // makes a distinctive sound worth identifying by ear (birds, frogs, cicadas, gibbons,
 // geckos…). Silent species (turtles, snakes, monitors, butterflies, beetles) are
 // deliberately excluded so the list never offers something that cannot play.
-function hasCall(s) { return !!(s && s.call === true); }
+export function hasCall(s) { return !!(s && s.call === true); }
 function xcQuery(s) { return (s && s.sound && s.sound.xcQuery) || (s && s.sciName) || (s && s.commonName) || ''; }
 function inatSoundUrl(s) {
   return `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(xcQuery(s))}`
@@ -5535,7 +5174,7 @@ function idleCallBtn(b) {
   b.setAttribute('aria-pressed', 'false');
   delete b.dataset.playing;
 }
-async function playCall(s, btn, statusEl) {
+export async function playCall(s, btn, statusEl) {
   // Tapping the same control again while its own call is playing stops it right there — the
   // button that started the sound is the one that can stop it, rather than a floating app-wide
   // pill (see js/screens/phrasebook.js's wireSpeak for the same pattern on the Talk screen).
@@ -5594,11 +5233,6 @@ async function playCall(s, btn, statusEl) {
     resetBtn();
     statusEl.textContent = 'No recording is available for this one yet.';
   }
-}
-function callControl(s, label) {
-  const status = h('div', { class: 'muted', style: 'font-size:13px;margin-top: var(--sp-1)' });
-  const btn = h('button', { class: 'btn ghost', onclick: () => playCall(s, btn, status) }, label || '🔊 Hear its call');
-  return h('div', {}, [btn, status]);
 }
 
 function natureScreen(open) {
@@ -5728,7 +5362,7 @@ function natureScreen(open) {
 // since all 50 call-carrying species have a bundled clip, it plays offline too. The status
 // line (recordist credit, or why it could not play) takes its own row below and collapses
 // away while empty, so a silent card is exactly as tall as it was before.
-function speciesCard(s) {
+export function speciesCard(s) {
   const g = NATURE_GROUPS.find((x) => x.id === s.group);
   const main = h('button', { class: 'id-cardmain', onclick: () => go(`#species-${s.id}`) }, [
     recogThumb(s, s.emoji || (g && g.emoji) || '🔎'),
@@ -5754,62 +5388,6 @@ function speciesCard(s) {
   return h('div', { class: 'card species-card id-cardrow' }, row);
 }
 
-function speciesScreen(id) {
-  // A direct deep link (a pinned item, a shared hash) can reach this screen before the
-  // traveller has ever opened Identify/Sounds/Dangerous this session — getSpecies(id)
-  // would otherwise return null exactly as it would for a genuinely unknown id, wrongly
-  // reporting "Not found." while nature.js is still loading. Distinguish the two and
-  // redraw (via the router, safe even if the traveller has since navigated elsewhere)
-  // once the module resolves — see loadNature() near the top of this file.
-  if (!isNatureLoaded()) {
-    loadNature().then(render, render);
-    const wrap = h('div', { class: 'screen' });
-    wrap.append(topbar('Species', '#nature'));
-    wrap.append(h('p', { class: 'empty' }, 'Loading the wildlife guide…'));
-    mount(wrap, '#home');
-    return;
-  }
-  const s = getSpecies(id);
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar(s ? s.commonName : 'Species', '#nature'));
-  if (!s) { wrap.append(h('p', { class: 'empty' }, 'Not found.')); mount(wrap, '#home'); return; }
-  const g = NATURE_GROUPS.find((x) => x.id === s.group);
-  const card = h('div', { class: 'card' }, [
-    h('div', { class: 'species-head' }, [
-      h('span', { class: 'species-emoji big' }, s.emoji || (g && g.emoji) || '🔎'),
-      h('div', {}, [h('h2', {}, s.commonName), s.sciName ? h('div', { class: 'sci' }, s.sciName) : null,
-        g ? h('span', { class: 'cat-tag' }, g.label) : null]),
-    ]),
-    s.dangerous ? h('div', { class: 'warn-note' }, s.dangerNote || 'Potentially dangerous — keep your distance.') : null,
-    photoBlock(s, s.commonName),
-    s.blurb ? h('p', {}, s.blurb) : null,
-  ]);
-  if (s.idTips) card.append(h('h3', {}, 'How to identify'), h('p', {}, s.idTips));
-  if (s.habitat) card.append(h('h3', {}, 'Habitat'), h('p', {}, s.habitat));
-  if (s.where) card.append(h('h3', {}, 'Where you might see it'), h('p', {}, s.where));
-  // A dangerNote on a species that is NOT flagged dangerous is a "worth knowing" caution
-  // rather than a warning — falling coconuts, a bodhi tree you must not cut, raw taro's
-  // oxalate crystals, the straw-mushroom/death-cap confusion. These used to be written and
-  // then silently dropped: the warn-note above renders only when `dangerous` is true, so 15
-  // existing records carried advice the app never showed anyone. Shown here in the calmer
-  // list-note style so a genuine hazard still reads differently from a useful heads-up.
-  if (!s.dangerous && s.dangerNote) card.append(h('h3', {}, 'Worth knowing'), h('div', { class: 'list-note' }, s.dangerNote));
-  const sLangs = [['th', '🇹🇭', 'th-TH'], ['vi', '🇻🇳', 'vi-VN'], ['km', '🇰🇭', 'km-KH'], ['lo', '🇱🇦', 'lo-LA']];
-  if (s.names && sLangs.some(([k]) => s.names[k])) {
-    card.append(h('h3', {}, 'Local names (tap 🔊 to hear)'));
-    card.append(h('div', { style: 'display:flex;flex-wrap:wrap;gap: var(--sp-1h);margin: var(--sp-1) 0' },
-      sLangs.filter(([k]) => s.names[k]).map(([k, flag, loc]) => (canSay(loc)
-        ? h('button', { class: 'cat-tag', style: 'cursor:pointer;border:none', onclick: () => say(s.names[k], loc) }, `${flag} ${s.names[k]} 🔊`)
-        : h('span', { class: 'cat-tag' }, `${flag} ${s.names[k]}`)))));
-  } else if (s.localNames && s.localNames.length) {
-    card.append(h('p', { class: 'muted' }, `Local names: ${s.localNames.join(', ')}`));
-  }
-  if (hasCall(s)) { card.append(h('h3', {}, 'Its call')); card.append(callControl(s)); }
-  wrap.append(card);
-  wrap.append(idPinButton('species', s.id));
-  wrap.append(h('a', { class: 'btn block', href: imageSearch(`${s.commonName} ${s.sciName || ''}`), target: '_blank', rel: 'noopener' }, 'Search photos to confirm ↗'));
-  mount(wrap, '#home');
-}
 
 // The traveller's own collection of identified things — reached from the YOU hub, built
 // the same way the personal phrasebook gathers pinned phrases. Groups pins by type,
@@ -5819,13 +5397,13 @@ function idSavedSub(type, o) {
   if (type === 'dish') return o.countryName || '';
   return o.season || (o.names && o.names.th) || '';
 }
-let idViewMode = 'type';   // 'type' (auto groups) | 'tag' (the user's own categories)
-let idEditKey = null;      // "type:id" of the saved row whose edit panel is open, or null
+   // 'type' (auto groups) | 'tag' (the user's own categories)
+export let idEditKey = null;      // "type:id" of the saved row whose edit panel is open, or null
 
 // One saved row: reopen (tap the name), reorder within its group (↑/↓), edit (✎ →
 // tags + note), and remove (✕). `groupKeys` is the ordered list of keys shown in this
 // group, so the move buttons know the row's position and where the swap lands.
-function idSavedRow(type, spec, o, groupKeys) {
+export function idSavedRow(type, spec, o, groupKeys) {
   const key = idPinKey(type, o.id);
   const meta = idMetaGet(key);
   const sub = idSavedSub(type, o);
@@ -5871,96 +5449,9 @@ function idSavedRow(type, spec, o, groupKeys) {
   return h('div', { class: 'id-saved-block' }, [rowTop, panel]);
 }
 
-function myIdentifierScreen() {
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar(ownTitle('identifier', 'My identifier'), '#me'));
-  const list = idPinList();
-  const exploreTiles = [
-    { ic: ICON.bowl, t: 'Food', d: 'Street dishes', hash: '#food' },
-    { ic: ICON.fruit, t: 'Produce', d: 'Fruit, veg & herbs', hash: '#produce' },
-    { ic: ICON.leaf, t: 'Nature', d: 'Birds, plants, calls', hash: '#nature' },
-    { ic: ICON.alert, t: 'Dangerous', d: 'Know the risks', hash: '#danger' },
-  ];
-  if (!list.length) {
-    wrap.append(h('div', { class: 'card' }, [
-      h('strong', {}, '🔎 Your personal identifier'),
-      h('p', { class: 'muted', style: 'margin: var(--sp-1h) 0 var(--sp-3)' },
-        'Save any dish, fruit, or animal you identify and it collects here — offline, on your device. Tap ☆ on any item in the identify tools, or ★ Save on its page. Nothing saved yet — start with a tool below.'),
-      h('div', { class: 'grid' }, exploreTiles.map(sectionTile)),
-    ]));
-    mount(wrap, '#me');
-    return;
-  }
-  wrap.append(screenHint(
-    'Everything you saved from the identify tools, kept on your device. Tap to reopen; use ✎ to file items into your own categories and add notes, and ↑ ↓ to reorder.'));
-
-  // Datalist of the categories already in use, so adding a tag can reuse them.
-  wrap.append(h('datalist', { id: 'id-tags-datalist' }, idAllTags().map((t) => h('option', { value: t }))));
-
-  const modes = [{ id: 'type', label: 'By type' }, { id: 'tag', label: 'By category' }];
-  wrap.append(h('div', { class: 'chips id-viewtoggle' }, modes.map((m) =>
-    h('button', { class: 'chip', 'aria-pressed': idViewMode === m.id ? 'true' : 'false',
-      onclick: () => { if (idViewMode !== m.id) { idViewMode = m.id; idEditKey = null; render(); } } }, m.label))));
-
-  if (idViewMode === 'type') {
-    Object.keys(ID_TYPES).forEach((type) => {
-      const spec = ID_TYPES[type];
-      const items = list
-        .filter((k) => k.slice(0, type.length + 1) === type + ':')
-        .map((k) => spec.get(k.slice(type.length + 1)))
-        .filter(Boolean);
-      if (!items.length) return;
-      const groupKeys = items.map((o) => idPinKey(type, o.id));
-      const card = h('div', { class: 'card', style: 'margin-bottom: var(--sp-3)' }, [
-        h('h3', {}, `${spec.emoji} ${spec.label} · ${items.length}`),
-      ]);
-      items.forEach((o) => card.append(idSavedRow(type, spec, o, groupKeys)));
-      wrap.append(card);
-    });
-  } else {
-    const cats = idAllTags();
-    if (!cats.length) {
-      wrap.append(h('div', { class: 'card' }, [
-        h('p', { class: 'muted', style: 'margin: 0' }, 'No categories yet. Switch to “By type”, tap ✎ on any item, and add a tag — your categories appear here.'),
-      ]));
-    }
-    const resolve = (k) => { const type = k.slice(0, k.indexOf(':')); const spec = ID_TYPES[type]; const o = spec && spec.get(k.slice(type.length + 1)); return o ? { type, spec, o, key: k } : null; };
-    const groups = cats.map((tag) => ({ tag, keys: list.filter((k) => idMetaGet(k).tags.some((t) => t.toLowerCase() === tag.toLowerCase())) }));
-    const untagged = list.filter((k) => !idMetaGet(k).tags.length);
-    if (untagged.length) groups.push({ tag: null, keys: untagged });
-    groups.forEach(({ tag, keys }) => {
-      const resolved = keys.map(resolve).filter(Boolean);
-      if (!resolved.length) return;
-      const groupKeys = resolved.map((r) => r.key);
-      const header = tag ? `🏷 ${tag} · ${resolved.length}` : `• Untagged · ${resolved.length}`;
-      const card = h('div', { class: 'card', style: 'margin-bottom: var(--sp-3)' }, [h('h3', {}, header)]);
-      resolved.forEach((r) => card.append(idSavedRow(r.type, r.spec, r.o, groupKeys)));
-      wrap.append(card);
-    });
-  }
-
-  wrap.append(h('h2', { class: 'home-section' }, 'Identify more'));
-  wrap.append(h('div', { class: 'grid' }, exploreTiles.map(sectionTile)));
-  mount(wrap, '#me');
-}
 
 // ---- BEST OF / RECOMMENDATIONS ----------------------------------------------
-const FORWHO_EMOJI = { families: '👨‍👩‍👧', couples: '💑', everyone: '⭐', budget: '🪙', foodies: '🍜', adventure: '🧗', nightlife: '🍸', firsttimers: '🧭' };
-function bestofScreen(countryId) {
-  if (countryId) setActiveCountry(countryId);
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar('Best of', '#home'));
-  wrap.append(countryChips((id) => go(`#bestof-${id}`)));
-  const lists = bestForCountry(getActiveCountry());
-  if (!lists.length) { wrap.append(h('p', { class: 'empty' }, 'Top picks are being prepared — reconnect once to download them.')); mount(wrap, '#home'); return; }
-  // family lists first
-  const ordered = lists.slice().sort((a, b) => (a.forWho === 'families' ? -1 : 0) - (b.forWho === 'families' ? -1 : 0));
-  ordered.forEach((l) => wrap.append(h('button', { class: 'card bestof-card', onclick: () => go(`#bestlist-${l.id}`) }, [
-    h('div', { class: 'place-head' }, [h('h2', {}, `${FORWHO_EMOJI[l.forWho] || '⭐'} ${l.title}`), h('span', { class: 'cat-tag' }, `${(l.items || []).length}`)]),
-    l.blurb ? h('p', { class: 'muted' }, l.blurb) : null,
-  ])));
-  mount(wrap, '#home');
-}
+export const FORWHO_EMOJI = { families: '👨‍👩‍👧', couples: '💑', everyone: '⭐', budget: '🪙', foodies: '🍜', adventure: '🧗', nightlife: '🍸', firsttimers: '🧭' };
 
 
 // ---- TRIP PLANNER (itinerary + budget) --------------------------------------
@@ -6076,7 +5567,7 @@ export const DIET_PHRASES = {
 
 
 
-const DANGER_SOURCES = [
+export const DANGER_SOURCES = [
   { org: 'World Health Organization — snakebite envenoming', url: 'https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming' },
   { org: 'Species photos: Wikimedia Commons (CC BY-SA, credited per image)', url: 'https://commons.wikimedia.org' },
 ];
@@ -6364,97 +5855,12 @@ function initLocation() {
 // Mosquito-borne illness — dengue is the biggest real health risk to travellers here.
 // SEASONAL guidance only (verified peak months per country); there is no reliable free
 // real-time case feed, so the card says so and points to official advisories.
-const MOSQUITO_PEAK = { th: [6, 7, 8, 9, 10], vi: [6, 7, 8, 9, 10, 11], kh: [5, 6, 7, 8, 9, 10], la: [5, 6, 7, 8, 9, 10] };
-const MOSQUITO_NAME = { th: 'Thailand', vi: 'Vietnam', kh: 'Cambodia', la: 'Laos' };
-const MOSQUITO_PREVENT = [
-  'Use a repellent with DEET (20-30%) or picaridin on exposed skin and reapply — the Aedes mosquitoes that carry dengue bite by DAY, peaking in early morning and late afternoon.',
-  'Cover up at dawn and dusk with loose long sleeves and trousers, and sleep with air-conditioning, window screens or a net.',
-  'Tip out or cover any standing water where you are staying (buckets, plant saucers, old tyres) — that is where these mosquitoes breed.',
-  'See a doctor for any high fever, severe headache or aching joints during or after your trip. Dengue needs rest, fluids and monitoring; avoid aspirin and ibuprofen, and get urgent care for warning signs such as bleeding, severe abdominal pain or persistent vomiting.',
-];
-const MOSQUITO_SOURCES = [
+export const MOSQUITO_PEAK = { th: [6, 7, 8, 9, 10], vi: [6, 7, 8, 9, 10, 11], kh: [5, 6, 7, 8, 9, 10], la: [5, 6, 7, 8, 9, 10] };
+export const MOSQUITO_SOURCES = [
   { org: 'WHO — Dengue and severe dengue', url: 'https://www.who.int/health-topics/dengue-and-severe-dengue' },
   { org: 'CDC Travelers’ Health', url: 'https://wwwnc.cdc.gov/travel' },
 ];
-function mosquitoCard() {
-  const m = new Date().getMonth() + 1;
-  const hot = Object.keys(MOSQUITO_PEAK).filter((cc) => MOSQUITO_PEAK[cc].includes(m)).map((cc) => MOSQUITO_NAME[cc]);
-  const card = h('div', { class: 'card mosquito-card' }, [h('h2', {}, '🦟 Mosquitoes & dengue')]);
-  card.append(h('p', {}, 'Dengue fever is the most common serious mosquito-borne illness across all four countries. It is spread by day-biting Aedes mosquitoes and rises sharply in the rainy season.'));
-  card.append(h('p', { class: hot.length ? 'mkt-status off' : 'mkt-status on' },
-    hot.length ? `⚠️ Dengue risk is elevated this month in: ${hot.join(', ')}` : 'Lower-risk month across the region — but dengue occurs year-round, so keep up prevention.'));
-  card.append(h('h3', {}, 'When it peaks'));
-  Object.keys(MOSQUITO_PEAK).forEach((cc) => {
-    const on = MOSQUITO_PEAK[cc].includes(m);
-    card.append(h('div', { class: 'list-note' }, `${MOSQUITO_NAME[cc]}: peak ${formatMonths(MOSQUITO_PEAK[cc])}${on ? ' · elevated now' : ''}`));
-  });
-  card.append(h('h3', {}, 'Protect yourself'));
-  MOSQUITO_PREVENT.forEach((t) => card.append(h('div', { class: 'list-note' }, t)));
-  card.append(h('h3', {}, 'Other mosquito-borne illness'));
-  card.append(h('div', { class: 'list-note' }, 'Malaria is a risk mainly in rural, forested and some border areas (not the big cities), spread by night-biting mosquitoes — ask a travel clinic about prophylaxis for those regions.'));
-  card.append(h('div', { class: 'list-note' }, 'Japanese encephalitis (rural rice-farming areas in the wet season) and Zika are also present; consider vaccination for long or rural stays, and pregnant travellers should seek specific advice.'));
-  card.append(sourcesNote(MOSQUITO_SOURCES, 'July 2026'));
-  card.append(h('p', { class: 'muted small' }, 'Seasonal guidance only — there is no reliable real-time case feed here. Check your government travel-health advisory and a travel clinic before you go.'));
-  return card;
-}
 
-function dangerScreen() {
-  const wrap = h('div', { class: 'screen' });
-  // "Dangerous" matches what every chip/link pointing here already calls this screen
-  // (Home/Explore's "⚠️ Dangerous" chip, the "🩹 Health & hazards" and "Sting & marine first
-  // aid" buttons elsewhere) — the old title was the only place still saying something else,
-  // and at 25 characters it was also the worst of the topbar 3-line-wrap family (4 lines here).
-  wrap.append(topbar('Dangerous', '#sos'));
-  wrap.append(screenHint('Know what to avoid and what to do. Tap any animal for a photo, how to identify it, and first aid if you are bitten or stung. If in doubt, keep your distance and get to a hospital.'));
-  // Scoped by country like the rest of Identify. This is the screen where it matters most:
-  // in Laos the whole "In the sea" section is gone, because Laos has no sea — a traveller in
-  // Vientiane was reading box-jellyfish first aid. `render` re-runs the router, which rebuilds
-  // this screen from the new choice; the screen holds no other state to preserve.
-  wrap.append(idCountryPicker(render));
-  const list = allSpecies({ cc: idCountryFilter() }).filter((s) => s.dangerous);
-  const groups = [
-    { label: '🐍 Snakes', match: (s) => /cobra|krait|viper|python|snake/i.test(s.commonName) },
-    // `marine`, not a substring of the common name. The old regex tested for "ray", which
-    // filed the GIANT FRESHWATER STINGRAY — a Mekong river fish — under "In the sea", and
-    // caught "Giant Moray" only by luck. In Laos, which has no coast, that river ray was the
-    // single entry under a heading reading "In the sea". The flag is on the records.
-    { label: '🌊 In the sea', match: (s) => !!s.marine },
-    { label: '🦂 Scorpions & centipedes', match: (s) => /scorpion|centipede/i.test(s.commonName) },
-    { label: '🐒 Larger animals', match: (s) => /macaque|elephant|boar|dog|buffalo/i.test(s.commonName) },
-  ];
-  const shown = new Set();
-  groups.forEach((g) => {
-    const items = list.filter((s) => g.match(s) && !shown.has(s.id));
-    if (!items.length) return;
-    items.forEach((s) => shown.add(s.id));
-    wrap.append(h('h2', { class: 'home-section' }, g.label));
-    items.forEach((s) => wrap.append(speciesCard(s)));
-  });
-  const rest = list.filter((s) => !shown.has(s.id));
-  if (rest.length) { wrap.append(h('h2', { class: 'home-section' }, '⚠️ Other hazards')); rest.forEach((s) => wrap.append(speciesCard(s))); }
-  if (!list.length) {
-    wrap.append(h('p', { class: 'empty' }, allSpecies().length
-      // Not a loading state: the data is here and this country simply has none of it. Only
-      // reachable if a future country tag excludes every dangerous record, but an "is still
-      // downloading" message would be a lie in that case and travellers act on this screen.
-      ? 'Nothing flagged dangerous for this country. Switch to all four countries above to see the region’s full list.'
-      : 'The wildlife library is still downloading — reconnect once to fetch it.'));
-  }
-  wrap.append(sourcesNote(DANGER_SOURCES, 'July 2026'));
-  wrap.append(h('p', { class: 'disclaimer' }, 'Most animals leave you alone if you leave them alone. Wear shoes at night, do not reach into holes or thick leaf litter, and never handle or corner wildlife.'));
-  // Mosquitoes & dengue — moved to the end of this screen per direct request (was the
-  // lead card). It carries its own sources note and disclaimer already, so it reads as a
-  // self-contained closing section rather than needing to borrow the wildlife groups'.
-  // Not gated on nature.js at all (it needs none of that data), so this safety content
-  // renders immediately regardless of whether the wildlife list below it is still loading.
-  wrap.append(mosquitoCard());
-  // The wildlife-danger list above depends on nature.js — trigger the load (see
-  // loadNature() near the top of this file) and redraw via the router once it resolves
-  // (safe even if the traveller has since navigated elsewhere) so the "still downloading"
-  // message above never lingers once the data actually lands.
-  if (!isNatureLoaded()) { loadNature().then(render, render); }
-  mount(wrap, '#sos');
-}
 
 
 // ---- YOUR CONTRIBUTIONS (on-device points + levels, Local Guides-style) ------
@@ -6847,7 +6253,7 @@ export function render() {
       case 'country': return screenMod('explore').exploreScreen(arg);   // arg is always a valid country id — 21 existing links
       case 'region': return screenMod('explore').regionScreen(arg);
       case 'nearby': return screenMod('nearby').nearbyScreen();
-      case 'currency': return currencyScreen();
+      case 'currency': return screenMod('currencyscreen').currencyScreen();
       case 'market':   // docs/EXCHANGE.md §11: accounts, the on-phone cash board, one listing, else the home
         if (arg === 'signin' || arg === 'me') return screenMod('marketaccount').marketAccountScreen(arg);
         if (arg === 'cash') return screenMod('exchange').marketScreen(arg);
@@ -6859,16 +6265,16 @@ export function render() {
       case 'facetalk': return screenMod('facetalk').faceTalkScreen(arg);
       case 'places': return screenMod('places').placesScreen(arg);
       case 'place': return screenMod('places').placeScreen(arg);
-      case 'prices': return pricesScreen(arg);
+      case 'prices': return screenMod('prices').pricesScreen(arg);
       case 'transport': return screenMod('transport').transportScreen(arg);
       case 'map': return screenMod('map').mapScreen();
-      case 'route': return planRouteScreen();
+      case 'route': return screenMod('planroute').planRouteScreen();
       case 'nextstop': return screenMod('nextstop').nextStopScreen(arg);
       case 'info': return screenMod('arrivalinfo').infoScreen(arg);
-      case 'saved': return savedScreen();
-      case 'collection': return collectionScreen(arg);
+      case 'saved': return screenMod('saved').savedScreen();
+      case 'collection': return screenMod('saved').collectionScreen(arg);
       case 'crossings': return screenMod('borders').crossingsScreen();
-      case 'pools': return poolsScreen(arg);
+      case 'pools': return screenMod('pools').poolsScreen(arg);
       case 'addpin': return screenMod('transport').addPinScreen(arg);
       case 'journal': return screenMod('journal').journalDispatch(arg);
       case 'scrapbook': return screenMod('journal').scrapbookScreen();
@@ -6880,8 +6286,8 @@ export function render() {
       // renders for a first-time visitor with no profile and nothing stored.
       case 'jr': return screenMod('sharejourney').sharedJourneyScreen(arg);
       case 'calendar': return screenMod('calendar').calendarDispatch(arg);
-      case 'events': return eventsScreen(arg);
-      case 'event': return eventScreen(arg);
+      case 'events': return screenMod('events').eventsScreen(arg);
+      case 'event': return screenMod('events').eventScreen(arg);
       case 'weather': return screenMod('weather').weatherScreen(arg);
       case 'today': return screenMod('today').daySuggestScreen(arg);
       case 'access': return screenMod('countryinfo').accessScreen(arg);
@@ -6905,14 +6311,14 @@ export function render() {
       // every link and pin that already points at #sounds still lands somewhere that answers
       // the same question.
       case 'sounds': return natureScreen('calls');
-      case 'species': return speciesScreen(arg);
-      case 'identified': return myIdentifierScreen();
+      case 'species': return screenMod('species').speciesScreen(arg);
+      case 'identified': return screenMod('identified').myIdentifierScreen();
       case 'search': return screenMod('search').searchScreen();
       case 'sos': return screenMod('sos').sosScreen(arg);
       case 'hospital': return screenMod('medical').hospitalScreen(arg);
       case 'firstaid': return screenMod('firstaid').firstaidScreen(arg);
       case 'scams': return screenMod('countryinfo').scamsScreen(arg);
-      case 'danger': return dangerScreen();
+      case 'danger': return screenMod('danger').dangerScreen();
       case 'worship': return screenMod('worship').worshipScreen(arg);
       case 'trip': return screenMod('trip').tripScreen();
       case 'expenses': return screenMod('budget').expensesScreen();
@@ -6922,7 +6328,7 @@ export function render() {
       // their feet, and nobody finds it where it was.
       case 'etiquette': return screenMod('etiquette').etiquetteScreen(arg);
       case 'checklist': return screenMod('trip').checklistScreen(arg);
-      case 'bestof': return bestofScreen(arg);
+      case 'bestof': return screenMod('bestofscreen').bestofScreen(arg);
       case 'bestlist': return screenMod('bestlist').bestListScreen(arg);
       case 'vault': return screenMod('vault').vaultScreen();
       case 'help': return screenMod('help').helpScreen();
@@ -6941,7 +6347,10 @@ export function render() {
       case 'visitors': return screenMod('visitors').visitorsScreen();
       case 'settings': return screenMod('settings').settingsScreen();
       case 'export': return screenMod('export').exportScreen();
-      default: return homeScreen();
+      default:
+        recordError('route', new Error(`unknown route ${location.hash}`));
+        showMovedToast();
+        return homeScreen();
     }
   } catch (err) {
     // This used to print the raw exception message as the entire explanation, which is how a

@@ -15,6 +15,7 @@
 // townsInZone. Those are read by whereAmI and findProvince — core "where is the traveller"
 // plumbing that every screen depends on — so moving them would only have pulled this module
 // straight back into the eager graph.
+import { viewSwitch } from '../view-switch.js';
 import { h, debounce, titleCase, esc } from '../util.js';
 import { store, save } from '../state.js';
 import { getActiveCountry, setActiveCountry } from '../app-state.js';
@@ -117,7 +118,8 @@ export function exploreScreen(argCc) {
   const c = cc ? getCountry(cc) : null;
 
   const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar(c ? `${c.flag} ${c.name}` : 'Explore'));
+  wrap.append(topbar(c ? c.name : 'Explore'));
+  wrap.append(viewSwitch('country'));
 
   // Country select — a single dropdown covering every country plus "All". The one
   // consistent way to pick a country from Explore now, in both branches below —
