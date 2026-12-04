@@ -1105,6 +1105,7 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': 'ការជ្រើសរើស {0} របស់អ្នកបានបញ្ចប់។ កំពុងបង្ហាញ {1}។',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'មិនត្រឹមត្រូវ ឬមិនមាន GPS? សូមជ្រើសរើសកន្លែងមួយជំនួសវិញ។ វានឹងនៅរហូតដល់អ្នកបិទកម្មវិធី ឬចុច ប្រើទីតាំងរបស់ខ្ញុំ៖',
     'In {0}:': null, '{0} guide': null,
+    'You have unsaved text. Tap Refresh again to reload.': 'អ្នកមានអត្ថបទដែលមិនទាន់រក្សាទុក។ ចុច ធ្វើឱ្យថ្មី ម្តងទៀត ដើម្បីផ្ទុកឡើងវិញ។',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

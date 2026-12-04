@@ -932,7 +932,7 @@ export const STRINGS = {
     'Holds until you close the app.': 'アプリを閉じるまで有効です。',
     'Your pick of {0} ended. Showing {1}.': '{0}の選択は終了しました。{1}を表示しています。',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': '正しくない、またはGPSが使えない場合は、代わりに場所を選んでください。アプリを閉じるか「現在地を使う」をタップするまで有効です:',
-    'In {0}:': null, '{0} guide': null,
+    'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

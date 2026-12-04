@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.699.0';
+const CACHE_VERSION = 'mk-v0.700.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -397,6 +397,79 @@ const PRECACHE = [
   'lib/fonts/bevietnampro-700-vietnamese.woff2',
   'lib/fonts/bevietnampro-800-latin.woff2',
   'lib/fonts/bevietnampro-800-vietnamese.woff2',
+  // Every lazy screen and the modules only those screens import. A screen module that is absent
+  // here exists on a phone only after it was opened once with signal: on 2026-12-04 a fresh
+  // install, warmed and then taken offline, showed "Not downloaded yet" on Emergency (#sos),
+  // Border crossings, Route, Currency, Settings and Journey, because the modules extracted from
+  // main.js that day were never added to this list. scripts/check-offline-screens.py now fails
+  // when a shipped js/ or css/ file is neither listed here nor named in its exemption list.
+  'js/screens/bargain.js',
+  'js/screens/bestlist.js',
+  'js/screens/bestof.js',
+  'js/screens/board.js',
+  'js/screens/borders.js',
+  'js/screens/circle.js',
+  'js/screens/contributions.js',
+  'js/screens/currency-screen.js',
+  'js/screens/danger.js',
+  'js/screens/etiquette.js',
+  'js/screens/events.js',
+  'js/screens/exchange.js',
+  'js/screens/explore.js',
+  'js/screens/export.js',
+  'js/screens/facetalk.js',
+  'js/screens/food.js',
+  'js/screens/giveback.js',
+  'js/screens/help.js',
+  'js/screens/identified.js',
+  'js/screens/journey-edit.js',
+  'js/screens/language-map.js',
+  'js/screens/market-account.js',
+  'js/screens/market-home.js',
+  'js/screens/market-listing.js',
+  'js/screens/market-parts.js',
+  'js/screens/nearby.js',
+  'js/screens/plan-route.js',
+  'js/screens/pools.js',
+  'js/screens/prices.js',
+  'js/screens/produce.js',
+  'js/screens/saved.js',
+  'js/screens/schedules.js',
+  'js/screens/search.js',
+  'js/screens/signtranslate.js',
+  'js/screens/sos.js',
+  'js/screens/species.js',
+  'js/screens/streetfood.js',
+  'js/screens/today.js',
+  'js/screens/transport.js',
+  'js/screens/trip.js',
+  'js/screens/vault.js',
+  'js/screens/welcome.js',
+  'js/screens/worship.js',
+  'js/screens/you.js',
+  // Shared modules and data the screens above load on first use.
+  'css/market.css',
+  'js/audio-packs.js',
+  'js/icons.js',
+  'js/map-tiles.js',
+  'js/market-api.js',
+  'js/market-art.js',
+  'js/market-config.js',
+  'js/market-listings.js',
+  'js/offline-ready.js',
+  'js/place-art.js',
+  'js/place-card.js',
+  'js/refresh-app.js',
+  'js/update-toast.js',
+  'js/speech-input.js',
+  'js/svg-pan-zoom.js',
+  'js/view-switch.js',
+  'js/data/etiquette.js',
+  'js/data/language-guides.js',
+  'js/data/language-map-geo.js',
+  'js/data/language-map.js',
+  'js/data/market-cities.js',
+  'js/data/phrasebooks.js',
 ];
 
 // Content hash per shipped file, written by scripts/build-sw-manifest.py from the files on
@@ -416,7 +489,7 @@ const MANIFEST = {
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
   'icons/ui.svg': '8b29a252',
-  'index.html': 'dc859e54',
+  'index.html': '2edb1190',
   'js/app-state.js': 'b3e4c4c8',
   'js/audio-control.js': '523b7fe4',
   'js/audio-packs.js': 'ad3d340e',
@@ -611,36 +684,36 @@ const MANIFEST = {
   'js/data/trails.th.js': '629ff4ff',
   'js/data/trails.vi.js': '12eb523a',
   'js/data/transit.js': '8b400be6',
-  'js/data/ui-strings.ar.js': 'adb91832',
-  'js/data/ui-strings.bn.js': 'e08b9636',
-  'js/data/ui-strings.cs.js': '15f6f9c7',
-  'js/data/ui-strings.de.js': '05fb6598',
-  'js/data/ui-strings.es.js': 'afc7f12b',
-  'js/data/ui-strings.fa.js': '80459276',
-  'js/data/ui-strings.fr.js': '77bb67e0',
-  'js/data/ui-strings.he.js': '196f10a2',
-  'js/data/ui-strings.hi.js': '7f02d778',
-  'js/data/ui-strings.id.js': '36b30234',
-  'js/data/ui-strings.it.js': '8ce67977',
-  'js/data/ui-strings.ja.js': 'a51410d7',
+  'js/data/ui-strings.ar.js': '3998e44e',
+  'js/data/ui-strings.bn.js': '66e1b9d8',
+  'js/data/ui-strings.cs.js': '7b8afecf',
+  'js/data/ui-strings.de.js': 'b0376344',
+  'js/data/ui-strings.es.js': '50648202',
+  'js/data/ui-strings.fa.js': '1b96e626',
+  'js/data/ui-strings.fr.js': '7d54b0ef',
+  'js/data/ui-strings.he.js': '4edcd33a',
+  'js/data/ui-strings.hi.js': '42f1d4ac',
+  'js/data/ui-strings.id.js': '03b912cc',
+  'js/data/ui-strings.it.js': '2d28d748',
+  'js/data/ui-strings.ja.js': '287e7578',
   'js/data/ui-strings.js': 'b7b8397a',
-  'js/data/ui-strings.km.js': 'fd5c0cd9',
-  'js/data/ui-strings.ko.js': 'fb43276c',
-  'js/data/ui-strings.lo.js': '7f4ef81b',
-  'js/data/ui-strings.ms.js': 'e3ff5db7',
-  'js/data/ui-strings.nl.js': '98806a85',
-  'js/data/ui-strings.pl.js': 'aff003fd',
-  'js/data/ui-strings.pt.js': '9e12c472',
-  'js/data/ui-strings.ru.js': '7025c382',
-  'js/data/ui-strings.sv.js': 'a729c425',
-  'js/data/ui-strings.th.js': '959da8e7',
-  'js/data/ui-strings.tl.js': '4ab16077',
-  'js/data/ui-strings.tr.js': 'a64dab78',
-  'js/data/ui-strings.uk.js': 'b69890c4',
-  'js/data/ui-strings.ur.js': '9fa3c84d',
-  'js/data/ui-strings.vi.js': 'a16b3904',
-  'js/data/ui-strings.zh-CN.js': 'c3adb5a2',
-  'js/data/ui-strings.zh-TW.js': '0a4c23e3',
+  'js/data/ui-strings.km.js': '48e1ee72',
+  'js/data/ui-strings.ko.js': '056fe31e',
+  'js/data/ui-strings.lo.js': '186ef119',
+  'js/data/ui-strings.ms.js': '383f4e1a',
+  'js/data/ui-strings.nl.js': 'd34b75a5',
+  'js/data/ui-strings.pl.js': 'c4ccc4b2',
+  'js/data/ui-strings.pt.js': '6313985c',
+  'js/data/ui-strings.ru.js': '37e1909f',
+  'js/data/ui-strings.sv.js': '735df222',
+  'js/data/ui-strings.th.js': '23b7acdb',
+  'js/data/ui-strings.tl.js': '09164fea',
+  'js/data/ui-strings.tr.js': '3c95ac85',
+  'js/data/ui-strings.uk.js': '2ca9b493',
+  'js/data/ui-strings.ur.js': 'bbeda5cb',
+  'js/data/ui-strings.vi.js': 'db364f97',
+  'js/data/ui-strings.zh-CN.js': '954c098b',
+  'js/data/ui-strings.zh-TW.js': 'f72579e6',
   'js/data/visa.js': 'fc65b30e',
   'js/data/walk-index.js': '20f36085',
   'js/data/walk.bangkok.js': '675378c1',
@@ -662,7 +735,7 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '30fa2ae5',
+  'js/main.js': '579a054f',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -765,6 +838,7 @@ const MANIFEST = {
   'js/translate.js': 'bb9a9517',
   'js/tts.js': '43323496',
   'js/ui-widgets.js': '0b8b202b',
+  'js/update-toast.js': '8493b55f',
   'js/util.js': '209b7607',
   'js/vault.js': 'c2f7c767',
   'js/view-switch.js': '8a6cf975',
@@ -803,15 +877,19 @@ const MANIFEST = {
 // install, or an upgrade from the old release-scoped cache. Nothing already in there can be
 // shown to match this build, so it all goes. That is the one full re-download this design
 // costs, once per device, ever.
+// A cached request's path relative to the worker's own scope ('js/main.js'), the form the
+// MANIFEST and PRECACHE use. The query is ignored: a cache-busted retry is the same file.
+function scopePath(url) {
+  const base = new URL('./', self.location).pathname;
+  const p = new URL(url).pathname;
+  return p.startsWith(base) ? p.slice(base.length) : p.replace(/^\//, '');
+}
+
 async function reconcile() {
   const cache = await caches.open(SHELL_CACHE);
   // Paths are stored relative to the worker's own scope so the app still works when served
   // from a subdirectory — the same reason isMedia() matches on a path segment.
-  const base = new URL('./', self.location).pathname;
-  const relative = (url) => {
-    const p = new URL(url).pathname;
-    return p.startsWith(base) ? p.slice(base.length) : p.replace(/^\//, '');
-  };
+  const relative = scopePath;
   let previous = null;
   try {
     const stored = await cache.match(MANIFEST_KEY);
@@ -824,11 +902,16 @@ async function reconcile() {
     // A cache-busted retry (…?retry=2) is the same file under a different key; pathname
     // already ignores the query, so both entries answer to the same hash.
     if (previous && MANIFEST[path] && MANIFEST[path] === previous[path]) { kept += 1; continue; }
+    // The install step of this same worker has just fetched the CRITICAL files afresh
+    // (cache: 'reload'). Deleting them here left the app with no page to start from until the
+    // refill ran: offline in that window, every launch failed.
+    if (CRITICAL.includes(path)) { kept += 1; continue; }
     await cache.delete(req);
     dropped += 1;
   }
   await cache.put(MANIFEST_KEY, new Response(JSON.stringify(MANIFEST), { headers: { 'Content-Type': 'application/json' } }));
-  return { kept, dropped };
+  // `updated`: a release was already on this device and this one changed files in it.
+  return { kept, dropped, updated: !!previous && dropped > 0 };
 }
 
 self.addEventListener('install', (e) => {
@@ -852,16 +935,30 @@ self.addEventListener('install', (e) => {
 // that failed one retry before reporting it — a phone radio or a captive portal drops part of
 // a wide burst, and every failure here is caught, so a silent hole would only surface later
 // as an empty screen with no signal.
-let warming = false;
-async function warmCache() {
-  if (warming) return;
-  warming = true;
+// One run at a time. A second caller gets the run in flight, so a 'warm-cache' message that
+// arrives mid-run keeps the worker alive until that run ends instead of returning at once.
+let warmRun = null;
+// Resolves when this worker's reconcile() has finished (at once in a worker that was already
+// active). The warm run waits for it: a 'warm-cache' message that lands while activation is
+// still deleting changed files would otherwise find the OLD js/main.js present, skip it, and
+// leave a hole once reconcile() removed it. Measured 2026-12-04: Refresh tapped the moment the
+// update toast appeared, cache settled at 264 entries with js/main.js absent, and all 16
+// routes then failed offline with HTTP 504.
+let reconciled = Promise.resolve();
+function warmCache() {
+  if (!warmRun) warmRun = warmOnce().finally(() => { warmRun = null; });
+  return warmRun;
+}
+async function warmOnce() {
   try {
+    await reconciled.catch(() => { /* a failed reconcile still leaves the cache readable */ });
     const c = await caches.open(SHELL_CACHE);
-    const todo = [];
-    for (const u of PRECACHE) {
-      if (!(await c.match(u, { ignoreSearch: true }))) todo.push(u);
-    }
+    // One keys() read, not one match() per entry: 318 match() calls with ignoreSearch took
+    // more than 60 s in Chrome on this cache (measured 2026-12-04), and for all that time a
+    // file reconcile() had just removed stayed absent.
+    const have = new Set();
+    for (const req of await c.keys()) have.add(scopePath(req.url));
+    const todo = PRECACHE.filter((u) => !have.has(u));
     const BATCH = 4;
     const failed = [];
     for (let i = 0; i < todo.length; i += BATCH) {
@@ -881,13 +978,15 @@ async function warmCache() {
         client.postMessage({ type: 'precache-incomplete', missing: stillMissing });
       }
     }
-  } finally {
-    warming = false;
-  }
+  } catch (_) { /* a later 'warm-cache' message tries again */ }
 }
 
 self.addEventListener('activate', (e) => {
+  let done;
+  // Set before the first await, so a message that arrives during activation waits for it.
+  reconciled = new Promise((resolve) => { done = resolve; });
   e.waitUntil((async () => {
+   try {
     // Kept: the shell cache (now persistent, reconciled entry by entry below), the tile cache
     // (offline map packs), the TTS pack cache (offline phrase audio) and the media cache
     // (identify photos and calls). Everything else goes — which on the first launch after this
@@ -896,8 +995,17 @@ self.addEventListener('activate', (e) => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     // Before claiming any client, so no page can be served a file this release changed.
-    await reconcile();
+    const { updated } = await reconcile();
+    done();
     await self.clients.claim();
+    // An update just deleted the files it changed. Start refilling them from here as well as
+    // on the page's 'warm-cache' message: a page that is reloading at this moment has no
+    // listener yet, and the app must still start with no signal afterwards. Not awaited:
+    // activation must not wait for downloads (every fetch from an open page queues until the
+    // worker is active). Not on a first install (no earlier release on the device), where
+    // warming waits for the page to go idle.
+    if (updated) warmCache();
+   } finally { done(); }
   })());
 });
 
