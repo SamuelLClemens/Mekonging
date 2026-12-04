@@ -451,5 +451,9 @@ screens: they are stacked, not parallel. Nothing here changes the Market's legal
 - **D-07, photos (A2c):** a second licensed source is allowed: Wikimedia Commons, each mapping reviewed by hand, licence and credit kept.
 - **D-04, em dashes:** a guard blocks new ones; existing shipped text and translations are cleaned only when touched.
 - **D-02, Market (A4):** post forms and My listings first (M4b-2), still gated on the owner's Market actions in `docs/HANDOFF.md`.
-- Open: D-03 and D-05 (legal and consent: Omer Hanegbi or Omri Siri), D-06, D-08, D-09 in `docs/AUDIT_FABLE.md` section 4.
+- **D-08, city floor (owner, 2026-12-04, relayed by the coordinator):** every city holds 30 sourced places, Pai included now (no longer deferred). Order chosen by the owner: major cities and Pai first, then every other city country by country. This is roughly 4,000 new records; each needs a real source or an ESTIMATED label.
+- **D-06, first aid (owner, relayed):** each first-aid line cites an official source (Red Cross or the country's health ministry), the owner signs it off, and a visible disclaimer says it is not medical advice.
+- **Legal and consent (owner, relayed, then answered in the form of 2026-12-04):** the owner signs off terms, privacy, cash swap, dispensary records and the translation notice; no legal advice is given in the repository and each text ships with a visible disclaimer. D-03: the owner chose "open to all signed-in users" after signing off the terms text and a moderation rule, with a disclaimer on every Market screen. D-05: a one-time notice before the first send to a translation service, readable again in Settings, with a disclaimer.
+- **D-09, unscoped asks (owner):** the weather asks (tides, wave heights, sunrise and sunset, rainfall percentage, snow) are scoped after the data fill starts, with a keyless source; the rest after A5.
+- Still open: D-08 detail for photos (Commons rule decided, D-07), decision 10 topbar spacing, and the owner's primary sources for S1.
 - Done: A1 (PR 187), A2b (PR 188). Next: A2a (needs primary sources for Laos and Cambodia visas and the 21 unknown crossings), then A2c Laos first.
