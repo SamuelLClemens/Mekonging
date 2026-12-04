@@ -115,7 +115,7 @@ import {
 import { speak, stop as stopSpeak, hasVoiceFor, say, canSay, ttsUrl, setSavedPacks } from './tts.js';
 import { startPlayback, stopPlayback } from './audio-control.js';
 import { translate, isConfigured as translateConfigured } from './translate.js';
-import { routeNodes, planRoutes, isRouteNode, nearestRouteNode, canonicalRouteNode } from './journey.js';
+import { routeNodes, planRoutes, isRouteNode, nearestRouteNode, canonicalRouteNode, closedLegNotice } from './journey.js';
 import { HISTORY } from './data/history.js';
 import { getRates, refreshRates, maybeRefreshRates, convert, currencyFlag, currencySymbol } from './currency.js';
 import { WEATHER_SPOTS, wmo, isWet, spotKey, spotsForCountry, allSpotsForCountry, defaultSpot, nearestSpot, getCachedWeather, getCachedMany, getCachedMarine, getCachedAir, maybeRefreshWeather, maybeRefreshMany, recNowIso, setForecastKeep } from './weather.js';
@@ -830,7 +830,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.686.0';
+export const APP_VERSION = 'mk-v0.687.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS
@@ -4632,6 +4632,9 @@ function planRouteScreen() {
     if (!plans.length) {
       results.append(h('div', { class: 'card' }, [
         h('p', { style: 'margin-top: 0' }, `No bundled overland route between ${planFrom} and ${planTo} yet.`),
+        ...closedLegNotice(planFrom, planTo).map((c) => h('div', { class: 'warn-note' }, [
+          `The ${c.name} land crossing is closed to travellers (as of ${c.checked}), so the planner leaves it out. Source: `,
+          h('a', { href: c.source, target: '_blank', rel: 'noopener' }, 'official travel advice'), '.'])),
         h('p', { class: 'muted' }, 'Try planning via a major hub (Bangkok, Vientiane, Phnom Penh or Hanoi), or check live options:'),
         h('a', { class: 'btn ghost block', href: twelveGoUrl(planFrom, planTo), target: '_blank', rel: 'noopener' }, 'Search 12Go for this trip ↗'),
       ]));
@@ -4855,6 +4858,10 @@ function crossingsScreen() {
     groups[pair].forEach((x) => {
       const card = h('div', { class: 'card' }, [
         h('div', { class: 'row-between' }, [h('strong', {}, x.name), h('span', { class: 'cat-tag' }, x.type)]),
+        x.status === 'closed' || x.status === 'restricted' || x.status === 'open'
+          ? h('div', { class: 'warn-note' }, [`${{ open: 'Open', restricted: 'Restricted', closed: 'Closed to travellers' }[x.status]} · as of ${x.statusChecked}. `,
+            h('a', { href: x.statusSource, target: '_blank', rel: 'noopener' }, 'Source ↗')])
+          : h('p', { class: 'muted tiny', style: 'margin: var(--sp-1) 0' }, 'Status not confirmed. Check with immigration before you go.'),
         h('p', { class: 'muted', style: 'margin: var(--sp-1) 0' }, `${x.a.town} ↔ ${x.b.town}`),
         h('p', {}, [h('strong', {}, 'Hours: '), x.hours]),
         x.visa ? h('p', {}, [h('strong', {}, 'Visa: '), x.visa]) : null,

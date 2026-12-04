@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.686.0';
+const CACHE_VERSION = 'mk-v0.687.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -110,6 +110,7 @@ const PRECACHE = [
   'js/market-routes.js',
   'js/market-link.js',
   'js/fact-fresh.js',
+  'js/data/closed-crossings.js',
   'js/screens/home.js',
   'js/screens/weather.js',
   'js/screens/nextstop.js',
@@ -413,7 +414,7 @@ const MANIFEST = {
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
   'icons/ui.svg': '8b29a252',
-  'index.html': '2cbc1b77',
+  'index.html': '32482364',
   'js/app-state.js': 'b3e4c4c8',
   'js/audio-control.js': '523b7fe4',
   'js/audio-packs.js': 'ad3d340e',
@@ -425,7 +426,7 @@ const MANIFEST = {
   'js/data/atms.js': 'c35febfd',
   'js/data/basemap.js': '9427d471',
   'js/data/bestof.js': '911f4546',
-  'js/data/borders.js': '49d317f2',
+  'js/data/borders.js': '7a6ea2ef',
   'js/data/borders_lines.js': '061e51d8',
   'js/data/bus.js': 'fd6f2755',
   'js/data/bus.kh.js': '69d89d27',
@@ -434,6 +435,7 @@ const MANIFEST = {
   'js/data/bus.th.js': '980c275d',
   'js/data/bus.vi.js': '5d5283cf',
   'js/data/checklist.js': '156d5cdb',
+  'js/data/closed-crossings.js': '30233891',
   'js/data/diet.js': '832527d8',
   'js/data/drivetimes.js': 'b543e68d',
   'js/data/emergency-numbers.js': '8de06321',
@@ -533,9 +535,9 @@ const MANIFEST = {
   'js/data/regions.la.js': '67d7f4aa',
   'js/data/regions.th.js': 'e297d7e1',
   'js/data/regions.vi.js': '28be48aa',
-  'js/data/routes.kh.js': 'f6721028',
+  'js/data/routes.kh.js': 'c7e059f4',
   'js/data/routes.la.js': '061e7b7e',
-  'js/data/routes.th.js': '9586afab',
+  'js/data/routes.th.js': '19e3f6e8',
   'js/data/routes.vi.js': 'ab59fde0',
   'js/data/safety-data.ar.js': 'c980282c',
   'js/data/safety-data.bn.js': '1a77b708',
@@ -655,10 +657,10 @@ const MANIFEST = {
   'js/idb.js': 'c5e4e32a',
   'js/journey-share.js': 'e859a00d',
   'js/journey-stops.js': '1d5a7385',
-  'js/journey.js': '4504e265',
+  'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': 'beaff350',
+  'js/main.js': '648dbb07',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'a97b4075',
   'js/market-api.js': '0f0d76c5',
