@@ -504,12 +504,15 @@ function geoColors() {
 
 // Self-hosted geometry style: sea background, the four country fills with a coastline
 // outline, and the Mekong. No glyphs/sprites/text layers, so nothing is fetched.
-function basemapStyle() {
+// `world` (F9, the journey map only) adds an empty source and two layers under the four countries: the offline
+// world outline is poured into it after load, so land shows outside the region with no signal and no imagery.
+function basemapStyle(world) {
   const gc = geoColors();
   return {
     version: 8,
     sources: {
       land: { type: 'geojson', data: BASEMAP, attribution: '© OpenStreetMap · Natural Earth' },
+      ...(world ? { world: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } } : {}),
       mekong: { type: 'geojson', data: MEKONG_FC },
       satellite: { type: 'raster', tiles: [SATELLITE_TILES], tileSize: 256, maxzoom: SATELLITE_MAXZOOM, attribution: SATELLITE_ATTR },
       street: { type: 'raster', tiles: [STREET_TILES], tileSize: 256, maxzoom: STREET_MAXZOOM, attribution: STREET_ATTR },
@@ -517,6 +520,10 @@ function basemapStyle() {
     },
     layers: [
       { id: 'sea', type: 'background', paint: { 'background-color': gc.sea } },
+      ...(world ? [
+        { id: 'world-land', source: 'world', type: 'fill', paint: { 'fill-color': gc.land } },
+        { id: 'world-outline', source: 'world', type: 'line', paint: { 'line-color': gc.outline, 'line-width': 0.8 } },
+      ] : []),
       { id: 'land', source: 'land', type: 'fill', paint: { 'fill-color': gc.land } },
       { id: 'land-outline', source: 'land', type: 'line', paint: { 'line-color': gc.outline, 'line-width': 1.2 } },
       // Street raster sits above the geometry but below satellite: when satellite is hidden ("Map"
@@ -907,7 +914,7 @@ export async function initMap(containerEl, opts = {}) {
   const start = opts.center || { lng: 104.5, lat: 13.5 }; // centre on the region
   const map = new maplibregl.Map({
     container: containerEl,
-    style: basemapStyle(),
+    style: basemapStyle(!!opts.worldBounds),
     center: [start.lng, start.lat],
     zoom: opts.zoom || 5.4,
     // Zoom out far enough to see all four countries at once, and no further (direct request).
@@ -928,6 +935,17 @@ export async function initMap(containerEl, opts = {}) {
     attributionControl: { compact: true },
   });
   collapseCredits(map, containerEl);
+  // F9: the world outline is a lazy file (470 KB, precached), poured in the first moment the 'world' source exists.
+  // Not map.once('load'): offline the imagery tiles fail and 'load' can come late (probe, 2026-12-04). A failed load
+  // leaves the map as it was: the four countries and the imagery.
+  if (opts.worldBounds) {
+    import('./data/world-outline.js').then((m) => {
+      const put = () => { const src = map.getSource('world'); if (!src) return false; src.setData(m.WORLD_OUTLINE); return true; };
+      if (put()) return;
+      const retry = () => { if (put()) map.off('styledata', retry); };
+      map.on('styledata', retry);
+    }).catch(() => { /* leave the map as it was */ });
+  }
   // Compass enabled so the map can be rotated and reset to north for orientation; a metric
   // scale bar so distances can be judged offline (both glyph-free, no fetch). Full mode keeps
   // the scale top-left (clear of the toolbar above); embed mode keeps it bottom-left — each
