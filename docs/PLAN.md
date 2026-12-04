@@ -455,5 +455,6 @@ screens: they are stacked, not parallel. Nothing here changes the Market's legal
 - **D-06, first aid (owner, relayed):** each first-aid line cites an official source (Red Cross or the country's health ministry), the owner signs it off, and a visible disclaimer says it is not medical advice.
 - **Legal and consent (owner, relayed, then answered in the form of 2026-12-04):** the owner signs off terms, privacy, cash swap, dispensary records and the translation notice; no legal advice is given in the repository and each text ships with a visible disclaimer. D-03: the owner chose "open to all signed-in users" after signing off the terms text and a moderation rule, with a disclaimer on every Market screen. D-05: a one-time notice before the first send to a translation service, readable again in Settings, with a disclaimer.
 - **D-09, unscoped asks (owner):** the weather asks (tides, wave heights, sunrise and sunset, rainfall percentage, snow) are scoped after the data fill starts, with a keyless source; the rest after A5.
-- Still open: D-08 detail for photos (Commons rule decided, D-07), decision 10 topbar spacing, and the owner's primary sources for S1.
+- **Decision 10, topbar spacing (owner, 2026-12-04):** keep the icons at today's size and shorten long titles (ellipsis).
+- Still open: the owner's primary sources for S1 (the owner will paste the official links for the Laos and Cambodia visa facts).
 - Done: A1 (PR 187), A2b (PR 188). Next: A2a (needs primary sources for Laos and Cambodia visas and the 21 unknown crossings), then A2c Laos first.
