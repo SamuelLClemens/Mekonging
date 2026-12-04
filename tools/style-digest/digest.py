@@ -55,6 +55,17 @@ SCREENS = [
     ('sos', '#sos-th'),
     ('worship', '#worship'),
     ('bestlist', '#bestlist-th-experiences'),
+    # S9 slice 2: ten more
+    ('prices', '#prices-th'),
+    ('plan-route', '#route'),
+    ('saved', '#saved'),
+    ('pools', '#pools'),
+    ('events', '#events'),
+    ('species', '#species'),
+    ('identified', '#identified'),
+    ('danger', '#danger'),
+    ('bestof', '#bestof'),
+    ('currency', '#currency'),
 ]
 # the three themes: Mekong Retro light and dark (the default, following the phone) and Night Market (a fixed dark skin)
 THEMES = {

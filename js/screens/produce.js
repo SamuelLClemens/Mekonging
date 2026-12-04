@@ -29,7 +29,7 @@ export function produceScreen(openCat) {
   if (openCat) produceCat = openCat;
   const wrap = h('div', { class: 'screen' });
   const catOpen = openCat ? PRODUCE_CATEGORIES.find((c) => c.id === openCat) : null;
-  wrap.append(topbar(catOpen ? `${catOpen.emoji} Market products` : 'Market produce', '#home'));
+  wrap.append(topbar(catOpen ? 'Market products' : 'Market produce', '#home'));
   wrap.append(screenHint('What is on the stall — fruit, vegetables, herbs, and the sauces, rices and pastes everyone else seems to recognise. Names in every local language, when it is in season, how to eat and pick it, and a fair price.'));
   const cats = [{ id: '', label: 'All', emoji: '✶' }].concat(PRODUCE_CATEGORIES);
   const chips = h('div', { class: 'chips' }, cats.map((g) =>

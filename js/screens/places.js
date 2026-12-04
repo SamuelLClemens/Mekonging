@@ -18,6 +18,7 @@
 // main.js still has genuine external callers for each (mosquito-peak months, the Travel Circle
 // inbox/share-detail screens, and the #place router case respectively) — see main.js's own
 // reverse-import of this module for the full list.
+import { viewSwitch } from '../view-switch.js';
 import {
   store, save, getPlaceData, getLastFix, setLastFix, getMyStay, setMyStay, clearMyStay,
   addPlaceVisit, removePlaceVisit,
@@ -120,7 +121,7 @@ export function placesScreen(arg) {
   const scopeCity = scopeSlug
     ? (allPlaces({ country: getActiveCountry() }).map((p) => p.city).find((c) => citySlug(c) === scopeSlug) || titleCase(scopeSlug.replace(/-/g, ' ')))
     : '';
-  wrap.append(topbar(scopeCity ? `Places in ${scopeCity}` : 'Places for you'));
+  wrap.append(topbar(scopeCity ? `Places in ${scopeCity}` : 'Places for you'), viewSwitch('near'));
   wrap.append(countryChips((id) => go(`#places-${id}`)));
   wrap.append(screenHint('Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.', 'About this screen'));
   // Who these results are being ranked and tagged for (one line, also the edit control).
@@ -1089,7 +1090,6 @@ function colorKeyCard() {
 // Small card/list chip: warns first about jellyfish season, else shows lifeguard status.
 // Returns null for a bare beach with no structured info and no active warning (no clutter).
 // jellyInSeason is module-native (step 5), same as the bigger beach detail cluster below.
-
 
 // A collapsed QUICK-VIEW row for the places list: the summary shows just what a traveller
 // scans for — name, distance from them, rating, price, a budget badge and the category —
