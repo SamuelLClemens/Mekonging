@@ -1446,6 +1446,7 @@ export const ROUTES_TH = [
     "verified": "2026-10",
     "crossBorder": true,
     "border": "Aranyaprathet (Thailand) / Poipet (Cambodia)",
+    "crossing": "x-th-kh-poipet",
     "visa": {
       "note": "Land border closed in 2026 (see notes). When open, Cambodia offers visa on arrival (about USD 30, bring crisp US dollars and a passport photo) or an official e-visa via evisa.gov.kh. Most nationalities receive 30 days."
     },
@@ -1505,6 +1506,7 @@ export const ROUTES_TH = [
     "verified": "2026-10",
     "crossBorder": true,
     "border": "Aranyaprathet (Thailand) / Poipet (Cambodia)",
+    "crossing": "x-th-kh-poipet",
     "visa": {
       "note": "Land border closed in 2026 (see notes). When open, Cambodia grants visa on arrival (about USD 30, bring US dollars and a passport photo) or an official e-visa via evisa.gov.kh, valid 30 days for most nationalities."
     },

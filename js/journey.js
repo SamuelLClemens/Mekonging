@@ -10,11 +10,13 @@
 import { COUNTRIES } from './data/regions.js';
 import { WEATHER_SPOTS } from './weather.js';
 import { haversineKm } from './util.js';
+import { CLOSED_CROSSINGS } from './data/closed-crossings.js';
 
 function norm(s) { return (s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 
 // Lazily build an undirected adjacency map: node -> [{ to, edge, reversed }].
 let _graph = null;
+const _closedEdges = [];   // route edges left out because their crossing is closed (T2)
 const _display = new Map();   // normalised name -> nicest display spelling
 function graph() {
   if (_graph) return _graph;
@@ -27,6 +29,9 @@ function graph() {
       // island and back. planner:false keeps the card on screen and out of the graph until
       // the missing mainland leg is added.
       if (r.planner === false) continue;
+      // T2: a leg through a closed crossing stays on its card but out of the graph, so no
+      // journey is chained through it. closedLegNotice() says why when that leaves no route.
+      if (r.crossing && CLOSED_CROSSINGS[r.crossing]) { _closedEdges.push(r); continue; }
       const a = norm(r.from), b = norm(r.to);
       if (a === b) continue;
       _display.set(a, r.from); _display.set(b, r.to);
@@ -246,4 +251,17 @@ export function planRoutes(fromName, toName) {
     plans.push({ label: 'Fewest changes', ...summarize(bf) });
   }
   return plans;
+}
+
+// T2: when the planner has no route, say whether a closed crossing is the reason. Returns the closed
+// crossings (name, official source, date) on legs that touch either end, or an empty list.
+export function closedLegNotice(fromName, toName) {
+  graph();
+  const a = norm(fromName), b = norm(toName);
+  const hit = new Map();
+  for (const r of _closedEdges) {
+    const ends = [norm(r.from), norm(r.to)];
+    if (ends.includes(a) || ends.includes(b)) hit.set(r.crossing, CLOSED_CROSSINGS[r.crossing]);
+  }
+  return [...hit.values()];
 }
