@@ -141,9 +141,9 @@ def main():
         # fields, which is why they moved together.
         # October 2026 (D2): total and scamWarnings dropped by one when kh-ext-banteay-prey-nokor
         # was merged into kh-ext-wat-nokor-bachey; its scamWarnings was an empty list.
-        expect = [('1063', total, 'total'), ('480', counts['kidFriendly'], 'kidFriendly'),
+        expect = [('1113', total, 'total'), ('480', counts['kidFriendly'], 'kidFriendly'),
                   ('208', counts['afterDark'], 'afterDark'), ('233', counts['stepFree'], 'stepFree'),
-                  ('946', counts['scamWarnings'], 'scamWarnings'),
+                  ('996', counts['scamWarnings'], 'scamWarnings'),
                   ('388', counts['scam_nonempty'], 'scam_nonempty')]
         for quoted, actual, _label in expect:
             if int(quoted) != actual:

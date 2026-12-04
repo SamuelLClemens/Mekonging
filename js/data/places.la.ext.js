@@ -5966,7 +5966,7 @@ export const PLACES_LA_EXT = [
     categories: ["culture", "farm", "stay"], budgetTier: "low",
     blurb: "Owned by Thanongsi Sorangkoun, who bought a few rubber tubes in 1999 so farm volunteers could relax on the river. The farm offers dormitory and private rooms, a mud-brick house for overnight stays, and community activities such as English teaching.",
     whyItFits: "For longer-stay travellers who want to volunteer or sleep somewhere quiet outside the main strip.",
-    priceRange: { low: 30000, typical: 30000, high: 0, currency: "LAK", note: "Dormitory beds at 30,000 kip per Wikivoyage; higher-priced rooms exist but no figure is stated." },
+    priceRange: { low: 30000, typical: 30000, high: 30000, currency: "LAK", note: "Dormitory beds at 30,000 kip per Wikivoyage; higher-priced rooms exist but no figure is stated." },
     hours: "Not confirmed.",
     tips: ["Wikivoyage says it is quiet until about 11:00 and after about 18:00, when tubers return.", "Volunteering and English teaching details are on the Wikivoyage page."],
     scamWarnings: [],
