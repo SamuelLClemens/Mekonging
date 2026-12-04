@@ -862,7 +862,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.700.0';
+export const APP_VERSION = 'mk-v0.701.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS
@@ -4404,6 +4404,9 @@ export function homeCurrency() { return (store.profile && store.profile.homeCurr
 // otherwise (the ≈ signals it is approximate). Returns just the local range when
 // the price is already in the home currency or no rate is known.
 export function priceLine(low, high, currency) {
+  // A price of nothing reads "Free", not "฿0 (≈ $0)" (audit F-07). A range that starts at 0
+  // ("฿0–200") keeps its figures.
+  if ((low != null || high != null) && !Number(low) && !Number(high)) return tUi('Free');
   const local = range(low, high, currency);
   if (!local) return '';
   const home = homeCurrency();

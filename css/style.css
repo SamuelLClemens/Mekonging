@@ -2953,7 +2953,7 @@ html[data-theme="dark"] .wx-hour-detail { background: rgba(255,255,255,0.06); }
 .wx-detail-row { display: flex; justify-content: space-between; font-size: var(--fs-sm); padding: 2px 0; }
 .wx-detail-lbl { color: var(--ink-soft); }
 .wx-detail-val { font-weight: 700; }
-.wx-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.wx-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .wx-cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted, #8a8a8a); padding-bottom: 2px; }
 .wx-cal-cell { min-height: 46px; border-radius: 8px; background: rgba(0,0,0,0.045); padding: 3px 2px;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
