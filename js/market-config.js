@@ -26,3 +26,4 @@ export const TERMS_VERSION = 'beta-2026-10';
 // The session's own localStorage key, outside js/state.js, so no backup, export or Travel circle
 // share can carry it (they serialise the store, never this key).
 export const AUTH_KEY = 'mk-market-auth';
+export const RECENT_KEY = 'mk-market-recent';   // the traveller's recent Market searches: forgotten with the session (audit F-24)
