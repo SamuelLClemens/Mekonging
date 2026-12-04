@@ -87,10 +87,11 @@ jobs:
             fi
           }
 
-          for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys; do
+          for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules; do
             guard python3 scripts/check-$g.py
           done
           guard python3 scripts/check-place-fields.py --assert
+          guard python3 scripts/report-city-floor.py
           guard python3 tools/style-tiles/port-themes.py --check
           guard python3 tools/style-tiles/derive-viz.py --check
           guard python3 scripts/check-cache-version.py --base "$BASE"

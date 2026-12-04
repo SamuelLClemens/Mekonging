@@ -60,10 +60,11 @@ relevant section of the docs below, not the whole repo.
 
 ## Guards (run before every commit; CI runs the same list)
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
+python3 scripts/report-city-floor.py | tail -1
 python3 tools/style-tiles/port-themes.py --check
 python3 tools/style-tiles/derive-viz.py --check
 python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
