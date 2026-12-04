@@ -2,6 +2,7 @@
 //
 // Extracted from js/main.js (screen split, mk-v0.539.0).
 import { h } from '../util.js';
+import { factFooter } from '../fact-fresh.js';
 import { getActiveCountry, setActiveCountry } from '../app-state.js';
 import { getCountry } from '../data/regions.js';
 import { GET_AROUND } from '../lazy-data.js';
@@ -160,6 +161,7 @@ export function transportScreen(countryId) {
     if (tail.length) collapse(tail, `More routes across ${country.name} · ${tail.length}`);
   }
   wrap.append(h('p', { class: 'disclaimer' }, 'Times and prices are guidance and change with season and operator. Confirm before travel.'));
+  wrap.append(factFooter(`transport_${getActiveCountry()}`, null));
   mount(wrap, '#home');
 }
 

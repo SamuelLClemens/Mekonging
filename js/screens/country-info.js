@@ -18,6 +18,7 @@
 // split, not a side effect of it). Left as found rather than wired in or deleted; a pure
 // module move is not the place to make that call.
 import { h } from '../util.js';
+import { factFooter } from '../fact-fresh.js';
 import { getCountry, boardsForCountry } from '../data/regions.js';
 import { getAccessibility } from '../data/accessibility.js';
 import { getVisa } from '../data/visa.js';
@@ -229,6 +230,7 @@ function visaScreen(cc) {
   wrap.append(h('div', { class: 'banner' }, 'Visa rules depend on your nationality and change often. Treat this as orientation, then confirm on the official site for your passport before you travel.'));
   const fresh = freshnessNotice(v.asOf, v.officialEvisa && v.officialEvisa.url, v.officialEvisa && v.officialEvisa.name);
   if (fresh) wrap.append(fresh);
+  wrap.append(factFooter(`visa_${cc}`, v.asOf));
   wrap.append(h('p', {}, v.summary));
   (v.options || []).forEach((o) => {
     const card = h('div', { class: 'card' });

@@ -830,7 +830,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.685.0';
+export const APP_VERSION = 'mk-v0.686.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS
@@ -4538,6 +4538,7 @@ function pricesScreen(countryId) {
   }
   const priceFresh = freshnessLine(data.verified, 'Prices', 365);
   if (priceFresh) wrap.append(priceFresh);
+  wrap.append(factFooter(`prices_${countryId || getActiveCountry()}`, data.verified));
   wrap.append(sourcesNote(data.sources, data.verified));
   mount(wrap, '#prices');
 }
@@ -4841,6 +4842,7 @@ function crossingsScreen() {
       const fresh = freshnessLine(oldest, 'Border crossing details', 183, label);
       if (fresh) wrap.append(fresh);
     }
+    wrap.append(factFooter('borders', oldest));
   }
   // Per-country entry/visa guides (visa type, official portal, land-border tips, overstay).
   wrap.append(h('div', { class: 'chips', style: 'margin: var(--sp-0h) 0 var(--sp-1)' }, COUNTRIES.filter((c) => getVisa(c.id)).map((c) =>
@@ -5131,6 +5133,7 @@ export function idPinButton(type, id) {
 // weatherScreen is the #weather route handler and loads on demand; these three render a
 // forecast away from that route. js/weather.js (the data service) is a different module.
 import { wxVizCard, seedWeatherKey, currentWeatherKey, wxDiffDays } from './weather-ui.js';
+import { factFooter } from './fact-fresh.js';
 
 
 // ---- TRANSPORT SCHEDULES (curated reference, ships with the app) -------------

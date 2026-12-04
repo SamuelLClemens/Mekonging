@@ -7,6 +7,7 @@ import { citySlug } from '../render-utils.js';
 import { screenHint } from '../ui-widgets.js';
 import { h } from '../util.js';
 import { focusSpot, freshnessLine, mount, topbar } from '../main.js';
+import { factFooter } from '../fact-fresh.js';
 
 // The timetable is data built into the app bundle — it updates when the app
 // updates. (An in-page "re-sync" fetch would be answered cache-first by the
@@ -42,6 +43,7 @@ export function schedulesScreen(country) {
 
   const schedFresh = freshnessLine(SCHEDULES_VERIFIED, 'Reference timetable', 365);
   if (schedFresh) wrap.append(schedFresh);
+  wrap.append(factFooter('schedules', SCHEDULES_VERIFIED));
 
   const listEl = h('div', {});
   wrap.append(listEl);

@@ -2,6 +2,7 @@
 // feedback goes out through the share sheet, an email client or the clipboard, because there
 // is no backend to post it to.
 import { resolveItem } from '../place-ui.js';
+import { factIdFromArg } from '../fact-fresh.js';
 import { save, store } from '../state.js';
 import { field, screenHint, selectEl } from '../ui-widgets.js';
 import { h } from '../util.js';
@@ -56,18 +57,19 @@ export function helpScreen() {
 // is transmitted automatically and no personal address is baked into the app.
 export function feedbackScreen(arg) {
   const wrap = h('div', { class: 'screen' });
-  const place = arg ? resolveItem(arg) : null;
-  wrap.append(topbar(place ? 'Suggest an edit' : 'Send feedback', place ? `#place-${place.id}` : '#help'));
+  const factId = factIdFromArg(arg);
+  const place = arg && !factId ? resolveItem(arg) : null;
+  wrap.append(topbar(place || factId ? 'Suggest an edit' : 'Send feedback', place ? `#place-${place.id}` : '#help'));
   wrap.append(screenHint(place
     ? `Suggest a correction or addition for “${place.name}”. Your message opens in your share sheet, email app, or clipboard — nothing is sent automatically.`
     : 'Tell us what to fix, add or improve. Your message opens in your share sheet, email app, or clipboard — nothing is sent automatically, and no account is needed.'));
 
   const card = h('div', { class: 'card' });
-  let category = place ? 'correction' : 'feedback';
+  let category = place || factId ? 'correction' : 'feedback';
   card.append(field('Type', selectEl([['feedback', 'General feedback'], ['feature', 'Feature idea'], ['correction', 'Correct information']], category, (v) => { category = v; })));
-  const subject = h('input', { type: 'text', placeholder: 'Short summary', value: place ? `Correction: ${place.name}` : '' });
+  const subject = h('input', { type: 'text', placeholder: 'Short summary', value: place ? `Correction: ${place.name}` : (factId ? `Correction: ${factId}` : '') });
   card.append(field('Subject', subject));
-  const body = h('textarea', { class: 'ta', rows: '6', placeholder: place ? 'What should change, and what is correct?' : 'Your message…' });
+  const body = h('textarea', { class: 'ta', rows: '6', placeholder: place || factId ? 'What should change, and what is correct?' : 'Your message…' });
   card.append(field('Message', body));
   const fromEmail = h('input', { type: 'email', placeholder: 'you@example.com', value: store.profile.contactEmail || '' });
   fromEmail.addEventListener('change', () => { store.profile.contactEmail = fromEmail.value.trim(); save(); });
@@ -81,6 +83,7 @@ export function feedbackScreen(arg) {
       '— sent from Mekonging —',
       `Type: ${catLabel}`,
       place ? `Place: ${place.name} (${place.id})` : null,
+      factId ? `Fact: ${factId}` : null,
       fromEmail.value.trim() ? `Reply-to: ${fromEmail.value.trim()}` : null,
       `App: ${APP_VERSION}`,
       // Anything the app caught since this device last cleared it. Attached automatically

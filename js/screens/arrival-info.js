@@ -5,6 +5,7 @@
 // six that already moved, so there was nothing to lose by keeping this a clean, independent
 // slice. Extracted from main.js (module split, main.js size-reduction pass).
 import { h, titleCase } from '../util.js';
+import { factFooter } from '../fact-fresh.js';
 import { getCountry } from '../data/regions.js';
 import { getArrival } from '../data/arrival.js';
 import { getEssentials } from '../data/essentials.js';
@@ -97,6 +98,7 @@ function arrivalScreen(arg) {
     wrap.append(you);
   }
 
+  wrap.append(factFooter(`arrival_${cc}`, null));
   mount(wrap, 'home');
 }
 
