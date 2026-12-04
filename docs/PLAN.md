@@ -415,3 +415,17 @@ Write `docs/EXCHANGE.md` with:
 - How the screens fit `js/nav-groups.js`, and how existing on-device listings move over.
 - A threat model covering spam, scams, stalking and harassment.
 - M1…Mn slices, each one PR with proof at 375 px.
+
+## Owner asks not yet scoped (recorded 2026-12-04)
+Found in the 2026-12-04 portfolio inventory of old sessions. None is built, none has a slice, and none moves the release
+order in section 2: each needs the owner's scope, then a slice entry, before any build. Dates are the owner's ask.
+
+| Ask | Dates | Status | Note |
+|---|---|---|---|
+| Weather: tides, wave heights, sunrise and sunset | 2026-09-22, 2026-09-25 | not built | Also asked: rainfall percentage and snow in the weather view. Needs a keyless source (no new third-party host without the owner). |
+| Ingredients for food | 2026-10-03 and earlier | not built | |
+| Family supplies (diapers), local shopping and market schedules | 2026-10-14 | not built | |
+| Cambodia interior depth | 2026-10-04 | unconfirmed | Check against F1b and the D-series before scoping. |
+| Hospital layer on the offline map | 2026-09-20 | unconfirmed | `js/data/hospitals.curated.js` and `js/data/island-care.js` exist; check what the map shows first. |
+| Fruit and vegetable guide | earlier ask | not built | |
+| Talk: speed controls (1x, 1.25x, 1.5x) and stop and play controls | digest | unconfirmed | Check `js/audio-control.js` and the Talk screen first. |
