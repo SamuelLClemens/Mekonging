@@ -5,14 +5,15 @@ Python 3 (no dependencies, run it directly) or a browser module you import in th
 
 ## Before every commit
 
-Twenty-three guards, plus the content validator below. Each one exists because the failure it catches actually shipped. Run all of
+Twenty-five guards, plus the content validator below. Each one exists because the failure it catches actually shipped. Run all of
 them; each prints one line and exits non-zero on failure.
 
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
+python3 scripts/report-city-floor.py | tail -1
 python3 tools/style-tiles/port-themes.py --check
 python3 tools/style-tiles/derive-viz.py --check
 python3 scripts/check-cache-version.py --base feat/scaffold-bangkok-slice
@@ -36,7 +37,7 @@ list above, so a new guard goes in both places.
 | `check-preloads` | `<link rel=modulepreload>` drifting from the real eager graph | cold-start cost, and the list is hand-kept |
 | `check-ui-strings` | the 29 language tables disagreeing on keys; `scripts/ui-strings-review.json` disagreeing with them; counts the `null` values (a gap shown as English); F5c: a key with `{0}` slots is a pattern, so its value must hold the same slots, a pattern needs fixed text to be found by, each word of it must still occur in the code, and no string in `js/data/`, nor a fixed string in the code with no key of its own, may be one a text-wide pattern would rewrite | a missing key falls back to English silently; F5 made `null` the honest form of a gap and added the register. `--assert-complete th,vi,km,lo` fails while any of those still has a null. A pattern that fits prose it was not written for (F5c's `Step {0} of {1}` fitted an etiquette sentence) would translate half of it with no signal |
 | `check-month-arrays` | a month claimed by an array but not by the record's own prose | the two are written by different hands and drift |
-| `check-place-fields` | inconsistent figures, broken afterDark contract | |
+| `check-place-fields` | inconsistent figures, broken afterDark contract; with `--assert` also coverage floors (photos 262, localName 373, zero records without sources) | F-18: nothing failed when coverage dropped |
 | `check-place-dupes` | duplicate ids, new name collisions | a merged place silently deletes travellers' saved data |
 | `check-js-syntax` | a JavaScript file that does not parse | every other guard reads JavaScript with regular expressions, so a stray token passed them all and the module never loaded. Uses `node --check` in CI and the macOS JavaScriptCore shell locally; it self-tests the parser on a broken module and script first, so it cannot pass without checking |
 | `check-sources` | homepage-only place citations and unsourced routes getting WORSE | the 2026-10-02 content-truth audit found 5 of 10 spot-checked places contradicted their own cited source; this ratchets the two structural gaps behind that (a citation that is just a homepage, a route with no source at all) so they can shrink but never silently grow |
@@ -56,6 +57,9 @@ list above, so a new guard goes in both places.
 | `check-border-status` | a crossing in `js/data/borders.js` without `status`, `statusSource` and `statusChecked`; a closed status with no source or date; `js/data/closed-crossings.js` (the planner's eager copy) differing from the closed rows; a route edge naming a crossing that does not exist | T2: the Thai and Cambodian land border closed in 2025 and the app said so only in prose, so neither a card nor the journey planner could act on it |
 | `check-freshness` | a stale-prone fact (visa, border, arrival, transport, price, timetable) past its review age in `scripts/volatile-facts.json`, undated, or a card with no `factFooter` | T1: dates were kept five different ways and nothing listed what had aged out. Report-only in CI until the overdue list is cleared (`--strict` fails on it); the register shape, the date patterns and the footer wiring always fail the run |
 | `check-keepalive` | the Supabase keep-alive (`.github/workflows/supabase-keepalive.yml`, `scripts/supabase_keepalive.py`) no longer fitting together: the script counting a dead answer (a 521, another 400, no answer) as healthy, sending a token, printing the key, or accepting a host or key it should refuse; `js/market-config.js` holding a URL or key the script will not send; a workflow with fewer than two runs a day, a run on the hour, no manual trigger, write access, a secret, or a sparse checkout that misses a file the script reads | the Market's Supabase project was found paused on 2026-11-24 after a week with no visitor (Supabase pauses a Free project that sees too little database activity over seven days), and a keep-alive that stops quietly would end the same way a week later. It runs the script's `check()` against a throwaway local server in six situations, three of them failing ones, then plants four broken copies of the workflow, so it cannot pass without checking. No network beyond 127.0.0.1 |
+| `check-em-dash` | a change that adds the em dash character (U+2014) to shipped js, css, html or json (docs, scripts and tools are exempt; old occurrences are tolerated until the line is touched) | the owner banned it from every text on 2026-12-02 (D-04) and nothing enforced it. Diffs against `origin/feat/scaffold-bangkok-slice`, so run `git fetch origin` first |
+| `check-copy-rules` | a sixth "coming soon" line in `js/` (ratchet, five exist, F-06) or a `topbar('...')` title that starts with a flag or emoji | F-40: both rules lived only in CLAUDE.md and the audit |
+| `report-city-floor` | a city whose place count fell below `scripts/city-floor-baseline.json`. It also lists every city under the D-08 floor of 30; the gap itself does not fail. Run it with `--update` after a data pass raises counts | D-08 asks 30 sourced places per city and nothing noticed a city shrinking. Run it as `python3 scripts/report-city-floor.py` (not in the `check-` loop) |
 
 `check-spacing.py --update` lowers a file's ceiling after you have removed declarations.
 `check-place-fields.py` and `check-lazy-data.py` both take `--report` for the derived data.

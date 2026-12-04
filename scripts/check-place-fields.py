@@ -51,6 +51,36 @@ def records(path):
         yield ID_RE.match(lines[s]).group(1), lines[s:end]
 
 
+# Coverage ratchet (F-18, 2026-12-04). Floors, not targets: a data pass raises them, nothing may
+# lower them. Measured on feat/scaffold-bangkok-slice at 76861f6: 262 photos, 373 localName.
+# A "photo" is a place id that has an entry in js/data/photos.js. A record without sources is one
+# with no `sources: [ { ... } ]` list at all.
+COVERAGE_FLOORS = {'photo': 262, 'localName': 373, 'noSources': 0}
+
+
+def coverage_problems():
+    ph = set(re.findall(r'^\s*"([^"]+)":\s*\{\s*src', open('js/data/photos.js', encoding='utf-8').read(), re.M))
+    got = {'photo': 0, 'localName': 0, 'noSources': 0}
+    unsourced = []
+    for path in FILES:
+        for pid, block in records(path):
+            body = '\n'.join(block)
+            got['photo'] += pid in ph
+            got['localName'] += bool(KEY_RES['localName'].search(body))
+            if not re.search(r'"?sources"?:\s*\[\s*[{"\']', body):
+                got['noSources'] += 1
+                unsourced.append(pid)
+    out = []
+    for k in ('photo', 'localName'):
+        if got[k] < COVERAGE_FLOORS[k]:
+            out.append(f'coverage floor: {k} is {got[k]}, floor {COVERAGE_FLOORS[k]}')
+    if got['noSources'] > COVERAGE_FLOORS['noSources']:
+        out.append(f'coverage floor: {got["noSources"]} record(s) without sources: ' + ', '.join(unsourced[:10]))
+    print(f'  coverage floors   photo {got["photo"]}/{COVERAGE_FLOORS["photo"]}  '
+          f'localName {got["localName"]}/{COVERAGE_FLOORS["localName"]}  noSources {got["noSources"]}')
+    return out
+
+
 def main():
     os.chdir(ROOT)
     counts = {f: 0 for f in FIELDS}
@@ -122,6 +152,9 @@ def main():
             elif quoted not in main_js:
                 problems.append(f'js/main.js no longer quotes {quoted}; recheck the '
                                 f'profileFit() comment against this table')
+
+    if '--assert' in sys.argv:
+        problems.extend(coverage_problems())
 
     print()
     if problems:
