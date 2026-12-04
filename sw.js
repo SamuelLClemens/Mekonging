@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.700.0';
+const CACHE_VERSION = 'mk-v0.701.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -484,7 +484,7 @@ const PRECACHE = [
 const MANIFEST = {
   'css/market.css': 'd4a46cd8',
   'css/refined.css': '726a966b',
-  'css/style.css': '95230afd',
+  'css/style.css': 'f6c17787',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
@@ -735,7 +735,7 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '579a054f',
+  'js/main.js': 'b24cd52e',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -804,10 +804,10 @@ const MANIFEST = {
   'js/screens/nearby.js': 'edfe911a',
   'js/screens/nextstop.js': '657c8d05',
   'js/screens/phrasebook.js': 'b23c45ac',
-  'js/screens/places.js': 'c9ba83cd',
+  'js/screens/places.js': '5bddc16f',
   'js/screens/plan-route.js': '1fb8ed0a',
   'js/screens/pools.js': 'df433d6f',
-  'js/screens/prices.js': '77e30a9d',
+  'js/screens/prices.js': 'cd35f1c8',
   'js/screens/produce.js': '27b54474',
   'js/screens/saved.js': 'bb1caf10',
   'js/screens/schedules.js': 'fdbbeac1',
