@@ -50,6 +50,11 @@ SCREENS = [
     ('weather', '#weather-th'),
     ('journey', '#journey'),
     ('market', '?market=fixture#market'),
+    # S9: the four screens moved out of main.js
+    ('borders', '#crossings'),
+    ('sos', '#sos-th'),
+    ('worship', '#worship'),
+    ('bestlist', '#bestlist-th-experiences'),
 ]
 # the three themes: Mekong Retro light and dark (the default, following the phone) and Night Market (a fixed dark skin)
 THEMES = {
