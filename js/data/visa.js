@@ -5,18 +5,18 @@
 // Card, Laos LDIF) and pending reforms were caught. Guidance only; confirm officially.
 export const VISA = {
   "th": {
-    "summary": "Entry rules depend on nationality. As of July 2026 the 60-day visa exemption (~93 countries) applies, but an approved reform cutting most to 30 days (and VoA to four nationalities) awaits Royal Gazette publication. All arrivals must file the TDAC online; confirm on official site.",
+    "summary": "Entry rules depend on nationality. Since 15 September 2026 the visa exemption is 30 days for 60 countries and territories (Royal Gazette, 31 August 2026), down from 60. All arrivals must file the TDAC online; confirm on official site.",
     "options": [
       {
         "type": "visa-free",
-        "who": "~93 exemption nationalities (US, UK, EU, Australia, Canada, Japan, China, etc.); nationality-dependent",
-        "duration": "Up to 60 days currently (approved reform reduces ~54 nationalities to 30 days, and Maldives/Mauritius/Seychelles to 15, once gazetted); extendable once +30 days",
+        "who": "60 countries and territories on the Royal Gazette list (check yours); Mauritius and Seychelles get 15 days; some bilateral agreements give 14, 30 or 90 days; nationality-dependent",
+        "duration": "30 days (15 days for Mauritius and Seychelles) since 15 September 2026; one extension of up to 30 days at immigration, at their discretion",
         "fee": "Free (extension 1,900 THB)",
         "howApply": "No visa needed; complete the Thailand Digital Arrival Card (TDAC) online at tdac.immigration.go.th within 72h of arrival; carry proof of funds and onward travel"
       },
       {
         "type": "visa-on-arrival",
-        "who": "Nationalities still eligible for VoA (notably India, plus others such as Kazakhstan/Saudi Arabia). Pending reform cuts the list to just Azerbaijan, Belarus, Serbia and India. Note: China and Taiwan enter visa-free, not via VoA",
+        "who": "Since 15 September 2026 only Azerbaijan, Belarus and Serbia are listed for VoA. Other nationalities use the exemption, the e-visa or a visa obtained in advance",
         "duration": "15 days, non-extendable",
         "fee": "2,000 THB, cash only",
         "howApply": "Apply at designated airports/land borders on arrival; TDAC required; proof of funds 10,000 THB/person (20,000/family)"
@@ -40,14 +40,14 @@ export const VISA = {
       "name": "Thailand E-Visa Official Website (Ministry of Foreign Affairs)",
       "url": "https://www.thaievisa.go.th/"
     },
-    "landBorderNotes": "Visa-on-arrival and visa exemption are issued at major land crossings from Laos, Myanmar, Cambodia and Malaysia for eligible nationalities; carry the 2,000 THB VoA fee and 10,000 THB (20,000/family) proof-of-funds cash. Land visa-exempt entries are capped (two/year). TDAC required at all crossings. Thailand-Cambodia crossings (e.g. Poipet) reopened but remain tense — verify.",
+    "landBorderNotes": "Visa-on-arrival and visa exemption are issued at major land crossings from Laos, Myanmar, Cambodia and Malaysia for eligible nationalities; carry the 2,000 THB VoA fee and 10,000 THB (20,000/family) proof-of-funds cash. Land visa-exempt entries are generally capped at two a year (not for Malaysia, Brunei, Indonesia, Singapore). TDAC required at all crossings. Thailand-Cambodia land crossings are closed at present (see Border crossings).",
     "overstay": "500 THB per day, capped at 20,000 THB. Overstays beyond 90 days trigger re-entry bans of 1 to 10 years; voluntary surrender is treated more leniently.",
     "scams": [
       "Fake police or officials demanding to inspect passports then extorting a fine for an alleged visa/overstay violation",
       "Third-party or fake visa/e-visa websites that overcharge or harvest data; only use thaievisa.go.th and tdac.immigration.go.th",
       "'Grand Palace/temple is closed today' tuk-tuk drivers diverting tourists to gem or tailor shops for commission"
     ],
-    "asOf": "2026-07-08",
+    "asOf": "2026-12-04",
     "sources": [
       {
         "org": "Royal Thai Government - Thailand E-Visa (MFA)",
@@ -77,19 +77,19 @@ export const VISA = {
     "confidence": "medium"
   },
   "vi": {
-    "summary": "Vietnam entry rules depend on nationality; confirm officially. Many use the 90-day e-visa (open to all nationalities); ~23 European nations plus Japan and South Korea get 45 days visa-free, ASEAN 30. Since 15 April 2026 a free Digital Arrival Card is mandatory at major airports.",
+    "summary": "Vietnam entry rules depend on nationality; confirm officially. Many use the 90-day e-visa (open to all nationalities); 25 countries (mostly European, plus Japan and South Korea) get 45 days visa-free, most ASEAN 30. Since 15 April 2026 a free Digital Arrival Card is mandatory at major airports.",
     "options": [
       {
         "type": "visa-free",
-        "who": "~23 European nations (France, Germany, UK, Italy, Spain, Russia, Nordics, plus the 2025 Resolution-229 group: Belgium, Netherlands, Poland, Switzerland, Czechia, etc.), plus Japan and South Korea",
+        "who": "25 countries: Germany, France, Italy, Spain, UK, Russia, Belarus, Denmark, Sweden, Norway, Finland, Japan, South Korea (to 14 March 2028); Belgium, Bulgaria, Croatia, Czechia, Hungary, Luxembourg, Netherlands, Poland, Romania, Slovakia, Slovenia, Switzerland (to 14 August 2028)",
         "duration": "45 days",
         "fee": "Free",
         "howApply": "No application; enter via an international checkpoint (air, land or sea). Passport valid 6+ months. Digital Arrival Card required at enforced airports."
       },
       {
         "type": "visa-free",
-        "who": "ASEAN member-state citizens (Thailand, Malaysia, Singapore, Laos, Cambodia, Indonesia, Philippines, Brunei, Myanmar); Chile and Panama at 30 days",
-        "duration": "30 days (varies; some ASEAN 14-30)",
+        "who": "30 days: Thailand, Malaysia, Singapore, Laos, Cambodia, Myanmar; 21 days: Philippines; 14 days: Brunei, Indonesia. Chile and Panama get 90 days",
+        "duration": "14 to 30 days by nationality (90 for Chile and Panama)",
         "fee": "Free",
         "howApply": "No application; enter via an international checkpoint."
       },
@@ -126,7 +126,7 @@ export const VISA = {
       "'Expedited/urgent processing' upsells promising same-day approval for large extra fees that are unnecessary for standard tourists.",
       "Agents or fixers at land borders demanding extra cash 'stamping' or 'facilitation' payments beyond the official fee."
     ],
-    "asOf": "2026-07-08",
+    "asOf": "2026-12-04",
     "sources": [
       {
         "org": "Vietnam National Electronic Visa System (Immigration Department)",
@@ -187,7 +187,7 @@ export const VISA = {
       "name": "eVisa Kingdom of Cambodia - Ministry of Foreign Affairs and International Cooperation",
       "url": "https://www.evisa.gov.kh/"
     },
-    "landBorderNotes": "Visa-on-arrival is available at major land crossings; the e-visa is accepted at four land posts - Poipet & Cham Yeam (Thailand), Bavet (Vietnam), Trapeang Kreal (Laos). Bring exact USD cash for VOA plus a passport photo. Thailand-Cambodia crossings reopened after the 2025 dispute but remain tense - verify Poipet/Cham Yeam before travel.",
+    "landBorderNotes": "Visa-on-arrival is available at major land crossings; the e-visa is accepted at four land posts - Poipet & Cham Yeam (Thailand), Bavet (Vietnam), Trapeang Kreal (Laos). Bring exact USD cash for VOA plus a passport photo. Thailand-Cambodia land crossings (Poipet, Cham Yeam) are closed at present (see Border crossings); fly in instead.",
     "overstay": "USD $10 per day, payable in cash on exit. Overstays of 30+ days require settling the fine plus a ~$30 exit visa, and risk detention, deportation and re-entry bans.",
     "scams": [
       "Poipet visa overcharge: officials/touts demand payment in Thai baht (~1,200-1,500 THB) or add a fake '100 baht stamp fee' versus the official $30.",
