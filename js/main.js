@@ -229,6 +229,10 @@ const SCREEN_LOADERS = {
   trip: (b) => import('./screens/trip.js' + b),
   bargain: (b) => import('./screens/bargain.js' + b),
   etiquette: (b) => import('./screens/etiquette.js' + b),
+  borders: (b) => import('./screens/borders.js' + b),
+  worship: (b) => import('./screens/worship.js' + b),
+  sos: (b) => import('./screens/sos.js' + b),
+  bestlist: (b) => import('./screens/bestlist.js' + b),
   help: (b) => import('./screens/help.js' + b),
   contributions: (b) => import('./screens/contributions.js' + b),
   board: (b) => import('./screens/board.js' + b),
@@ -277,6 +281,10 @@ const ROUTE_SCREENS = {
   inbox: ['circle'], thread: ['circle'], msg: ['circle'],
   produce: ['produce'], pantry: ['produce'], schedules: ['schedules'], bargain: ['bargain'],
   etiquette: ['etiquette'],
+  crossings: ['borders'],
+  worship: ['worship'],
+  sos: ['sos'],
+  bestlist: ['bestlist'],
   trip: ['trip'], plans: ['trip'], checklist: ['trip'],
   help: ['help'], feedback: ['help'], contributions: ['contributions'],
   board: ['board'], streetfood: ['streetfood'],
@@ -834,7 +842,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.694.0';
+export const APP_VERSION = 'mk-v0.695.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS
@@ -4833,52 +4841,6 @@ function poolsScreen(arg) {
   mount(wrap, '#home');
 }
 
-function crossingsScreen() {
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar('Borders', '#places'));
-  wrap.append(screenHint('Open land, bridge and river crossings used by foreign travellers. Hours and visa rules change often and vary by nationality — treat these as guidance and confirm with official sources before you travel.'));
-  // Freshness badge: the oldest "verified" date across all crossings, so the whole set is
-  // judged by its weakest link. Quiet ✓ while under ~6 months old, a prominent ⚠ nudge once
-  // it ages. Re-checked on every open (self-updating age, server-free).
-  {
-    const dates = CROSSINGS.map((x) => x.verified).filter(Boolean).sort();
-    const oldest = dates[0];
-    if (oldest) {
-      const d = new Date(oldest + '-01T00:00:00');
-      const label = isNaN(d.getTime()) ? oldest : d.toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });
-      const fresh = freshnessLine(oldest, 'Border crossing details', 183, label);
-      if (fresh) wrap.append(fresh);
-    }
-    wrap.append(factFooter('borders', oldest));
-  }
-  // Per-country entry/visa guides (visa type, official portal, land-border tips, overstay).
-  wrap.append(h('div', { class: 'chips', style: 'margin: var(--sp-0h) 0 var(--sp-1)' }, COUNTRIES.filter((c) => getVisa(c.id)).map((c) =>
-    // Three nodes, so the country name and "entry" are each a key (F5e); one template literal could not be.
-    h('button', { class: 'chip', onclick: () => go(`#visa-${c.id}`) }, [`🛂 ${c.flag} `, h('span', {}, c.name), ' entry']))));
-  const groups = {};
-  CROSSINGS.forEach((x) => { (groups[x.pair] = groups[x.pair] || []).push(x); });
-  Object.keys(groups).forEach((pair) => {
-    wrap.append(h('h2', { style: 'margin: var(--sp-4) 0 var(--sp-1h)' }, pair));
-    groups[pair].forEach((x) => {
-      const card = h('div', { class: 'card' }, [
-        h('div', { class: 'row-between' }, [h('strong', {}, x.name), h('span', { class: 'cat-tag' }, x.type)]),
-        x.status === 'closed' || x.status === 'restricted' || x.status === 'open'
-          ? h('div', { class: 'warn-note' }, [`${{ open: 'Open', restricted: 'Restricted', closed: 'Closed to travellers' }[x.status]} · as of ${x.statusChecked}. `,
-            h('a', { href: x.statusSource, target: '_blank', rel: 'noopener' }, 'Source ↗')])
-          : h('p', { class: 'muted tiny', style: 'margin: var(--sp-1) 0' }, 'Status not confirmed. Check with immigration before you go.'),
-        h('p', { class: 'muted', style: 'margin: var(--sp-1) 0' }, `${x.a.town} ↔ ${x.b.town}`),
-        h('p', {}, [h('strong', {}, 'Hours: '), x.hours]),
-        x.visa ? h('p', {}, [h('strong', {}, 'Visa: '), x.visa]) : null,
-        x.notes ? h('p', { class: 'muted' }, x.notes) : null,
-        x.scam ? h('div', { class: 'warn-note' }, `⚠ ${x.scam}`) : null,
-        x.coords ? h('a', { class: 'btn ghost block btn-spaced', href: `https://www.google.com/maps/search/?api=1&query=${x.coords.lat},${x.coords.lng}`, target: '_blank', rel: 'noopener' }, 'Open in Maps') : null,
-      ]);
-      if (x.sources && x.sources.length) card.append(h('p', { class: 'muted', style: 'font-size:12px;margin-top: var(--sp-1h)' }, `Source: ${x.sources.map((s) => s.org).join(', ')} · verified ${x.verified}`));
-      wrap.append(card);
-    });
-  });
-  mount(wrap, true);
-}
 
 
 export function toggleSet(set, v) { if (set.has(v)) set.delete(v); else set.add(v); }
@@ -6000,25 +5962,6 @@ function bestofScreen(countryId) {
   mount(wrap, '#home');
 }
 
-function bestListScreen(id) {
-  const l = getBestList(id);
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar(l ? l.title : 'List', l ? `#bestof-${l.country}` : '#bestof'));
-  if (!l) { wrap.append(h('p', { class: 'empty' }, 'List not found.')); mount(wrap, '#home'); return; }
-  if (l.blurb) wrap.append(h('p', { class: 'map-hint' }, l.blurb));
-  (l.items || []).forEach((it, i) => {
-    const card = h('div', { class: 'card' }, [
-      h('div', { class: 'place-head' }, [h('h2', {}, `${i + 1}. ${it.name}`), it.rating ? h('span', { class: 'stars-static' }, `${starsStr(it.rating)} ${Number(it.rating).toFixed(1)}`) : null]),
-      it.city ? h('p', { class: 'muted' }, it.city) : null,
-      it.why ? h('p', {}, it.why) : null,
-    ]);
-    if (it.sources && it.sources.length) card.append(h('p', { class: 'disclaimer' }, `Sources: ${it.sources.map((s) => s.org || s).join(', ')}`));
-    card.append(h('a', { class: 'btn ghost', href: mapsUrl({ coords: it.coords, mapQuery: it.mapQuery || `${it.name} ${it.city || ''}` }), target: '_blank', rel: 'noopener' }, 'Open in Maps ↗'));
-    wrap.append(card);
-  });
-  wrap.append(h('p', { class: 'disclaimer' }, 'Curated from multiple public sources; tap through for live reviews. Verify hours and prices locally.'));
-  mount(wrap, '#home');
-}
 
 // ---- TRIP PLANNER (itinerary + budget) --------------------------------------
 // A stop's date line: a single arrival day, or an arrive→leave range with an inclusive day count
@@ -6130,123 +6073,9 @@ export const DIET_PHRASES = {
   },
 };
 
-// Notable houses of worship across faiths in the main cities. A starting point,
-// not a full directory; the worship screen also offers a "find one near me" search
-// for anywhere not listed.
-const WORSHIP_FAITH = { buddhist: '☸️ Buddhist', christian: '✝️ Christian', muslim: '☪️ Muslim', hindu: '🕉️ Hindu', jewish: '✡️ Jewish' };
-const WORSHIP_SEARCH = { buddhist: 'Buddhist temple', christian: 'church', muslim: 'mosque', hindu: 'Hindu temple', jewish: 'synagogue' };
-const WORSHIP = [
-  // Bangkok
-  { cc: 'th', city: 'Bangkok', lat: 13.7465, lng: 100.4931, faith: 'buddhist', name: 'Wat Pho (Temple of the Reclining Buddha)' },
-  { cc: 'th', city: 'Bangkok', lat: 13.7269, lng: 100.5140, faith: 'christian', name: 'Assumption Cathedral (Catholic)' },
-  { cc: 'th', city: 'Bangkok', lat: 13.7218, lng: 100.5140, faith: 'muslim', name: 'Haroon Mosque, Bang Rak' },
-  { cc: 'th', city: 'Bangkok', lat: 13.7248, lng: 100.5163, faith: 'hindu', name: 'Sri Maha Mariamman Temple (Wat Khaek), Silom' },
-  { cc: 'th', city: 'Bangkok', lat: 13.7590, lng: 100.4970, faith: 'jewish', name: 'Chabad Ohr Menachem / synagogue, Khao San' },
-  // Chiang Mai
-  { cc: 'th', city: 'Chiang Mai', lat: 18.8048, lng: 98.9217, faith: 'buddhist', name: 'Wat Phra That Doi Suthep' },
-  { cc: 'th', city: 'Chiang Mai', lat: 18.7877, lng: 98.9967, faith: 'muslim', name: 'Ban Haw Mosque (Matsayit Chiang Mai)' },
-  { cc: 'th', city: 'Chiang Mai', lat: 18.7900, lng: 98.9960, faith: 'jewish', name: 'Chabad House Chiang Mai' },
-  // Phuket
-  { cc: 'th', city: 'Phuket', lat: 7.8464, lng: 98.3381, faith: 'buddhist', name: 'Wat Chalong' },
-  { cc: 'th', city: 'Phuket', lat: 7.8830, lng: 98.3870, faith: 'muslim', name: 'Phuket Central Mosque (Masjid Mukaram)' },
-  // Ho Chi Minh City
-  { cc: 'vi', city: 'Ho Chi Minh City', lat: 10.7797, lng: 106.6990, faith: 'christian', name: 'Notre-Dame Cathedral Basilica of Saigon' },
-  { cc: 'vi', city: 'Ho Chi Minh City', lat: 10.7900, lng: 106.6810, faith: 'buddhist', name: 'Vinh Nghiem Pagoda' },
-  { cc: 'vi', city: 'Ho Chi Minh City', lat: 10.7690, lng: 106.6940, faith: 'hindu', name: 'Mariamman Hindu Temple' },
-  { cc: 'vi', city: 'Ho Chi Minh City', lat: 10.7710, lng: 106.6960, faith: 'muslim', name: 'Saigon Central Mosque (Jamia Al-Musulman)' },
-  // Da Nang
-  { cc: 'vi', city: 'Da Nang', lat: 16.1000, lng: 108.2790, faith: 'buddhist', name: 'Linh Ung Pagoda (Son Tra)' },
-  { cc: 'vi', city: 'Da Nang', lat: 16.0670, lng: 108.2220, faith: 'christian', name: 'Da Nang Cathedral (Con Ga Church)' },
-  // Hanoi
-  { cc: 'vi', city: 'Hanoi', lat: 21.0450, lng: 105.8350, faith: 'buddhist', name: 'Tran Quoc Pagoda' },
-  { cc: 'vi', city: 'Hanoi', lat: 21.0288, lng: 105.8490, faith: 'christian', name: 'St Joseph’s Cathedral' },
-  { cc: 'vi', city: 'Hanoi', lat: 21.0300, lng: 105.8500, faith: 'muslim', name: 'Al-Noor Mosque, Hang Luoc' },
-  // Phnom Penh
-  { cc: 'kh', city: 'Phnom Penh', lat: 11.5764, lng: 104.9282, faith: 'buddhist', name: 'Wat Phnom' },
-  { cc: 'kh', city: 'Phnom Penh', lat: 11.5620, lng: 104.9190, faith: 'muslim', name: 'Al-Serkal Mosque (Central Mosque)' },
-  { cc: 'kh', city: 'Phnom Penh', lat: 11.5720, lng: 104.9300, faith: 'jewish', name: 'Chabad Cambodia (synagogue), Sisowath Quay' },
-  // Siem Reap
-  { cc: 'kh', city: 'Siem Reap', lat: 13.3540, lng: 103.8560, faith: 'buddhist', name: 'Wat Preah Prom Rath' },
-  // Vientiane
-  { cc: 'la', city: 'Vientiane', lat: 17.9660, lng: 102.6120, faith: 'buddhist', name: 'Wat Si Saket' },
-  { cc: 'la', city: 'Vientiane', lat: 17.9560, lng: 102.6100, faith: 'muslim', name: 'Azhar Mosque, Vientiane' },
-  // Luang Prabang
-  { cc: 'la', city: 'Luang Prabang', lat: 19.8945, lng: 102.1400, faith: 'buddhist', name: 'Wat Xieng Thong' },
-  { cc: 'la', city: 'Luang Prabang', lat: 19.8900, lng: 102.1370, faith: 'jewish', name: 'Chabad House Luang Prabang' },
-];
 
-// General first aid for the region's real hazards, aligned with mainstream medical
-// advice (WHO / Red Cross / St John). Guidance only — not a substitute for a doctor.
-// In a serious emergency, call the national number above and get to a hospital.
-const FIRST_AID = [
-  { t: '🐍 Snake bite', do: [
-      'Move out of the snake’s reach; keep the person calm and as still as possible — panic and movement speed venom through the body.',
-      'Immobilise the bitten limb with a splint or sling.',
-      'Remove rings, watches and tight clothing before swelling starts.',
-      'Note the snake’s colour, size and shape, or photograph it from a safe distance — it helps doctors choose the antivenom.',
-      'Get to a hospital that can give antivenom as fast as possible, and call the emergency number on the way.',
-    ], dont: [
-      'Do not cut the wound or try to suck out the venom.',
-      'Do not apply a tight tourniquet, ice, alcohol or an electric shock.',
-      'Do not chase or try to kill the snake, and do not wait to “see if it was venomous”.',
-    ] },
-  { t: '🐕 Animal bite or scratch (rabies risk)', do: [
-      'Wash the wound at once with soap and running water for at least 15 minutes — thorough washing alone removes much of the virus and is the single most important step. If there is no soap, flush with plenty of water.',
-      'After washing, apply an antiseptic such as povidone-iodine or 70% alcohol if you have it, and cover the wound loosely.',
-      'Get to a clinic or hospital the same day for rabies post-exposure vaccination — do not wait for symptoms. Dog, cat, monkey and bat bites or scratches across this region can carry rabies, which is almost always fatal once symptoms begin but is nearly always preventable when treatment starts promptly.',
-      'Tell the clinic if the skin was broken, if a bat was involved, or if saliva reached your eyes, mouth or an open cut — these also need rabies immunoglobulin, not the vaccine alone.',
-      'If you were vaccinated against rabies before the trip, you still need booster doses after a bite — say so at the clinic.',
-    ], dont: [
-      'Do not scrub hard enough to bruise the tissue, and do not have the wound stitched closed straight away unless a doctor decides it is necessary — leave it open after washing.',
-      'Do not wait to “see if the animal was sick”, and do not assume a calm or healthy-looking animal is safe.',
-      'Do not dismiss a minor scratch or a lick on broken skin — these can pass on rabies too.',
-    ] },
-  { t: '🪼 Jellyfish & marine stings', do: [
-      'Get out of the water. Douse the sting with vinegar for at least 30 seconds — many beaches keep a bottle for this.',
-      'Lift off any tentacles with the edge of a card or a gloved hand.',
-      'For a stonefish or stingray wound, soak the area in water as hot as can be comfortably tolerated (around 45°C). A sea-urchin puncture is different: wash it with soap and water instead — do not use the hot-water method on that one.',
-      'Treat any difficulty breathing, chest pain or collapse as life-threatening, start CPR if needed, and call for help — box jellyfish stings can kill within minutes.',
-    ], dont: [
-      'Do not rub the area or rinse with fresh water — it can fire more stinging cells.',
-      'Do not use urine.',
-    ] },
-  { t: '🐝 Severe allergic reaction (anaphylaxis)', do: [
-      'Signs: swelling of the lips, tongue or throat, trouble breathing, widespread hives, or dizziness or collapse after a sting, food or medicine.',
-      'If an adrenaline auto-injector (EpiPen) is available, use it at once into the outer thigh, then call emergency services.',
-      'Lay the person flat and raise their legs; if breathing is hard, let them sit up. A second dose may be needed after about 5 minutes if there is no improvement.',
-      'Get to a hospital even if they improve — symptoms can return hours later.',
-    ], dont: [
-      'Do not make them stand up or walk around.',
-      'Do not wait for symptoms to worsen before using adrenaline.',
-    ] },
-];
 
-// Honest guidance on the two life-saving needs travellers ask about most. Neither is
-// reliably purchasable on the street here, so the advice is about preparation and where
-// the real help is — not a fabricated "nearest shop".
-const LIFESAVING = [
-  { t: '💉 Adrenaline auto-injectors (EpiPen)', body: [
-      'Auto-injectors are hard to buy in Thailand, Vietnam, Cambodia and Laos and are often unavailable outside major private hospitals.',
-      'If you are at risk of anaphylaxis, bring at least two from home, carry them on your person (not in checked luggage) and keep them out of extreme heat.',
-      'In an emergency, hospital emergency rooms and ambulances carry injectable adrenaline given by staff — reaching one fast matters more than finding a pharmacy.',
-      'To try to buy one locally, ask the pharmacy of a large international hospital (for example Bumrungrad or Samitivej in Bangkok). Availability is not guaranteed — telephone ahead.',
-    ] },
-  { t: '❤️ Defibrillators (AED) & CPR', body: [
-      'Public AEDs are not widely mapped in the region. You are most likely to find one at international airports, large shopping malls, five-star hotels and hospitals — ask staff or security.',
-      'If someone collapses and is not breathing normally, send someone to call the emergency number and fetch an AED, then start hands-only CPR: push hard and fast in the centre of the chest, about twice a second, until help arrives.',
-    ] },
-];
 
-// Authorities behind the safety, medical, kosher and worship data. Cited in-app with
-// the shared sourcesNote() renderer so a traveller can check the primary source.
-const FIRSTAID_SOURCES = [
-  { org: 'World Health Organization — snakebite envenoming', url: 'https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming' },
-  { org: 'World Health Organization — rabies', url: 'https://www.who.int/news-room/fact-sheets/detail/rabies' },
-  { org: 'IFRC / Red Cross first aid', url: 'https://www.ifrc.org/our-work/health-and-care/first-aid' },
-];
-const HOSP_SOURCES = [
-  { org: 'Joint Commission International (hospital accreditation)', url: 'https://www.jointcommissioninternational.org' },
-];
 const DANGER_SOURCES = [
   { org: 'World Health Organization — snakebite envenoming', url: 'https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming' },
   { org: 'Species photos: Wikimedia Commons (CC BY-SA, credited per image)', url: 'https://commons.wikimedia.org' },
@@ -6256,66 +6085,8 @@ export const KOSHER_SOURCES = [
   { org: 'Chabad of Cambodia (JewishCambodia.com)', url: 'https://www.jewishcambodia.com' },
   { org: 'Chabad center directory', url: 'https://www.chabad.org/centers' },
 ];
-const WORSHIP_SOURCES = [
-  { org: 'OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
-];
 
-// Solo & women travellers — practical, non-alarmist guidance. General advice reflects
-// mainstream travel-safety consensus; per-country notes cover the region's real risks
-// (traffic, snatch-theft, nightlife) rather than stoking fear. Useful to everyone.
-const SOLO_SAFETY = {
-  general: [
-    'Thailand, Vietnam, Cambodia and Laos are, by global standards, among the safer places to travel solo — including for women. Ordinary city precautions apply; violent crime against tourists is rare and opportunistic theft is the main risk.',
-    'Use booked ride apps (Grab, Bolt) or metered taxis rather than unmarked cars, especially at night, and check the plate before getting in. Share your live trip with someone you trust.',
-    'Choose accommodation with strong recent reviews and 24-hour reception; a door that locks from the inside, and a padlock for hostel lockers, are worth it.',
-    'Watch your drink at bars and parties — drink-spiking happens at some nightlife spots. Keep enough phone charge and a little cash for a ride home.',
-    'Dress modestly at temples (shoulders and knees covered) and more conservatively in rural and Muslim-majority areas; it draws less attention and respects local custom.',
-    'Trust your instincts — it is always fine to be firm, say no, or walk away. Save the tourist-police and your embassy numbers offline before you need them.',
-  ],
-  th: [
-    'Bangkok’s BTS and MRT and the inter-city VIP buses and trains are reliable; on overnight trains you can request a lower berth when booking.',
-    'On the islands, take care at Full Moon-style parties: go with people you trust, mind your drink, and arrange your return boat or taxi in advance.',
-    'Rent a scooter only with the correct licence and a helmet — road injuries are the single biggest real risk to travellers here.',
-  ],
-  vi: [
-    'Use Grab (car or bike) in cities and insist on a helmet on bike taxis. Traffic is the main hazard — cross slowly and steadily so riders can flow around you.',
-    'Carry bags on the pavement side and keep phones away from the kerb; snatch-thefts from passing motorbikes happen in Ho Chi Minh City and Hanoi.',
-  ],
-  kh: [
-    'In Phnom Penh, bag-snatching from passing motorbikes is the main risk: wear bags across the body on the side away from the road, and keep your phone out of sight near traffic.',
-    'Use Grab or the PassApp for tuk-tuks and cars, so the fare and route are logged.',
-  ],
-  la: [
-    'Laos is very relaxed and low-crime, but towns wind down early — plan transport before dark, especially in rural areas where lighting and taxis are scarce.',
-    'On tubing or river days around Vang Vieng, be careful with alcohol near fast water; this is the main cause of traveller injuries.',
-  ],
-};
-const SOLO_SOURCES = [
-  { org: 'National tourist police & government travel advisories', url: 'https://www.gov.uk/foreign-travel-advice' },
-];
 
-// ---- EMERGENCY / SOS --------------------------------------------------------
-// Water/food safety keyed to the country you are actually in. General travel-health
-// guidance for the region — tap water is not potable in any of the four, and busy,
-// freshly-cooked street food is the safest bet.
-const SAFETY = {
-  th: {
-    water: 'Do not drink the tap water. Bottled and filtered water is cheap and everywhere, with refill stations in most towns. Ice in cafés and restaurants is factory-made and generally safe.',
-    food: 'Street food is a highlight and safe when the stall is busy and food is cooked fresh in front of you. Peel your own fruit, and be cautious with reheated buffet dishes left standing.',
-  },
-  vi: {
-    water: 'Do not drink the tap water. Use bottled or filtered water; most hotels supply it free. Café and bia-hơi ice in cities is normally commercial ice and fine.',
-    food: 'Busy stalls with high turnover are safest — choose freshly cooked, steaming dishes. Go easy on raw herbs you cannot wash yourself and on shellfish in hot weather.',
-  },
-  kh: {
-    water: 'Tap water is not safe to drink. Stick to sealed bottled or filtered water and check the seal. Outside the cities, ask for drinks without ice unless you are sure it is commercial ice.',
-    food: 'Eat where locals queue and food is cooked to order. Be extra careful with ice, salads and shellfish in rural areas and the hot season; peel your own fruit.',
-  },
-  la: {
-    water: 'Do not drink the tap water. Bottled water is widely sold and refill stations exist in tourist towns. Outside the main towns, ask for no ice unless you know it is commercial.',
-    food: 'Freshly grilled and boiled dishes from busy stalls are safest. Avoid raw or fermented meat/fish dishes such as laap dib — they carry a real parasite risk. Peel fruit yourself.',
-  },
-};
 
 // Globally nearest listed city to a GPS fix. Not a country test — see countryOfFix. Exported
 // so places.js's own embedded-map locate control can resolve+apply a fix the same way.
@@ -6337,7 +6108,7 @@ export function nearestSpotGlobal(fix) {
 // sides' sets first. On a 0.1° grid (10,257 cells) the answer always lies inside that country's
 // ADM1 polygons — five cells sit where two countries' polygons overlap — and 7.5 % of the area
 // is in the band. One call costs about 0.1 ms in the band, 0.02 ms elsewhere.
-const BAND_KM = 10;
+export const BAND_KM = 10;
 const BAND_DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, 0.7071], [-0.7071, -0.7071]];
 let _outlineRings = null;
 function outlineCountry(lat, lng) {
@@ -6586,274 +6357,6 @@ function initLocation() {
   }
 }
 
-function sosScreen(cc) {
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar('Emergency', '#home'));
-
-  // Snap to where the traveller actually is: an explicit chip pick (cc) wins; otherwise the
-  // country the GPS fix is in (countryOfFix). Falls back to the browsed country with no fix.
-  const fix = getLastFix();
-  const fixCc = fix ? countryOfFix(fix) : null;
-  // F7a: a fix outside the four countries gets its own screen, never a region country's numbers.
-  const sure = !cc && fix ? fixSureness(fix) : null;
-  if (sure && sure.kind === 'outside') return outsideScreen('sos', fix, sure.near, sure.world);
-  if (cc) setActiveCountry(cc);
-  else if (fixCc) setActiveCountry(fixCc);
-
-  const c = getCountry(getActiveCountry());
-  if (!c) { wrap.append(h('p', { class: 'empty' }, 'Pick a country first.')); mount(wrap, '#home'); return; }
-  if (!cc && fixCc) {
-    // Name a locality only when it is in the country shown: near a border the nearest listed
-    // place can be across it, and "near Preah Rumkel — Laos" contradicts itself.
-    const wai = whereAmI(fix);
-    const where = wai && wai.country === c.id ? wai.name : '';
-    const other = countriesNearFix(fix).filter((x) => x !== c.id).map((x) => getCountry(x).name);
-    // F8: the box says how old the fix is and, for an old one, when it was taken, with a button to update it (js/fix-age.js).
-    wrap.append(emergencyLocationNote({ fix, country: c.name, place: where, nearNames: other, bandKm: BAND_KM, after: render }));
-    if (sure && sure.kind === 'far') wrap.append(farCard(sure.near, c.name));
-  }
-  if (isFixOld(fix)) freshen('sos');   // F8: where the permission is held, an old fix is replaced without a tap
-  wrap.append(countryChips((id) => go(`#sos-${id}`)));
-
-  // ORDER OF OPERATIONS. If something happens the traveller needs, in this order:
-  //   (1) call for help, (2) where to go — the nearest hospital, (3) what to do while
-  //   getting there — first aid and life-saving basics, and only THEN (4) how to
-  //   communicate once at the hospital. Each card is BUILT here; the ordered append is at
-  //   the end so the sequence on screen matches the real emergency flow. Preventive
-  //   background (water/food, solo safety) sits below all of that.
-  const book = getLanguage(c.lang);
-  const emCat = book && book.categories.find((cat) => cat.id === 'emergency');
-
-  // (1) Call for help — emergency numbers.
-  // NEVER foldable. Every other section on this screen collapses like the rest of the app,
-  // but the emergency numbers must be on screen the instant this screen opens, with no
-  // possibility that a traveller collapsed them weeks ago and has to remember that now.
-  const nums = h('div', { class: 'card sos-card', 'data-nofold': '' }, [h('h2', {}, [`${c.flag} ${c.name}`, ' — call for help'])]);
-  const em = EMERGENCY_NUMBERS[c.id] || [];
-  // `data-no-mt` exempts these from the optional machine-translation pass (js/i18n.js). The
-  // label and the DIGITS used to share one text node ("Tourist Police: 1155"), which the dictionary could never match, so the
-  // labels stayed English in every language (F5). They are two nodes now: the label is looked up by hand-checked key, and the
-  // node holding the digits has no letters, so neither the dictionary nor a translation service ever touches the number.
-  if (em.length) em.forEach((e) => nums.append(h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${String(e.number).replace(/\s/g, '')}` }, [e.label, `: ${e.number}`])));
-  else nums.append(h('p', { class: 'muted' }, 'Emergency numbers are being added for this country.'));
-
-  // (2) Where to go. The full answer — province-level fallback, evacuation chains, the
-  // local word for "hospital", the medical card — is its own screen (js/screens/medical.js),
-  // because it outgrew a card the moment it had to work somewhere without a listed hospital.
-  // What stays here is the decision a person in trouble makes in three seconds: the three
-  // nearest options, and one button to everything else.
-  const hosp = h('div', { class: 'card' }, [h('div', { class: 'row-between' }, [
-    h('h2', {}, 'Get to a hospital'),
-    infoTip('Checked hospitals with a 24-hour emergency department come first (children’s care first for a family), then straight-line distance. Closer places from OpenStreetMap follow, unchecked. The full screen has the rest of the country, what to do where nothing is listed, how people reach a hospital here, and your medical card.'),
-  ])]);
-  hosp.append(h('button', { class: 'btn block', onclick: () => go(`#hospital-${getActiveCountry()}`) }, '🏥 Get to a hospital — full guide'));
-  const hospPhrase = emCat && (emCat.phrases.find((p) => /hospital/i.test(p.en)) || emCat.phrases.find((p) => /doctor/i.test(p.en)));
-  if (hospPhrase) hosp.append(h('button', { class: 'btn ghost block btn-spaced', onclick: () => showBigPhrase(hospPhrase, book.locale) }, '🪧 Show “I need a hospital” to a local (works offline)'));
-  // Three picks from the merged curated + OpenStreetMap layer, capability first (sosCare), then
-  // any unchecked place nearer than the first pick. Paints from curated data at once and
-  // re-paints when the full country layer lands — see js/data/hospitals.js.
-  const hospSlot = h('div', {});
-  hosp.append(hospSlot);
-  const kids = !!(store.profile.prefs.withBaby || store.profile.prefs.kids || store.profile.prefs.party === 'family');
-  const paintSosHosp = () => {
-    const cc = getActiveCountry();
-    const { picks, nearer } = sosCare(fix, cc, { kids });
-    hospSlot.replaceChildren();
-    if (!picks.length) return;
-    const label = (text) => h('p', { class: 'muted', style: 'margin: var(--sp-3) 0 var(--sp-1)' }, text);
-    hospSlot.append(label(fix && fix.lat != null ? (isFixOld(fix) ? 'Near your old location:' : 'Near you:') : `In ${c.name}:`));
-    // A "N km away" figure is straight-line, and on an island that can quietly mean "across
-    // open water, no road under it at all" — the same fact js/screens/medical.js's driveLabel
-    // fix exists for. This screen never showed a walk/drive time to begin with, so there is no
-    // wrong estimate to replace; a small badge is enough to stop the distance reading as "an
-    // easy trip" when it is actually a boat crossing.
-    const acrossWater = (x) => fix && fix.lat != null && x.lat != null && islandsLoaded()
-      && sameLand(fix, { lat: x.lat, lng: x.lng }) === false;
-    // `data-no-mt` on the name: a hospital name is a proper noun, not prose, and the optional
-    // machine-translation pass (js/i18n.js) cannot tell the difference — the audit caught it
-    // turning "Bumrungrad International Hospital" into "Internationales Krankenhaus Bumrungrad".
-    const row = (x) => h('div', { class: 'card sos-hosp', style: 'margin: var(--sp-1h) 0' }, [
-      h('div', { class: 'row-between' }, [h('strong', { 'data-no-mt': '' }, x.name), x.km != null ? h('span', { class: 'fair' }, kmLabel(x.km)) : null]),
-      h('div', { class: 'muted tiny', style: 'margin: var(--sp-0h) 0 var(--sp-1)' }, x.city || x.en || ''),
-      acrossWater(x) ? h('div', { class: 'tiny', style: 'margin: 0 0 var(--sp-1)' }, '🚤 Across the water — a boat or ferry, not a road, connects it.') : null,
-      x.curated ? h('div', { class: 'chips' }, (x.tags || []).map((t) => h('span', { class: 'cat-tag' }, HOSP_TAG[t] || t))) : null,
-      h('a', { class: 'btn ghost block btn-spaced', href: mapsSearch(`${x.name} ${x.city || ''}`.trim()), target: '_blank', rel: 'noopener' }, 'Open in maps ↗'),
-    ]);
-    picks.forEach((x) => hospSlot.append(row(x)));
-    if (nearer.length) {
-      hospSlot.append(label('Closer, capability unknown:'));
-      nearer.forEach((x) => hospSlot.append(row(x)));
-    }
-    hospSlot.append(h('button', { class: 'btn ghost block', onclick: () => go(`#hospital-${cc}`) }, `Every hospital in ${c.name} →`));
-    retranslate(hospSlot);
-  };
-  paintSosHosp();
-  {
-    const at = location.hash;
-    if (!islandsLoaded()) loadIslands().then(() => { if (location.hash === at) paintSosHosp(); }).catch(() => { /* distances stand as before */ });
-  }
-  if (!isHospitalsLoaded(getActiveCountry())) {
-    const at = location.hash;
-    loadHospitals(getActiveCountry()).then(() => { if (location.hash === at) paintSosHosp(); }).catch(() => { /* curated view stands */ });
-  }
-
-  // (3) What to do while getting there — the full survival guide first, then the quick
-  // bites/stings cards below for the four things travellers ask about most.
-  const guide = h('div', { class: 'card sos-card' }, [h('div', { class: 'row-between' }, [
-    h('h2', {}, '📖 Survival guide'),
-    infoTip('CPR and choking for every age, allergic reactions, bleeding, heart attack and stroke, a full babies-and-children section, snakes and marine life, and how to actually get help here. Checked against named medical authorities — see its own sources.'),
-  ])]);
-  guide.append(h('button', { class: 'btn block', onclick: () => go('#firstaid') }, '📖 Open the full survival guide'));
-  {
-    // The same traveller-profile signal used everywhere else in the app (see the repeated
-    // "prefs.withBaby || prefs.kids || prefs.party === 'family'" checks elsewhere in this
-    // file) picks which quick button, if any, is worth a tap here — the guide itself hides
-    // nothing regardless, this only saves the traveller a step to what fits their trip.
-    const p = store.profile.prefs;
-    const quick = p.withBaby ? { id: 'baby', label: '👶 For your baby' }
-      : (p.kids || p.party === 'family') ? { id: 'kids', label: '👪 For your children' }
-      : (p.party === 'solo') ? { id: 'solo', label: '🧍 Solo emergency guide' }
-      : null;
-    if (quick) guide.append(h('button', { class: 'btn ghost block btn-spaced', onclick: () => go(`#firstaid-${quick.id}`) }, quick.label));
-  }
-
-  const danger = h('div', { class: 'card allergy-card' }, [h('div', { class: 'row-between' }, [
-    h('h2', {}, '🐍 Bites, stings & dangerous wildlife'),
-    infoTip('What to do first — then get to a hospital. General first aid, not a substitute for a doctor.'),
-  ])]);
-  FIRST_AID.forEach((fa) => {
-    const dd = h('details', { class: 'filters-collapse' }, [h('summary', {}, fa.t)]);
-    const inner = h('div', {});
-    inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-1h) 0 0' }, [h('strong', {}, 'Do')]));
-    inner.append(h('ul', { class: 'sos-aid' }, fa.do.map((li) => h('li', {}, li))));
-    if (fa.dont && fa.dont.length) {
-      inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-1h) 0 0' }, [h('strong', {}, 'Do not')]));
-      inner.append(h('ul', { class: 'sos-aid dont' }, fa.dont.map((li) => h('li', {}, li))));
-    }
-    // Read the steps aloud — hands are often busy in a bite/sting emergency.
-    { const rd = readAloudBar(() => [`${fa.t}.`, 'Do:', fa.do.join('. ') + '.', (fa.dont && fa.dont.length) ? 'Do not: ' + fa.dont.join('. ') + '.' : ''].filter(Boolean).join(' ')); if (rd) inner.append(rd); }
-    dd.append(inner);
-    danger.append(dd);
-  });
-  danger.append(h('button', { class: 'btn block btn-spaced', onclick: () => go('#danger') }, '⚠️ Dangerous animals — photos & how to spot them'));
-
-  // Life-saving essentials: honest guidance on EpiPens and defibrillators (neither is
-  // reliably bought on the street here) plus hands-only CPR.
-  const life = h('div', { class: 'card' }, [h('div', { class: 'row-between' }, [
-    h('h2', {}, '💉 Life-saving essentials'),
-    infoTip('Honest guidance on adrenaline auto-injectors and defibrillators — neither is reliably bought on the street in this region — plus hands-only CPR.'),
-  ])]);
-  LIFESAVING.forEach((ls) => {
-    const dd = h('details', { class: 'filters-collapse' }, [h('summary', {}, ls.t)]);
-    const inner = h('div', {});
-    ls.body.forEach((p) => inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-1h) 0' }, p)));
-    dd.append(inner);
-    life.append(dd);
-  });
-
-  // (4) How to communicate once you are there — emergency phrases in the local language.
-  let phraseCard = null;
-  if (emCat) {
-    phraseCard = h('div', { class: 'card' }, [h('div', { class: 'row-between' }, [
-      h('h2', {}, `At the hospital: say it in ${book.label}`),
-      infoTip('Show or speak these to hospital staff or anyone helping you. Works offline.'),
-    ])]);
-    const voiceOk = hasVoiceFor(book.locale);
-    emCat.phrases.forEach((p) => phraseCard.append(h('div', { class: 'phrase' }, [
-      h('div', { class: 'grow' }, [h('div', { class: 'en' }, p.en), h('div', { class: 'native', lang: book.locale }, p.script), h('div', { class: 'roman' }, [h('span', { class: 'lbl' }, 'say:'), p.roman])]),
-      h('button', { class: 'speak', disabled: voiceOk ? null : '', 'aria-label': `Speak ${p.en}`, onclick: () => speak(p.script, book.locale) }, '🔊'),
-    ])));
-  }
-
-  // Preventive / background info — kept below the live emergency flow.
-  const safe = SAFETY[getActiveCountry()];
-  const safeCard = safe ? h('div', { class: 'card' }, [
-    h('h2', {}, 'Water & food safety'),
-    h('p', { style: 'margin: var(--sp-1h) 0' }, [h('strong', {}, '💧 Water: '), safe.water]),
-    h('p', { style: 'margin: var(--sp-1h) 0 0' }, [h('strong', {}, '🍢 Food: '), safe.food]),
-  ]) : null;
-
-  // Solo & women travellers — practical, non-alarmist safety, opened by default when the
-  // profile says solo/solo-female. Shown to everyone; the region's real risks are traffic,
-  // snatch-theft and nightlife, not stranger violence.
-  const soloOn = store.profile.prefs.soloFemale || store.profile.prefs.party === 'solo';
-  const solo = h('div', { class: 'card' }, [h('h2', {}, '🧭 Solo & women travellers')]);
-  const sd = h('details', { class: 'filters-collapse', open: soloOn ? '' : null }, [
-    h('summary', {}, soloOn ? 'Staying safe on your own — tailored for you' : 'Staying safe on your own'),
-  ]);
-  const sInner = h('div', {});
-  sInner.append(h('ul', { class: 'sos-aid' }, SOLO_SAFETY.general.map((li) => h('li', {}, li))));
-  const cSolo = SOLO_SAFETY[getActiveCountry()];
-  if (cSolo) {
-    sInner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, `In ${c.name}`)]));
-    sInner.append(h('ul', { class: 'sos-aid' }, cSolo.map((li) => h('li', {}, li))));
-  }
-  sInner.append(sourcesNote(SOLO_SOURCES, 'July 2026'));
-  sd.append(sInner);
-  solo.append(sd);
-
-  // Everything that is an emergency but is not a bite. Road traffic injury is the leading
-  // cause of traveller death in this region and had no entry on this screen at all; nor did
-  // a stolen passport, an arrest, a spiked drink or a missing companion. Each situation is a
-  // closed <details> so thirteen of them cost one card of vertical space, and the screen's
-  // first fold stays what it should be: the phone number.
-  const sit = h('div', { class: 'card' }, [h('div', { class: 'row-between' }, [
-    h('h2', {}, '🚨 If something happens'),
-    infoTip('Tap the one that fits. Each opens what to do in the next minute, what to do in the next few hours, and the mistake people reliably make. Works offline.'),
-  ])]);
-  EMERGENCIES.forEach((e) => {
-    const d = h('details', { class: 'filters-collapse' }, [h('summary', {}, `${e.ic} ${e.t}`)]);
-    const inner = h('div', {});
-    if (e.lead) inner.append(h('p', { class: 'tiny muted', style: 'margin: var(--sp-1h) 0 0' }, e.lead));
-    inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, 'Right now')]));
-    inner.append(h('ul', { class: 'sos-aid' }, e.now.map((li) => h('li', {}, li))));
-    if (e.then && e.then.length) {
-      inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, 'Then')]));
-      inner.append(h('ul', { class: 'sos-aid' }, e.then.map((li) => h('li', {}, li))));
-    }
-    if (e.avoid && e.avoid.length) {
-      inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, 'Do not')]));
-      inner.append(h('ul', { class: 'sos-aid dont' }, e.avoid.map((li) => h('li', {}, li))));
-    }
-    { const rd = readAloudBar(() => [`${e.t}.`, 'Right now:', e.now.join(' '), (e.then || []).length ? 'Then: ' + e.then.join(' ') : '', (e.avoid || []).length ? 'Do not: ' + e.avoid.join(' ') : ''].filter(Boolean).join(' ')); if (rd) inner.append(rd); }
-    d.append(inner);
-    sit.append(d);
-  });
-
-  // Consular help, and the limits of it. Travellers routinely expect the wrong things from
-  // an embassy, which wastes exactly the hours in which it could have helped.
-  const emb = h('div', { class: 'card' }, [h('div', { class: 'row-between' }, [
-    h('h2', {}, '🏛 Your embassy'),
-    infoTip('Consular help is free and is the right first call for a lost passport, an arrest, a death or a large-scale emergency. Find yours and save the address now — searching for it during the emergency is the part that goes wrong.'),
-  ])]);
-  const embD = h('details', { class: 'filters-collapse' }, [h('summary', {}, 'What an embassy can and cannot do')]);
-  const embInner = h('div', {});
-  embInner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-1h) 0 0' }, [h('strong', {}, 'It can')]));
-  embInner.append(h('ul', { class: 'sos-aid' }, EMBASSY.can.map((li) => h('li', {}, li))));
-  embInner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, 'It cannot')]));
-  embInner.append(h('ul', { class: 'sos-aid dont' }, EMBASSY.cannot.map((li) => h('li', {}, li))));
-  embInner.append(h('p', { class: 'tiny muted', style: 'margin: var(--sp-2) 0 0' }, EMBASSY.note));
-  embD.append(embInner);
-  emb.append(embD);
-  emb.append(h('a', { class: 'btn ghost block btn-spaced', href: mapsSearch(`embassy consulate ${c.name}`), target: '_blank', rel: 'noopener' }, `🔎 Find your embassy in ${c.name} ↗`));
-
-  // Ordered append — the true order of operations in an emergency.
-  wrap.append(nums);
-  wrap.append(hosp);
-  wrap.append(guide);
-  wrap.append(danger);
-  wrap.append(life);
-  wrap.append(sit);
-  wrap.append(emb);
-  if (phraseCard) wrap.append(phraseCard);
-  if (safeCard) wrap.append(safeCard);
-  wrap.append(solo);
-  wrap.append(h('button', { class: 'btn ghost block btn-spaced', onclick: () => go(`#scams-${getActiveCountry()}`) }, '⚠️ Common scams here — and how to avoid them'));
-
-  wrap.append(sourcesNote([...HOSP_SOURCES, ...FIRSTAID_SOURCES], 'July 2026'));
-  wrap.append(h('p', { class: 'disclaimer' }, 'In a serious emergency, call the number above. Show this screen to a local to ask for help. Tourist police often speak English. First-aid guidance here is general and does not replace professional medical care.'));
-  mount(wrap, '#home');
-}
 
 // The region's dangerous animals, drawn from the wildlife library — each entry already
 // carries a photo, how to identify it, and what to do if bitten or stung. Grouped so a
@@ -6953,42 +6456,6 @@ function dangerScreen() {
   mount(wrap, '#sos');
 }
 
-// Places of worship across faiths — notable landmarks in the main cities, nearest
-// first, plus a "find one near me" search for anywhere not listed.
-function worshipScreen(cc) {
-  const wrap = h('div', { class: 'screen' });
-  wrap.append(topbar('Places of worship', '#home'));
-  const fix = getLastFix();
-  const near = fix ? nearestSpotGlobal(fix) : null;
-  if (cc) setActiveCountry(cc);
-  else if (near) setActiveCountry(near.spot.country);
-  const c = getCountry(getActiveCountry());
-  wrap.append(countryChips((id) => go(`#worship-${id}`)));
-  wrap.append(screenHint('Notable temples, churches, mosques, synagogues and Hindu temples — tap to open in maps and confirm prayer or service times. Not a full directory; use the search below for anywhere not listed.'));
-
-  wrap.append(h('div', { class: 'card' }, [
-    h('h2', {}, 'Find a place of worship near me'),
-    h('p', { class: 'muted tiny', style: 'margin: var(--sp-0h) 0 var(--sp-1h)' }, 'Opens a live map search (needs internet).'),
-    h('div', { class: 'chips' }, Object.keys(WORSHIP_FAITH).map((f) =>
-      h('a', { class: 'chip', href: mapsSearch(`${WORSHIP_SEARCH[f]} near me`), target: '_blank', rel: 'noopener' }, `${WORSHIP_FAITH[f]} ↗`))),
-  ]));
-
-  const local = nearestFirst(WORSHIP.filter((w) => !c || w.cc === getActiveCountry()), fix);
-  if (!local.length) { wrap.append(h('p', { class: 'empty' }, 'No landmarks listed for this country yet — use the search above to find one near you.')); mount(wrap, '#home'); return; }
-  const byCity = {};
-  local.forEach((w) => { (byCity[w.city] = byCity[w.city] || []).push(w); });
-  Object.keys(byCity).forEach((city) => {
-    const card = h('div', { class: 'card' }, [h('h2', {}, city)]);
-    byCity[city].forEach((w) => card.append(h('div', { class: 'row-between', style: 'margin: var(--sp-1) 0' }, [
-      h('div', { class: 'grow' }, [h('strong', {}, w.name), h('div', { class: 'muted tiny' }, WORSHIP_FAITH[w.faith] || '')]),
-      h('a', { class: 'chip', href: mapsSearch(`${w.name} ${w.city}`), target: '_blank', rel: 'noopener' }, 'Map ↗'),
-    ])));
-    wrap.append(card);
-  });
-  wrap.append(sourcesNote(WORSHIP_SOURCES, 'July 2026'));
-  wrap.append(h('p', { class: 'disclaimer' }, 'Dress modestly at religious sites: cover shoulders and knees, remove shoes where asked, and follow local custom. Service times change — confirm before you travel across town.'));
-  mount(wrap, '#home');
-}
 
 // ---- YOUR CONTRIBUTIONS (on-device points + levels, Local Guides-style) ------
 
@@ -7400,7 +6867,7 @@ export function render() {
       case 'info': return screenMod('arrivalinfo').infoScreen(arg);
       case 'saved': return savedScreen();
       case 'collection': return collectionScreen(arg);
-      case 'crossings': return crossingsScreen();
+      case 'crossings': return screenMod('borders').crossingsScreen();
       case 'pools': return poolsScreen(arg);
       case 'addpin': return screenMod('transport').addPinScreen(arg);
       case 'journal': return screenMod('journal').journalDispatch(arg);
@@ -7441,12 +6908,12 @@ export function render() {
       case 'species': return speciesScreen(arg);
       case 'identified': return myIdentifierScreen();
       case 'search': return screenMod('search').searchScreen();
-      case 'sos': return sosScreen(arg);
+      case 'sos': return screenMod('sos').sosScreen(arg);
       case 'hospital': return screenMod('medical').hospitalScreen(arg);
       case 'firstaid': return screenMod('firstaid').firstaidScreen(arg);
       case 'scams': return screenMod('countryinfo').scamsScreen(arg);
       case 'danger': return dangerScreen();
-      case 'worship': return worshipScreen(arg);
+      case 'worship': return screenMod('worship').worshipScreen(arg);
       case 'trip': return screenMod('trip').tripScreen();
       case 'expenses': return screenMod('budget').expensesScreen();
       case 'bargain': return screenMod('bargain').bargainScreen();
@@ -7456,7 +6923,7 @@ export function render() {
       case 'etiquette': return screenMod('etiquette').etiquetteScreen(arg);
       case 'checklist': return screenMod('trip').checklistScreen(arg);
       case 'bestof': return bestofScreen(arg);
-      case 'bestlist': return bestListScreen(arg);
+      case 'bestlist': return screenMod('bestlist').bestListScreen(arg);
       case 'vault': return screenMod('vault').vaultScreen();
       case 'help': return screenMod('help').helpScreen();
       case 'feedback': return screenMod('help').feedbackScreen(arg);

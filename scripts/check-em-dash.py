@@ -6,7 +6,7 @@
 Reads `git diff` from the merge base to the working tree (commits, staged and unstaged changes)
 and looks at added lines only, in shipped files: js, css, html and json outside docs/, scripts/,
 tools/, supabase/, .github/ and the Xcode wrapper, plus sw.js. Existing occurrences are
-tolerated until the line is touched. The character is built with chr(0x2014) so this file
+tolerated until the line is touched; a line moved verbatim between files counts as existing. The character is built with chr(0x2014) so this file
 contains none.
 """
 import subprocess
@@ -38,11 +38,21 @@ def main():
     diff = git('diff', '--unified=0', '--no-color', mb)
     path = None
     hits = []
+    # A moved line (same text removed elsewhere in this diff) is not new: extracting a screen
+    # from main.js into its own module must not fail on text that already existed.
+    removed = {}
+    for ln in diff.split('\n'):
+        if ln.startswith('-') and not ln.startswith('--- ') and DASH in ln:
+            removed[ln[1:].strip()] = removed.get(ln[1:].strip(), 0) + 1
     for ln in diff.split('\n'):
         if ln.startswith('+++ '):
             path = ln[6:] if ln.startswith('+++ b/') else None
         elif ln.startswith('+') and path and shipped(path) and DASH in ln:
-            hits.append((path, ln[1:].strip()[:100]))
+            t = ln[1:].strip()
+            if removed.get(t, 0) > 0:
+                removed[t] -= 1
+                continue
+            hits.append((path, t[:100]))
     if hits:
         print(f'FAIL: {len(hits)} added line(s) carry an em dash (use a comma, colon, period or " - "):')
         for p, t in hits[:20]:

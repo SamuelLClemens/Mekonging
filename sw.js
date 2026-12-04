@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.694.0';
+const CACHE_VERSION = 'mk-v0.695.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -661,7 +661,7 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '8e514ebd',
+  'js/main.js': '9f877aba',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -692,7 +692,9 @@ const MANIFEST = {
   'js/render-utils.js': '154dc807',
   'js/screens/arrival-info.js': '81e64743',
   'js/screens/bargain.js': '0e891fc2',
+  'js/screens/bestlist.js': 'ec371b8e',
   'js/screens/board.js': '32ddfbc9',
+  'js/screens/borders.js': '32d63d8e',
   'js/screens/budget.js': '025fe904',
   'js/screens/calendar.js': 'dd413d63',
   'js/screens/circle.js': '5f936c15',
@@ -729,6 +731,7 @@ const MANIFEST = {
   'js/screens/settings.js': '0845bc38',
   'js/screens/share-journey.js': 'f3a2aeea',
   'js/screens/signtranslate.js': '8a8449ba',
+  'js/screens/sos.js': '156cf31b',
   'js/screens/streetfood.js': '0ca4e2ad',
   'js/screens/today.js': 'f7380a55',
   'js/screens/transport.js': '799a047d',
@@ -738,6 +741,7 @@ const MANIFEST = {
   'js/screens/visitors.js': 'db0d791b',
   'js/screens/weather.js': 'dcfe050e',
   'js/screens/welcome.js': '05ce2939',
+  'js/screens/worship.js': '9a85b5c8',
   'js/screens/you.js': 'fafce739',
   'js/social.js': 'bdf1920c',
   'js/speech-input.js': '1e07ad61',
