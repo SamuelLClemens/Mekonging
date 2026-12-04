@@ -28,6 +28,8 @@ relevant section of the docs below, not the whole repo.
 - `sources` arrays come in five formats (one line, per entry, per key, trailing commas, single quotes): edit them with
   `scripts/fetch-place-citations.py --install`, which keeps each one's format, not with a regex.
 - Keep this project off `~/Desktop`, `~/Documents` and `~/Downloads` (macOS permission denials).
+- A session started from another session fails at creation (same second) until the owner has trusted this folder in Claude Desktop (a Trust repository button shows in the failed session). Until then run slices as subagents with `isolation: "worktree"` or build them in the master session.
+- A data pass moves the place figures in two places: the `expect` list in `scripts/check-place-fields.py` and the profileFit() comment in `js/main.js`; bump both, then `report-city-floor.py --update`.
 - Headless Chrome here needs `--no-sandbox` (its network sandbox cannot open sockets, so a load of 127.0.0.1 hangs) and a
   profile outside `/private/tmp`. The scratchpad is wiped when the app restarts: keep drivers in `~/Library/Caches/`. A fresh profile's first minute is not representative (the service worker is still installing): wait for `caches` to hold the files under test.
 - No Postgres here (the owner declined a local install, 2026-10-19): Supabase SQL is reviewed by reading and run by the owner

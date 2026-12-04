@@ -1,34 +1,35 @@
-# Handoff: 2026-12-04 (T1, T2, T16 and F9 shipped)
+# Handoff: 2026-12-04 (master session, end of day)
 
-Every open item lives in `docs/PROGRAM.md` section 4. The previous handoff (Q7) is in git history.
+## Shipped (all merged into `feat/scaffold-bangkok-slice`, tip `0a40e78`, `mk-v0.694.0`)
+- T1 fact freshness, T2 border status, T16 share tags, F9 offline world map | PRs 181 to 184
+- Visa facts fixed (Thailand 30-day rule in force 15 Sep 2026, Vietnam lists, Cambodia land notes) | PR 185
+- A1 Fable audit, `docs/AUDIT_FABLE.md`, 40 findings | PR 187
+- A2b: Reset everything resets everything, cache refill after update, `check-storage-keys` | PR 188
+- Plan slices A1 to A5, owner decisions, `docs/SUBSESSIONS.md` (S0 to S14) | PRs 186, 189, 190
+- S4 guards: coverage floors, per-city floor report, em-dash and copy-rule guards (scripts only) | PR 193
+- A2c data: Laos +21 places, 3 local names (PR 191); Cambodia +10 (PR 192); Thailand +41 (PR 194). Places 882 to 954.
 
-## State
-- Integration and production branch: `feat/scaffold-bangkok-slice`, `mk-v0.689.0` (F9). No open PRs once this one merges.
-- Shipped 2026-12-04, merge commits: T1 fact freshness (PR 181, `mk-v0.686.0`), T2 border status (PR 182, `mk-v0.687.0`), T16 share and search tags (PR 183, `mk-v0.688.0`), F9 offline world map (`mk-v0.689.0`), and PR 180 (the owner's unscoped asks, `docs/PLAN.md`).
-- T1: `scripts/volatile-facts.json` and `check-freshness.py` (report-only). Overdue on 2026-12-04: visa (149 days, limit 90), borders (157, limit 30); arrival and transport carry no check date. `--strict` goes on in CI once that list is empty.
-- T2: all 26 crossings carry `status`; the five Thailand-Cambodia land crossings are `closed` (source: Canada's Cambodia travel advice, read 2026-12-04); the other 21 are `unknown` with no date. The planner drops closed legs through `js/data/closed-crossings.js` (guarded against `borders.js`). Open: an official check for each of the 21; Australia's Smartraveller page timed out and was not read; four of the five closed crossings are closed by the advisory's blanket statement, not by name.
-- T16: `robots.txt`, `sitemap.xml`, canonical, Open Graph, Twitter card and `icons/share.png`. Not yet checked on the live site; a pasted link has not been seen to render a card.
-- F9: the journey map pours `js/data/world-outline.js` under the four countries. Offline probe (every external host unresolvable, zooms 1 to 9, Singapore, London, Koh Mak): land features outside the region went from 0 to between 2 and 113 per view in all 15 views. Light theme and iPhone not checked.
-- Local branches and worktrees for merged work are removed. Deleted at the owner's go: `docs/base-refresh`, `feat/s1-tokens-machinery`.
+## Verified
+- Each data PR: full guard list green, `check-cache-version` PASS, 4 new places opened at 375 px in headless Chrome (`document.hidden` false, no exception, no overflow).
+- PR 188: reset removes 9 seeded keys, a journey, the vault database and a photo blob; a worker update posts `warm-cache`.
+- Not run: the offline route sweep after a real release (F-29), light and dark theme and iPhone checks.
 
-## Next slices, in order
-1. **M4b-2** (post forms, My listings): only after the owner actions below.
-2. Then the order in `docs/PROGRAM.md` 4.1 (M4c, M5, L5, G1 to G4, R1 to R3, B and C series), and T3 to T15 after C8.
-3. Unscoped owner asks (tides, waves, sun times, ingredients, family supplies, Cambodia depth, hospital layer, fruit guide, Talk controls) are listed in `docs/PLAN.md` and need scope first.
+## Not done / known issues
+- No city is at the owner's floor of 30 places yet: `python3 scripts/report-city-floor.py` lists every city below it (Laos, Cambodia, Vietnam all below; Thailand 51 of 53).
+- Photos: 692 of 954 places have none (262 have one); the Wikipedia lane is exhausted for Laos (136 of 146 have no article). Commons lane (S3) not built.
+- Freshness still overdue: Laos and Cambodia visa (2026-07-08), 26 crossings (21 `unknown`), arrival and transport undated.
+- S3 (Commons photos) and S9 (`main.js` extraction) were proposed as sessions and failed: the repository must be trusted in Claude Desktop first. The master builds them in its own session.
+- Sources read by agents: several coordinates came from search results, not node pages; prices without a source figure are ESTIMATED.
 
-## Owner-only items (not for a build session)
-- iPhone Home Screen sign-in by code; then the owner's user id into `private.admins` and `private.testers` (gates M4b-2's live check).
-- Sign in by link in Safari and delete a test account.
-- A second tester for the Market's live checks (gates M4b-2, M4c, M5, L5).
-- Legal questions (terms of use, privacy policy, cash swap, dispensary records): refer to Omer Hanegbi or Omri Siri (gates M9, M10).
-- M7: enable GitHub secret-scanning push protection.
-- M8: generate the VAPID key pair; the private half is stored as a secret only, never in the repo.
-- Decision 10: topbar spacing.
-- Approve deletion of the merged remote branches and the three orphan screenshot branches (below).
-- Phone checks still open: F3, F6 and F8 on the iPhone Home Screen app (`docs/PROGRAM.md` 4.2).
-
-## Deliberately left
-- Orphan screenshot branches `assets/f1-shots`, `assets/f1-laos-shots`, `assets/m4b1-shots`: merged PR 129 links its images to `assets/m4b1-shots`, so deleting it breaks them.
+## Open decisions (need the owner)
+1. Press "Trust repository" in the failed S3, S4 and S9 sessions, or confirm the master builds all work itself | recommended: master builds here
+2. Paste the official pages for the Laos visa (fee, LDIF) and the Cambodia visa (VOA fee, stickers) | blocks S1
+3. Owner Market actions (iPhone sign-in, user id into `private.admins` and `private.testers`, second tester) | blocks S11
+4. Decided 2026-12-04: D-01 merged tab opens on Near me; D-02 Market posts first; D-03 open to all signed-in users after the owner signs the terms; D-04 new em dashes only; D-05 one-time translation notice; D-06 official source per first-aid line; D-07 Commons photos allowed; D-08 30 sourced places per city, Pai included, major cities first; D-09 weather asks after the fill starts; decision 10 keep icons, shorten titles.
 
 ## Next session prompt
-> Model: Sonnet. Fresh worktree on `origin/feat/scaffold-bangkok-slice` (`--no-track`). Read CLAUDE.md and docs/HANDOFF.md, then pick the next slice with the owner (M4b-2 waits on the owner actions).
+> Model: Sonnet. Effort: medium.
+> Open in: /Users/zim/Claude Code/Mekong (work in a fresh worktree from `origin/feat/scaffold-bangkok-slice`, `--no-track`).
+> Read CLAUDE.md, docs/SUBSESSIONS.md and docs/HANDOFF.md. Build S9 (`main.js` extraction, size guard, computed-style no-op digest at 375 px), then S10 (merge Places and Explore, opens on Near me, permanent redirects). Keep the data fill going in between: `report-city-floor.py` lists the cities below 30; one research batch per 6 cities, review each file, run `check-place-dupes`, bump version, PR, merge on green.
+> Done when: `main.js` is smaller than 7,762 lines with every guard green; every old hash lands on the right view at 375 px.
+> Out of scope: Market work (S11 waits on the owner), legal texts (the owner signs them).
