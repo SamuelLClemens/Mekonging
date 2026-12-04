@@ -429,3 +429,19 @@ order in section 2: each needs the owner's scope, then a slice entry, before any
 | Hospital layer on the offline map | 2026-09-20 | unconfirmed | `js/data/hospitals.curated.js` and `js/data/island-care.js` exist; check what the map shows first. |
 | Fruit and vegetable guide | earlier ask | not built | |
 | Talk: speed controls (1x, 1.25x, 1.5x) and stop and play controls | digest | unconfirmed | Check `js/audio-control.js` and the Talk screen first. |
+
+## Owner goals, 2026-12-04 (slices A1 to A5)
+Owner's words: fill in the information left out for lack of credits, get every place we can into the site, refine it, run an
+audit and make the site richer; merge Places and Explore; make the Marketplace better and more developed. Interview answer:
+"Fable audits, Sonnet builds". Release order below; each slice is one branch and one PR into the integration branch.
+
+| Slice | What | Done when |
+|---|---|---|
+| A1 | One read-only audit of the whole site by a Fable subagent (`claude-fable-5-2`), run from the master session, no edits. | A ranked findings file in `docs/` (`AUDIT_FABLE.md`): severity, file and line or route, a measured value or "unknown", a proposed fix. |
+| A2 | Data fill: every TODO, placeholder and gap left by earlier credit limits, then more places. | `scripts/check-sources.py` baseline does not grow; each new fact cites a free and open source, or is labelled ESTIMATED with its reasoning. Inventory of gaps listed first. Includes the open T1 items (Laos and Cambodia visa facts, 21 unknown crossings, arrival and transport dates). |
+| A3 | Merge Places and Explore into one section. | One nav-groups entry; the old routes redirect (deep links and saved state keep working); `check-lazy-data`, the 375 px sweep and `docs/PROGRAM.md` agree. Needs a design decision on the merged layout (one AskUserQuestion form). |
+| A4 | Marketplace refinement beyond M4b. | Scoped from the audit and the owner's live checks; M4b-2 still waits on the owner's Market actions (see `docs/HANDOFF.md`). |
+| A5 | Audit fixes, built in the audit's severity order. | Each fix has its own measured before and after; the audit's top items closed or deferred in writing. |
+
+Order: A1 first (its findings shape A2 to A5), then A2 and A3, then A4 and A5. A3 and A4 touch the same navigation and Market
+screens: they are stacked, not parallel. Nothing here changes the Market's legal gates (M9, M10: Omer Hanegbi or Omri Siri).
