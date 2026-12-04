@@ -445,3 +445,11 @@ audit and make the site richer; merge Places and Explore; make the Marketplace b
 
 Order: A1 first (its findings shape A2 to A5), then A2 and A3, then A4 and A5. A3 and A4 touch the same navigation and Market
 screens: they are stacked, not parallel. Nothing here changes the Market's legal gates (M9, M10: Omer Hanegbi or Omri Siri).
+
+### Owner decisions on the audit (2026-12-04)
+- **D-01, merged Places and Explore (A3):** opens on the Near me view; the country overview is one tap away; old routes redirect permanently.
+- **D-07, photos (A2c):** a second licensed source is allowed: Wikimedia Commons, each mapping reviewed by hand, licence and credit kept.
+- **D-04, em dashes:** a guard blocks new ones; existing shipped text and translations are cleaned only when touched.
+- **D-02, Market (A4):** post forms and My listings first (M4b-2), still gated on the owner's Market actions in `docs/HANDOFF.md`.
+- Open: D-03 and D-05 (legal and consent: Omer Hanegbi or Omri Siri), D-06, D-08, D-09 in `docs/AUDIT_FABLE.md` section 4.
+- Done: A1 (PR 187), A2b (PR 188). Next: A2a (needs primary sources for Laos and Cambodia visas and the 21 unknown crossings), then A2c Laos first.
