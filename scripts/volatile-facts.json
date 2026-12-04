@@ -1,0 +1,14 @@
+{
+  "_about": "T1 register of stale-prone facts. days = review age. pattern = regex with one capture group, the check date (YYYY-MM or YYYY-MM-DD), run over file; the oldest match is the fact's date. pattern null = the data carries no check date (listed as undated until one is added). Read by scripts/check-freshness.py.",
+  "facts": [
+    { "id": "visa", "kind": "visa and entry rules", "days": 90, "file": "js/data/visa.js", "pattern": "\"asOf\": \"([0-9-]+)\"" },
+    { "id": "borders", "kind": "border crossings", "days": 30, "file": "js/data/borders.js", "pattern": "verified: '([0-9-]+)'" },
+    { "id": "prices_th", "kind": "everyday prices", "days": 180, "file": "js/data/prices.th.js", "pattern": "verified: '([0-9-]+)'" },
+    { "id": "prices_vi", "kind": "everyday prices", "days": 180, "file": "js/data/prices.vi.js", "pattern": "verified: \"([0-9-]+)\"" },
+    { "id": "prices_kh", "kind": "everyday prices", "days": 180, "file": "js/data/prices.kh.js", "pattern": "verified: \"([0-9-]+)\"" },
+    { "id": "prices_la", "kind": "everyday prices", "days": 180, "file": "js/data/prices.la.js", "pattern": "verified: \"([0-9-]+)\"" },
+    { "id": "schedules", "kind": "timetable hours", "days": 365, "file": "js/data/schedules.js", "pattern": "SCHEDULES_VERIFIED = '([0-9-]+)'" },
+    { "id": "arrival", "kind": "arrival and entry forms", "days": 90, "file": "js/data/arrival.js", "pattern": null },
+    { "id": "transport", "kind": "fares and ride-hailing apps", "days": 180, "file": "js/data/transit.js", "pattern": null }
+  ]
+}

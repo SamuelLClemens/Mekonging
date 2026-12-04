@@ -2223,6 +2223,7 @@ html[data-theme="dark"] .recap-level { background: rgba(255,255,255,0.06); }
 
 .empty { text-align: center; color: var(--ink-soft); padding: var(--sp-6) var(--sp-4); }
 .disclaimer { font-size: var(--fs-sm); color: var(--ink-soft); font-style: italic; margin-top: var(--sp-3); }
+.fact-fresh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin: var(--sp-2) 0; font-size: var(--fs-sm); }
 
 /* Small "Sources (n)" trigger that opens sourcesNote()'s sheet — quiet enough to sit on every
    card that has one without competing with the card's own content, but a real 44px target. */
