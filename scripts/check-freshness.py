@@ -62,7 +62,7 @@ def main(argv):
     # every footer family is wired into its screen
     wired = ''.join((ROOT / p).read_text(encoding='utf-8') for p in
                     ('js/main.js', 'js/screens/country-info.js', 'js/screens/schedules.js',
-                     'js/screens/arrival-info.js', 'js/screens/transport.js'))
+                     'js/screens/arrival-info.js', 'js/screens/transport.js', 'js/screens/borders.js'))
     for name, pat in FOOTER_IDS.items():
         if not re.search(r"factFooter\(" + pat, wired):
             errors.append(f'no factFooter call for {name}')
