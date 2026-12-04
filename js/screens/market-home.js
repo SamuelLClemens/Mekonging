@@ -25,6 +25,7 @@ import { netMode, setNetMode, online } from '../ui-widgets.js';
 import { getListings } from '../state.js';
 import { go, mount, topbar, render } from '../main.js';
 import { marketSession, marketMe } from '../market-api.js';
+import { RECENT_KEY } from '../market-config.js';
 import { searchListings, listingErrorText, ITEM_CATEGORIES, CURRENCIES } from '../market-listings.js';
 import { artNode } from '../market-art.js';
 import { boardSection } from './exchange.js';
@@ -36,7 +37,6 @@ import {
 
 const PAGE = 24;
 const FRESH_MS = 60 * 1000;   // how long a page of results is reused on Back before it is fetched again
-const RECENT_KEY = 'mk-market-recent';
 const SUGGEST = ['bicycle', 'car seat', 'tent', 'room', 'Pai'];
 
 // ---- state (memory only) ------------------------------------------------------------------------

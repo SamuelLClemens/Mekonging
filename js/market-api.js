@@ -20,7 +20,7 @@
 // account (§5). fixtureAllowed() is the whole gate, and scripts/validate.mjs proves that every
 // other host refuses it.
 
-import { SUPABASE_URL, SUPABASE_KEY, AUTH_KEY, TERMS_VERSION, MARKET_HOST } from './market-config.js';
+import { SUPABASE_URL, SUPABASE_KEY, AUTH_KEY, RECENT_KEY, TERMS_VERSION, MARKET_HOST } from './market-config.js';
 
 const LOCAL_HOSTS = ['127.0.0.1', 'localhost'];
 
@@ -141,7 +141,7 @@ function keepSession(data) {
 // it, after an account is deleted, and by "Reset everything" in Settings.
 export function forgetMarketSession() {
   live = null;
-  try { localStorage.removeItem(AUTH_KEY); } catch { /* nothing to remove */ }
+  try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(RECENT_KEY); } catch { /* nothing to remove */ }
 }
 
 // ---- transport --------------------------------------------------------------------------------

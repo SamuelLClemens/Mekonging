@@ -597,26 +597,27 @@ export function importData(text) {
   } };
 }
 
+// Every key this app writes outside the store starts with mk. mk- or mk_ (caches, error log, Market session and recent
+// searches, translation memory). Reset removes all of them, so a key added later is not missed (audit F-35, guard F-37).
+const APP_KEY = /^mk[._-]/;
+const APP_DBS = ['mk-vault', 'mk-media'];   // IndexedDB: the encrypted vault and the journal photos
+
+export function wipeDeviceStorage() {
+  for (const area of ['localStorage', 'sessionStorage']) {
+    try {
+      const st = window[area];
+      const keys = [];
+      for (let i = 0; i < st.length; i++) { const k = st.key(i); if (k && APP_KEY.test(k)) keys.push(k); }
+      keys.forEach((k) => { try { st.removeItem(k); } catch { /* ignore */ } });
+    } catch { /* storage refused: nothing to clear */ }
+  }
+  try { APP_DBS.forEach((n) => indexedDB.deleteDatabase(n)); } catch { /* no IndexedDB */ }
+}
+
 export function resetAll() {
-  try { localStorage.removeItem(KEY); } catch { /* ignore */ }
-  try { localStorage.removeItem(BAK); } catch { /* ignore */ }
+  wipeDeviceStorage();
   const fresh = defaults();
-  store.version = fresh.version;
-  store.profile = fresh.profile;
-  store.favorites = fresh.favorites;
-  store.collections = fresh.collections;
-  store.pins = fresh.pins;
-  store.placeData = fresh.placeData;
-  store.trip = fresh.trip;
-  store.journal = fresh.journal;
-  store.calendar = fresh.calendar;
-  store.checklist = fresh.checklist;
-  store.myStay = fresh.myStay;
-  store.savedAreas = fresh.savedAreas;
-  store.social = fresh.social;
-  store.boardPosts = fresh.boardPosts;
-  store.personal = fresh.personal;
-  store.album = fresh.album;
+  Object.keys(fresh).forEach((k) => { store[k] = fresh[k]; });   // from defaults(), so a new key cannot be forgotten
   save();
 }
 

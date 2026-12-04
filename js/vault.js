@@ -44,7 +44,7 @@ function openDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' }); };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => { const db = req.result; db.onversionchange = () => { try { db.close(); } catch { /* noop */ } }; resolve(db); };   // lets Reset everything delete the database
     req.onerror = () => reject(req.error);
   });
 }

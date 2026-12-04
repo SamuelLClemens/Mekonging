@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.690.0';
+const CACHE_VERSION = 'mk-v0.691.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -661,12 +661,12 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '5e617ccf',
+  'js/main.js': 'c119ebd9',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
-  'js/market-api.js': '0f0d76c5',
+  'js/market-api.js': 'b1c4e23e',
   'js/market-art.js': '8473a6c4',
-  'js/market-config.js': 'd342b560',
+  'js/market-config.js': '448a3b57',
   'js/market-fixture-listings.js': 'de2b3f7f',
   'js/market-fixture.js': '795f9126',
   'js/market-link.js': '0d4268b0',
@@ -715,7 +715,7 @@ const MANIFEST = {
   'js/screens/language-map.js': '1a48b9d1',
   'js/screens/map.js': '69c5faff',
   'js/screens/market-account.js': '7024bb25',
-  'js/screens/market-home.js': 'd0289385',
+  'js/screens/market-home.js': 'b261094f',
   'js/screens/market-listing.js': 'e46103f1',
   'js/screens/market-parts.js': '91f2c17b',
   'js/screens/medical.js': '6be47c5a',
@@ -726,7 +726,7 @@ const MANIFEST = {
   'js/screens/produce.js': '31aeadd6',
   'js/screens/schedules.js': 'fdbbeac1',
   'js/screens/search.js': '9dd5a15b',
-  'js/screens/settings.js': '233a9998',
+  'js/screens/settings.js': '0845bc38',
   'js/screens/share-journey.js': 'f3a2aeea',
   'js/screens/signtranslate.js': '8a8449ba',
   'js/screens/streetfood.js': '0ca4e2ad',
@@ -741,7 +741,7 @@ const MANIFEST = {
   'js/screens/you.js': 'fafce739',
   'js/social.js': 'bdf1920c',
   'js/speech-input.js': '1e07ad61',
-  'js/state.js': '3653c896',
+  'js/state.js': 'b026129b',
   'js/svg-pan-zoom.js': '6c2048a4',
   'js/theme-boot.js': '96c9fd57',
   'js/theme.js': 'd91d1534',
@@ -750,7 +750,7 @@ const MANIFEST = {
   'js/tts.js': '43323496',
   'js/ui-widgets.js': '0b8b202b',
   'js/util.js': '209b7607',
-  'js/vault.js': 'e0d57d7f',
+  'js/vault.js': 'c2f7c767',
   'js/visits.js': '523454b2',
   'js/walk-route.js': '596e9417',
   'js/walk-ui.js': '2d832965',

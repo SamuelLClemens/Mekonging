@@ -555,7 +555,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     // the ONLY user-facing update path: tapping Refresh reloads when the traveller chooses to,
     // never mid-input.
     if (navigator.serviceWorker.controller) {
-      navigator.serviceWorker.addEventListener('controllerchange', () => { versionSkew = true; showUpdateToast(); });
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        // The new worker's reconcile() deleted every file this release changed; refill them now, not at the next launch (F-29).
+        try { navigator.serviceWorker.controller?.postMessage({ type: 'warm-cache' }); } catch { /* the next launch refills */ }
+        versionSkew = true; showUpdateToast();
+      });
     }
 
     // The worker precaches best-effort: one unreachable file must never abort the whole
@@ -830,7 +834,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.690.0';
+export const APP_VERSION = 'mk-v0.691.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS
