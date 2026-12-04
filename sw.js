@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.693.0';
+const CACHE_VERSION = 'mk-v0.694.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -520,7 +520,7 @@ const MANIFEST = {
   'js/data/places.kh.js': 'ca9fda56',
   'js/data/places.la.ext.js': '6140be76',
   'js/data/places.la.js': '96546856',
-  'js/data/places.th.ext.js': '6a500355',
+  'js/data/places.th.ext.js': '4467cfd3',
   'js/data/places.th.js': 'cc319303',
   'js/data/places.vi.ext.js': 'a2dc6154',
   'js/data/places.vi.js': 'b54fa694',
@@ -661,7 +661,7 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': 'c7cde909',
+  'js/main.js': '8e514ebd',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
