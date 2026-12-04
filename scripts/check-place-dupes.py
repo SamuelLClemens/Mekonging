@@ -82,9 +82,12 @@ ACCEPTED = {
     ('th-ext-wat-pa-kham-pai', 'th-ext-wat-sai-khao-pai'),
     ('th-koh-lanta-longbeach-hostels', 'th-kohlanta-longbeach-resorts'),
     ('vi-ext-cai-rang', 'vi-ext-cantho-cairang-floating-breakfast'),
+    ('vi-ext-dalat-farmstays-tuyen-lam', 'vi-ext-tuyen-lam-lake'),
+    ('vi-ext-hcmc-fine-arts-museum', 'vi-ext-hcmc-museum-of-history'),
     ('vi-ext-mai-chau', 'vi-ext-maichau-cycling'),
     ('vi-ext-maichau-ecolodge', 'vi-ext-maichau-lodge-hotel'),
     ('vi-ext-tavan-best-view', 'vi-ext-tavan-madame-view'),
+    ('vi-ext-thien-mu-pagoda', 'vi-ext-tu-hieu-pagoda'),
 }
 
 
