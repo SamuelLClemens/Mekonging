@@ -19,7 +19,7 @@
 // connection that had already come back. loadScreenMod retries with a fresh query string.
 import { store, getPin } from '../state.js';
 import { h, esc, money } from '../util.js';
-import { screenHint } from '../ui-widgets.js';
+import { screenHint, notice } from '../ui-widgets.js';
 import { getCountry, getPlace } from '../data/regions.js';
 import { convert } from '../currency.js';
 import { expCatOf, expCatLookup } from '../budget-ui.js';
@@ -210,14 +210,14 @@ export function exportScreen() {
 
   const saver = (btn, build, filename, mime) => { btn.onclick = async () => {
     const lbl = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
-    try { const content = await build(); const blob = (content instanceof Blob) ? content : new Blob([content], { type: mime }); if (!blob || (blob.size === 0)) { alert('Nothing to export yet.'); } else downloadBlob(blob, filename); }
-    catch { alert('Could not build that file on this device.'); }
+    try { const content = await build(); const blob = (content instanceof Blob) ? content : new Blob([content], { type: mime }); if (!blob || (blob.size === 0)) { notice('Nothing to export yet.'); } else downloadBlob(blob, filename); }
+    catch { notice('Could not build that file on this device.'); }
     btn.disabled = false; btn.textContent = lbl;
   }; return btn; };
   const sharer = (btn, build, filename, mime) => { btn.onclick = async () => {
     const lbl = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
-    try { const content = await build(); const blob = (content instanceof Blob) ? content : new Blob([content], { type: mime }); if (!blob || blob.size === 0) alert('Nothing to share yet.'); else await shareOrDownload([{ blob, name: filename }], filename); }
-    catch { alert('Could not build that file on this device.'); }
+    try { const content = await build(); const blob = (content instanceof Blob) ? content : new Blob([content], { type: mime }); if (!blob || blob.size === 0) notice('Nothing to share yet.'); else await shareOrDownload([{ blob, name: filename }], filename); }
+    catch { notice('Could not build that file on this device.'); }
     btn.disabled = false; btn.textContent = lbl;
   }; return btn; };
 
