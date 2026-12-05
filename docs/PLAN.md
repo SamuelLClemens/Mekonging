@@ -430,6 +430,12 @@ order in section 2: each needs the owner's scope, then a slice entry, before any
 | Fruit and vegetable guide | earlier ask | not built | |
 | Talk: speed controls (1x, 1.25x, 1.5x) and stop and play controls | digest | unconfirmed | Check `js/audio-control.js` and the Talk screen first. |
 
+## Lab scores and plan (2026-12-05, from `reports/scores-2026-12-05/README.md`)
+Measured before this session's work: phone 68/100/100/100 (performance, accessibility, best practices, SEO), desktop 98/100/100/100, security headers 0 of 8.
+- **MK1, phone speed, first slice:** phone LCP 4.7 s and TBT 550 ms come from render-blocking CSS and JS (about 380 ms), 212 KiB of unminified JS and 71 KiB of unused CSS. Defer what the first screen does not need, minify within the no-build setup, remove unused CSS; measure phone Lighthouse with 4 or more runs before and after, medians, with the noise figure; drop the change if the gain is under the noise.
+- **Security headers, 0 of 8:** GitHub Pages cannot send them. They wait for the Nomadic Almanac hosting trial (owner decision, 2026-12-05); hosting does not move before then.
+- Merged 2026-12-05: PR 200 (Laos data fill, 50 places, `mk-v0.702.0`).
+
 ## Owner goals, 2026-12-04 (slices A1 to A5)
 Owner's words: fill in the information left out for lack of credits, get every place we can into the site, refine it, run an
 audit and make the site richer; merge Places and Explore; make the Marketplace better and more developed. Interview answer:
