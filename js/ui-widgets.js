@@ -232,6 +232,27 @@ export function confirmAction(opts = {}) {
   });
 }
 
+// The one-button sibling of confirmAction: the in-app replacement for the native blocking
+// window.alert (which iOS standalone PWAs may suppress). Resolves when the traveller taps OK,
+// presses Escape or taps the backdrop. A message that is not a string (an Error) is read as its message.
+export function notice(message, opts = {}) {
+  const { title = '', okLabel = 'OK' } = opts;
+  const text = (message && typeof message === 'object' && 'message' in message) ? String(message.message) : String(message == null ? '' : message);
+  return new Promise((resolve) => {
+    let close = null, settled = false;
+    const done = () => { if (settled) return; settled = true; resolve(); if (close) close(); };
+    const backdrop = h('div', { class: 'sheet-backdrop center' });
+    const dialog = h('div', { class: 'sheet confirm-card', role: 'alertdialog', 'aria-label': title || text.slice(0, 60) }, [
+      title ? h('h3', {}, title) : null,
+      h('p', { style: 'margin: 0 0 var(--sp-4)' }, text),
+      h('div', { class: 'confirm-actions' }, [h('button', { class: 'btn', onclick: done }, okLabel)]),
+    ]);
+    backdrop.append(dialog);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) done(); });
+    close = openModal(backdrop, done);
+  });
+}
+
 // The text-entry sibling of confirmAction, and the in-app replacement for the native
 // blocking window.prompt (which iOS standalone PWAs suppress entirely, so a prompt-based
 // flow would simply do nothing there). Resolves the trimmed string on confirm, or null on

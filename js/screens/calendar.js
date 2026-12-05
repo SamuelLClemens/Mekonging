@@ -24,7 +24,7 @@ import {
 import { getActiveCountry } from '../app-state.js';
 import { h } from '../util.js';
 import { starsStr } from '../render-utils.js';
-import { field, selectEl, infoTip, confirmAction } from '../ui-widgets.js';
+import { field, selectEl, infoTip, confirmAction, notice } from '../ui-widgets.js';
 import { getCountry, getEvents, COUNTRIES } from '../data/regions.js';
 import * as personal from '../personal.js';
 import * as reminders from '../reminders.js';
@@ -374,7 +374,7 @@ function personalControlCard() {
     const dateIn = h('input', { type: 'date' });
     det.append(h('div', {}, [
       field('Based on', mode), field('Date', dateIn),
-      h('button', { class: 'btn block', onclick: () => { if (!dateIn.value) { alert('Pick a date.'); return; } personal.setPregnancy({ mode: mode.value, value: dateIn.value }); render(); } }, 'Start tracking'),
+      h('button', { class: 'btn block', onclick: () => { if (!dateIn.value) { notice('Pick a date.'); return; } personal.setPregnancy({ mode: mode.value, value: dateIn.value }); render(); } }, 'Start tracking'),
       h('p', { class: 'disclaimer' }, 'Estimates use the standard 40-week (280-day) convention (Naegele’s rule). Informational only — not medical advice.'),
     ]));
     card.append(det);
@@ -409,7 +409,7 @@ function personalControlCard() {
   const np = h('input', { type: 'password', inputmode: 'numeric', placeholder: '4–8 digit PIN' });
   pinDet.append(h('div', {}, [
     field('PIN', np),
-    h('button', { class: 'btn block', onclick: async () => { if (await personal.setPin(np.value)) { alert('PIN set.'); render(); } else alert('Use 4–8 digits.'); } }, 'Set PIN'),
+    h('button', { class: 'btn block', onclick: async () => { if (await personal.setPin(np.value)) { notice('PIN set.'); render(); } else notice('Use 4–8 digits.'); } }, 'Set PIN'),
     personal.hasPin() ? h('button', { class: 'btn ghost block btn-spaced', onclick: () => { confirmAction({ title: 'Remove the PIN lock?', body: 'This section will no longer be hidden from a casual glance.', confirmLabel: 'Remove PIN', danger: true }).then((ok) => { if (ok) { personal.clearPin(); render(); } }); } }, 'Remove PIN') : null,
     h('p', { class: 'disclaimer' }, 'A PIN hides this section from a casual glance. It is not encryption — the data is stored on this device like your journal. For documents you need encrypted, use the vault.'),
   ]));
@@ -458,9 +458,9 @@ function calendarFormScreen(editId, prefill) {
     field('Rating (optional)', stars), field('Plan / review', note),
   ]));
   wrap.append(h('button', { class: 'btn block', onclick: () => {
-    if (!date.value) { alert('Pick a date.'); return; }
+    if (!date.value) { notice('Pick a date.'); return; }
     const finalTitle = title.value.trim() || CAL_DEFAULT_TITLE[type.value] || '';
-    if (!finalTitle) { alert('Add a title.'); return; }
+    if (!finalTitle) { notice('Add a title.'); return; }
     const fields = { date: date.value, time: time.value, type: type.value, title: finalTitle, place: place.value.trim(), cost: cost.value, currency: cur.value, rating: st.rating, note: note.value.trim(), remind: Number(remind.value) };
     if (editing) updateCalendarItem(editId, fields); else addCalendarItem(fields);
     reminders.tick();

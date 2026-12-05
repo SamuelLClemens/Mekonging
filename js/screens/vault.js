@@ -20,7 +20,7 @@
 // referenced outside the section — once, by the router.
 import { store, save } from '../state.js';
 import { h } from '../util.js';
-import { field, confirmAction } from '../ui-widgets.js';
+import { field, confirmAction, notice } from '../ui-widgets.js';
 import {
   available as vaultAvailable, isInitialised as vaultInitialised, isUnlocked as vaultUnlocked,
   lock as vaultLock, setup as vaultSetup, unlock as vaultUnlock, addDocument as vaultAdd,
@@ -91,8 +91,8 @@ async function renderVault(body) {
     field('File', fileInput),
     h('button', { class: 'btn block', onclick: async () => {
       const f = fileInput.files && fileInput.files[0];
-      if (!f) { alert('Choose a file first.'); return; }
-      try { await vaultAdd(f); renderVault(body); } catch (e) { alert(e.message); }
+      if (!f) { notice('Choose a file first.'); return; }
+      try { await vaultAdd(f); renderVault(body); } catch (e) { notice(e.message); }
     } }, 'Encrypt & save'),
   ]));
 
@@ -105,8 +105,8 @@ async function renderVault(body) {
     h('p', { class: 'muted' }, 'For card numbers, PINs or booking references.'),
     field('Label', noteTitle), field('Details', noteText),
     h('button', { class: 'btn block', onclick: async () => {
-      if (!noteText.value.trim()) { alert('Enter something to save.'); return; }
-      try { await vaultAddNote(noteTitle.value.trim(), noteText.value); renderVault(body); } catch (e) { alert(e.message); }
+      if (!noteText.value.trim()) { notice('Enter something to save.'); return; }
+      try { await vaultAddNote(noteTitle.value.trim(), noteText.value); renderVault(body); } catch (e) { notice(e.message); }
     } }, 'Encrypt & save'),
   ]));
 
@@ -127,11 +127,11 @@ async function renderVault(body) {
               h('button', { class: 'chip', style: 'margin-top: var(--sp-1h)', onclick: () => { try { navigator.clipboard.writeText(text); } catch { /* no clipboard */ } } }, 'Copy'),
             ]);
             reveal.append(box); reveal.style.display = '';
-          } catch (e) { alert(e.message); }
+          } catch (e) { notice(e.message); }
         } }, 'Reveal')
       : h('button', { class: 'chip', onclick: async () => {
           try { const doc = await vaultGet(d.id); const u = URL.createObjectURL(doc.blob); window.open(u, '_blank', 'noopener'); setTimeout(() => URL.revokeObjectURL(u), 60000); }
-          catch (e) { alert(e.message); }
+          catch (e) { notice(e.message); }
         } }, 'View');
     row.append(
       h('div', { class: 'grow' }, [h('strong', {}, d.name || 'Document'), h('div', { class: 'muted' }, `${docKind(d.type)} · added ${d.createdAt}`)]),
@@ -166,7 +166,7 @@ async function renderVault(body) {
     h('button', { class: 'btn ghost block', onclick: async () => {
       if (hasRec && !(await confirmAction({ title: 'Generate a new recovery code?', body: 'Your current recovery code will stop working immediately.', confirmLabel: 'Replace code', danger: true }))) return;
       try { const code = await vaultCreateRecovery(); body.innerHTML = ''; body.append(recoveryCodeCard(body, code)); }
-      catch (e) { alert(e.message); }
+      catch (e) { notice(e.message); }
     } }, hasRec ? 'Replace recovery code' : 'Create a recovery code'),
     // A recovery code is a second key to the vault: anyone holding it can open it without
     // the passcode. That is worth revoking if the written copy is lost, or if the traveller
@@ -181,7 +181,7 @@ async function renderVault(body) {
       });
       if (!ok) return;
       try { await vaultRemoveRecovery(); renderVault(body); }
-      catch (e) { alert(e.message); }
+      catch (e) { notice(e.message); }
     } }, 'Remove recovery code') : null,
   ]));
 
@@ -195,13 +195,13 @@ async function renderVault(body) {
     h('div', {}, [
       field('New passcode', np1), field('Confirm', np2),
       h('button', { class: 'btn block', onclick: async () => {
-        if (!np1.value) { alert('Enter a new passcode.'); return; }
-        if (np1.value !== np2.value) { alert('The new passcodes do not match.'); return; }
-        try { await vaultChangePasscode(np1.value); await vaultSetHint(hintIn.value.trim()); alert('Passcode changed. Your recovery code still works.'); renderVault(body); }
-        catch (e) { alert(e.message); }
+        if (!np1.value) { notice('Enter a new passcode.'); return; }
+        if (np1.value !== np2.value) { notice('The new passcodes do not match.'); return; }
+        try { await vaultChangePasscode(np1.value); await vaultSetHint(hintIn.value.trim()); notice('Passcode changed. Your recovery code still works.'); renderVault(body); }
+        catch (e) { notice(e.message); }
       } }, 'Change passcode'),
       field('Passcode reminder (optional)', hintIn),
-      h('button', { class: 'btn ghost block', onclick: async () => { try { await vaultSetHint(hintIn.value.trim()); alert('Reminder saved.'); } catch (e) { alert(e.message); } } }, 'Save reminder only'),
+      h('button', { class: 'btn ghost block', onclick: async () => { try { await vaultSetHint(hintIn.value.trim()); notice('Reminder saved.'); } catch (e) { notice(e.message); } } }, 'Save reminder only'),
       h('p', { class: 'disclaimer' }, 'No server or email reset. Use your recovery code or restore a backup to get back in — never gone for good.'),
     ]),
   ]));
@@ -248,7 +248,7 @@ async function vaultDownload() {
 }
 function vaultDownloadBtn(body) {
   return h('button', { class: 'btn ghost block', onclick: async () => {
-    try { await vaultDownload(); if (body) renderVault(body); } catch (e) { alert(e.message); }
+    try { await vaultDownload(); if (body) renderVault(body); } catch (e) { notice(e.message); }
   } }, '⬇️ Download encrypted backup');
 }
 // The safe "email for recovery": share the ENCRYPTED backup file to your own inbox / cloud.
@@ -262,9 +262,9 @@ function vaultShareBtn() {
         await navigator.share({ files: [file], title: 'Mekonging vault backup', text: 'Encrypted vault backup — needs your passcode to open.' });
         store.profile.prefs.vaultBackupDone = true; save();
       } else {
-        alert('Sharing files is not supported on this device. Use “Download encrypted backup”, then email that file to yourself — it is encrypted and safe to store.');
+        notice('Sharing files is not supported on this device. Use “Download encrypted backup”, then email that file to yourself. It is encrypted and safe to store.');
       }
-    } catch (e) { if (e && e.name !== 'AbortError') alert(e.message || 'Could not share the backup.'); }
+    } catch (e) { if (e && e.name !== 'AbortError') notice(e.message || 'Could not share the backup.'); }
   } }, '📧 Email / share encrypted backup');
 }
 function vaultRestoreControl(body) {
@@ -273,8 +273,8 @@ function vaultRestoreControl(body) {
     const reader = new FileReader();
     reader.onload = async () => {
       if (!(await confirmAction({ title: 'Restore this vault backup?', body: 'It replaces any vault currently on this device, and you unlock it with the backup’s passcode.', confirmLabel: 'Restore', danger: true }))) return;
-      try { const res = await importVault(String(reader.result || '')); alert(`Restored ${res.docs} item${res.docs === 1 ? '' : 's'}. Unlock with your passcode.`); renderVault(body); }
-      catch (e) { alert(e.message); }
+      try { const res = await importVault(String(reader.result || '')); notice(`Restored ${res.docs} item${res.docs === 1 ? '' : 's'}. Unlock with your passcode.`); renderVault(body); }
+      catch (e) { notice(e.message); }
     };
     reader.readAsText(f);
   } });
@@ -291,9 +291,9 @@ function vaultSetupCard(body) {
     field('Passcode reminder (optional)', hint),
     h('p', { class: 'disclaimer', style: 'margin-top: 0' }, 'You’ll get a one-time recovery code next — save it. The reminder below is just a hint, not your passcode.'),
     h('button', { class: 'btn block', onclick: async () => {
-      if (p1.value !== p2.value) { alert('The passcodes do not match.'); return; }
+      if (p1.value !== p2.value) { notice('The passcodes do not match.'); return; }
       try { const { recoveryCode } = await vaultSetup(p1.value, hint.value.trim()); body.innerHTML = ''; body.append(recoveryCodeCard(body, recoveryCode)); }
-      catch (e) { alert(e.message); }
+      catch (e) { notice(e.message); }
     } }, 'Create vault'),
     h('p', { class: 'muted', style: 'margin: var(--sp-3) 0 var(--sp-1)' }, 'Moving from another device? Restore your encrypted backup, then unlock it with the same passcode.'),
     vaultRestoreControl(body),

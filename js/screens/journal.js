@@ -30,7 +30,7 @@ import {
 import { getActiveCountry, setLiveCleanup, getLiveCleanup } from '../app-state.js';
 import { h } from '../util.js';
 import { fmtTemp } from '../render-utils.js';
-import { field, confirmAction, openModal, collapsibleCard, online } from '../ui-widgets.js';
+import { field, confirmAction, promptAction, openModal, collapsibleCard, online, notice } from '../ui-widgets.js';
 import { getCountry, getPlace } from '../data/regions.js';
 import { getCachedWeather, spotKey, wmo } from '../weather.js';
 import { getBlob, putBlob, delBlob } from '../idb.js';
@@ -211,8 +211,8 @@ function scrapAlbumSection() {
   album.slice().reverse().forEach((ph) => {
     const img = h('img', { alt: ph.caption || '', loading: 'lazy' });
     setBlobThumb(img, ph.key);
-    grid.append(h('button', { class: 'gallery-cell', onclick: () => {
-      const cap = prompt('Caption for this photo (leave blank to keep). Type DELETE to remove it.', ph.caption || '');
+    grid.append(h('button', { class: 'gallery-cell', onclick: async () => {
+      const cap = await promptAction({ title: 'Photo caption', body: 'Leave blank to keep. Type DELETE to remove the photo.', value: ph.caption || '', maxLength: 200 });
       if (cap === null) return;
       if (cap.trim().toUpperCase() === 'DELETE') { delBlob(ph.key); deleteAlbumPhoto(ph.id); render(); return; }
       updateAlbumPhoto(ph.id, { caption: cap }); render();
@@ -518,7 +518,7 @@ function journalFormScreen(editId) {
   ]);
   wrap.append(card);
   wrap.append(h('button', { class: 'btn block', onclick: async () => {
-    if (!title.value.trim() && !text.value.trim() && !st.audio) { alert('Write something, or record a voice note, first.'); return; }
+    if (!title.value.trim() && !text.value.trim() && !st.audio) { notice('Write something, or record a voice note, first.'); return; }
     const origKeys = entryPhotoKeys(existing);
     const finalKeys = [];
     let n = 0;

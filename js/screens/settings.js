@@ -25,7 +25,7 @@
 import { store, save, resetAll, exportData, importData, storageStatus, requestPersistence } from '../state.js';
 import { h } from '../util.js';
 import { DEFAULT_SKIN, SKIN_MODE, resolveSkin } from '../theme.js';
-import { field, selectEl, infoTip, confirmAction, netMode, setNetMode } from '../ui-widgets.js';
+import { field, selectEl, infoTip, confirmAction, netMode, setNetMode, notice } from '../ui-widgets.js';
 import {
   packState, packManifest, onPackChange, refreshPackStatus, deferPack, resumePack, clearPack,
 } from '../offline-pack.js';
@@ -580,7 +580,7 @@ export function settingsScreen() {
     h('p', { class: 'muted', style: 'margin: var(--sp-1) 0 var(--sp-2)' }, 'No background alerts once fully closed — there is no server.'),
   ]);
   remCard.append(h('button', { class: 'btn ghost block',
-    onclick: async () => { const ok = await reminders.requestNotify(); reminders.tick(); alert(ok ? 'Device notifications are on.' : 'Notifications are off — you can enable them for this site in your browser settings.'); render(); } },
+    onclick: async () => { const ok = await reminders.requestNotify(); reminders.tick(); notice(ok ? 'Device notifications are on.' : 'Notifications are off. You can enable them for this site in your browser settings.'); render(); } },
     (reminders.notifyGranted() && rset.notify) ? '🔔 Device notifications: on' : '🔔 Allow device notifications'));
   remCard.append(field('Default reminder for new entries', selectEl(reminders.LEADS.map((l) => [String(l[0]), l[1]]), String(rset.defaultLead), (v) => { reminders.setDefaultLead(v); })));
   remCard.append(h('button', { class: 'btn ghost block btn-spaced', 'aria-pressed': rset.journalDaily ? 'true' : 'false',
@@ -634,7 +634,7 @@ export function settingsScreen() {
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       store.profile.prefs.dataBackupDone = true;
       store.profile.prefs.lastBackupAt = todayISO(); save();
-    } catch { alert('Could not create the backup file on this device.'); }
+    } catch { notice('Could not create the backup file on this device.'); }
     dlBtn.disabled = false; dlBtn.textContent = label;
   };
   dataCard.append(dlBtn);
@@ -681,9 +681,9 @@ export function settingsScreen() {
         if (res.ok) {
           applyTheme();
           const c = res.counts || {};
-          alert(`Restored ${c.journal || 0} journal, ${c.budget || 0} budget, ${c.calendar || 0} calendar entries${c.photos ? ` and ${c.photos} photos` : ''}.`);
+          notice(`Restored ${c.journal || 0} journal, ${c.budget || 0} budget, ${c.calendar || 0} calendar entries${c.photos ? ` and ${c.photos} photos` : ''}.`);
           go('#home');
-        } else alert(res.error || 'Could not restore that file.');
+        } else notice(res.error || 'Could not restore that file.');
         e.target.value = '';
       };
       reader.readAsText(file);

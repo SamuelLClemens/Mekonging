@@ -5,7 +5,7 @@
 // not maintained twice.
 import { h } from './util.js';
 import { getSavedAreas, addSavedArea, removeSavedArea, clearSavedAreas } from './state.js';
-import { online, confirmAction, foldedCard } from './ui-widgets.js';
+import { online, confirmAction, promptAction, foldedCard } from './ui-widgets.js';
 import { TILE_BYTES } from './map-tiles.js';
 
 // `getCtrl()` returns the caller's current map.js controller, or null before it resolves —
@@ -53,7 +53,7 @@ export function buildOfflineAreasCard(getCtrl, opts = {}) {
   }
   async function downloadArea(urls, viewInfo) {
     areasStatusP.textContent = `Saving ${urls.length} map tiles for offline…`;
-    const onMsg = (e) => {
+    const onMsg = async (e) => {
       const d = e.data || {};
       if (d.type === 'PREFETCH_PROGRESS') { areasStatusP.textContent = `Saving map tiles… ${d.done}/${d.total}`; return; }
       if (d.type !== 'PREFETCH_DONE') return;
@@ -69,7 +69,7 @@ export function buildOfflineAreasCard(getCtrl, opts = {}) {
         // stuck on "Saving…" forever with no error. Falls back to the same default name a
         // cancelled prompt already uses, so the save still completes either way.
         let name = def;
-        try { name = (prompt('Name this offline area:', def) || def).trim() || def; } catch { /* prompt unsupported here — keep def */ }
+        try { name = ((await promptAction({ title: 'Name this offline area', value: def })) || def).trim() || def; } catch { /* dialog unavailable here, keep def */ }
         addSavedArea({ name, center: viewInfo.center, bounds: viewInfo.bounds, z: Math.floor(viewInfo.zoom), count: d.ok });
         areasStatusP.textContent = '';
       } else if (d.ok === 0) {
@@ -99,7 +99,7 @@ export function buildOfflineAreasCard(getCtrl, opts = {}) {
     const ctrl = getCtrl();
     if (ctrl && swAvailable && a.bounds && navigator.serviceWorker.controller) {
       const urls = ctrl.tileUrlsForArea(a.bounds, a.z || 12, 1000);
-      const onMsg = (e) => { if ((e.data || {}).type === 'DELETE_DONE') { navigator.serviceWorker.removeEventListener('message', onMsg); renderAreasCard(); renderStorageLine(); } };
+      const onMsg = async (e) => { if ((e.data || {}).type === 'DELETE_DONE') { navigator.serviceWorker.removeEventListener('message', onMsg); renderAreasCard(); renderStorageLine(); } };
       navigator.serviceWorker.addEventListener('message', onMsg);
       navigator.serviceWorker.controller.postMessage({ type: 'DELETE_TILES', urls });
     }

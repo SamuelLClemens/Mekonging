@@ -37,7 +37,7 @@ import {
   fmtTemp, fmtWind, fmtHeight, waveDesc,
 } from '../render-utils.js';
 import { VERDICT_RANK } from '../data/month-verdict.js';
-import { collapsibleCard, openModal, readAloudBar, confirmAction, online, field, locationSelect, spotForKey, screenHint, foldedCard } from '../ui-widgets.js';
+import { collapsibleCard, openModal, readAloudBar, confirmAction, online, field, locationSelect, spotForKey, screenHint, foldedCard, notice } from '../ui-widgets.js';
 import { INTERESTS, COLLECTION_PRESETS, getCountry, allPlaces, getPlace } from '../data/regions.js';
 import { dateLocale, t, retranslate } from '../i18n.js';
 // accessibility/borders/transit are route-scoped data, fetched by the gate in main.js before
@@ -1913,13 +1913,13 @@ function yourLayer(p) {
   shareBtn.onclick = async () => {
     const dd = getPlaceData(p.id);
     if (!(dd.rating || (dd.review || '').trim() || (dd.note || '').trim() || (dd.photos || []).length)) {
-      alert('Add a star rating, a review or a photo first, then share.'); return;
+      notice('Add a star rating, a review or a photo first, then share.'); return;
     }
     const lbl = shareBtn.textContent; shareBtn.disabled = true; shareBtn.textContent = 'Preparing…';
     try {
       const html = await exportOnePlaceReviewHtml(p.id, p.name);
       await shareOrDownload([{ blob: new Blob([html], { type: 'text/html' }), name: `my-review-${phraseSlug(p.name || 'place')}.html` }], `My review of ${p.name || 'this place'}`);
-    } catch { alert('Could not build the review to share.'); }
+    } catch { notice('Could not build the review to share.'); }
     shareBtn.disabled = false; shareBtn.textContent = lbl;
   };
   card.append(shareBtn);

@@ -16,7 +16,7 @@ import {
   togglePlaceInCollection,
   updatePin,
 } from '../state.js';
-import { field, pricesInPicker } from '../ui-widgets.js';
+import { field, pricesInPicker, notice } from '../ui-widgets.js';
 import { annotatePrices } from '../currency.js';
 import {
   collToggleChip,
@@ -297,7 +297,7 @@ export function addPinScreen(editId) {
   wrap.append(card);
 
   wrap.append(h('button', { class: 'btn block', onclick: () => {
-    if (!name.value.trim()) { alert('Give the place a name.'); return; }
+    if (!name.value.trim()) { notice('Give the place a name.'); return; }
     if (editing) {
       updatePin(editId, { name: name.value.trim(), note: note.value.trim(), coords: state.coords, tags: [selKind] });
       go(`#place-${editId}`);
