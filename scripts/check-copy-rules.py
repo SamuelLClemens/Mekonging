@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COMING_SOON_MAX = 3
+COMING_SOON_MAX = 0
 SOON_RE = re.compile(r'coming soon', re.I)
 # Emoji and pictograph blocks, dingbats, regional indicators (flags).
 TOPBAR_RE = re.compile('topbar\\(\\s*[\'"`][\\U0001F000-\\U0001FFFF\\u2600-\\u27BF\\u2B00-\\u2BFF]')

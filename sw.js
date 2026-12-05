@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.702.0';
+const CACHE_VERSION = 'mk-v0.703.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -735,7 +735,7 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '73ebc4f2',
+  'js/main.js': '79be753d',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -764,8 +764,8 @@ const MANIFEST = {
   'js/recap-spend.js': '3697b9e8',
   'js/refresh-app.js': '78fa26ba',
   'js/reminders.js': 'f18165dd',
-  'js/render-utils.js': '154dc807',
-  'js/screens/arrival-info.js': '81e64743',
+  'js/render-utils.js': 'dd5f8c0f',
+  'js/screens/arrival-info.js': '702aab14',
   'js/screens/bargain.js': '0e891fc2',
   'js/screens/bestlist.js': 'ec371b8e',
   'js/screens/bestof.js': 'd2201062',
@@ -787,7 +787,7 @@ const MANIFEST = {
   'js/screens/facetalk.js': '651aed28',
   'js/screens/family.js': '97c566e5',
   'js/screens/firstaid.js': '62849ac3',
-  'js/screens/food.js': '4030bf02',
+  'js/screens/food.js': '4bc98bc6',
   'js/screens/giveback.js': '6ed0573a',
   'js/screens/help.js': '278946bc',
   'js/screens/home.js': '207c66ce',

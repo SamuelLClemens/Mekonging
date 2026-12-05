@@ -112,7 +112,7 @@ function infoScreen(countryId) {
 
   const info = country && country.info;
   if (!info) {
-    wrap.append(h('p', { class: 'empty' }, `${country ? country.name : 'This country'} guide is coming soon.`));
+    wrap.append(h('p', { class: 'empty' }, `${country ? country.name : 'This country'} guide is not available yet.`));
     mount(wrap, '#home'); return;
   }
   // emergency numbers
