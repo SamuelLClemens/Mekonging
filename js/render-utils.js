@@ -592,7 +592,7 @@ export function photoBlock(item, alt) {
   }
   return h('div', { class: 'id-photo placeholder' }, [
     h('span', { class: 'id-photo-emoji' }, (item && item.emoji) || '📷'),
-    h('span', { class: 'muted' }, 'Photo coming soon'),
+    h('span', { class: 'muted' }, 'No photo yet'),
   ]);
 }
 

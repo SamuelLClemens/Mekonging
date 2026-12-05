@@ -1,10 +1,18 @@
-# Handoff: 2026-12-04 (audit session, evening)
+# Handoff: 2026-12-05 (Mekonging master, coordinator brief)
 
-## Shipped (all merged into `feat/scaffold-bangkok-slice`, tip `e18da59` before the report PR, live `mk-v0.701.0`)
-- Offline: every lazy screen is in `PRECACHE` (253 to 319 files), the cache refills itself after an update, Refresh uses `refreshApp()` and warns once when typed text is on screen, new guard `check-offline-screens` | `fix/a5-offline-screens` | [PR 202](https://github.com/SamuelLClemens/Mekonging/pull/202), `mk-v0.700.0`
-- Forecast calendar fits 375 px, a zero price reads "Free", two stale "coming soon" empty states read "Not downloaded yet" | `fix/a5-copy-layout` | [PR 203](https://github.com/SamuelLClemens/Mekonging/pull/203), `mk-v0.701.0`
-- Audit report `docs/audit-2026-12-04.md` (scores before and after, findings N-01 to N-11, "Needs the owner"), rows in `docs/PROGRAM.md` 4.4, S13 status in `docs/SUBSESSIONS.md` | `fix/a5-audit-report` | documents only
-- Earlier the same day (master and fill sessions): PRs 181 to 201, see `git log`.
+## Shipped (merged into `feat/scaffold-bangkok-slice`)
+- [PR 200](https://github.com/SamuelLClemens/Mekonging/pull/200) Laos data fill, 50 places across 16 towns; the branch was merged with the tip first, version `mk-v0.702.0`, counts (1159 places, 1042 with scam warnings) and manifest refreshed | merge `7c5e7fa`
+- [PR 205](https://github.com/SamuelLClemens/Mekonging/pull/205) plan entry from the 2026-12-05 scores report, S2 to S10 rows set to the merged PRs | documents only | `a03ebce`
+- F-06 closed: the last 3 "coming soon" strings replaced, `COMING_SOON_MAX` now 0 | `mk-v0.703.0` (PR open or merged: see `git log`)
+
+## Verified
+- Live https://www.mekonging.com serves `mk-v0.702.0` (read from `js/main.js`). A new Laos place (Wat Aham, `#place-la-ext-wat-aham-luang-prabang`) opens at 375 px in headless Chrome, `document.hidden` false, rightmost box edge 375 px.
+- Guards: every line PASS on PR 200's merged branch and on PR 205; CI `guards` green on both.
+- Not run: 16-route offline sweep after PR 200, a real phone.
+
+## MK1, phone speed (measured, see `docs/PLAN.md` for the decision)
+- No Lighthouse and no Node here: the bench is `~/Library/Caches/nomadic-audit/lcpbench.py` (interleaved, fresh profile, 4x CPU throttle, 1.6 Mbit/s).
+- The service worker already warms its cache after load, so that lever is taken. Moving `css/style.css` (293 KB, 78 KB gzipped) off the render path needs a critical-CSS split, and the CSP blocks inline `onload`. Minifying 212 KiB of JS needs a build step.
 
 ## Verified (headless Chrome over CDP, `document.hidden` false, new profile per run)
 - Fresh install offline, 16 routes: 6 failed before, 0 after.
@@ -17,11 +25,10 @@
 
 ## Not done / known issues
 - A page still open on 0.698 or 0.699 runs the old toast and can reload into the old version once | ends at its next launch.
-- S13 is part built: F-32 (39 native dialogs), 3 "coming soon" strings, F-33, F-34, N-07 (26 unused exports, 234 comment-only catches), N-10 are open.
+- S13 is part built: F-32 (39 native dialogs), F-33, F-34, N-07 (26 unused exports, 234 comment-only catches), N-10 are open.
 - 3-source rule: 253 of 1,109 places (22.8%) meet it by structure | S8 and the data fill.
 - 67 controls under 44 px on 4 routes, 55 on `#weather-th` | a Q slice.
 - `js/main.js` is 6,631 lines (ceiling 1,500) | S9. `CLAUDE.md` is 153 lines (limit 150).
-- [PR 200](https://github.com/SamuelLClemens/Mekonging/pull/200) (Laos data fill, another session) still carries `mk-v0.699.0`: it must take a version above 0.701.0 before it merges.
 
 ## Open decisions (need the owner)
 1. Visa sources (F-01, F-02): paste the official Laos and Cambodia visa pages | blocks S1
@@ -40,4 +47,4 @@
 > Open in: /Users/zim/Claude Code/Mekong (work in a fresh worktree from `origin/feat/scaffold-bangkok-slice`, `--no-track`).
 > Read CLAUDE.md, docs/HANDOFF.md and the S13 row of docs/SUBSESSIONS.md. Run /slice for S13, the rest: replace the 39 native `alert()` and `prompt()` sites (F-32) with the app's own dialog, one screen group per PR, then the 3 remaining "coming soon" strings and N-07.
 > Done when: `grep -c "alert(\|prompt(" ` over `js/` reads 0 outside comments, each changed flow is shown at 375 px in headless Chrome, every guard is green and the release is verified live.
-> Out of scope: Market work (S11 waits on the owner), legal and safety wording, PR 200 and the data-fill worktrees.
+> Out of scope: Market work (S11 waits on the owner), legal and safety wording and the data-fill worktrees.

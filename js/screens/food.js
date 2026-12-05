@@ -135,7 +135,7 @@ export function foodScreen(country) {
         h('button', { class: 'speak', disabled: hasVoiceFor(kLang.locale) ? null : '', 'aria-label': `Speak ${pk.en}`, onclick: () => speak(pkLang.script, kLang.locale) }, '🔊'),
       ]));
     } else {
-      kc.append(h('p', { class: 'tiny' }, `“${pk.en}” — show this to the cook. A verified ${kLang ? kLang.label : 'local'} phrase is not offered here yet, so the Chabad houses above remain the reliable source of kosher food.`));
+      kc.append(h('p', { class: 'tiny' }, `“${pk.en}”, show this to the cook. A verified ${kLang ? kLang.label : 'local'} phrase is not offered here yet, so the Chabad houses above remain the reliable source of kosher food.`));
     }
     kc.append(sourcesNote(KOSHER_SOURCES, 'July 2026'));
     wrap.append(kc);
@@ -162,7 +162,7 @@ export function foodScreen(country) {
         h('button', { class: 'speak', disabled: hasVoiceFor(hLang.locale) ? null : '', 'aria-label': `Speak ${hpk.en}`, onclick: () => speak(hpkLang.script, hLang.locale) }, '🔊'),
       ]));
     } else {
-      hc.append(h('p', { class: 'tiny' }, `“${hpk.en}” — show this to the cook (a verified ${hLang ? hLang.label : 'local'} phrase is coming soon).`));
+      hc.append(h('p', { class: 'tiny' }, `“${hpk.en}”, show this to the cook (no verified ${hLang ? hLang.label : 'local'} phrase yet).`));
     }
     hc.append(h('button', { class: 'btn ghost block btn-spaced', onclick: () => go('#worship') }, 'Mosques & Muslim quarters — Places of worship'));
     wrap.append(hc);
