@@ -10,7 +10,7 @@
 - Guards: every line PASS on PR 200's merged branch and on PR 205; CI `guards` green on both.
 - Not run: 16-route offline sweep after PR 200, a real phone.
 
-## MK1, phone speed (measured, see `docs/PLAN.md` for the decision)
+## MK1, phone speed: DROPPED (A/A noise: LCP medians 5,248 vs 4,872 ms, TBT 682 vs 529 ms; figures in `docs/PLAN.md`)
 - No Lighthouse and no Node here: the bench is `~/Library/Caches/nomadic-audit/lcpbench.py` (interleaved, fresh profile, 4x CPU throttle, 1.6 Mbit/s).
 - The service worker already warms its cache after load, so that lever is taken. Moving `css/style.css` (293 KB, 78 KB gzipped) off the render path needs a critical-CSS split, and the CSP blocks inline `onload`. Minifying 212 KiB of JS needs a build step.
 
