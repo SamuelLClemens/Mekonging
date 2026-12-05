@@ -10,7 +10,9 @@
 ## Verified
 - Live https://www.mekonging.com serves `mk-v0.702.0` (read from `js/main.js`). A new Laos place (Wat Aham, `#place-la-ext-wat-aham-luang-prabang`) opens at 375 px in headless Chrome, `document.hidden` false, rightmost box edge 375 px.
 - Guards: every line PASS on PR 200's merged branch and on PR 205; CI `guards` green on both.
-- Not run: 16-route offline sweep after PR 200, a real phone.
+- Live https://www.mekonging.com serves `mk-v0.704.0` (read after PR 209).
+- Offline, tip `9e2c04e` (mk-v0.704.0) served locally at 375 px, fresh profile: the cache held 320 entries after 123 s, the server was then stopped, and 16 routes (home, places, sos, crossings, route, currency, settings, journey, weather-th, journal, vault, calendar, export, transport, food, market) all rendered with no "Not downloaded yet". Home showed the first-visit location prompt, which has no topbar by design. The driver is `~/Library/Caches/mk-offline16.py` (not in the repo).
+- Not run: each F-32 flow clicked through on its own screen, a real phone.
 
 ## MK1, phone speed: DROPPED (A/A noise: LCP medians 5,248 vs 4,872 ms, TBT 682 vs 529 ms; figures in `docs/PLAN.md`)
 - No Lighthouse and no Node here: the bench is `~/Library/Caches/nomadic-audit/lcpbench.py` (interleaved, fresh profile, 4x CPU throttle, 1.6 Mbit/s).
