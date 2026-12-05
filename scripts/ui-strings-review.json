@@ -56093,7 +56093,11 @@
   {"lang": "tl", "key": "🦁 Night Zoo · Ages {0}-{1}", "machine": true, "date": "2026-11-29", "group": "core"},
   {"lang": "tl", "key": "🧩 Playcentre · Ages {0}-{1}", "machine": true, "date": "2026-11-29", "group": "core"},
   {"lang": "tl", "key": "In {0}:", "machine": true, "date": "2026-11-30", "group": "screens"},
-  {"lang": "tl", "key": "{0} guide", "machine": true, "date": "2026-11-30", "group": "screens"}
+  {"lang": "tl", "key": "{0} guide", "machine": true, "date": "2026-11-30", "group": "screens"},
+  {"lang": "km", "key": "You have unsaved text. Tap Refresh again to reload.", "machine": true, "date": "2026-12-04", "group": "update"},
+  {"lang": "lo", "key": "You have unsaved text. Tap Refresh again to reload.", "machine": true, "date": "2026-12-04", "group": "update"},
+  {"lang": "th", "key": "You have unsaved text. Tap Refresh again to reload.", "machine": true, "date": "2026-12-04", "group": "update"},
+  {"lang": "vi", "key": "You have unsaved text. Tap Refresh again to reload.", "machine": true, "date": "2026-12-04", "group": "update"}
  ],
  "backTranslation": [
   {"lang": "th", "key": "Insurer, policy 12345", "back": "Insurance company, policy 12345", "verdict": "same", "note": "", "date": "2026-10-28"},

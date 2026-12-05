@@ -441,7 +441,7 @@ audit and make the site richer; merge Places and Explore; make the Marketplace b
 | A2 | Data fill: every TODO, placeholder and gap left by earlier credit limits, then more places. | `scripts/check-sources.py` baseline does not grow; each new fact cites a free and open source, or is labelled ESTIMATED with its reasoning. Inventory of gaps listed first. Includes the open T1 items (Laos and Cambodia visa facts, 21 unknown crossings, arrival and transport dates). |
 | A3 | Merge Places and Explore into one section. | One nav-groups entry; the old routes redirect (deep links and saved state keep working); `check-lazy-data`, the 375 px sweep and `docs/PROGRAM.md` agree. Needs a design decision on the merged layout (one AskUserQuestion form). |
 | A4 | Marketplace refinement beyond M4b. | Scoped from the audit and the owner's live checks; M4b-2 still waits on the owner's Market actions (see `docs/HANDOFF.md`). |
-| A5 | Audit fixes, built in the audit's severity order. | Each fix has its own measured before and after; the audit's top items closed or deferred in writing. |
+| A5 | Audit fixes, built in the audit's severity order. | Each fix has its own measured before and after; the audit's top items closed or deferred in writing. **Part built 2026-12-04** (PRs 202, 203; `docs/audit-2026-12-04.md`): the two high offline defects, F-30, F-31, F-07 closed; the rest is in `docs/SUBSESSIONS.md` S13. |
 
 Order: A1 first (its findings shape A2 to A5), then A2 and A3, then A4 and A5. A3 and A4 touch the same navigation and Market
 screens: they are stacked, not parallel. Nothing here changes the Market's legal gates (M9, M10: Omer Hanegbi or Omri Siri).

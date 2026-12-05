@@ -894,7 +894,7 @@ export const STRINGS = {
     'Holds until you close the app.': '在你關閉 App 前一直有效。',
     'Your pick of {0} ended. Showing {1}.': '你選擇的{0}已結束。正在顯示{1}。',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': '不對，或沒有 GPS？請改為選擇地點。在你關閉 App 或點一下「使用我的位置」前一直有效：',
-    'In {0}:': null, '{0} guide': null,
+    'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

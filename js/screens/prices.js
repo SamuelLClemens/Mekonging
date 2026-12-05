@@ -33,7 +33,7 @@ export function pricesScreen(countryId) {
 
   const data = country && country.prices;
   if (!data) {
-    wrap.append(h('p', { class: 'empty' }, `${country ? country.name : 'This country'} prices are coming soon. Thailand is fully covered in this build.`));
+    wrap.append(h('p', { class: 'empty' }, 'Not downloaded yet'));
     mount(wrap, '#prices'); return;
   }
   wrap.append(h('div', { class: 'banner' }, data.disclaimer));

@@ -55,14 +55,14 @@ relevant section of the docs below, not the whole repo.
 - Changing shipped `.js`, `.css`, `.html` or the web manifest: bump `APP_VERSION` (js/main.js) and `CACHE_VERSION`
   (sw.js) together, then run `python3 scripts/build-sw-manifest.py --write`. Scripts, `tools/` and
   `Mekonging Xcode/` changes do not bump.
-- A stale manifest ships nothing to returning users, silently. Never hand-edit the generated MANIFEST block.
+- A stale manifest ships nothing to returning users, silently. Never hand-edit the generated MANIFEST block. A new shipped `js/` or `css/` file also goes in `PRECACHE` (`check-offline-screens`), or its screen is missing offline.
 - Adding a photo or pack content: run `python3 scripts/build-pack-sizes.py --write`.
 - Lazy data modules: put new exports in a NEW file. An open app keeps old eager modules after a deploy, and a new
   export imported by an old lazy module spins forever. The reverse bites too: a lazy file that links to a NEW route must check `APP_VERSION` (`faceTalkLauncher`, phrasebook.js), since a resident main.js sends an unknown route to Home. A bare `location.reload()` does not cure it (the worker serves the old main.js until the new worker activates): use `refreshApp()` (`js/refresh-app.js`).
 
 ## Guards (run before every commit; CI runs the same list)
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules file-sizes; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules file-sizes; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -76,7 +76,7 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 - Pass an `origin/` base to `check-cache-version.py` and sanity-check its changed-file list before trusting a PASS.
 
 ## Layout
-- `js/main.js` is still about 7,800 lines. Do not add to it: put new code in `js/screens/<name>.js` (one per screen,
+- `js/main.js` is still about 6,600 lines. Do not add to it: put new code in `js/screens/<name>.js` (one per screen,
   lazy) or a focused module. Target a ceiling of ~1,500 lines per file. When extracting, move by function name,
   move module `let` state with the code, and let `check-undefined` list the missing imports.
 - `js/data/` holds the datasets (places per country, routes, firstaid, emergency numbers, islands). Data for a route is
@@ -120,7 +120,7 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 - Honest labels: the ATM layer says "free" only for Vietnam/VPBank and "lowest fee" elsewhere. The first-aid guide prints
   no phone numbers; hotlines are described in prose.
 - A topbar title gets about 102 px at 375 px wide; never prefix it with a flag or emoji.
-- Translations: every language holds every key (L2c-3e closed decision 30 for tl), a `null` shows English (`check-ui-strings`). A new key: `apply-strings.py BATCH.tsv --all-files`, then `git checkout` the tl file (F8). Emergency and first-aid text is data
+- Translations: every language holds every key (L2c-3e closed decision 30 for tl), a `null` shows English (`check-ui-strings`). A new key: `tools/lang-check/apply-strings.py BATCH.tsv --all-files` (tl included). Emergency and first-aid text is data
   (lazy `js/data/safety-text.<code>.js`; the data text of `#danger`, `#crossings`, `#etiquette-<cc>` is `safety-data.<code>.js`, F5d, and a key is one string literal). Coverage: `tools/lang-check/lang-check.py`. A string built from parts is a key with slots, `'Sources ({0})'` (F5c, `js/i18n.js`). A key matches the rendered text character for character, double spaces included (`js/screens/contributions.js:33`); a slot-first pattern matches a text node only with two words of fixed text (`buildPatterns`, `js/i18n.js`).
 
 ## Verification (a fix is done when shown on the real rendered screen)

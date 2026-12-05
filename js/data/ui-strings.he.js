@@ -1043,7 +1043,7 @@ export const STRINGS = {
     'You are near {0}.': 'אתם ליד {0}.', 'Holds until you close the app.': 'נשאר בתוקף עד שתסגרו את האפליקציה.',
     'Your pick of {0} ended. Showing {1}.': 'הבחירה שלכם ({0}) הסתיימה. מוצג: {1}.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'לא נכון, או שה-GPS לא זמין? בחרו מקום במקום זאת. הבחירה תישאר עד שתסגרו את האפליקציה או תלחצו על השתמש במיקום שלי:',
-    'In {0}:': null, '{0} guide': null,
+    'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

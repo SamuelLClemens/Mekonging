@@ -1,35 +1,43 @@
-# Handoff: 2026-12-04 (master session, end of day)
+# Handoff: 2026-12-04 (audit session, evening)
 
-## Shipped (all merged into `feat/scaffold-bangkok-slice`, tip `0a40e78`, `mk-v0.694.0`)
-- T1 fact freshness, T2 border status, T16 share tags, F9 offline world map | PRs 181 to 184
-- Visa facts fixed (Thailand 30-day rule in force 15 Sep 2026, Vietnam lists, Cambodia land notes) | PR 185
-- A1 Fable audit, `docs/AUDIT_FABLE.md`, 40 findings | PR 187
-- A2b: Reset everything resets everything, cache refill after update, `check-storage-keys` | PR 188
-- Plan slices A1 to A5, owner decisions, `docs/SUBSESSIONS.md` (S0 to S14) | PRs 186, 189, 190
-- S4 guards: coverage floors, per-city floor report, em-dash and copy-rule guards (scripts only) | PR 193
-- A2c data: Laos +21 places, 3 local names (PR 191); Cambodia +10 (PR 192); Thailand +41 (PR 194). Places 882 to 954.
+## Shipped (all merged into `feat/scaffold-bangkok-slice`, tip `e18da59` before the report PR, live `mk-v0.701.0`)
+- Offline: every lazy screen is in `PRECACHE` (253 to 319 files), the cache refills itself after an update, Refresh uses `refreshApp()` and warns once when typed text is on screen, new guard `check-offline-screens` | `fix/a5-offline-screens` | [PR 202](https://github.com/SamuelLClemens/Mekonging/pull/202), `mk-v0.700.0`
+- Forecast calendar fits 375 px, a zero price reads "Free", two stale "coming soon" empty states read "Not downloaded yet" | `fix/a5-copy-layout` | [PR 203](https://github.com/SamuelLClemens/Mekonging/pull/203), `mk-v0.701.0`
+- Audit report `docs/audit-2026-12-04.md` (scores before and after, findings N-01 to N-11, "Needs the owner"), rows in `docs/PROGRAM.md` 4.4, S13 status in `docs/SUBSESSIONS.md` | `fix/a5-audit-report` | documents only
+- Earlier the same day (master and fill sessions): PRs 181 to 201, see `git log`.
 
-## Verified
-- Each data PR: full guard list green, `check-cache-version` PASS, 4 new places opened at 375 px in headless Chrome (`document.hidden` false, no exception, no overflow).
-- PR 188: reset removes 9 seeded keys, a journey, the vault database and a photo blob; a worker update posts `warm-cache`.
-- Not run: the offline route sweep after a real release (F-29), light and dark theme and iPhone checks.
+## Verified (headless Chrome over CDP, `document.hidden` false, new profile per run)
+- Fresh install offline, 16 routes: 6 failed before, 0 after.
+- Update 0.698 to 0.700 and 0.700 to 0.701: 0 of 319 files absent, 16 of 16 routes open offline; typed text kept after the first Refresh tap, reload into 0.701.0 in 2.0 s on the second.
+- 375 px, light and dark: calendar overflow 44.4 px to 0 px on `#home` and `#weather-th`; "฿0 (≈" on `#places-th` 2 to 0.
+- 1440 px, 16 routes, light and dark: overflow 0 px, 0 console messages, 0 failed requests.
+- Live https://www.mekonging.com at `mk-v0.701.0`, 375 px: overflow 0 px, "Free" 2 times, 0 of 319 files absent 6.2 s after the first load, then 16 of 16 routes open with every host unreachable.
+- Guards: every line PASS on both PRs; CI `guards` green on both.
+- Not run: a real phone, keyboard focus order, screen readers, the Market's SQL, the iOS wrapper.
 
 ## Not done / known issues
-- No city is at the owner's floor of 30 places yet: `python3 scripts/report-city-floor.py` lists every city below it (Laos, Cambodia, Vietnam all below; Thailand 51 of 53).
-- Photos: 692 of 954 places have none (262 have one); the Wikipedia lane is exhausted for Laos (136 of 146 have no article). Commons lane (S3) not built.
-- Freshness still overdue: Laos and Cambodia visa (2026-07-08), 26 crossings (21 `unknown`), arrival and transport undated.
-- S3 (Commons photos) and S9 (`main.js` extraction) were proposed as sessions and failed: the repository must be trusted in Claude Desktop first. The master builds them in its own session.
-- Sources read by agents: several coordinates came from search results, not node pages; prices without a source figure are ESTIMATED.
+- A page still open on 0.698 or 0.699 runs the old toast and can reload into the old version once | ends at its next launch.
+- S13 is part built: F-32 (39 native dialogs), 3 "coming soon" strings, F-33, F-34, N-07 (26 unused exports, 234 comment-only catches), N-10 are open.
+- 3-source rule: 253 of 1,109 places (22.8%) meet it by structure | S8 and the data fill.
+- 67 controls under 44 px on 4 routes, 55 on `#weather-th` | a Q slice.
+- `js/main.js` is 6,631 lines (ceiling 1,500) | S9. `CLAUDE.md` is 153 lines (limit 150).
+- [PR 200](https://github.com/SamuelLClemens/Mekonging/pull/200) (Laos data fill, another session) still carries `mk-v0.699.0`: it must take a version above 0.701.0 before it merges.
 
 ## Open decisions (need the owner)
-1. Press "Trust repository" in the failed S3, S4 and S9 sessions, or confirm the master builds all work itself | recommended: master builds here
-2. Paste the official pages for the Laos visa (fee, LDIF) and the Cambodia visa (VOA fee, stickers) | blocks S1
-3. Owner Market actions (iPhone sign-in, user id into `private.admins` and `private.testers`, second tester) | blocks S11
-4. Decided 2026-12-04: D-01 merged tab opens on Near me; D-02 Market posts first; D-03 open to all signed-in users after the owner signs the terms; D-04 new em dashes only; D-05 one-time translation notice; D-06 official source per first-aid line; D-07 Commons photos allowed; D-08 30 sourced places per city, Pai included, major cities first; D-09 weather asks after the fill starts; decision 10 keep icons, shorten titles.
+1. Visa sources (F-01, F-02): paste the official Laos and Cambodia visa pages | blocks S1
+2. First-aid line (F-08, D-06): the owner signs the source and the wording
+3. Translation notice wording (F-36, D-05): a consent question for Omer Hanegbi or Omri Siri
+4. Market owner actions and terms (D-03) | blocks S11
+5. Response headers (F-38): HSTS and a framing header need a host or proxy that sets headers | a hosting decision
+6. Native read of the new toast string in th, vi, km, lo
+7. Safety text of the other 25 languages at install (3.9 MB more) or on language choice as now | recommended: as now
+8. "Traveller board" (F-10): keep the name or replace it
+9. "Trust repository" in Claude Desktop, so slices can run as their own sessions
+10. Phone check of `mk-v0.701.0`: update the Home Screen app, airplane mode, open Emergency
 
 ## Next session prompt
 > Model: Sonnet. Effort: medium.
 > Open in: /Users/zim/Claude Code/Mekong (work in a fresh worktree from `origin/feat/scaffold-bangkok-slice`, `--no-track`).
-> Read CLAUDE.md, docs/SUBSESSIONS.md and docs/HANDOFF.md. Build S9 (`main.js` extraction, size guard, computed-style no-op digest at 375 px), then S10 (merge Places and Explore, opens on Near me, permanent redirects). Keep the data fill going in between: `report-city-floor.py` lists the cities below 30; one research batch per 6 cities, review each file, run `check-place-dupes`, bump version, PR, merge on green.
-> Done when: `main.js` is smaller than 7,762 lines with every guard green; every old hash lands on the right view at 375 px.
-> Out of scope: Market work (S11 waits on the owner), legal texts (the owner signs them).
+> Read CLAUDE.md, docs/HANDOFF.md and the S13 row of docs/SUBSESSIONS.md. Run /slice for S13, the rest: replace the 39 native `alert()` and `prompt()` sites (F-32) with the app's own dialog, one screen group per PR, then the 3 remaining "coming soon" strings and N-07.
+> Done when: `grep -c "alert(\|prompt(" ` over `js/` reads 0 outside comments, each changed flow is shown at 375 px in headless Chrome, every guard is green and the release is verified live.
+> Out of scope: Market work (S11 waits on the owner), legal and safety wording, PR 200 and the data-fill worktrees.

@@ -85,6 +85,7 @@ import * as personal from './personal.js';
 import * as gamify from './gamify.js';
 // Server-free reminders (per-entry lead time + daily journal nudge; in-app + best-effort notifications).
 import * as reminders from './reminders.js';
+import { showUpdateToast } from './update-toast.js';
 import { h, esc, money, range, mapsUrl, mapsDirUrl, debounce, geolocate, bearing, compass, fmtDistance, titleCase, fetchTimeout, regionNow, roundEstimate } from './util.js';
 import {
   haversineKm, distanceChip, driveLabel, estDriveMin, withinNear, withinDayTrip, DAYTRIP_MAX_MIN,
@@ -633,22 +634,7 @@ function showOfflineIncompleteToast(count) {
 // "not now" rather than "never": the offer returns after a cooling-off period. It still never
 // reloads on its own, which is the protection that removed the old controllerchange reload
 // after it wiped travellers' in-progress journal entries and staged photos.
-let updateToastShown = false;
-const UPDATE_REOFFER_MS = 30 * 60 * 1000;
-function showUpdateToast() {
-  if (updateToastShown) return;
-  updateToastShown = true;
-  const dismiss = () => {
-    toast.remove();
-    setTimeout(() => { updateToastShown = false; }, UPDATE_REOFFER_MS);
-  };
-  const toast = h('div', { class: 'update-toast', role: 'status' }, [
-    h('span', {}, 'A new version is ready.'),
-    h('button', { class: 'update-toast-btn', onclick: () => location.reload() }, 'Refresh'),
-    h('button', { class: 'update-toast-x', 'aria-label': 'Dismiss', onclick: dismiss }, '✕'),
-  ]);
-  document.body.append(toast);
-}
+// The toast itself, the reload it triggers and the typed-text check live in js/update-toast.js.
 
 // Sound and live-translation stop controls live on the button that started them (see
 // playCall() below and js/screens/phrasebook.js's wireSpeak) rather than in a floating
@@ -876,7 +862,7 @@ setActiveCountry(detectCountryId());   // current destination context (country i
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.699.0';
+export const APP_VERSION = 'mk-v0.702.0';
 
 // The personal-hub tab reads "YOU" until the traveller sets their own name — per direct
 // request, once set it shows the FULL name regardless of length: the tab bar's own CSS
@@ -2252,9 +2238,9 @@ function profileFitAdj(p, prefs) {
 // profileFitAdj()/personalScore(); this is the DISPLAY truth, so every surface says the same
 // thing about the same place.
 //
-// The hard rule: never invent a suitability or safety verdict. Measured across the 1113 place
+// The hard rule: never invent a suitability or safety verdict. Measured across the 1159 place
 // records (September 2026), the data supports some dimensions and not others — kidFriendly is set
-// on 480, afterDark on 208, access/stepFree on 233, scamWarnings on 996 (388 of them
+// on 480, afterDark on 208, access/stepFree on 233, scamWarnings on 1042 (407 of them
 // non-empty), but per-venue safety,
 // women's-safety and baby-facility fields are effectively absent (access.babyChange is set on
 // none). So an unrecorded field returns an `unknown` entry that the UI prints as "not
@@ -4418,6 +4404,9 @@ export function homeCurrency() { return (store.profile && store.profile.homeCurr
 // otherwise (the ≈ signals it is approximate). Returns just the local range when
 // the price is already in the home currency or no rate is known.
 export function priceLine(low, high, currency) {
+  // A price of nothing reads "Free", not "฿0 (≈ $0)" (audit F-07). A range that starts at 0
+  // ("฿0–200") keeps its figures.
+  if ((low != null || high != null) && !Number(low) && !Number(high)) return tUi('Free');
   const local = range(low, high, currency);
   if (!local) return '';
   const home = homeCurrency();

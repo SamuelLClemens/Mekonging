@@ -923,7 +923,7 @@ export function placesScreen(arg) {
 
     listEl.innerHTML = '';
     if (computed === null) {
-      listEl.append(h('p', { class: 'empty' }, `${country ? country.name : 'This country'} places are coming soon. Thailand is fully covered in this build.`));
+      listEl.append(h('p', { class: 'empty' }, 'Not downloaded yet'));
       return;
     }
     if (!currentResults.length) {
