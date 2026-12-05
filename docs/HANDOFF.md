@@ -7,6 +7,9 @@
 - MK1 dropped with measured noise | [PR 207](https://github.com/SamuelLClemens/Mekonging/pull/207), documents only
 - F-32 closed: new `notice()` in `js/ui-widgets.js` replaces 38 native `alert()` calls, 2 `prompt()` sites use `promptAction` | [PR 208](https://github.com/SamuelLClemens/Mekonging/pull/208), `mk-v0.704.0`, merge `9e2c04e`; dialog checked at 375 px (inside viewport, closes on OK), each flow not clicked through one by one
 
+- Data fills under the 3-source rule (2 or more independent fact sources beyond the coordinates link, recorded in each record): [PR 211](https://github.com/SamuelLClemens/Mekonging/pull/211) Cambodia 2 places, [PR 212](https://github.com/SamuelLClemens/Mekonging/pull/212) Vietnam 3, [PR 214](https://github.com/SamuelLClemens/Mekonging/pull/214) Thailand 4 (`mk-v0.707.0`). Candidates with fewer than 3 fact sources were held back: 5 Cambodia, 3 Vietnam, 1 Thailand. Total 1168 places.
+- [PR 213](https://github.com/SamuelLClemens/Mekonging/pull/213) F-33 and F-34 closed by measurement; F-15 closed by measurement (see the S13 row).
+
 ## Verified
 - Live https://www.mekonging.com serves `mk-v0.702.0` (read from `js/main.js`). A new Laos place (Wat Aham, `#place-la-ext-wat-aham-luang-prabang`) opens at 375 px in headless Chrome, `document.hidden` false, rightmost box edge 375 px.
 - Guards: every line PASS on PR 200's merged branch and on PR 205; CI `guards` green on both.
@@ -30,7 +33,7 @@
 ## Not done / known issues
 - A page still open on 0.698 or 0.699 runs the old toast and can reload into the old version once | ends at its next launch.
 - S13 is part built: F-33, F-34, N-07 (26 unused exports, 234 comment-only catches), N-10 are open.
-- 3-source rule: 253 of 1,109 places (22.8%) meet it by structure | S8 and the data fill.
+- 3-source rule: the new records meet it, the older 1,000 or so do not by structure | S8 and the data fill continue: Cambodia, Vietnam and Thailand cities are all still under 30, Koh Samui, Mae Hong Son, Koh Tao, Koh Phangan, Kep, Kampot, Kratie not attempted or without a third source.
 - 67 controls under 44 px on 4 routes, 55 on `#weather-th` | a Q slice.
 - `js/main.js` is 6,631 lines (ceiling 1,500) | S9. `CLAUDE.md` is 153 lines (limit 150).
 
