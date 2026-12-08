@@ -8,7 +8,8 @@ that name the canonical host; icons/share.png is a 1200 x 630 PNG under 300 KB; 
 sitemap; sitemap.xml lists the canonical URL. WHY: on 2026-11-16 the live site answered 404 for both
 files and its index held no og:, twitter: or canonical tag, so a pasted link showed no card.
 """
-import pathlib, re, struct, sys
+import json, pathlib, re, struct, sys
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOST = 'https://www.mekonging.com/'
@@ -45,6 +46,49 @@ if 'Sitemap: ' + HOST + 'sitemap.xml' not in robots:
 sm = (ROOT / 'sitemap.xml').read_text(encoding='utf-8') if (ROOT / 'sitemap.xml').is_file() else ''
 if '<loc>' + HOST + '</loc>' not in sm:
     errors.append('sitemap.xml does not list ' + HOST)
+# MK-P13: the sitemap lists only pages a crawler can fetch (a hash route is not one), each on the canonical host
+# with a file behind it; the structured data restates the page and holds no rating or review.
+try:
+    locs = [e.text.strip() for e in ET.fromstring(sm).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+except ET.ParseError as ex:
+    locs = []
+    errors.append('sitemap.xml is not well-formed XML: %s' % ex)
+for loc in locs:
+    if not loc.startswith(HOST) or '#' in loc or '?' in loc:
+        errors.append('sitemap.xml lists %s: it must be on the canonical host, no fragment or query' % loc)
+        continue
+    rel = loc[len(HOST):] or 'index.html'
+    if not (ROOT / rel).is_file():
+        errors.append('sitemap.xml lists %s but %s does not exist' % (loc, rel))
+if len(locs) != len(set(locs)):
+    errors.append('sitemap.xml lists a URL twice')
+blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+if len(blocks) != 1:
+    errors.append('index.html needs exactly one JSON-LD block, found %d' % len(blocks))
+else:
+    try:
+        ld = json.loads(blocks[0])
+    except ValueError as ex:
+        ld = {}
+        errors.append('JSON-LD does not parse: %s' % ex)
+    def meta(attr, key):
+        m = re.search(r'<meta %s="%s" content="([^"]+)">' % (attr, re.escape(key)), html)
+        return m.group(1).replace('&amp;', '&') if m else None
+    if ld:
+        if ld.get('@context') != 'https://schema.org' or ld.get('@type') != 'WebApplication':
+            errors.append('JSON-LD must be a schema.org WebApplication')
+        if ld.get('url') != HOST:
+            errors.append('JSON-LD url is not ' + HOST)
+        if ld.get('description') != meta('name', 'description'):
+            errors.append('JSON-LD description differs from the meta description')
+        if ld.get('image') != meta('property', 'og:image'):
+            errors.append('JSON-LD image differs from og:image')
+        for k in ('name', 'applicationCategory', 'operatingSystem'):
+            if not ld.get(k):
+                errors.append('JSON-LD lacks ' + k)
+        for bad in ('aggregateRating', 'review', 'reviews', 'ratingValue', 'interactionStatistic'):
+            if bad in blocks[0]:
+                errors.append('JSON-LD holds %s: no invented ratings or reviews (the app has none)' % bad)
 for e in errors:
     print('ERROR', e)
 print('FAIL: %d problems' % len(errors) if errors else 'PASS: canonical, og:, twitter:, share image, robots.txt and sitemap.xml agree')
