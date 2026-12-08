@@ -1,24 +1,24 @@
 [
  {
-  "file": "js/main.js",
+  "file": "js/main-core.js",
   "line": "export const chipIcon = (name) => h('span', { class: 'chip-ic', html: ICON[name] || '' });",
   "class": "constant",
-  "note": "ICON[name] is a lookup into the ICON table of literal SVG strings (main.js 886 to 926)."
+  "note": "ICON[name] is a lookup into the ICON table of literal SVG strings (js/main-core.js, the ICON_PATH table)."
  },
  {
-  "file": "js/main.js",
+  "file": "js/main-core.js",
   "line": "h('span', { class: 'ic', html: x.ic, 'aria-hidden': 'true' }), h('span', { class: 't' }, x.t), h('span', { class: 'd' }, x.d),",
   "class": "constant",
   "note": "x.ic is an emoji or ICON constant from the tile tables (nav-groups, home tiles); no stored or remote text."
  },
  {
-  "file": "js/main.js",
+  "file": "js/main-shell.js",
   "line": "h('button', { class: 'topbar-ic', 'aria-label': label, title: label, onclick: () => go(target), html: svg });",
   "class": "constant",
   "note": "svg is always an ICON.* constant at the three iconBtn calls."
  },
  {
-  "file": "js/main.js",
+  "file": "js/main-shell.js",
   "line": "}, [h('span', { class: 'ic', html: t.svg }), h('span', { title: t.hash === '#me' ? meTabLabel() : null }, t.hash === '#me' ? meTabLabel() : t.label)])));",
   "class": "constant",
   "note": "t.svg is ICON.* from the constant TABS array; the label is a text child."

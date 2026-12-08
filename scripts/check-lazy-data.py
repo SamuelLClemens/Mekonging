@@ -283,7 +283,15 @@ def main():
     # The lazy modules' own source is not a consumer, exclude it, or every export reads as a
     # top-level reference to itself.
     lazy_src = {'js/data/%s.js' % n for n in set(owner.values())} | {LAZY_DATA} | SELF_GATED
-    files = [f for f in eager_files() if f not in lazy_src] + sorted(set(screen_files.values()))
+    # A screen split into helper modules in its own folder (MK-P8: places.js + places-detail.js) is one unit: the
+    # helper's reads belong to every route that loads the screen.
+    parent_of = {}
+    for sf in set(screen_files.values()):
+        for m in re.finditer(r"from\s+'\./([\w.-]+\.js)'", open(sf, encoding='utf-8').read()):
+            child = os.path.join(os.path.dirname(sf), m.group(1))
+            if os.path.exists(child) and child not in screen_files.values() and child not in lazy_src:
+                parent_of[child] = sf
+    files = [f for f in eager_files() if f not in lazy_src] + sorted(set(screen_files.values()) | set(parent_of))
     fns, refs, owner_file = {}, {}, {}
     overrun = []
     misread = [f for f in files if not functions(f)[2]]
@@ -303,7 +311,7 @@ def main():
                 continue                      # first definition wins; duplicates flagged below
             fns[name] = (f, a, b)
             refs[name] = '\n'.join(code[a - 1:b])
-            owner_file[name] = f
+            owner_file[name] = parent_of.get(f, f)
 
     # Call edges + data references per function.
     calls, uses = {}, {}

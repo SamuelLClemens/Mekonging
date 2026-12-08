@@ -16,7 +16,7 @@ WHAT IT CHECKS (reading sw.js and the folder, no browser):
   3. The sub-resource handler refuses a text/html answer for a non-html path (isSoftHtml).
   4. No `new Request('index.html'` and no `cache.add('index.html'`/`c.add('index.html'` anywhere.
   5. A top-level 404.html exists, has no script, and links home.
-  6. js/main.js registers the worker with updateViaCache 'none' and never reloads on controllerchange.
+  6. js/main-core.js registers the worker with updateViaCache 'none' and never reloads on controllerchange.
 Exits 1 with the reasons on any failure.
 """
 import os
@@ -32,7 +32,7 @@ def read(p):
 
 
 def main():
-    sw, main_js = read('sw.js'), read('js/main.js')
+    sw, main_js = read('sw.js'), read('js/main-core.js')
     bad = []
     if not re.search(r"new Request\('\./',\s*\{\s*cache:\s*mode\s*\}\)", sw):
         bad.append("sw.js: addOne must fetch './' for the shell")
@@ -61,12 +61,12 @@ def main():
         if 'href="/"' not in h:
             bad.append('404.html: must link home with href="/" (a relative link breaks on a deep path)')
     if "register('sw.js', { updateViaCache: 'none' })" not in main_js:
-        bad.append("js/main.js: the worker must register with updateViaCache 'none'")
+        bad.append("js/main-core.js: the worker must register with updateViaCache 'none'")
     ctl = re.search(r"addEventListener\('controllerchange',\s*\(\)\s*=>\s*\{(.*?)\n      \}\);", main_js, re.S)
     if not ctl:
-        bad.append('js/main.js: controllerchange handler not found')
+        bad.append('js/main-core.js: controllerchange handler not found')
     elif re.search(r'location\.reload|refreshApp\(|location\.(assign|replace)', ctl.group(1)):
-        bad.append('js/main.js: controllerchange must never reload (typed text would be lost)')
+        bad.append('js/main-core.js: controllerchange must never reload (typed text would be lost)')
     if bad:
         print('FAIL: %d problem(s)' % len(bad))
         for b in bad:
