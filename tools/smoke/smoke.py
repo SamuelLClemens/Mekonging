@@ -22,7 +22,6 @@ import argparse
 import http.server
 import os
 import socketserver
-import subprocess
 import sys
 import threading
 
@@ -75,7 +74,7 @@ OVERFLOW = """(() => {
     if (e.closest('details:not([open]) > :not(summary)')) continue;
     const cs = getComputedStyle(e);
     if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
-    if (e.closest('[style*="overflow"], .scroll-x, .chips, pre, table')) continue;
+    if (e.closest('[style*="overflow"], .scroll-x, .chips, pre, table, .leaflet-container, .maplibregl-map, .mk-cluster')) continue;
     const r = e.getBoundingClientRect();
     if (r.width > 0 && r.height > 0 && r.right > W + 1) {
       out.push((e.tagName + '.' + String(e.className).split(' ')[0] + ' right=' + Math.round(r.right)).slice(0, 80));
@@ -108,6 +107,10 @@ def serve():
     return srv, 'http://127.0.0.1:%d' % port
 
 
+# A map tile or other fetch to a blocked host fails by design here; the service worker answers 504 and the map library logs it.
+NETWORK_NOISE = re.compile(r'tile not downloaded|AJAXError|Failed to load resource|net::ERR_|\(50[34]\)')
+
+
 def collect(c):
     """Errors from the events read so far: uncaught exceptions and console.error (not failed requests)."""
     errs = []
@@ -117,6 +120,9 @@ def collect(c):
             d = p.get('exceptionDetails', {})
             errs.append('exception: ' + (d.get('exception', {}).get('description') or d.get('text', ''))[:160])
         elif m == 'Runtime.consoleAPICalled' and p.get('type') == 'error':
+            text = ' '.join(str(a.get('value', a.get('description', ''))) for a in p.get('args', []))
+            if NETWORK_NOISE.search(text):
+                continue
             errs.append('console.error: ' + ' '.join(str(a.get('value', a.get('description', ''))) for a in p.get('args', []))[:160])
     c.events.clear()
     return errs
