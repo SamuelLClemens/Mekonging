@@ -110,3 +110,4 @@ function collectionLinkRow(emoji, name, count, onClick) {
     h('span', {}, `${emoji} ${name}`), h('span', { class: 'muted' }, `${count}`),
   ]);
 }
+throw new Error("deliberate break");
