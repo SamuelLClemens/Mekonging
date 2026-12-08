@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.709.0';
+const CACHE_VERSION = 'mk-v0.710.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -482,6 +482,7 @@ const PRECACHE = [
 // DO NOT HAND-EDIT. `python3 scripts/build-sw-manifest.py --write`.
 // ---- BEGIN GENERATED MANIFEST — scripts/build-sw-manifest.py ----
 const MANIFEST = {
+  '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
   'css/refined.css': '726a966b',
   'css/style.css': 'f6c17787',
@@ -735,7 +736,7 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '6fd299b0',
+  'js/main.js': 'b1fb1973',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -914,6 +915,27 @@ async function reconcile() {
   return { kept, dropped, updated: !!previous && dropped > 0 };
 }
 
+// MK-P1b: the shell is fetched as './' and stored as 'index.html'. Cloudflare Pages redirects /index.html
+// (308), and a browser refuses a redirected response for a page navigation; cleanShell() rebuilds one.
+async function cleanShell(res) {
+  if (!res || !res.redirected) return res;
+  return new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+// A text/html answer for a script, style or data path is a soft 404; storing it would keep HTML under that name.
+function isSoftHtml(path, res) {
+  if (/\.html?$/.test(path) || path === '/') return false;
+  const type = (res.headers.get('content-type') || '').toLowerCase();
+  return type.startsWith('text/html');
+}
+
+// Stores one precache entry. The shell goes through './' and cleanShell() (see above); the rest are plain.
+async function addOne(c, u, mode) {
+  if (u !== 'index.html') return c.add(new Request(u, { cache: mode }));
+  const res = await fetch(new Request('./', { cache: mode }));
+  if (!res.ok) throw new Error('shell fetch failed: ' + res.status);
+  return c.put('index.html', await cleanShell(res));
+}
+
 self.addEventListener('install', (e) => {
   // Install now caches ONLY the navigation fallback, and nothing else.
   //
@@ -925,7 +947,7 @@ self.addEventListener('install', (e) => {
   // pulled through the fetch handler, so nothing is ever downloaded twice.
   e.waitUntil((async () => {
     const c = await caches.open(SHELL_CACHE);
-    for (const u of CRITICAL) { await c.add(new Request(u, { cache: 'reload' })); }
+    for (const u of CRITICAL) { await addOne(c, u, 'reload'); }
     await self.skipWaiting();
   })());
 });
@@ -966,11 +988,11 @@ async function warmOnce() {
         // 'no-cache' revalidates rather than re-downloading: for a file this session already
         // has it is a cheap 304, and it still cannot serve a stale copy from a previous
         // deploy's HTTP cache into this version's cache.
-        (u) => c.add(new Request(u, { cache: 'no-cache' })).catch(() => { failed.push(u); }),
+        (u) => addOne(c, u, 'no-cache').catch(() => { failed.push(u); }),
       ));
     }
     const stillMissing = [];
-    for (const u of failed) { await c.add(u).catch(() => { stillMissing.push(u); }); }
+    for (const u of failed) { await addOne(c, u, 'default').catch(() => { stillMissing.push(u); }); }
     if (stillMissing.length) {
       self.__mkPrecacheMissing = stillMissing;
       const clients = await self.clients.matchAll({ includeUncontrolled: true });
@@ -1097,14 +1119,14 @@ self.addEventListener('fetch', (e) => {
       const cached = await cache.match('index.html');
       const fresh = withTimeout(fetch(req, { cache: 'no-cache' }), NAV_TIMEOUT_MS)
         .then((res) => {
-          if (res && res.ok) cache.put('index.html', res.clone()).catch(() => { /* storage full */ });
+          if (res && res.ok) cleanShell(res.clone()).then((c) => cache.put('index.html', c)).catch(() => { /* storage full */ });
           return res;
         })
         .catch(() => null);
       if (cached) {
         // Keep the worker alive for the background refresh; the traveller is not waiting on it.
         e.waitUntil(fresh);
-        return cached;
+        return cleanShell(cached);
       }
       // First ever launch: there is nothing cached to be fast with, so the network it is.
       return (await fresh) || Response.error();
@@ -1119,6 +1141,7 @@ self.addEventListener('fetch', (e) => {
       if (hit) return hit;
       try {
         const res = await withTimeout(fetch(req, { cache: 'no-cache' }), SUB_TIMEOUT_MS);
+        if (res && isSoftHtml(p, res)) return new Response('not found: ' + req.url, { status: 404 });
         if (res && res.ok) cache.put(req, res.clone()).catch(() => { /* storage full */ });
         return res;
       } catch {
