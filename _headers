@@ -1,0 +1,31 @@
+# Cloudflare Pages response headers for www.mekonging.com (MK-P1, plan: docs/cloudflare-pages-move.md).
+# Today's host, GitHub Pages, ignores this file: it sends none of these headers and serves the file as plain
+# text at /_headers. It holds no secret. No app code reads it, the service worker never caches it, and it
+# has no code suffix, so a change to it needs no release (check-cache-version and build-sw-manifest skip it).
+#
+# Content-Security-Policy: the page's full policy stays in the meta tag of index.html. The header carries
+# only frame-ancestors, the one rule a meta tag cannot give, so the two can never disagree. A full fetch
+# policy here would also reach sw.js (a worker takes its policy from its own response), and the phrase
+# audio host is in media-src only, so the worker's fetch of that audio would be refused.
+# Referrer-Policy: same value as the meta tag. Load-bearing: Google's speech host answers any request that
+# carries a Referer with 404 (js/tts.js). Here it also covers the service worker's own requests.
+# Permissions-Policy: the app itself uses location, camera, microphone (speech input), wake lock,
+# fullscreen, share and copy. Listing them as (self) keeps them for the app and denies them to any frame
+# (the Turnstile check). The rest are switched off everywhere.
+# Strict-Transport-Security: one day while the move is on trial, so a rollback to GitHub Pages cannot lock
+# anyone out over a certificate. Raise to max-age=15552000 (180 days) after two weeks without a rollback.
+# No includeSubDomains, no preload.
+# Cross-Origin-Opener-Policy and Cross-Origin-Resource-Policy: no other site gets a handle on the window or
+# loads these files. Sign-in is an emailed link, not a popup, and every window.open passes noopener.
+# Access-Control-Allow-Origin is detached (the leading !): Pages adds a wildcard by default and no other
+# site reads these files.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(self), camera=(self), microphone=(self), screen-wake-lock=(self), fullscreen=(self), web-share=(self), clipboard-write=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=()
+  Strict-Transport-Security: max-age=86400
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  ! Access-Control-Allow-Origin
