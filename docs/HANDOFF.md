@@ -12,9 +12,14 @@
 ## Verified
 - Audit run after, 6 routes: overflow 0, errors 0, contrast 0. Guards run locally, see PR. Not run: real phone (owner step on the owner desk).
 
-## Earlier handoff (2026-12-08, MK-P1)
+## Earlier handoff (2026-12-08, MK-P7 part 1 and MK-P1)
 
 ## Shipped
+- MK-P7 part 1 | `claude/mk-p7-uptime-631b0f` | hourly uptime check `.github/workflows/uptime.yml` (start page, `/sw.js`, manifest; one issue labelled `uptime` opened on failure, closed on recovery; `contents: read` and `issues: write` only; checkout pinned to a SHA), `scripts/uptime_check.py`, `scripts/uptime_issue.py`, guard `scripts/check-uptime.py` (7 check situations, 4 issue situations, 5 planted workflow copies), `docs/ROLLBACK.md` (rollback steps, Supabase backup note), linked from `CLAUDE.md`. No shipped app file, no release. Part 2 (error counter, needs a release) is designed in `docs/PLAN.md`.
+- Verified: `uptime_check.py` against the live site prints PASS for all three files; `check-uptime.py` PASS. Not yet seen: a scheduled run (GitHub runs a schedule only from the integration branch, after merge) and a real issue opening.
+- Owner check: confirm in the Supabase dashboard (Database, Backups) that no automatic backup exists on the Free plan; decide plan or manual dump before the Market opens (`docs/ROLLBACK.md` section 3).
+
+## Shipped before (MK-P1 phase 1)
 - MK-P1 phase 1 | `claude/mk-p1-cloudflare-pages-plan-8e643d` | [PR 218](https://github.com/SamuelLClemens/Mekonging/pull/218), merge `f9b43ee`. Adds `_headers` (8 security headers for Cloudflare Pages, ignored by GitHub Pages, no release), `docs/cloudflare-pages-move.md` (plan, tests, rollback, 31-step owner walkthrough), and the MK-P1b entry in `docs/PLAN.md`. No account, DNS, Supabase or deploy setting touched.
 - MK-P2 (other session, same day) | [PR 217](https://github.com/SamuelLClemens/Mekonging/pull/217): HTML-write review and the `check-innerhtml` guard, `mk-v0.708.0`.
 - Earlier (2026-12-05): PRs 200, 205 to 214: Laos fill, F-06, F-32, MK1 dropped, data fills under the 3-source rule (1168 places), F-15, F-33, F-34 closed.

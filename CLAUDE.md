@@ -62,7 +62,7 @@ relevant section of the docs below, not the whole repo.
 
 ## Guards (run before every commit; CI runs the same list)
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules file-sizes innerhtml; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive uptime freshness border-status share-tags storage-keys em-dash copy-rules file-sizes innerhtml; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -142,7 +142,7 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 - `html` and `body` set `overflow-x: hidden`, so `scrollWidth - clientWidth` is always 0. Measure overflow from box edges, not from scroll width. `route-sweep.js` ignores a control inside a `display: none` ancestor when it looks for zero-size ones (the Weather forecast's closed day panels read 170 until Q2).
 
 ## Docs map (most are history; read only what the task names)
-- `scripts/README.md`: the guards. `tools/audit-375/README.md`: the one-command 375 px audit. `DESIGN_SYSTEM.md` and `VISUAL_DIRECTION_PROMPT.md`: theme, all four phases merged.
+- `docs/ROLLBACK.md`: uptime check, rollback steps, Supabase backup note. `scripts/README.md`: the guards. `tools/audit-375/README.md`: the one-command 375 px audit. `DESIGN_SYSTEM.md` and `VISUAL_DIRECTION_PROMPT.md`: theme, all four phases merged.
 - `AUDIT_REPORT.md` section 7: the 11 audit slices (all merged). `WORK_ORDER.md`: the 15-item owner list in slices.
 - `BEST_TOOL_PROMPT.md`: the program prompt for session 0. Its output, `docs/PROGRAM.md`, holds the open-item register, the style brief and the feature backlog (T1 to T15); every slice updates it. `MASTER_BUILD_PROMPT.md`, `OVERHAUL.md`, `UX_OVERHAUL_PROMPT.md`, `MEKONGING_REFACTOR_*`: earlier planning, now history.
 
