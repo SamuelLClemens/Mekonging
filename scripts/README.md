@@ -99,6 +99,12 @@ There is no Node on the development machine. Run it locally under JavaScriptCore
 /System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc -m scripts/validate-jsc.mjs | tail -2
 ```
 
+The same validator also runs with no Node at all: `python3 tools/smoke/validate.py` serves the checkout, imports
+`scripts/validate.mjs` as a module in headless Chrome with the two Node globals shimmed, and prints its output. A
+planted failing module (`tools/smoke/planted-fail.mjs`) must come back as exit 1 first, or the run stops with exit 2.
+CI runs it in `.github/workflows/smoke.yml`, after the 16-route browser smoke test (`tools/smoke/smoke.py`), and each
+runs even if the other fails. `CHROME=/path/to/chrome` selects the binary.
+
 ## Sweeping every screen
 
 `route-sweep.js` visits all 78 real routes (the Market tab and its four chips are in its `EXTRA` table since Q2) and reports what is broken. It needs a live DOM, so
