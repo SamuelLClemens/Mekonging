@@ -34,6 +34,31 @@
   <meta name="twitter:title" content="Mekonging - travel Thailand, Vietnam, Cambodia & Laos like an expert">
   <meta name="twitter:description" content="Mekonging is a free, private, offline-first travel companion for Thailand, Vietnam, Cambodia, and Laos: phrasebook, fair prices, places, transport, history, and best-of recommendations. No accounts, no tracking.">
   <meta name="twitter:image" content="https://www.mekonging.com/icons/share.png">
+  <!-- MK-P13: structured data (schema.org WebApplication). Every value restates this page: name, url, description
+       and image equal the tags above, "free" is the app's own claim, and there is no rating or review because the
+       app holds none. check-share-tags keeps it in step. A data block is not a script run, so the CSP is unchanged. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.mekonging.com/#app",
+    "name": "Mekonging",
+    "url": "https://www.mekonging.com/",
+    "description": "Mekonging is a free, private, offline-first travel companion for Thailand, Vietnam, Cambodia, and Laos: phrasebook, fair prices, places, transport, history, and best-of recommendations. No accounts, no tracking.",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern web browser with JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "image": "https://www.mekonging.com/icons/share.png",
+    "areaServed": [
+      { "@type": "Country", "name": "Thailand" },
+      { "@type": "Country", "name": "Vietnam" },
+      { "@type": "Country", "name": "Cambodia" },
+      { "@type": "Country", "name": "Laos" }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#F3EBDA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#131A2E" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
