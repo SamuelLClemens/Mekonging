@@ -1,0 +1,35 @@
+# Browser smoke test (MK-P9): tools/smoke/smoke.py loads 16 routes at 375 px in headless Chrome and fails
+# on a screen that does not mount, an uncaught exception, a console.error or an overflow past the edge.
+# The guards read files; this is the one check that runs the app. It runs on every pull request into the
+# integration branch and every push to it, next to the guards workflow (which also runs the content
+# validator, scripts/validate.mjs). Stdlib Python 3 and the Chrome that ubuntu-24.04 ships; no installs.
+
+name: smoke
+
+on:
+  pull_request:
+    branches: [feat/scaffold-bangkok-slice]
+  push:
+    branches: [feat/scaffold-bangkok-slice]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run the smoke test
+        shell: bash
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python3 --version
+          "$CHROME" --version
+          python3 tools/smoke/smoke.py | tee smoke.log
+          { echo '### Smoke test'; echo '```'; cat smoke.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
