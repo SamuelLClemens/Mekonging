@@ -193,6 +193,7 @@ DECL_PATTERNS = [
     re.compile(r'\bimport\s*\*\s*as\s+([A-Za-z_$][\w$]*)'),
 ]
 VAR_KW = re.compile(r'\b(?:const|let|var)\s')
+REEXPORT = re.compile(r'\bexport\s*\{[^}]*\}\s*from\s*[^;\n]*;?')
 IMPORT_NAMED = re.compile(r'\bimport\s*(?:[A-Za-z_$][\w$]*\s*,\s*)?\{([^}]*)\}\s*from')
 # Any parenthesised group introducing a body: function params, method params, arrow params,
 # and, harmlessly: `if (...) {`. Over-collecting here loses findings; it never invents one.
@@ -332,6 +333,8 @@ def check(path, rel):
     with open(path, 'r', encoding='utf-8') as f:
         src = f.read()
     code = strip_literals(src)
+    # `export { a, b } from './x.js'` binds nothing here: the linker checks the names (MK-P8).
+    code = REEXPORT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), code)
     declared = declared_names(code)
     hits = {}
     for name, off in references(code):

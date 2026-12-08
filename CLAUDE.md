@@ -29,7 +29,7 @@ relevant section of the docs below, not the whole repo.
   `scripts/fetch-place-citations.py --install`, which keeps each one's format, not with a regex.
 - Keep this project off `~/Desktop`, `~/Documents` and `~/Downloads` (macOS permission denials).
 - A session started from another session fails at creation (same second) until the owner has trusted this folder in Claude Desktop (a Trust repository button shows in the failed session). Until then run slices as subagents with `isolation: "worktree"` or build them in the master session.
-- A data pass moves the place figures in two places: the `expect` list in `scripts/check-place-fields.py` and the profileFit() comment in `js/main.js`; bump both, then `report-city-floor.py --update`.
+- A data pass moves the place figures in two places: the `expect` list in `scripts/check-place-fields.py` and the profileFit() comment in `js/main-focus.js`; bump both, then `report-city-floor.py --update`.
 - Headless Chrome here needs `--no-sandbox` (its network sandbox cannot open sockets, so a load of 127.0.0.1 hangs) and a
   profile outside `/private/tmp`. The scratchpad is wiped when the app restarts: keep drivers in `~/Library/Caches/`. A fresh profile's first minute is not representative (the service worker is still installing): wait for `caches` to hold the files under test.
 - No Postgres here (the owner declined a local install, 2026-10-19): Supabase SQL is reviewed by reading and run by the owner
@@ -76,9 +76,9 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 - Pass an `origin/` base to `check-cache-version.py` and sanity-check its changed-file list before trusting a PASS.
 
 ## Layout
-- `js/main.js` is still about 6,600 lines. Do not add to it: put new code in `js/screens/<name>.js` (one per screen,
-  lazy) or a focused module. Target a ceiling of ~1,500 lines per file. When extracting, move by function name,
-  move module `let` state with the code, and let `check-undefined` list the missing imports.
+- `js/main.js` (about 1,000 lines) holds the router, boot and version/route tables; the rest of the old file is `js/main-{core,shell,focus,hubs,things,location}.js`
+  (MK-P8, no behaviour change; main.js re-exports every name it used to export). Do not grow them: new code goes in `js/screens/<name>.js` (lazy) or a
+  focused module, ceiling ~1,500 lines (`check-file-sizes`). When extracting, move by function name, move module `let` state with the code, and let `check-undefined` list the missing imports.
 - `js/data/` holds the datasets (places per country, routes, firstaid, emergency numbers, islands). Data for a route is
   lazy: a screen that reads it must be listed in `NEEDS_COUNTRY_DATA` in main.js or it shows a false empty state on a
   deep link. `check-lazy-data` enforces it.

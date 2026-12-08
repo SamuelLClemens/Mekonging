@@ -12,20 +12,14 @@
 // and a fix sits on the host, reachable by URL, while every existing traveller is served the
 // previous copy with no error anywhere. That has happened here twice.
 //
-// The header ALSO used to claim code was served "network-first (newest deploy when online)",
-// which was simply false — read the sub-resource branch of the fetch handler below, which
-// returns the cached hit before it considers the network. Believing it is how a maintainer
-// talks themselves out of caring about any of this.
-//
 // Run both guards before every deploy — the first one runs the second — and confirm the live
 // worker afterwards:
 //   python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 //   curl -s https://www.mekonging.com/sw.js | grep -E "CACHE_VERSION|'js/main.js'"
 //
-// TILE_CACHE holds the raster satellite-tile byte ranges from the external tile source so the
-// map works offline once an area has been downloaded/viewed. The Cache API refuses
-// to store 206 (Partial Content), so each range is stored as a 200 with the original
-// status + Content-Range preserved in custom headers, and rebuilt into a 206 on read.
+// TILE_CACHE holds the raster satellite-tile byte ranges from the external tile source so the map works offline
+// once an area has been downloaded/viewed. The Cache API refuses to store 206 (Partial Content), so each range is
+// stored as a 200 with the original status + Content-Range preserved in custom headers, and rebuilt into a 206 on read.
 //
 // THE SHELL CACHE OUTLIVES THE RELEASE, and that is a deliberate change from how this worked
 // before. The cache used to be NAMED after CACHE_VERSION, so activate() deleted it wholesale on
@@ -52,11 +46,9 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.711.0';
+const CACHE_VERSION = 'mk-v0.712.0';
 const SHELL_CACHE = 'mk-shell';
-// Where reconcile() stores the manifest of the release currently on the device. Not a real file
-// and never served: nothing requests this path, and it is absent from PRECACHE.
-const MANIFEST_KEY = '__mk_manifest__';
+const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
 const TILE_HOSTS = ['server.arcgisonline.com'];
 const TILE_CACHE_MAX = 3000;   // cap stored satellite tiles; evict oldest when exceeded
@@ -102,6 +94,7 @@ const PRECACHE = [
   'icons/ui.svg',
   'icons/apple-touch-icon.png',
   'js/main.js',
+  'js/main-core.js', 'js/main-shell.js', 'js/main-focus.js', 'js/main-hubs.js', 'js/main-things.js', 'js/main-location.js',
   'js/app-state.js',
   'js/nav-groups.js',
   'js/theme.js',
@@ -115,7 +108,7 @@ const PRECACHE = [
   'js/screens/weather.js',
   'js/screens/nextstop.js',
   'js/screens/budget.js',
-  'js/screens/places.js',
+  'js/screens/places.js', 'js/screens/places-detail.js',
   'js/place-ui.js',
   'js/budget-ui.js',
   'js/weather-ui.js',
@@ -490,7 +483,7 @@ const MANIFEST = {
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
   'icons/ui.svg': '8b29a252',
-  'index.html': '48679541',
+  'index.html': 'ecbc00f8',
   'js/app-state.js': 'b3e4c4c8',
   'js/audio-control.js': '523b7fe4',
   'js/audio-packs.js': 'ad3d340e',
@@ -736,7 +729,13 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': '66cca47a',
+  'js/main-core.js': 'b98bebfb',
+  'js/main-focus.js': '457d786b',
+  'js/main-hubs.js': 'ebd2c7ed',
+  'js/main-location.js': 'fac02e54',
+  'js/main-shell.js': '0e0f4350',
+  'js/main-things.js': '2ff70dff',
+  'js/main.js': 'a5884b57',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -805,7 +804,8 @@ const MANIFEST = {
   'js/screens/nearby.js': 'edfe911a',
   'js/screens/nextstop.js': '657c8d05',
   'js/screens/phrasebook.js': 'b23c45ac',
-  'js/screens/places.js': 'b9906242',
+  'js/screens/places-detail.js': '1c284e36',
+  'js/screens/places.js': 'ccbd0462',
   'js/screens/plan-route.js': '1fb8ed0a',
   'js/screens/pools.js': 'df433d6f',
   'js/screens/prices.js': 'cd35f1c8',

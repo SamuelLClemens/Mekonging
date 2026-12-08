@@ -12,8 +12,9 @@ Adding a file to ALLOWED is a conscious step: say in the commit why its keys are
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# main-core.js and main-shell.js hold code moved out of main.js unchanged (MK-P8), with the same keys the reset already covers.
 ALLOWED = {
-    'js/state.js', 'js/weather.js', 'js/translate.js', 'js/i18n.js', 'js/main.js', 'js/currency.js',
+    'js/state.js', 'js/weather.js', 'js/translate.js', 'js/i18n.js', 'js/main.js', 'js/main-core.js', 'js/main-shell.js', 'js/currency.js',
     'js/theme-boot.js', 'js/market-api.js', 'js/screens/market-home.js',
     # sessionStorage only (dies with the tab, so the reset has nothing to find):
     'js/market-fixture.js', 'js/market-fixture-listings.js', 'js/pick-hold.js', 'js/screens/market-account.js',

@@ -1,3 +1,13 @@
+# Handoff: 2026-12-09 (MK-P8 extract main.js, mk-v0.712.0)
+
+## Shipped
+- MK-P8 | branch `claude/mk-p8-extract-main`. `js/main.js` 6,631 to 979 lines: moved by function name into `js/main-core.js`, `main-shell.js`, `main-focus.js`, `main-hubs.js`, `main-things.js`, `main-location.js` (each under 1,500). main.js keeps the router, boot, `APP_VERSION` and the route tables and re-exports every name it used to export. `js/screens/places.js` 1,928 to 1,384 (`places-detail.js` holds the detail blocks). Done by a script (acorn through an Electron node, kept outside the repo), not by hand.
+- Guards adapted: `check-undefined` ignores `export {..} from`; `check-lazy-data` counts a screen's same-folder helper modules; storage-keys allow-list, innerhtml reviewed list and `check-place-fields` (now reads main-focus.js) follow the moved code. `sw.js` kept at exactly 1,500 lines (comments trimmed to fit the 6 + 1 new precache lines).
+- Verified: smoke 16 of 16 at 375 px before and after; computed-style digest, 66 screen/theme pairs: 0 added, 0 removed; the only changes are the same elements that flip as noise in other themes (TTS speak buttons on sos, sub-pixel map chips on weather).
+
+## Left over (still over 1,500)
+- `js/map.js` 2,365: one 1,456-line `initMap` function, needs a design pass. `css/style.css` 4,517: belongs to P6 (critical CSS). Both stay in `scripts/file-size-baseline.json`.
+
 # Handoff: 2026-12-08 (MK-P5 small controls, mk-v0.711.0)
 
 ## Shipped

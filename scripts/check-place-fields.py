@@ -2,9 +2,9 @@
 """Count the traveller-fit fields actually recorded across every place record.
 
     python3 scripts/check-place-fields.py            # print the table
-    python3 scripts/check-place-fields.py --assert   # also fail if main.js quotes stale figures
+    python3 scripts/check-place-fields.py --assert   # also fail if main-focus.js quotes stale figures
 
-WHY THIS EXISTS. profileFit() in js/main.js opens with a paragraph of measured figures ("set on
+WHY THIS EXISTS. profileFit() in js/main-focus.js opens with a paragraph of measured figures ("set on
 426 of 808") that justify the whole design: an unrecorded field must say "not recorded" rather
 than "no". Those figures were written once against 586 records and were never recomputed, so by
 August 2026 every number in them was wrong, the record count had grown by 38% and each claimed
@@ -122,8 +122,8 @@ def main():
         print(f'  {f:16s} {c:4d} / {total}   ({100 * c // total if total else 0:3d}%)')
 
     if '--assert' in sys.argv:
-        main_js = open('js/main.js', encoding='utf-8').read()
-        # The figures this file expects js/main.js to be quoting. Bump BOTH together when a
+        main_js = open('js/main-focus.js', encoding='utf-8').read()
+        # The figures this file expects js/main-focus.js to be quoting. Bump BOTH together when a
         # data pass moves one, that pairing is the whole point of the check.
         #
         # A LIST, not a dict, and it has to stay one: afterDark and stepFree both read 187
@@ -147,10 +147,10 @@ def main():
                   ('407', counts['scam_nonempty'], 'scam_nonempty')]
         for quoted, actual, _label in expect:
             if int(quoted) != actual:
-                problems.append(f'js/main.js quotes {quoted} where the data now says {actual} '
+                problems.append(f'js/main-focus.js quotes {quoted} where the data now says {actual} '
                                 f'update the profileFit() comment')
             elif quoted not in main_js:
-                problems.append(f'js/main.js no longer quotes {quoted}; recheck the '
+                problems.append(f'js/main-focus.js no longer quotes {quoted}; recheck the '
                                 f'profileFit() comment against this table')
 
     if '--assert' in sys.argv:
