@@ -19,6 +19,15 @@ python3 tools/style-tiles/derive-viz.py --check
 python3 scripts/check-cache-version.py --base feat/scaffold-bangkok-slice
 ```
 
+## Browser smoke test
+
+`python3 tools/smoke/smoke.py` (CI: `.github/workflows/smoke.yml`, on every pull request and push) loads 16 routes as cold deep
+links at 375 x 812 in headless Chrome and fails on a screen that does not mount (including the "not on your device yet" card a
+failed module import degrades to), an uncaught exception, a `console.error`, or an element past the 375 px edge. Failed requests
+are not counted: every host but 127.0.0.1 is blocked. A positive control (a planted exception, `console.error` and 600 px
+element) must be reported before any route runs, or it exits 2. Locally it needs Google Chrome; in CI it uses `CHROME=/usr/bin/google-chrome`.
+`--routes '#home,#sos'` runs a subset. The content validator already runs in CI under the runner's Node (`guards.yml`).
+
 The same twenty-three also run in CI, from `.github/workflows/guards.yml`, on every pull request into
 `feat/scaffold-bangkok-slice` and on every push to it. CI runs every guard even after one
 fails, prints the full output of each failure, and fails the check if any guard does. On a
