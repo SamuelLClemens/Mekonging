@@ -21,6 +21,7 @@ Stdlib only, no Node. Uses tools/cdp/cdp.py.
 import argparse
 import http.server
 import os
+import re
 import socketserver
 import sys
 import threading
