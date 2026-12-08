@@ -88,8 +88,7 @@ function splitUnits(n) {
     const at = m.index + m[0].length - unit.length;
     const target = unitTarget(fam);
     frag.append(s.slice(last, at), h('span', {
-      class: 'u-tap', role: 'button', tabindex: '0', 'data-u': fam, 'data-no-i18n': '',
-      title: `Switch to ${target}`, 'aria-label': `${unit}, switch to ${target}`,
+      class: 'u-tap', 'data-u': fam, 'data-no-i18n': '', title: `Switch to ${target}`,
     }, unit));
     last = at + unit.length;
   }
@@ -123,7 +122,6 @@ function tapUnits(root, onToggle) {
     onToggle(t.getAttribute('data-u'));
   };
   root.addEventListener('click', act, true);
-  root.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') act(e); }, true);
 }
 // unitsManual: once the traveller picks a scale themselves, changing the interface language must
 // never move it back (see applyLocaleDefaults in js/i18n.js).
@@ -583,6 +581,23 @@ export function weatherScreen(country) {
   // above). How to use the screen lives behind the ⓘ, not in front of the forecast.
   wrap.append(screenHint('Tap any unit, like °C, km/h, mm or m, to switch it. Tap a day in the 10-day forecast for its morning, afternoon, evening and night.', 'About this screen'));
   tapUnits(wrap, toggleUnit);
+  // The printed units stay a touch shortcut, but they are inline text, far under 44 px and 55 tab
+  // stops. The keyboard and screen-reader switch is this one real button (MK-P5): it flips every
+  // unit family at once. Its text is units only, so it needs no translation.
+  const imp = wxTempU() === 'F';
+  wrap.append(h('button', {
+    type: 'button', class: 'btn ghost wx-units-btn', 'data-no-units': '', 'data-no-i18n': '',
+    'aria-label': imp ? 'Units: imperial. Switch to metric' : 'Units: metric. Switch to imperial',
+    onclick: () => {
+      const q = store.profile;
+      q.wxTempUnit = imp ? 'C' : 'F'; q.wxWindUnit = imp ? 'kmh' : 'mph';
+      q.wxPresUnit = imp ? 'hPa' : 'inHg'; q.wxLenUnit = imp ? 'met' : 'imp';
+      q.unitsManual = true;
+      save();
+      pendingScrollY = window.scrollY;
+      render();
+    },
+  }, imp ? '°F · mph · inHg · in' : '°C · km/h · hPa · mm'));
 
   let curCountry = spot.country;
 

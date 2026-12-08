@@ -304,3 +304,9 @@ a.rc-top-row:hover, a.rc-top-row:focus-visible { border-color: var(--ink-soft); 
 .lm-left > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .lm-card > summary { cursor: pointer; font-weight: 700; font-size: var(--fs-h3); list-style: none; padding: var(--sp-1) 0; }
 .lm-card > summary::-webkit-details-marker { display: none; }
+
+/* MK-P5: the one real units switch (keyboard, screen reader, 44 px); the inline units above are a touch shortcut. */
+.wx-units-btn { min-height: var(--hit, 44px); margin: 0 0 var(--sp-3); }
+/* MK-P5: MapLibre's credits button is 24 px; an invisible box grows the hit area to 44 px. */
+.maplibregl-ctrl-attrib-button { position: relative; }
+.maplibregl-ctrl-attrib-button::after { content: ''; position: absolute; inset: -10px; }
