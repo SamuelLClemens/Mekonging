@@ -2,7 +2,9 @@
 # on a screen that does not mount, an uncaught exception, a console.error or an overflow past the edge.
 # The guards read files; this is the one check that runs the app. It runs on every pull request into the
 # integration branch and every push to it, next to the guards workflow (which also runs the content
-# validator, scripts/validate.mjs). Stdlib Python 3 and the Chrome that ubuntu-24.04 ships; no installs.
+# validator, scripts/validate.mjs, under Node). The second step runs that same validator inside Chrome with no
+# Node (tools/smoke/validate.py), so the content check does not depend on the runner's Node. Both steps run even
+# after the other fails; the job fails if either did. Stdlib Python 3 and the Chrome that ubuntu-24.04 ships; no installs.
 
 name: smoke
 
@@ -33,3 +35,12 @@ jobs:
           "$CHROME" --version
           python3 tools/smoke/smoke.py | tee smoke.log
           { echo '### Smoke test'; echo '```'; cat smoke.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run the content validator without Node
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python3 tools/smoke/validate.py | tee validate.log
+          { echo '### Content validator (Chrome, no Node)'; echo '```'; tail -3 validate.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
