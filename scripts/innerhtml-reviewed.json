@@ -1,0 +1,122 @@
+[
+ {
+  "file": "js/main.js",
+  "line": "export const chipIcon = (name) => h('span', { class: 'chip-ic', html: ICON[name] || '' });",
+  "class": "constant",
+  "note": "ICON[name] is a lookup into the ICON table of literal SVG strings (main.js 886 to 926)."
+ },
+ {
+  "file": "js/main.js",
+  "line": "h('span', { class: 'ic', html: x.ic, 'aria-hidden': 'true' }), h('span', { class: 't' }, x.t), h('span', { class: 'd' }, x.d),",
+  "class": "constant",
+  "note": "x.ic is an emoji or ICON constant from the tile tables (nav-groups, home tiles); no stored or remote text."
+ },
+ {
+  "file": "js/main.js",
+  "line": "h('button', { class: 'topbar-ic', 'aria-label': label, title: label, onclick: () => go(target), html: svg });",
+  "class": "constant",
+  "note": "svg is always an ICON.* constant at the three iconBtn calls."
+ },
+ {
+  "file": "js/main.js",
+  "line": "}, [h('span', { class: 'ic', html: t.svg }), h('span', { title: t.hash === '#me' ? meTabLabel() : null }, t.hash === '#me' ? meTabLabel() : t.label)])));",
+  "class": "constant",
+  "note": "t.svg is ICON.* from the constant TABS array; the label is a text child."
+ },
+ {
+  "file": "js/market-art.js",
+  "line": "el.innerHTML = artSVG(key, !!(cls && /\\bmxa-crop\\b/.test(cls)));",
+  "class": "constant",
+  "note": "artSVG(key) picks from the constant ART table; an unknown key falls back to ART.item."
+ },
+ {
+  "file": "js/place-art.js",
+  "line": "el.innerHTML = placeArtSVG(k, true);",
+  "class": "constant",
+  "note": "placeArtSVG(k) builds from the app's own constant drawings."
+ },
+ {
+  "file": "js/recap-charts.js",
+  "line": "svg.innerHTML = `<g aria-hidden=\"true\">${g}<rect class=\"rc-sel\" x=\"${L}\" y=\"${T}\" width=\"${slotW.toFixed(2)}\" height=\"${ph}\" visibility=\"hidden\"/>${cols}${xlab}</g>`",
+  "class": "escaped",
+  "note": "Labels pass esc(); every other interpolation is a number (toFixed, Math) or slotClass(), which only yields rc-k0 to rc-k8."
+ },
+ {
+  "file": "js/recap-charts.js",
+  "line": "svg.innerHTML = `<rect class=\"rc-water\" x=\"${minX.toFixed(1)}\" y=\"${minY.toFixed(1)}\" width=\"${w.toFixed(1)}\" height=\"${hgt.toFixed(1)}\"/>${land}${river}${route}${dots}${named}`;",
+  "class": "escaped",
+  "note": "Stop labels pass esc(); coordinates go through f() and toFixed; paths are the constant REGION_PATHS and REGION_RIVER."
+ },
+ {
+  "file": "js/render-utils.js",
+  "line": "h('span', { class: 'src-note-ic', 'aria-hidden': 'true', html: SRC_ICON }),",
+  "class": "constant",
+  "note": "SRC_ICON is a literal SVG constant."
+ },
+ {
+  "file": "js/screens/budget.js",
+  "line": "const donut = h('div', { class: 'budget-donut', html: donutSVG(segs, spent > 0 ? Math.round(spent).toLocaleString() : '—', home) });",
+  "class": "escaped",
+  "note": "donutSVG: numbers via toFixed, centre text via esc(), segment colour via safeColor() (added in this change)."
+ },
+ {
+  "file": "js/screens/budget.js",
+  "line": "const donut = h('div', { class: 'budget-donut', html: donutSVG(segs, total > 0 ? Math.round(total).toLocaleString() : '—', home) });",
+  "class": "escaped",
+  "note": "donutSVG: numbers via toFixed, centre text via esc(), segment colour via safeColor() (added in this change)."
+ },
+ {
+  "file": "js/screens/explore.js",
+  "line": "const box = h('div', { class: 'region-map', html: svg });",
+  "class": "escaped",
+  "note": "Shapes are built from constant outlines; names and codes pass esc(); the you-are-here mark is numeric and checked with Number.isFinite."
+ },
+ {
+  "file": "js/screens/explore.js",
+  "line": "const box = h('div', { class: 'regions-map', html: svg });",
+  "class": "escaped",
+  "note": "Shapes are built from constant outlines; names and codes pass esc(); the you-are-here mark is numeric and checked with Number.isFinite."
+ },
+ {
+  "file": "js/screens/explore.js",
+  "line": "const box = h('div', { class: 'regions-map', html: svg });",
+  "class": "escaped",
+  "note": "Shapes are built from constant outlines; names and codes pass esc(); the you-are-here mark is numeric and checked with Number.isFinite."
+ },
+ {
+  "file": "js/screens/market-parts.js",
+  "line": "html: `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">${ICONS[name] || ''}</svg>`,",
+  "class": "constant",
+  "note": "ICONS[name] is a lookup into the constant ICONS table of path strings; an unknown name gives an empty string."
+ },
+ {
+  "file": "js/screens/share-journey.js",
+  "line": "box.append(h('div', { class: 'journey-preview', html: journeyMapSVG(d.points, []) }));",
+  "class": "numeric",
+  "note": "journeyMapSVG emits only constants and numbers (projected lat/lng through toFixed, and the stop index); stop names never enter the SVG."
+ },
+ {
+  "file": "js/screens/share-journey.js",
+  "line": "box.append(h('div', { class: 'journey-preview', html: journeyMapSVG(preview, []) }));",
+  "class": "numeric",
+  "note": "journeyMapSVG emits only constants and numbers (projected lat/lng through toFixed, and the stop index); stop names never enter the SVG."
+ },
+ {
+  "file": "js/screens/welcome.js",
+  "line": "h('div', { class: 'logo-wrap', 'data-no-mt': '', translate: 'no', html: logoSVG() }),",
+  "class": "constant",
+  "note": "logoSVG() is a literal template with no interpolation."
+ },
+ {
+  "file": "js/util.js",
+  "line": "else if (k === 'html') el.innerHTML = v;",
+  "class": "constant",
+  "note": "This is the h() html: hook. Every caller was reviewed in this table; a runtime text caller must use children, not html:."
+ },
+ {
+  "file": "js/weather-ui.js",
+  "line": "if (ring) ringSlot.append(h('div', { class: 'wx-ring-wrap', html: ring }));",
+  "class": "escaped",
+  "note": "wxHourlyRingSvg: city and clock labels pass esc(); values are numbers formatted by fmtTemp, fmtWind, Math.round or toFixed."
+ }
+]

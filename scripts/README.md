@@ -9,7 +9,7 @@ Twenty-five guards, plus the content validator below. Each one exists because th
 them; each prints one line and exits non-zero on failure.
 
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive freshness border-status share-tags storage-keys em-dash copy-rules innerhtml; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -61,6 +61,7 @@ list above, so a new guard goes in both places.
 | `check-em-dash` | a change that adds the em dash character (U+2014) to shipped js, css, html or json (docs, scripts and tools are exempt; old occurrences are tolerated until the line is touched) | the owner banned it from every text on 2026-12-02 (D-04) and nothing enforced it. Diffs against `origin/feat/scaffold-bangkok-slice`, so run `git fetch origin` first |
 | `check-copy-rules` | a sixth "coming soon" line in `js/` (ratchet, five exist, F-06) or a `topbar('...')` title that starts with a flag or emoji | F-40: both rules lived only in CLAUDE.md and the audit |
 | `check-file-sizes` | a shipped `js` or `css` file over 1,500 lines growing past its ceiling in `file-size-baseline.json` (datasets exempt); `--update` only lowers ceilings (S9, F-39) |
+| `check-innerhtml` | an HTML write from a string (`innerHTML =`, `h()`'s `html:`, `insertAdjacentHTML`, `document.write`, `srcdoc`, `setHTML`) that is not listed in `scripts/innerhtml-reviewed.json`, a listed line that no longer exists, or a class other than constant, escaped or numeric | the audit of 2026-12-08 found 91 `innerHTML` mentions never reviewed (MK-P2). Clears (`= ''`) pass. Text from a user or a remote source belongs in `textContent` or `h()` children; the table is in `docs/innerhtml-review.md` (`--write-doc` regenerates it) |
 | `report-city-floor` | a city whose place count fell below `scripts/city-floor-baseline.json`. It also lists every city under the D-08 floor of 30; the gap itself does not fail. Run it with `--update` after a data pass raises counts | D-08 asks 30 sourced places per city and nothing noticed a city shrinking. Run it as `python3 scripts/report-city-floor.py` (not in the `check-` loop) |
 
 `check-spacing.py --update` lowers a file's ceiling after you have removed declarations.
