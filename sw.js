@@ -52,7 +52,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.710.0';
+const CACHE_VERSION = 'mk-v0.711.0';
 const SHELL_CACHE = 'mk-shell';
 // Where reconcile() stores the manifest of the release currently on the device. Not a real file
 // and never served: nothing requests this path, and it is absent from PRECACHE.
@@ -484,7 +484,7 @@ const PRECACHE = [
 const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
-  'css/refined.css': '726a966b',
+  'css/refined.css': '68582f94',
   'css/style.css': 'f6c17787',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
@@ -736,7 +736,7 @@ const MANIFEST = {
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
   'js/location-ask.js': '2be4200d',
-  'js/main.js': 'b1fb1973',
+  'js/main.js': '66cca47a',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -825,7 +825,7 @@ const MANIFEST = {
   'js/screens/trip.js': '600962b1',
   'js/screens/vault.js': '95b72a64',
   'js/screens/visitors.js': 'db0d791b',
-  'js/screens/weather.js': 'dcfe050e',
+  'js/screens/weather.js': '3bca83a9',
   'js/screens/welcome.js': '05ce2939',
   'js/screens/worship.js': '9a85b5c8',
   'js/screens/you.js': 'fafce739',

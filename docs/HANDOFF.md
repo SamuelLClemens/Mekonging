@@ -1,4 +1,18 @@
-# Handoff: 2026-12-08 (MK-P7 part 1, uptime check and rollback note)
+# Handoff: 2026-12-08 (MK-P5 small controls, mk-v0.711.0)
+
+## Shipped
+- MK-P5 | branch `claude/mk-p5-small-controls-e83947`. Weather: the printed units (`.u-tap`) are no longer 55 tab stops with role=button; they stay a touch shortcut, and one real 44 px "units" button (`.wx-units-btn`) flips metric and imperial for keyboard and screen readers. MapLibre credits button gets an invisible 44 px hit area.
+- Measured with `tools/audit-375/run.py` at 375 px (body controls under 44 px, light): `#weather-th` 57 before, 0 after; `#map` 5 before, 0 after; `#home`, `#journal`, `#settings` 0 after. Whole-app baseline (40 of the routes, light): 218 including the 4 topbar icons per route.
+
+## Remaining small controls (listed with reasons)
+- 4 topbar icons per route (language, search, saved, settings), 26 px wide, hit 31 to 36 by 44. Reason: 44 px wide leaves the title no room (see css/style.css topbar comments). Owner decision on the owner desk. The audit counts them as shell, not body.
+- `#places`: 10 numbered map pins (was 14). Each has a 56 px invisible box, but crowded pins paint over each other; zooming in separates them.
+- `#weather-th`: 2 map markers covered by the map style toggle (not changed by this slice, depends on the city).
+
+## Verified
+- Audit run after, 6 routes: overflow 0, errors 0, contrast 0. Guards run locally, see PR. Not run: real phone (owner step on the owner desk).
+
+## Earlier handoff (2026-12-08, MK-P7 part 1 and MK-P1)
 
 ## Shipped
 - MK-P7 part 1 | `claude/mk-p7-uptime-631b0f` | hourly uptime check `.github/workflows/uptime.yml` (start page, `/sw.js`, manifest; one issue labelled `uptime` opened on failure, closed on recovery; `contents: read` and `issues: write` only; checkout pinned to a SHA), `scripts/uptime_check.py`, `scripts/uptime_issue.py`, guard `scripts/check-uptime.py` (7 check situations, 4 issue situations, 5 planted workflow copies), `docs/ROLLBACK.md` (rollback steps, Supabase backup note), linked from `CLAUDE.md`. No shipped app file, no release. Part 2 (error counter, needs a release) is designed in `docs/PLAN.md`.
