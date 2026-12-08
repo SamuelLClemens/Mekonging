@@ -46,7 +46,7 @@ and no new account are needed: the move is one Pages project, one custom domain 
 - The release rule is unchanged: every shipped change bumps `APP_VERSION` and `CACHE_VERSION`. `_headers`
   is host configuration like `CNAME`, so it needs no release.
 
-## Must ship before the DNS switch (slice MK-P1b, Claude, needs a release)
+## Must ship before the DNS switch (slice MK-P1b, shipped in mk-v0.710.0: `sw.js` fetches `./` and rebuilds a redirected shell, `404.html`, guard `check-sw-shell`, proof `tools/sw-shell/prove.py`)
 
 Two Pages behaviours would hurt the app if the domain moved today. Both are fixed in shipped files, so
 they go in their own slice with a version bump, merged and live on GitHub Pages **before** phase 4 of the owner walkthrough.
