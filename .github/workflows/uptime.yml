@@ -1,0 +1,65 @@
+# Hourly uptime check of the live site (MK-P7 part 1).
+#
+# Reads three public files of https://www.mekonging.com (start page, /sw.js, /manifest.webmanifest) with
+# GET only. When one is wrong it opens one issue labelled `uptime`, and GitHub emails the repository
+# owner; when the site answers again it comments and closes that issue. It needs no secret: the only
+# credential is the job's own GITHUB_TOKEN, which may write issues and read the code, nothing else.
+#
+# GitHub runs a schedule only from the default branch (feat/scaffold-bangkok-slice), delays or drops
+# runs at the top of the hour (so the minute is odd), and disables the schedule of a public repository
+# after 60 days without repository activity: any push resets the clock, and the Actions tab offers
+# Enable workflow if it ever stops.
+#
+# scripts/check-uptime.py (a guard in guards.yml) runs the check and the issue logic against a local
+# server and a fake gh, and fails when this file loses its schedule, its limits or its pinned action.
+
+name: uptime
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  uptime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            scripts/uptime_check.py
+            scripts/uptime_issue.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Check the live site
+        id: check
+        continue-on-error: true
+        run: python3 scripts/uptime_check.py --report "$RUNNER_TEMP/uptime-report.md"
+
+      - name: Open or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          if [ "$CHECK_OUTCOME" = "success" ]; then
+            python3 scripts/uptime_issue.py ok
+          else
+            python3 scripts/uptime_issue.py failed "$RUNNER_TEMP/uptime-report.md"
+          fi
+
+      - name: Fail the run when the site failed
+        if: steps.check.outcome != 'success'
+        run: exit 1
