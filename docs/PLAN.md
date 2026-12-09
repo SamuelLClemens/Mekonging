@@ -477,3 +477,11 @@ screens: they are stacked, not parallel. Nothing here changes the Market's legal
 - **Decision 10, topbar spacing (owner, 2026-12-04):** keep the icons at today's size and shorten long titles (ellipsis).
 - Still open: the owner's primary sources for S1 (the owner will paste the official links for the Laos and Cambodia visa facts).
 - Done: A1 (PR 187), A2b (PR 188). Next: A2a (needs primary sources for Laos and Cambodia visas and the 21 unknown crossings), then A2c Laos first.
+
+## Harvest of 2026-12-09 (slice MK-AUD-A; plan in `docs/AUDIT-2026-12-09.md`)
+- **Owner answers still listed as open above:** E6 board name is "Traveller board" (owner desk, 2026-12-08); E7 the official visa pages are laoevisa.gov.la and evisa.gov.kh once a session verifies they are the government sites (unblocks MK-14a); G2 rename the integration branch to `main` (after the Cloudflare move); deletion of stale worktrees and branches approved from a verified list, `assets/f1-laos-shots` kept (MK-18).
+- **MK-P8 leftovers:** `js/map.js` 2,365 lines (one 1,456-line `initMap`, needs a design pass, MK-12) and `css/style.css` 4,517 lines (MK-6). Both stay in `scripts/file-size-baseline.json`.
+- **MK-P5 leftovers (MK-3):** `#places` pin crowding (10 pins under 44 px); 2 `#weather-th` markers under the map style toggle; no whole-app after-figure; keyboard order untested; topbar icons 26 px wide (owner question on the desk, default keep).
+- **MK-P7 leftovers:** error counter (part 2, designed above, MK-11); a scheduled uptime run passed but no uptime issue has been seen opening (MK-19); Supabase backup check is an owner step.
+- **Owner phone check not recorded:** Home Screen update and safe areas after mk-v0.711.0 (MK-PH).
+- **Hygiene:** merged branch `origin/claude/mk-p8-extract-main` not deleted; unmerged worktree branches `feat/a4a-market-post`, `feat/s6-vietnam-3`, `feat/s7-thailand-3`, `claude/goofy-feynman-fcfdf7`, `claude/vibrant-swartz-c343c8`, `claude/audit-2026-12-04-affdc3` need the verify-then-delete pass (MK-18); the `CLAUDE.md` line about sessions started from another session failing is stale (this audit session was started that way).
