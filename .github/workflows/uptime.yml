@@ -19,6 +19,11 @@ on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
+    inputs:
+      plant_failure:
+        description: 'Test only: check a path that does not exist, so the check fails and the issue opens. Leave off for a real check.'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,7 +51,15 @@ jobs:
       - name: Check the live site
         id: check
         continue-on-error: true
-        run: python3 scripts/uptime_check.py --report "$RUNNER_TEMP/uptime-report.md"
+        env:
+          PLANT_FAILURE: ${{ inputs.plant_failure }}
+        run: |
+          # Test switch (MK-19): a manual run with plant_failure on reads a path that does not exist under
+          # the live host (GET only, 404), so the check fails and the issue logic runs for real. A scheduled
+          # run has no input, the value is empty, and that means off.
+          BASE=https://www.mekonging.com
+          if [ "$PLANT_FAILURE" = "true" ]; then BASE="$BASE/uptime-planted-failure"; fi
+          python3 scripts/uptime_check.py "$BASE" --report "$RUNNER_TEMP/uptime-report.md"
 
       - name: Open or close the issue
         env:
