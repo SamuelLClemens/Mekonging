@@ -1,0 +1,80 @@
+{
+ "dialog_sites": [
+  "cal-no-date",
+  "cal-no-title",
+  "cal-pin-bad",
+  "cal-pin-set",
+  "cal-preg-date",
+  "jr-empty",
+  "pl-share-empty",
+  "st-notify",
+  "st-restore-bad",
+  "st-restore-ok",
+  "tr-name",
+  "vt-hint-ok",
+  "vt-newpass-empty",
+  "vt-newpass-mismatch",
+  "vt-newpass-ok",
+  "vt-nofile",
+  "vt-nonote",
+  "vt-restore-err",
+  "vt-setup-err",
+  "vt-setup-mismatch",
+  "vt-share-err"
+ ],
+ "keyboard": {
+  "#places": [
+   "focus input.map-search \"Search the map\""
+  ]
+ },
+ "rtl": {
+  "ar #journey": [
+   "glyph span \"\u2039\" \u2039"
+  ],
+  "ar #me": [
+   "glyph span.hub-go \"\u203a\" \u203a"
+  ],
+  "ar #places": [
+   "glyph span.travas-edit \"\u2192\" \u2192"
+  ],
+  "ar #sos": [
+   "glyph span \"\u2039\" \u2039"
+  ],
+  "fa #journey": [
+   "glyph span \"\u2039\" \u2039"
+  ],
+  "fa #me": [
+   "glyph span.hub-go \"\u203a\" \u203a"
+  ],
+  "fa #places": [
+   "glyph span.travas-edit \"\u2192\" \u2192"
+  ],
+  "fa #sos": [
+   "glyph span \"\u2039\" \u2039"
+  ],
+  "he #journey": [
+   "glyph span \"\u2039\" \u2039"
+  ],
+  "he #me": [
+   "glyph span.hub-go \"\u203a\" \u203a"
+  ],
+  "he #places": [
+   "glyph span.travas-edit \"\u2192\" \u2192"
+  ],
+  "he #sos": [
+   "glyph span \"\u2039\" \u2039"
+  ],
+  "ur #journey": [
+   "glyph span \"\u2039\" \u2039"
+  ],
+  "ur #me": [
+   "glyph span.hub-go \"\u203a\" \u203a"
+  ],
+  "ur #places": [
+   "glyph span.travas-edit \"\u2192\" \u2192"
+  ],
+  "ur #sos": [
+   "glyph span \"\u2039\" \u2039"
+  ]
+ }
+}

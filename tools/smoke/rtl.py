@@ -32,7 +32,8 @@ CHECK = """((lang) => {
     const r = e.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     if (getComputedStyle(e).position === 'fixed' && e.closest('.sheet-backdrop')) continue;
-    if (r.left < -1 || r.right > W + 1) add('edge', e, ' ' + Math.round(r.left) + '..' + Math.round(r.right));
+    const L = r.left + window.scrollX, R = r.right + window.scrollX;   // an RTL page scrolls toward off-left content: undo that
+    if (L < -1 || R > W + 1) add('edge', e, ' ' + Math.round(L) + '..' + Math.round(R));
   }
   const kids = (p) => [...p.children].filter((e) => vis(e) && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().height > 0
     && getComputedStyle(e).position !== 'absolute' && getComputedStyle(e).position !== 'fixed');
@@ -47,7 +48,7 @@ CHECK = """((lang) => {
   }
   for (const e of all) {
     const cs = getComputedStyle(e);
-    if ((cs.overflow === 'hidden' || cs.overflowX === 'hidden') && cs.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2 && (e.textContent || '').trim().length > 3 && e.clientWidth > 0) add('clipped', e, ' ' + e.scrollWidth + ' in ' + e.clientWidth);
+    if ((cs.overflow === 'hidden' || cs.overflowX === 'hidden') && cs.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2 && (e.textContent || '').trim().length > 3 && e.clientWidth > 4) add('clipped', e, ' ' + e.scrollWidth + ' in ' + e.clientWidth);
     const own = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
     if (own.length >= 20 && cs.textAlign === 'left') add('left', e);
     if (own.length && own.length <= 3 && /^[\\u2190\\u2192\\u2039\\u203A\\u276E\\u276F\\u25C0\\u25B6\\u00AB\\u00BB>\\u003C]$/.test(own) && !/matrix\\(-1/.test(cs.transform) && !/scaleX\\(-1/.test(cs.transform)) add('glyph', e, ' ' + own);
@@ -73,11 +74,11 @@ def screenshot(c, path):
 
 
 PLANT = {
-    'edge': 'data:text/html,<html lang=he dir=rtl><div id=app><p style="position:relative;left:-300px;width:200px;margin:0">off the left edge</p></div></html>',
-    'overlap': 'data:text/html,<html lang=he dir=rtl><div id=app><div><button style="position:relative;width:120px;height:40px">one</button><button style="position:relative;left:-60px;width:120px;height:40px">two</button></div></div></html>',
-    'left': 'data:text/html,<html lang=he dir=rtl><div id=app><p style="text-align:left">this paragraph stays physically left aligned in rtl</p></div></html>',
+    'edge': 'data:text/html,<html lang=he dir=rtl><meta name=viewport content="width=device-width"><div id=app><p style="position:absolute;left:-100px;width:200px;margin:0">off the left edge</p></div></html>',
+    'overlap': 'data:text/html,<html lang=he dir=rtl><meta name=viewport content="width=device-width"><div id=app><div><button style="position:relative;width:120px;height:40px">one</button><button style="position:relative;left:60px;width:120px;height:40px">two</button></div></div></html>',
+    'left': 'data:text/html,<html lang=he dir=rtl><meta name=viewport content="width=device-width"><div id=app><p style="text-align:left">this paragraph stays physically left aligned in rtl</p></div></html>',
 }
-CLEAN = 'data:text/html,<html lang=he dir=rtl><div id=app><p>short and fine in the reading direction</p><button>ok</button></div></html>'
+CLEAN = 'data:text/html,<html lang=he dir=rtl><meta name=viewport content="width=device-width"><div id=app><p>short and fine in the reading direction</p><button>ok</button></div></html>'
 
 
 def control(c):

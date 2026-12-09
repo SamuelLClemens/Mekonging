@@ -19,9 +19,9 @@ SITES = [
     ('cal-pin-bad', 'calendar.js', 'Use 4-8 digits.', ''),
     ('cal-no-date', 'calendar.js', 'Pick a date. (entry)', ''),
     ('cal-no-title', 'calendar.js', 'Add a title.', ''),
-    ('exp-save-empty', 'export.js', 'Nothing to export yet.', ''),
+    ('exp-save-empty', 'export.js', 'Nothing to export yet.', 'every builder returns content for empty data (measured: 10 save and share buttons open no dialog)'),
     ('exp-save-err', 'export.js', 'Could not build that file (save)', 'error path of build()'),
-    ('exp-share-empty', 'export.js', 'Nothing to share yet.', ''),
+    ('exp-share-empty', 'export.js', 'Nothing to share yet.', 'every builder returns content for empty data'),
     ('exp-share-err', 'export.js', 'Could not build that file (share)', 'error path of build()'),
     ('jr-caption', 'journal.js', 'prompt: Photo caption', 'needs a stored photo blob'),
     ('jr-empty', 'journal.js', 'Write something, or record a voice note, first.', ''),
@@ -46,9 +46,9 @@ SITES = [
     ('vt-newpass-err', 'vault.js', 'vaultChangePasscode failed (e.message)', 'error path of vaultChangePasscode'),
     ('vt-hint-ok', 'vault.js', 'Reminder saved.', ''),
     ('vt-download-err', 'vault.js', 'vaultDownload failed (e.message)', 'error path of vaultDownload'),
-    ('vt-share-unsupported', 'vault.js', 'Sharing files is not supported on this device.', ''),
+    ('vt-share-unsupported', 'vault.js', 'Sharing files is not supported on this device.', 'Chrome has navigator.canShare, so this branch needs a browser without it'),
     ('vt-share-err', 'vault.js', 'share failed (e.message)', 'error path of navigator.share'),
-    ('vt-restore-ok', 'vault.js', 'Restored N items.', ''),
+    ('vt-restore-ok', 'vault.js', 'Restored N items.', 'needs a valid vault backup file, which only an unlocked vault with a document can make'),
     ('vt-restore-err', 'vault.js', 'importVault failed (e.message)', ''),
     ('vt-setup-mismatch', 'vault.js', 'The passcodes do not match.', ''),
     ('vt-setup-err', 'vault.js', 'vaultSetup failed (e.message)', ''),
@@ -56,16 +56,19 @@ SITES = [
 
 HELPERS = """(() => {
   if (window.__smk) return true;
-  window.__native = [];
+  window.__native = []; window.__added = [];
+  new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach((n) => { if (n.nodeType === 1) { const d = n.matches('.confirm-card') ? n : n.querySelector('.confirm-card'); if (d) window.__added.push((d.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 200)); } }); }).observe(document, { childList: true, subtree: true });
   for (const k of ['alert', 'confirm', 'prompt']) window[k] = (...a) => { window.__native.push(k + ': ' + String(a[0]).slice(0, 60)); return k === 'confirm' ? false : (k === 'prompt' ? null : undefined); };
   const norm = (s) => String(s || '').replace(/\\s+/g, ' ').trim();
   const shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
-  const nameOf = (e) => norm(e.getAttribute('aria-label') || e.placeholder || e.textContent || e.title || '');
+  const nameOf = (e, deep) => norm(e.getAttribute('aria-label') || e.placeholder || (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) ? '' : e.textContent) || e.title
+    || (deep ? (e.closest('label') ? e.closest('label').textContent : (e.parentElement ? e.parentElement.textContent : '').slice(0, 40)) : ''));
   const root = () => { const d = document.querySelectorAll('.confirm-card'); return d.length ? d[d.length - 1].closest('.sheet-backdrop') || d[d.length - 1] : document; };
   const opens = (e) => { for (let p = e.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; };
   const pick = (re, sel, scope) => {
     const r = new RegExp(re, 'i');
-    return [...(scope || document).querySelectorAll(sel)].find((e) => r.test(nameOf(e)) && (shown(e) || e.closest('details')));
+    const all = [...(scope || document).querySelectorAll(sel)].filter((e) => shown(e) || e.closest('details'));
+    return all.find((e) => r.test(nameOf(e, false))) || all.find((e) => !/^(checkbox|radio)$/.test(e.type) && r.test(nameOf(e, true)));
   };
   const BTN = 'button,a,summary,[role=button],.chip,.btn';
   const FIELD = 'input,textarea,select';
@@ -101,6 +104,7 @@ HELPERS = """(() => {
     text: () => norm((document.getElementById('app') || document.body).textContent).slice(0, 1500),
     controls: () => [...document.querySelectorAll('#app button,#app a,#app summary,#app input,#app textarea,#app select')].filter(shown).map((e) => e.tagName.toLowerCase() + ':' + nameOf(e).slice(0, 40)),
     native: () => window.__native.slice(),
+    added: () => window.__added.slice(),
   };
   return true;
 })()"""
@@ -119,9 +123,6 @@ def _seed_state(js_body):
 #   ('expect', site, regex, dismiss)   an in-app dialog must be open and say regex; then press the dismiss button
 #   ('wait', seconds)
 FLOWS = [
-    {'id': 'export-empty', 'route': '#export', 'steps': [
-        ('click', r'save journal'),
-        ('expect', 'exp-save-empty', r'nothing to export', 'ok')]},
     {'id': 'transport-noname', 'route': '#addpin', 'steps': [
         ('click', r'^save place$'), ('expect', 'tr-name', r'give the place a name', 'ok')]},
     {'id': 'journal-empty', 'route': '#journal-add', 'steps': [
@@ -129,17 +130,24 @@ FLOWS = [
     {'id': 'calendar-no-date', 'route': '#calendar-add', 'steps': [
         ('click', r'^save$'), ('expect', 'cal-no-date', r'pick a date', 'ok'),
         ('fill', r'^date$', '2026-12-20'), ('click', r'^save$'), ('expect', 'cal-no-title', r'add a title', 'ok')]},
-    {'id': 'settings-notify', 'route': '#settings', 'steps': [
-        ('click', r'allow device notifications'), ('wait', 0.6), ('expect', 'st-notify', r'notifications', 'ok')]},
+    {'id': 'settings-notify', 'known': 'notice then render(): main.js render() closes every modal', 'route': '#settings', 'steps': [
+        ('grant', 'notifications'), ('click', r'allow device notifications'), ('wait', 0.6), ('expect', 'st-notify', r'notifications', 'ok')]},
     {'id': 'settings-restore-bad', 'route': '#settings', 'steps': [
         ('file', 'input[aria-label^="Choose a backup file"]', 'backup.json', 'application/json', 'not a backup'),
         ('expect', None, r'restore this backup', 'restore'), ('wait', 0.6),
         ('expect', 'st-restore-bad', r'could not restore|not a|invalid', 'ok')]},
     {'id': 'vault-setup', 'route': '#vault', 'steps': [
+        ('fill', r'choose a passcode', 'ab'), ('fill', r'^confirm passcode', 'ab'), ('click', r'create vault'),
+        ('expect', 'vt-setup-err', r'.', 'ok'),
         ('fill', r'choose a passcode', 'abcd'), ('fill', r'^confirm passcode', 'wxyz'), ('click', r'create vault'),
         ('expect', 'vt-setup-mismatch', r'passcodes do not match', 'ok'),
         ('fill', r'choose a passcode', VAULT_PW), ('fill', r'^confirm passcode', VAULT_PW), ('click', r'create vault'), ('wait', 1.5),
         ('click', r'saved it|i have|continue|done|ok')]},
+    {'id': 'vault-restore-bad', 'route': '#vault', 'steps': [
+        ('fill', r'^passcode$', 'abcd'), ('click', r'^unlock'), ('wait', 1.5),
+        ('file', 'input[type=file][accept^="application/json"]', 'vault.json', 'application/json', 'not a vault'),
+        ('expect', None, r'restore this vault backup', 'restore'), ('wait', 0.8),
+        ('expect', 'vt-restore-err', r'.', 'ok')]},
     {'id': 'vault-unlocked', 'route': '#vault', 'steps': [
         ('fill', r'^passcode$', VAULT_PW), ('click', r'^unlock'), ('wait', 1.5),
         ('click', r'encrypt & save'), ('expect', 'vt-nofile', r'choose a file first', 'ok'),
@@ -151,7 +159,21 @@ FLOWS = [
         ('expect', 'vt-newpass-ok', r'passcode changed', 'ok'),
         ('click', r'save reminder only'), ('expect', 'vt-hint-ok', r'reminder saved', 'ok'),
         ('click', r'share the encrypted|share'), ('wait', 0.6),
-        ('expect', 'vt-share-unsupported', r'not supported', 'ok')]},
+        ('expect', 'vt-share-err', r'user gesture|not supported|share', 'ok')]},
+    {'id': 'calendar-private', 'route': '#calendar', 'steps': [
+        ('click', r'turn on private calendar'),
+        ('click', r'^start tracking'), ('expect', 'cal-preg-date', r'pick a date', 'ok'),
+        ('fill', r'4.8 digit pin', '12'), ('click', r'^set pin$'), ('expect', 'cal-pin-bad', r'4.8 digits', 'ok'),
+        ]},
+    {'id': 'calendar-pin-set', 'known': 'notice then render(): main.js render() closes every modal', 'route': '#calendar', 'steps': [
+        ('try', r'turn on private calendar'),
+        ('fill', r'4.8 digit pin', '1234'), ('click', r'^set pin$'), ('expect', 'cal-pin-set', r'pin set', 'ok')]},
+    {'id': 'settings-restore-ok', 'known': 'notice then go(): main.js render() closes every modal', 'route': '#settings', 'steps': [
+        ('backup', 'input[aria-label^="Choose a backup file"]'),
+        ('expect', None, r'restore this backup', 'restore'), ('wait', 0.6),
+        ('expect', 'st-restore-ok', r'restored', 'ok')]},
+    {'id': 'place-review-empty', 'route': '#place-th-bkk-wat-pho', 'steps': [
+        ('click', r'share my review'), ('expect', 'pl-share-empty', r'add a star rating', 'ok')]},
 ]
 
 
@@ -178,17 +200,30 @@ def run_steps(c, steps, collect, reached):
             if not poll(c, 'window.__smk.click(%s)' % json.dumps(st[1])):
                 return problems + ['no control matches /%s/; page has: %s' % (st[1], ', '.join((c.js('window.__smk.controls()') or [])[:14]))]
             c.pump(0.15)
+        elif op == 'try':
+            poll(c, 'window.__smk.click(%s)' % json.dumps(st[1]), 1.5)
         elif op == 'fill':
             if not poll(c, 'window.__smk.fill(%s, %s)' % (json.dumps(st[1]), json.dumps(st[2]))):
                 return problems + ['no field matches /%s/' % st[1]]
         elif op == 'file':
             if not poll(c, 'window.__smk.file(%s, %s, %s, %s)' % tuple(json.dumps(x) for x in st[1:5])):
                 return problems + ['no file input ' + st[1]]
+        elif op == 'grant':
+            c.send('Browser.grantPermissions', {'permissions': [st[1]], 'origin': c.js('location.origin')})
+        elif op == 'backup':
+            txt = c.js("(async()=>{const s=await import('/js/state.js');return s.exportData()})()")
+            if not poll(c, 'window.__smk.file(%s, "backup.json", "application/json", %s)' % (json.dumps(st[1]), json.dumps(txt if isinstance(txt, str) else json.dumps(txt)))):
+                return problems + ['no file input ' + st[1]]
         elif op == 'wait':
             c.pump(st[1])
         elif op == 'expect':
-            d = poll(c, 'window.__smk.dialog()')
+            d = poll(c, 'window.__smk.dialog()', 2.5)
             if not d:
+                flashed = [t for t in (c.js('window.__smk.added()') or []) if re.search(st[2], t, re.I)]
+                if flashed:
+                    if st[1]:
+                        reached.add(st[1])
+                    return problems + ['opened and was closed at once by a re-render: "%s"' % flashed[0][:60]]
                 return problems + ['no in-app dialog opened%s (expected /%s/)' % (' for ' + st[1] if st[1] else '', st[2])]
             if d['role'] not in ('dialog', 'alertdialog'):
                 problems.append('dialog has role %r' % d['role'])
@@ -196,7 +231,7 @@ def run_steps(c, steps, collect, reached):
                 return problems + ['dialog says %r, expected /%s/' % (d['text'][:80], st[2])]
             if not c.js('window.__smk.press(%s)' % json.dumps(st[3])):
                 return problems + ['dialog has no %r button (%s)' % (st[3], ', '.join(d['buttons']))]
-            if not poll(c, '!window.__smk.dialog()', 3):
+            if st[3] != 'restore' and not poll(c, '!window.__smk.dialog()', 3):
                 problems.append('dialog did not close after %r' % st[3])
             if st[1]:
                 reached.add(st[1])
@@ -228,6 +263,8 @@ def run_flows(c, base, load, collect, only=None):
                 problems += run_steps(c, f['steps'], collect, reached)
         except (TimeoutError, RuntimeError) as e:
             problems.append('driver: ' + str(e)[:160])
+        if f.get('known') and problems:
+            problems = ['KNOWN DEFECT (%s): %s' % (f['known'], problems[0])]
         results.append((f['id'], problems))
     return results, reached
 

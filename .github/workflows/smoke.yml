@@ -5,6 +5,11 @@
 # validator, scripts/validate.mjs, under Node). The second step runs that same validator inside Chrome with no
 # Node (tools/smoke/validate.py), so the content check does not depend on the runner's Node. Both steps run even
 # after the other fails; the job fails if either did. Stdlib Python 3 and the Chrome that ubuntu-24.04 ships; no installs.
+#
+# MK-13 adds three more passes as parallel jobs (tools/smoke/passes.py): a keyboard pass (real Tab presses on 8 routes), a
+# click-through of the flows whose native alert F-32 replaced, and right-to-left screenshots (he, ar, fa, ur) at 375 px on 10
+# routes. Each runs its planted-defect control first. Known defects live in tools/smoke/baseline.json; a pass fails on a new one.
+# The RTL screenshots are uploaded as an artifact (not committed).
 
 name: smoke
 
@@ -44,3 +49,31 @@ jobs:
         run: |
           python3 tools/smoke/validate.py | tee validate.log
           { echo '### Content validator (Chrome, no Node)'; echo '```'; tail -3 validate.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  passes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pass: [keyboard, dialogs, rtl]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run the ${{ matrix.pass }} pass
+        shell: bash
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python3 -u tools/smoke/passes.py --only "${{ matrix.pass }}" --out "$RUNNER_TEMP/rtl" | tee passes.log
+          { echo '### ${{ matrix.pass }} pass'; echo '```'; tail -12 passes.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the RTL screenshots
+        if: ${{ matrix.pass == 'rtl' && !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rtl-screenshots
+          path: ${{ runner.temp }}/rtl/*.png
+          retention-days: 14
