@@ -1,3 +1,14 @@
+# Handoff: 2026-12-09 (MK-10 offline sweep and update test, no release)
+
+## Shipped
+- MK-10 | branch `claude/festive-cohen-65f2f8`. New `tools/offline-sweep/` (`sweep.py`, `README.md`), no shipped file, no version bump. `sweep` installs the live app in a fresh profile (only the site's own host reachable), then restarts Chrome on the same profile with no host resolvable and opens the 16 smoke routes. `update` types into Search on a local copy, ships a simulated release and checks the text survives.
+- Measured on https://www.mekonging.com, `mk-v0.712.0` (worker and `APP_VERSION` agree): 375 px 16 of 16 routes open offline, 1440 px 16 of 16. Cache 383 entries, settled 21.3 s after load at 375 px. Stored shell `index.html` status 200, redirected false, before and offline. 0 failed same-origin requests, 0 exceptions on every route.
+- Update test (local checkout, 375 px): worker adopted the release (1 controller change), page not reloaded, typed text kept, 383 entries before and after, shell not redirected, toast shown.
+
+## Not verified
+- The update test is local: a read-only run cannot ship a second live release. No real phone. Only 375 and 1440 px, no 1440 px update run.
+- Run: `python3 -I tools/offline-sweep/sweep.py sweep --width 375` (tool sandbox off).
+
 # Handoff: 2026-12-09 (MK-P8 extract main.js, mk-v0.712.0)
 
 ## Shipped
