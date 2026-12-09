@@ -1,3 +1,18 @@
+# Handoff: 2026-12-09 (MK-13 smoke passes, no release)
+
+## Shipped
+- MK-13 | branch `claude/jolly-hermann-d2f58c`. New `tools/smoke/passes.py`, `kbd.py`, `dialogs.py`, `rtl.py`, `baseline.json`; `.github/workflows/smoke.yml` gains a `passes` matrix job (keyboard, dialogs, rtl) that uploads the RTL screenshots. No shipped file, no version bump.
+- Measured locally (headless Chrome, 375 px): keyboard pass on 8 routes, tabbable/visited 29/29 home, 465/465 places, 42/42 phrasebook, 66/66 sos, 33/33 saved, 110/110 settings, 6/6 market, 25/25 explore; 1 defect: `#places` `input.map-search` has no visible focus ring. Dialog pass: 12 of 12 flows pass (3 with a known defect), 21 of 39 replaced call sites reached, 0 native dialogs, 0 console errors. RTL: 40 screenshots (he, ar, fa, ur x 10 routes), 0 edge, 0 overlap, 0 left-aligned, 16 unmirrored arrows.
+- Each pass runs planted-defect controls first (3 keyboard, 4 dialog cases, 3 RTL); a missed plant exits 2.
+- RTL defects for MK-15 (same in all four languages): `#me` `span.hub-go` chevron "›" not mirrored; `#places` `span.travas-edit` arrow "→" not mirrored; `#sos` and `#journey` topbar back "‹" not mirrored (it sits on the right and points left).
+- One more RTL defect, seen only on the CI runner's fonts (not on this Mac): `fa #places` `details.place-qrow` text clipped, 335 px of content in 319. Recorded in the baseline.
+- Defect for a dialog slice: three F-32 notices are followed at once by `render()` or `go()`, and `main.js` `render()` closes every modal, so the message flashes and vanishes: settings "Device notifications are on", calendar "PIN set.", settings "Restored ... entries" (flows `settings-notify`, `calendar-pin-set`, `settings-restore-ok`, marked `known` in `dialogs.py`).
+
+## Not verified
+- 18 of 39 sites not reached: 12 are error paths (a catch showing `e.message`), the offline-area name and photo caption need a map area or a stored photo, the 2 export "nothing yet" notices cannot fire (builders return content when empty), vault restore success needs a vault backup, Share-unsupported needs a browser without `canShare`. Each is named with its reason in `SITES`.
+- RTL arrows were judged on 2 screenshots by eye (he sos, ar me) and by glyph; no native speaker reading. CI run time on the runner not yet measured.
+- Rerun: `python3 -u tools/smoke/passes.py` (tool sandbox off). After a fix, `--update-baseline` removes the entry; review the diff.
+
 # Handoff: 2026-12-09 (MK-10 offline sweep and update test, no release)
 
 ## Shipped
