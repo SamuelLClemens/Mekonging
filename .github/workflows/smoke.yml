@@ -9,7 +9,9 @@
 # MK-13 adds three more passes as parallel jobs (tools/smoke/passes.py): a keyboard pass (real Tab presses on 8 routes), a
 # click-through of the flows whose native alert F-32 replaced, and right-to-left screenshots (he, ar, fa, ur) at 375 px on 10
 # routes. Each runs its planted-defect control first. Known defects live in tools/smoke/baseline.json; a pass fails on a new one.
-# The RTL screenshots are uploaded as an artifact (not committed).
+# The RTL screenshots are uploaded as an artifact (not committed). The passes run on a pinned clock (noon in Bangkok,
+# CLOCK_AT in passes.py): the place list puts places that are open now first, so an unpinned run showed different rows at
+# different hours of the day (the MK-13 flake of 2026-12-09).
 
 name: smoke
 
