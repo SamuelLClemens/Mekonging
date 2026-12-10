@@ -16,6 +16,8 @@ baseline.json records the defects the app has today (keyboard and RTL, by route 
 defect that is not in it, and on a dialog flow that fails or reaches fewer sites than it did. The baseline is the
 defect list for slice MK-15 (RTL) and MK-3 (keyboard): when one is fixed, rerun with --update-baseline and the entry goes.
 
+The app pages run on a pinned clock (CLOCK_AT, CLOCK_TZ below), so a run at 08:00 and a run at 20:00 see the same screens.
+
 Exit codes: 0 pass; 1 a new defect or a failed flow; 2 setup failed or a planted control was missed. Stdlib only.
 """
 import argparse
@@ -36,6 +38,37 @@ import rtl  # noqa: E402
 FLOW_ONLY = set()
 BASELINE = os.path.join(HERE, 'baseline.json')
 
+# The app reads the clock on purpose: Places ranks open places before closed ones in "Nearby" (rankNearMe, F-25/F-26),
+# each row shows an "open now / closed" chip, the month orders places by season, and the auto theme follows the hour.
+# So the screens, and the defects found on them, differ by time of day. On 2026-12-09 the RTL pass recorded a clipped
+# #places row for The Golden Mount at 11:27 in Bangkok and for Thipsamai Pad Thai at 19:17 (the one open at each hour).
+# Every app page therefore starts at one fixed instant in one time zone: noon on Wednesday 2026-12-09 in Bangkok
+# (UTC+7, no daylight saving). Time still moves forward from there, so timers and animations behave as normal.
+# A new baseline after changing CLOCK_AT is a reviewed diff like any other.
+CLOCK_AT = '2026-12-09T05:00:00Z'
+CLOCK_TZ = 'Asia/Bangkok'
+CLOCK_JS = """(() => {
+  const D = Date, off = D.parse(%s) - D.now();
+  function PinnedDate(...a) {
+    if (!new.target) return new D(D.now() + off).toString();
+    return a.length ? new D(...a) : new D(D.now() + off);
+  }
+  PinnedDate.prototype = D.prototype;
+  PinnedDate.now = () => D.now() + off;
+  PinnedDate.parse = D.parse;
+  PinnedDate.UTC = D.UTC;
+  globalThis.Date = PinnedDate;
+})();""" % json.dumps(CLOCK_AT)
+# Read back on the seeded page: the clock must sit within ten minutes after CLOCK_AT, in CLOCK_TZ.
+CLOCK_CHECK = """(() => { const t = Date.now() - Date.parse(%s);
+  return { ok: t >= 0 && t < 600000 && Intl.DateTimeFormat().resolvedOptions().timeZone === %s,
+           now: new Date().toISOString(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }; })()""" % (
+    json.dumps(CLOCK_AT), json.dumps(CLOCK_TZ))
+
+
+class ClockNotPinned(Exception):
+    pass
+
 
 def enable(c):
     for d in ('Page', 'Runtime', 'Log'):
@@ -43,15 +76,28 @@ def enable(c):
     c.send('Emulation.setDeviceMetricsOverride', {'width': 375, 'height': 812, 'deviceScaleFactor': 1, 'mobile': True})
 
 
+def pin_clock(c):
+    """Every document this page opens from now on starts at CLOCK_AT in CLOCK_TZ (see the comment at CLOCK_AT)."""
+    c.send('Emulation.setTimezoneOverride', {'timezoneId': CLOCK_TZ})
+    c.send('Page.addScriptToEvaluateOnNewDocument', {'source': CLOCK_JS})
+
+
 def seeded(base, lang=None):
-    """A Chrome whose profile has the welcome screen out of the way (and, for rtl, the interface language set)."""
+    """A Chrome whose profile has the welcome screen out of the way (and, for rtl, the interface language set).
+
+    Its pages run on the pinned clock; ClockNotPinned when the app page does not read it."""
     c = Chrome(extra_args=smoke.CHROME_ARGS)
     c.__enter__()
     enable(c)
+    pin_clock(c)
     c.send('Page.navigate', {'url': base + '/?seed=1#settings'})
     c.pump(0.5)
     c.wait("document.readyState === 'complete'", 30)
     c.js(smoke.MOUNTED % 'false')
+    clock = c.js(CLOCK_CHECK)
+    if not (clock or {}).get('ok'):
+        c.close()
+        raise ClockNotPinned('the app page clock is %r, expected %s in %s' % (clock, CLOCK_AT, CLOCK_TZ))
     c.js(smoke.SEED)
     if lang:
         c.js("(async()=>{const i=await import('/js/i18n.js');const s=await import('/js/state.js');i.setUiLang(%s);s.flushSaveNow();return true})()" % json.dumps(lang))
@@ -198,7 +244,7 @@ def main():
             fn = {'keyboard': run_keyboard, 'dialogs': run_dialogs, 'rtl': run_rtl}[p]
             try:
                 code = fn(base, base_json, a.update_baseline, a.out)
-            except HiddenPage as e:
+            except (HiddenPage, ClockNotPinned) as e:
                 print('SETUP FAIL: ' + str(e))
                 code = 2
             print('== %s pass done in %.0f s (exit %d)' % (p, time.time() - t0, code))
