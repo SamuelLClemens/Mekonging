@@ -91,7 +91,7 @@ jobs:
             guard python3 scripts/check-$g.py
           done
           guard python3 scripts/check-migrations-safe.py --base "$BASE"
-          guard python3 -I scripts/test-migrations-safe.py
+          guard python3 scripts/test-migrations-safe.py
           guard python3 scripts/check-place-fields.py --assert
           guard python3 scripts/report-city-floor.py
           guard python3 tools/style-tiles/port-themes.py --check
