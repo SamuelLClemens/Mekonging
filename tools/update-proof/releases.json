@@ -1,0 +1,7 @@
+{
+  "_note": "Older releases the update proof installs, then updates to the checked-out tree. sha is a commit on feat/scaffold-bangkok-slice; the prover fetches it (depth 1) when the clone lacks it. typed_text: that release's page already holds the unsaved-text guard in its update toast, so the proof can type and tap Refresh on it.",
+  "releases": [
+    { "name": "shell-cache-era", "sha": "bc1914a832e8cbfaa2284e714f7b9ee3e8af5fdb", "version": "mk-v0.710.0", "typed_text": true },
+    { "name": "release-scoped-cache-era", "sha": "c5fa0cff5c4de4afe45c0012f09a09eead7f56d3", "version": "mk-v0.578.0", "typed_text": false }
+  ]
+}
