@@ -90,6 +90,8 @@ jobs:
           for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive uptime freshness border-status share-tags sw-shell storage-keys em-dash copy-rules innerhtml file-sizes; do
             guard python3 scripts/check-$g.py
           done
+          guard python3 scripts/check-migrations-safe.py --base "$BASE"
+          guard python3 -I scripts/test-migrations-safe.py
           guard python3 scripts/check-place-fields.py --assert
           guard python3 scripts/report-city-floor.py
           guard python3 tools/style-tiles/port-themes.py --check

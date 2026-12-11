@@ -46,7 +46,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.712.0';
+const CACHE_VERSION = 'mk-v0.713.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -735,7 +735,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '0e0f4350',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': 'a5884b57',
+  'js/main.js': '537665de',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -1011,11 +1011,11 @@ self.addEventListener('activate', (e) => {
    try {
     // Kept: the shell cache (now persistent, reconciled entry by entry below), the tile cache
     // (offline map packs), the TTS pack cache (offline phrase audio) and the media cache
-    // (identify photos and calls). Everything else goes — which on the first launch after this
-    // change means every release-scoped mk-v* shell left behind by the old design.
+    // (identify photos and calls). Every other `mk-` cache goes (old mk-v* shells, mk-tts-v1); a cache
+    // with any other name is not this app's and is never touched (MK-UPD1).
     const keep = new Set([SHELL_CACHE, TILE_CACHE, TTS_CACHE, MEDIA_CACHE]);
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k.startsWith('mk-') && !keep.has(k)).map((k) => caches.delete(k)));
     // Before claiming any client, so no page can be served a file this release changed.
     const { updated } = await reconcile();
     done();

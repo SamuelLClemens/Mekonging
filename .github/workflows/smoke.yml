@@ -6,6 +6,9 @@
 # Node (tools/smoke/validate.py), so the content check does not depend on the runner's Node. Both steps run even
 # after the other fails; the job fails if either did. Stdlib Python 3 and the Chrome that ubuntu-24.04 ships; no installs.
 #
+# MK-UPD1 adds one more step to the first job: tools/update-proof/prove.py installs two older releases in headless Chrome, serves this
+# checkout and checks that the update is found, never reloads typed text, and loses nothing in any storage.
+#
 # MK-13 adds three more passes as parallel jobs (tools/smoke/passes.py): a keyboard pass (real Tab presses on 8 routes), a
 # click-through of the flows whose native alert F-32 replaced, and right-to-left screenshots (he, ar, fa, ur) at 375 px on 10
 # routes. Each runs its planted-defect control first. Known defects live in tools/smoke/baseline.json; a pass fails on a new one.
@@ -27,7 +30,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +54,17 @@ jobs:
         run: |
           python3 tools/smoke/validate.py | tee validate.log
           { echo '### Content validator (Chrome, no Node)'; echo '```'; tail -3 validate.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      # MK-UPD1: an installed old copy updates to this release and loses nothing (tools/update-proof/prove.py).
+      # It fetches the two old commits named in tools/update-proof/releases.json (depth 1) and runs on a local server only.
+      - name: Prove an old installed copy updates without data loss
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python3 -u tools/update-proof/prove.py | tee update-proof.log
+          { echo '### Old-copy update proof'; echo '```'; tail -40 update-proof.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   passes:
     runs-on: ubuntu-24.04
