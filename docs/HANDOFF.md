@@ -4,6 +4,10 @@
 - Score `docs/SCORE-2026-12-14.md` (16 criteria, old ten average 4.9, 13 of 16 scored, C11, C12, C15 UNKNOWN) and the plan section "Score and plan to reach 9 everywhere" in `docs/PLAN.md`. No shipped file, no version bump.
 - Also true on `origin/feat/scaffold-bangkok-slice`: MK-UPD1 (PR 234, `mk-v0.713.0`: migration guard, old-copy update proof, worker deletes only its own caches) and the MK-13 clock pin (PR 233). The older entries below predate both.
 
+## Also shipped on 2026-12-14
+- MK-R1 | [PR 236](https://github.com/SamuelLClemens/Mekonging/pull/236), merge `3395646`, `mk-v0.714.0`: 41 Cambodia places from a rescue backup (Phnom Penh 26, Siem Reap 31). The other two backups were already on the tip (see `docs/PLAN.md`, "MK-R1").
+- MK-ORG | `tools/smoke/rtl.py` waits for a loaded body before each planted control page (CI run on PR 236 crashed with a null body once; the same job passed on rerun). 36 unrecorded harvest lines are in `docs/IDEAS.md`.
+
 ## Not done
 - Phase 2 (building): first the three rescue backups (MK-R1), then MK-ORG (harvest lines, stale branches), MK-M1 (measure the UNKNOWN criteria), MK-P2. Order and reasons in `docs/PLAN.md`.
 

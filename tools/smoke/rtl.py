@@ -81,16 +81,33 @@ PLANT = {
 CLEAN = 'data:text/html,<html lang=he dir=rtl><meta name=viewport content="width=device-width"><div id=app><p>short and fine in the reading direction</p><button>ok</button></div></html>'
 
 
+def settle(c, limit=8.0):
+    """Wait until the navigated page has a body and has finished loading (MK-ORG: a fixed 0.4 s pump let
+    check() run before the body existed on a slow runner: 'Cannot read properties of null')."""
+    import time
+    end = time.time() + limit
+    while time.time() < end:
+        c.pump(0.2)
+        try:
+            if c.js('!!document.body && document.readyState === "complete"'):
+                return True
+        except RuntimeError:
+            pass
+    return False
+
+
 def control(c):
     """None when each planted RTL page is reported and the clean one is not; else a message."""
     for name, url in PLANT.items():
         c.send('Page.navigate', {'url': url})
-        c.pump(0.4)
+        if not settle(c):
+            return 'planted rtl page "%s" did not finish loading' % name
         got = [d for d in check(c, 'he') if d.startswith(name)]
         if not got:
             return 'planted rtl defect "%s" was not reported' % name
     c.send('Page.navigate', {'url': CLEAN})
-    c.pump(0.4)
+    if not settle(c):
+        return 'the clean rtl page did not finish loading'
     got = check(c, 'he')
     if got:
         return 'the clean rtl page reported %r' % got

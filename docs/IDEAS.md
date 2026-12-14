@@ -5,3 +5,46 @@ An entry leaves only when it ships (note the PR) or the owner drops it in words.
 - A pin spread or cluster for crowded `#places` map pins instead of 56 px invisible boxes (MK-P5 handoff, 2026-12-09).
 - Send one anonymous error total per day (MK-P7 part 2, point 4): a separate owner decision and a migration the owner runs.
 - A whole-app tap-target figure in CI (today `tools/audit-375` runs by hand).
+
+## Harvest of 2026-12-12 and 2026-12-14 (slice MK-ORG): lines the readers marked NOT RECORDED
+Reader labels, not verified. Each line is a candidate: check it against the code before building. The tag in brackets is the reader's.
+- [UNDONE] Re-cite about 144 homepage-placeholder place entries (TH, VI, then KH and LA) with specific source pages
+- [UNDONE] Oudomxai not researched
+- [UNDONE] Cambodia fill toward 30 places for ten cities, plus open review items (thin Sihanoukville beach records, one-source Landmine Museum coordinates, drop Wat Krom localName)
+- [UNDONE] Chiang Rai city data, agent output not merged
+- [UNDONE] Sukhothai city data, agent output not merged
+- [UNDONE] Google Rich Results validation and live check after deploy (MK-P13)
+- [OWNER-WAIT] Press "Trust repository" in Claude Desktop
+- [IDEA] Jellyfish danger warnings by beach, date and place, updated when online with swimming conditions.
+- [IDEA] Gamification of contributions with levels, following the Google Maps model.
+- [UNDONE] Closing report of the earlier Mekonging session says git default branch is feat/scaffold-bangkok-slice, not main, and GitHub Pages source needs changing by hand.
+- [IDEA] "Learn more about [language]" lessons at the end of Talk, minimized by default
+- [FIX] Long text: edit and start-over options
+- [FIX] All languages and personal dictionary offline; list of downloaded languages in Settings with remove; hide the helper text under Re-download audio
+- [FIX] Magnifying-glass "find all" in the top bar, replacing "search everything"
+- [IDEA] Polarsteps-style travel-sharing layer (owner question)
+- [IDEA] Traveller circle: invite by WhatsApp or contacts, editable card, in-app notices
+- [IDEA] Settings map of pins showing where the site was accessed
+- [IDEA] Baby and kids mode; schools and daycare; laundry day; holiday layers; menstruation and pregnancy layers
+- [IDEA] Allergy and diet markers on food (halal, kosher, celiac, peanut, egg); kosher only verified Chabad houses; places of worship
+- [IDEA] Donation calculator (percent of salary, expenses or stay)
+- [IDEA] Lifeguard beaches and bike rental locations
+- [IDEA] Ferries and train lines on the offline map with prices, operators, booking sites, child ticket ages
+- [IDEA] Grab app pricing in directions
+- [FIX] Offline layers: VP Bank and no-fee ATMs; hospitals; layers as switches, not checkboxes
+- [IDEA] Madame View Homestay and Best View Homestay (Ta Van) as places to stay
+- [FIX] Show prices in the user's chosen currency
+- [FIX] Things to do: personalised, weather and time aware, within about an hour's drive; done items hidden; detail page with picture
+- [FIX] "First hour" guide shown once only
+- [FIX] Version collision across three branches; check-cache-version
+- [IDEA] Token-warning rule: warn before token-wasteful steps and give the cheaper option (working-process item, not a product feature)
+- [UNDONE] F5e: composed strings and the fix-state sweep for the safety data text (items 2 and 3 of the F5d brief).
+- [OWNER-WAIT] Native speaker or a named source for the 55 species-name gaps and the 122 names taken from nature.js (decision 37).
+- [IDEA] Follow-up slice in docs/PROGRAM.md: the iPhone Home Screen app shows a stale Bangkok location fix because it never refreshes location by itself.
+- [UNDONE] 55 species names are null because no source was named.
+- [UNDONE] Remove the F8 remote branch feat/f8-stale-fix and its worktree (owner approval).
+- [UNDONE] Delete merged branches feat/q5-targets, feat/q6-contrast and feat/q7-credits
+
+- Cambodia fill: the rest of the open review items from the Cambodia session (thin Sihanoukville beach records, one-source Landmine Museum coordinates, drop the Wat Krom localName). The fill itself shipped in `mk-v0.714.0` (PR 236).
+- Laos fill toward 30 per city (slice MK-D-LA in `docs/PLAN.md`); Oudomxai not researched.
+- Cities under 30 places remain in all four countries (`python3 scripts/report-city-floor.py`).
