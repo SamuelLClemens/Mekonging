@@ -46,7 +46,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.714.0';
+const CACHE_VERSION = 'mk-v0.715.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -477,7 +477,7 @@ const PRECACHE = [
 const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
-  'css/refined.css': '68582f94',
+  'css/refined.css': '312d4b51',
   'css/style.css': 'f6c17787',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
@@ -735,7 +735,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '0e0f4350',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': 'f39deaee',
+  'js/main.js': 'aeb6e235',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
@@ -846,7 +846,7 @@ const MANIFEST = {
   'js/visits.js': '523454b2',
   'js/walk-route.js': '596e9417',
   'js/walk-ui.js': '2d832965',
-  'js/weather-ui.js': 'bdedf824',
+  'js/weather-ui.js': '37004f2a',
   'js/weather.js': 'ea2ec858',
   'lib/fonts/bevietnampro-700-latin.woff2': 'a193dd87',
   'lib/fonts/bevietnampro-700-vietnamese.woff2': '4f58af2d',
