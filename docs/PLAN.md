@@ -526,3 +526,4 @@ Not reachable by a session alone, written to the owner desk: C8 (native readers 
 - After this, cities under 30 remain in all four countries (`python3 scripts/report-city-floor.py`).
 
 - MK-M1 follow-ups found by measuring (2026-12-14): Home shows three prompts at once on first open (location, offline download, notice); an empty search offers no suggestion; the speed gap to 90 is LCP 4.1 to 4.6 s (CLS 0.05 to 0.10); C12 needs leader screenshots (Google Maps, Wanderlog), still to do.
+- MK-P2 part 1 shipped in `mk-v0.715.0` (2026-12-14): dark weather calendar contrast, focus ring on the `#places` search, three right-to-left arrows mirrored; smoke baseline emptied except the CI-font clip. Still open in MK-P2: topbar icon width (owner ruling on the owner desk), crowded map pins (`docs/IDEAS.md`), the Persian row clip (nowrap hours chip in `details.place-qrow`), 2 markers covered by the map style toggle on `#weather-th`.

@@ -310,3 +310,9 @@ a.rc-top-row:hover, a.rc-top-row:focus-visible { border-color: var(--ink-soft); 
 /* MK-P5: MapLibre's credits button is 24 px; an invisible box grows the hit area to 44 px. */
 .maplibregl-ctrl-attrib-button { position: relative; }
 .maplibregl-ctrl-attrib-button::after { content: ''; position: absolute; inset: -10px; }
+/* MK-P2: a weather calendar day with no value has no scale colour behind it, so on the dark card the fixed dark ink read 1.32. */
+.wx-cal-cell.nodata .wx-cal-num, .wx-cal-cell.nodata .wx-cal-v { color: var(--ink); text-shadow: none; }
+/* MK-P2: the map search had `outline: none` and only a border change; keyboard focus gets a real ring. */
+.map-search:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+/* MK-P2: arrows that point along the reading direction flip in a right-to-left language. */
+html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .back > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }

@@ -224,7 +224,7 @@ export function wxMonthCalendarNode(rec, metric) {
   const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   daily.forEach((d) => {
     const v = valOf(d);
-    const cell = h('div', { class: 'wx-cal-cell' + (d.date === todayStr ? ' today' : '') });
+    const cell = h('div', { class: 'wx-cal-cell' + (d.date === todayStr ? ' today' : '') + (v == null ? ' nodata' : '') });
     if (v != null) cell.style.background = wxMetricColor(metric, v, lo, hi);
     cell.append(h('div', { class: 'wx-cal-num' }, String(Number(d.date.slice(8, 10)))));
     cell.append(h('div', { class: 'wx-cal-emo' }, wmo(d.code)[1]));
