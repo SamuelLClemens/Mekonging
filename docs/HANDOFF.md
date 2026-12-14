@@ -1,3 +1,12 @@
+# Handoff: 2026-12-14 (score and plan, docs only, no release)
+
+## Shipped
+- Score `docs/SCORE-2026-12-14.md` (16 criteria, old ten average 4.9, 13 of 16 scored, C11, C12, C15 UNKNOWN) and the plan section "Score and plan to reach 9 everywhere" in `docs/PLAN.md`. No shipped file, no version bump.
+- Also true on `origin/feat/scaffold-bangkok-slice`: MK-UPD1 (PR 234, `mk-v0.713.0`: migration guard, old-copy update proof, worker deletes only its own caches) and the MK-13 clock pin (PR 233). The older entries below predate both.
+
+## Not done
+- Phase 2 (building): first the three rescue backups (MK-R1), then MK-ORG (harvest lines, stale branches), MK-M1 (measure the UNKNOWN criteria), MK-P2. Order and reasons in `docs/PLAN.md`.
+
 # Handoff: 2026-12-09 (MK-13 smoke passes, no release)
 
 ## Shipped
