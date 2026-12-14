@@ -345,9 +345,9 @@ function profileFitAdj(p, prefs) {
 // profileFitAdj()/personalScore(); this is the DISPLAY truth, so every surface says the same
 // thing about the same place.
 //
-// The hard rule: never invent a suitability or safety verdict. Measured across the 1168 place
+// The hard rule: never invent a suitability or safety verdict. Measured across the 1209 place
 // records (September 2026), the data supports some dimensions and not others — kidFriendly is set
-// on 480, afterDark on 208, access/stepFree on 233, scamWarnings on 1051 (407 of them
+// on 480, afterDark on 208, access/stepFree on 233, scamWarnings on 1092 (408 of them
 // non-empty), but per-venue safety,
 // women's-safety and baby-facility fields are effectively absent (access.babyChange is set on
 // none). So an unrecorded field returns an `unknown` entry that the UI prints as "not

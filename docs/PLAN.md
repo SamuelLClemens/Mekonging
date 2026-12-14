@@ -518,3 +518,9 @@ Projected scores are ESTIMATED until the slice ships and the measure is repeated
 | 11 | MK-PH | Real-phone proof for update delivery and the Home Screen check (L13). | C5 7 to 9 | Owner, on the phone |
 
 Not reachable by a session alone, written to the owner desk: C8 (native readers for 29 languages, or fewer offered languages), C10 (16 launch items, `docs/LAUNCH.md`), C5 (phone, Supabase backups L4, restore rehearsal L5), C3 and C14 (Cloudflare account and DNS, L1), C7 (visa and first-aid sign-off, Market terms). Legal and consent items go to Omer Hanegbi or Omri Siri, no advice here.
+
+## MK-R1: rescue backups checked against `origin/feat/scaffold-bangkok-slice` (2026-12-14)
+- `72d63a4a` (MK-13 flake): already shipped, PR 233 (`fe7ab8b`, `pin_clock` in `tools/smoke/passes.py`). Its handoff text is superseded by the 2026-12-14 entry. Its one `CLAUDE.md` line (pin the clock in a test that compares runs) is not added: `CLAUDE.md` is over its 150 lines.
+- `7dcbf59c` (Cambodia fill): 43 places across 10 cities. 41 shipped in `mk-v0.714.0` (Phnom Penh 16 to 26, Siem Reap 23 to 31, Battambang, Kampot, Kep, Koh Kong, Kratie, Sen Monorom, Sihanoukville). 2 dropped as duplicates of `kh-ext-wat-phnom` and `kh-ext-wat-ounalom`, which S5 (`8c525e8`) already holds with three sources each. The backup's sources were not re-checked; they were reviewed in the original session under the 3-source rule and the `sources` guard passes.
+- `43b9ed7c` (titled Laos fill, but its patch holds 46 Vietnam places for Can Tho, Cat Ba, Nha Trang and Phu Quoc): all 46 ids are already on the tip (commit `68986c7`, shown with `git grep`). Nothing to ship. The Laos cities toward 30 are still open: slice MK-D-LA (new, data fill, 3 sources per fact).
+- After this, cities under 30 remain in all four countries (`python3 scripts/report-city-floor.py`).
