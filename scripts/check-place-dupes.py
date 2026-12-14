@@ -49,6 +49,7 @@ RATIO = 0.78
 # genuinely different places; a few are real duplicates awaiting an editorial decision.
 ACCEPTED = {
     ('kh-ext-banteay-kdei', 'kh-ext-banteay-srei'),
+    ('kh-ext-banteay-samre', 'kh-ext-banteay-srei'),
     ('kh-ext-central-market-pp', 'kh-ext-phnom-penh-central-market-food'),
     ('kh-ext-cha-ong', 'kh-ext-ka-tieng'),
     ('kh-ext-cha-ong', 'kh-ext-kachang-waterfall'),
