@@ -28,7 +28,7 @@
 // to Home alone.
 
 import { store, save, daysSinceFirstUse, getPlaceData, getLastFix } from '../state.js';
-import { h, money } from '../util.js';
+import { h, money, regionNow } from '../util.js';
 import { getCountry, getPlace, loadCountry, isCountryLoaded, loadAllCountries } from '../data/regions.js';
 import { spendTotal } from '../recap-spend.js';
 import { getActiveCountry } from '../app-state.js';
@@ -199,6 +199,10 @@ export function homeScreen() {
   // collapsed by default so it never competes with today's content. Collapsing removes
   // nothing from navigation — every value here still has its own full screen — an individual
   // chip simply does not render until it has a real value.
+  // MK-E15 part 2: a named reason to come back: today's stop, or the next one and how far off it is.
+  const tt = tripTodayCard();
+  if (tt) wrap.append(tt);
+
   const ctx = contextNow();
   wrap.append(quickAccessRow(phase, storedPhase, ctx));
 
@@ -413,6 +417,33 @@ function justArrivedChip(cc) {
 // briefly a fold wrapping a separate "Plan it now" button, which made the traveller open a
 // disclosure to reach a single destination they had already been told about. It still
 // self-clears the moment a next stop exists, same as every other "nothing to say yet" cell here.
+// "Your trip today" (MK-E15 part 2): reads the saved stops, so a reopened app shows where the trip stands.
+// Dates are YYYY-MM-DD and compared against regionNow() (UTC+7), never the phone clock. A stop with no date, or
+// one that ended, is skipped; with nothing left the card is absent and the planning card below does the asking.
+function tripTodayCard() {
+  const stops = (store.trip && Array.isArray(store.trip.stops)) ? store.trip.stops : [];
+  const today = regionNow().date;
+  const day = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000;
+  const ok = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+  const dated = stops.filter((x) => x && x.title && ok(x.date)).map((x) => ({ x, end: ok(x.endDate) && x.endDate >= x.date ? x.endDate : x.date }));
+  const now = dated.filter((d) => d.x.date <= today && today <= d.end).sort((a, b) => a.x.date < b.x.date ? -1 : 1)[0];
+  const next = dated.filter((d) => d.x.date > today).sort((a, b) => a.x.date < b.x.date ? -1 : 1)[0];
+  let title, line;
+  if (now) {
+    const n = day(today) - day(now.x.date) + 1, of = day(now.end) - day(now.x.date) + 1;
+    title = `Today: ${now.x.title}`;
+    line = of > 1 ? `Day ${n} of ${of}. Tap for your trip.` : 'Tap for your trip.';
+  } else if (next) {
+    const d = day(next.x.date) - day(today);
+    title = `Next: ${next.x.title}`;
+    line = d === 1 ? 'Tomorrow. Tap for your trip.' : `In ${d} days. Tap for your trip.`;
+  } else return null;
+  return h('button', { class: 'card trip-today', style: 'text-align:left; width:100%', onclick: () => go('#trip') }, [
+    h('strong', {}, `🧳 ${title}`),
+    h('p', { class: 'muted', style: 'margin: var(--sp-1) 0 0' }, line),
+  ]);
+}
+
 function nextStopNudgeChip() {
   if (nextStop()) return null;
   return h('button', { class: 'just-arrived-chip ja-main nsn-btn', onclick: () => go('#nextstop') }, [
