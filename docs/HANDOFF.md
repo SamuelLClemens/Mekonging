@@ -1,5 +1,8 @@
 # Handoff: 2026-12-14 (score and plan, docs only, no release)
 
+## MK-C12b (2026-12-16, no version bump: tool and docs only)
+Leader pair measured at 375 px with `tools/design-audit/leaders.py` (Wanderlog 3 pages, Google Maps search and shell). Result in `docs/DESIGN-LEADERS.md`: touch and spacing thresholds stay, the leaders do not meet them either; C12 stays 5. Open: per-control pressed-state and slow-link loading tests on Mekonging, which would move points 9 and 10.
+
 ## MK-TIDES (2026-12-15, no version bump: scripts and docs only)
 Tides and waves were already shipped (commit f2cfd77, Sea & tides card; Open-Meteo marine host already in the CSP line), so no new host was added. New guard `scripts/check-csp-hosts.py` (in `guards.yml` and `scripts/README.md`) compares the CSP line with the hosts the code fetches, both ways; it fired in both negative tests. Proof at 375 px: Phuket card with real marine data (4 tide turns, waves, 7-day highs, 0 overflow). Stale rows fixed in `docs/PLAN.md` and `docs/IDEAS.md`. Open: rainfall percentage and snow in Weather.
 
