@@ -16,7 +16,7 @@ import { fmtClock } from './main.js';
 
 export function wxDiffDays(a, b) { return Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000); }
 
-export const WX_METRICS = {
+const WX_METRICS = {
   temp:  { label: '🌡 Temp',     hourly: (x) => x.temp, daily: (d) => d.tmax,     fmt: (v) => (v == null ? 'N/A' : fmtTemp(v)) },
   rain:  { label: '💧 Rain',     hourly: (x) => x.pp,   daily: (d) => d.rainProb, fmt: (v) => (v == null ? 'N/A' : Math.round(v) + '%'), min: 0, max: 100 },
   hum:   { label: '💦 Humidity', hourly: (x) => x.hum,  daily: null,              fmt: (v) => (v == null ? 'N/A' : Math.round(v) + '%'), min: 0, max: 100 },
@@ -72,7 +72,7 @@ export function wxSourceSeg(current, onPick) {
   return h('div', { class: 'wx-source-seg', role: 'group', 'aria-label': 'Which forecast source to trust' }, segs);
 }
 
-export function wxUvColor(v) {
+function wxUvColor(v) {
   if (v <= 2) return '#4CAF50';
   if (v <= 5) return '#FBC02D';
   if (v <= 7) return '#FB8C00';
@@ -89,7 +89,7 @@ export function wxMetricColor(metric, v, lo, hi) {
   return `hsl(${(1 - t) * 214}, 72%, ${68 - t * 6}%)`;   // temp / feels: blue → red
 }
 
-export function wxArcWedge(cx, cy, rIn, rOut, a0, a1) {
+function wxArcWedge(cx, cy, rIn, rOut, a0, a1) {
   const P = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   const [xo0, yo0] = P(rOut, a0), [xo1, yo1] = P(rOut, a1), [xi1, yi1] = P(rIn, a1), [xi0, yi0] = P(rIn, a0);
   const large = (a1 - a0) > Math.PI ? 1 : 0;
@@ -107,7 +107,7 @@ export function cityNowIso(offsetSec) {
 
 // Starts at the city's current hour. Reading the forecast's local timestamps on the phone's own
 // clock started the ring hours early or late for anyone planning from another timezone.
-export function wxNext24h(rec) {
+function wxNext24h(rec) {
   const hrs = Array.isArray(rec.hourly) ? rec.hourly : [];
   const cityNow = cityNowIso(rec.utcOffset);
   let start;
@@ -172,7 +172,7 @@ export function wxHourlyRingSvg(win, metric, city, selectedIdx) {
   return `<svg viewBox="0 0 280 280" class="wx-ring" role="img" aria-label="Next 24 hours ${metric}" xmlns="http://www.w3.org/2000/svg">${wedges}${labels}${nowMark}${center}</svg>`;
 }
 
-export function wxHourDetailCard(x) {
+function wxHourDetailCard(x) {
   const [label, emo] = wmo(x.code);
   const rows = [];
   const row = (lbl, val) => h('div', { class: 'wx-detail-row' }, [
@@ -203,12 +203,12 @@ export function wxHourDetailCard(x) {
   ]);
 }
 
-export function wxDayHumAvg(rec, date) {
+function wxDayHumAvg(rec, date) {
   const hs = (rec.hourly || []).filter((x) => String(x.t).slice(0, 10) === date && x.hum != null);
   return hs.length ? Math.round(hs.reduce((a, b) => a + b.hum, 0) / hs.length) : null;
 }
 
-export function wxMonthCalendarNode(rec, metric) {
+function wxMonthCalendarNode(rec, metric) {
   const cfg = WX_METRICS[metric];
   const daily = Array.isArray(rec.daily) ? rec.daily : [];
   if (!daily.length) return h('p', { class: 'muted small' }, 'Connect once to load the forecast.');

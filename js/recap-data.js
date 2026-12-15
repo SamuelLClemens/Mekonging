@@ -15,12 +15,12 @@ const DAY = 86400000;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const utc = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
 export const addDays = (iso, n) => new Date(utc(iso) + n * DAY).toISOString().slice(0, 10);
-export const diffDays = (a, b) => Math.round((utc(b) - utc(a)) / DAY);
+const diffDays = (a, b) => Math.round((utc(b) - utc(a)) / DAY);
 
 // Chart slot per expense category (--viz-1 to --viz-8, css/refined.css): food 1, stay 2, transit 3, gear 4, then the traveller's own
 // categories 5 to 8 in the order they were made. "Other", and any own category past the eighth slot, is 0 (neutral grey): a ninth
 // colour is never made up. The slot follows the category, never its rank, so a filter or a new category repaints nothing.
-export function catSlot(id) {
+function catSlot(id) {
   const order = ['food', 'stay', 'transit', 'gear', ...customExpCats().map((c) => c.id)];
   const i = order.indexOf(id);
   return i >= 0 && i < 8 ? i + 1 : 0;

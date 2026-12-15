@@ -58,7 +58,7 @@ export { currencySymbol, currencySymbolAfter, money };
 
 // A figure with its flag as well as its symbol, for the controls that name the currency and
 // show it at once — the converter's rate line, the quick-guide heading.
-export function fmtMoneyFlag(amount, code) {
+function fmtMoneyFlag(amount, code) {
   const f = currencyFlag(code);
   return `${f ? f + ' ' : ''}${money(amount, code)}`;
 }
@@ -80,7 +80,7 @@ export function getRates() {
 // True when the cached rates are due for a refresh. Honours the endpoint's own published
 // next-update time when we have it, and falls back to TTL_MS otherwise. An approximate
 // (never-fetched) table is always stale.
-export function ratesAreStale(now = Date.now()) {
+function ratesAreStale(now = Date.now()) {
   const r = getRates();
   if (!r.live) return true;
   if (r.nextUpdate) return now >= r.nextUpdate;
@@ -134,7 +134,7 @@ export function convert(amount, from, to) {
   return amount * (rates[to] / rates[from]);
 }
 
-export function hasRate(code) { return getRates().rates[code] != null; }
+function hasRate(code) { return getRates().rates[code] != null; }
 
 // Prices written inside prose — "Speedboat Laem Ngop → Koh Mak, 550 THB", "261–329 THB" — are
 // data too, and a traveller reading in euros should not have to convert them in their head

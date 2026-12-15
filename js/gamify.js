@@ -59,7 +59,7 @@ function photoCount(store) {
 }
 
 // Count every contribution the traveller has made, from the store.
-export function contributionCounts(store) {
+function contributionCounts(store) {
   const pd = store.placeData || {};
   let reviews = 0, ratings = 0;
   Object.values(pd).forEach((d) => { if (d && (d.review || '').trim()) reviews++; if (d && d.rating > 0) ratings++; });

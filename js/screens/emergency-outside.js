@@ -29,7 +29,7 @@ import { freshen } from '../fix-refresh.js';
 import { worldCountryOf, worldDecides, appCountryOf, emergencyFor, sourceHost, telHref, COAST_KM } from '../emergency-world.js';
 
 // Past this from every curated city, with no region outline within 10 km, the named country may be wrong.
-export const FAR_KM = 60;
+const FAR_KM = 60;
 
 // 'sure': a shipped outline is within 10 km, the world outline settles the fix in one of the four countries, or a
 //   curated city is within FAR_KM.

@@ -169,7 +169,7 @@ export function transportScreen(countryId) {
 // Rent & ride, buy tickets (flights, trains, buses, boats) and find live schedules for a
 // country. Guidance text is bundled and works offline; booking/timetable links open the
 // authoritative source (needs internet) — we never bundle fabricated times or fares.
-export function getAroundSection(cc) {
+function getAroundSection(cc) {
   const g = GET_AROUND[cc];
   if (!g) return null;
   const chip = (b) => h('a', { class: 'chip', href: b.url, target: '_blank', rel: 'noopener' }, `${b.name} ↗`);

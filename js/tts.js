@@ -123,9 +123,9 @@ export function ttsUrl(text, locale) {
 // app on boot / after a download so canSay() reports audio as available offline.
 let savedPacks = new Set();
 export function setSavedPacks(list) { savedPacks = new Set((list || []).map((s) => String(s).toLowerCase().split('-')[0])); }
-export function hasPack(locale) { return !!locale && savedPacks.has(String(locale).toLowerCase().split('-')[0]); }
+function hasPack(locale) { return !!locale && savedPacks.has(String(locale).toLowerCase().split('-')[0]); }
 
-export function speakOnline(text, locale) {
+function speakOnline(text, locale) {
   return new Promise((resolve, reject) => {
     // No locale (e.g. Hmong) means no online voice — do NOT fall back to English, which
     // would mispronounce the phrase. Reject so the caller suppresses audio.

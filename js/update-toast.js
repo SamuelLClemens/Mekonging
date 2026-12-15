@@ -36,7 +36,7 @@ if (typeof document !== 'undefined') {
 }
 
 // True while a field that was typed in is still on screen and still holds text.
-export function hasUnsavedText(root = document) {
+function hasUnsavedText(root = document) {
   for (const el of root.querySelectorAll('textarea, input')) {
     if (edited.has(el) && !el.disabled && !el.readOnly && el.value.trim()) return true;
   }

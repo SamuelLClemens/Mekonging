@@ -13,7 +13,7 @@ export const LEADS = [
   [-1, 'No reminder'], [0, 'At the time'], [10, '10 minutes before'], [30, '30 minutes before'],
   [60, '1 hour before'], [180, '3 hours before'], [1440, '1 day before'], [2880, '2 days before'],
 ];
-export function leadLabel(mins) { const f = LEADS.find((l) => l[0] === Number(mins)); return f ? f[1] : 'No reminder'; }
+function leadLabel(mins) { const f = LEADS.find((l) => l[0] === Number(mins)); return f ? f[1] : 'No reminder'; }
 
 function rem() {
   const p = store.profile.prefs;
@@ -33,9 +33,9 @@ export function setJournalDaily(on) { rem().journalDaily = !!on; save(); }
 export function setJournalTime(t) { rem().journalTime = t || '19:00'; save(); }
 
 // ---- notification permission -------------------------------------------------
-export function notifySupported() { return typeof window !== 'undefined' && 'Notification' in window; }
+function notifySupported() { return typeof window !== 'undefined' && 'Notification' in window; }
 export function notifyGranted() { return notifySupported() && Notification.permission === 'granted'; }
-export function canNotify() { return notifyGranted() && rem().notify; }
+function canNotify() { return notifyGranted() && rem().notify; }
 export async function requestNotify() {
   if (!notifySupported()) return false;
   let perm = Notification.permission;
@@ -43,7 +43,7 @@ export async function requestNotify() {
   rem().notify = (perm === 'granted'); save();
   return rem().notify;
 }
-export function setNotify(on) { rem().notify = !!on && notifyGranted(); save(); }
+function setNotify(on) { rem().notify = !!on && notifyGranted(); save(); }
 
 function fire(title, body, tag) {
   if (!canNotify()) return;
@@ -65,7 +65,7 @@ function itemDateTime(it) {
   return isNaN(d.getTime()) ? null : d;
 }
 // When the reminder should fire (event time minus the lead). null if no reminder set.
-export function itemDueAt(it) {
+function itemDueAt(it) {
   if (!it || it.remind == null || Number(it.remind) < 0) return null;
   const dt = itemDateTime(it);
   if (!dt) return null;

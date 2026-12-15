@@ -7,7 +7,7 @@
 // roll-out (R1 to R3) swaps a screen's chrome over. scripts/check-icons.py keeps every id used here, there and in
 // the sprite in step.
 
-export const ICON_SPRITE = 'icons/ui.svg';
+const ICON_SPRITE = 'icons/ui.svg';
 const NS = 'http://www.w3.org/2000/svg';
 const ID = /^[a-z0-9-]+$/;
 

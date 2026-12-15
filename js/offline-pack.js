@@ -50,7 +50,7 @@ function conn() {
     && (navigator.connection || navigator.mozConnection || navigator.webkitConnection)) || null;
 }
 
-export function connectionKind() {
+function connectionKind() {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'offline';
   const c = conn();
   if (!c) return 'unknown';
@@ -150,7 +150,7 @@ let stored = {};           // per tier { have, total }, from the worker's last c
 
 // What is still to download, in bytes. A tier the worker counted as partly stored is scaled
 // by the share it still misses.
-export function packBytesLeft(tiers = ['safety', 'guide', 'places']) {
+function packBytesLeft(tiers = ['safety', 'guide', 'places']) {
   const pk = packPrefs();
   return tiers.reduce((sum, t) => {
     if (pk.tiers[t]) return sum;

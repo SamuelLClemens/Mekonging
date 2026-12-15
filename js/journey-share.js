@@ -199,7 +199,7 @@ function withTimeout(promise, ms) {
 // can throttle it until it never fires, and "tap Build, switch apps to reply to someone" is
 // exactly what a traveller does on a phone. The plain-canvas path is kept for older browsers
 // and is time-boxed for the same reason.
-export async function downscalePhoto(blob, maxPx = PHOTO_MAX_PX, quality = PHOTO_QUALITY) {
+async function downscalePhoto(blob, maxPx = PHOTO_MAX_PX, quality = PHOTO_QUALITY) {
   let bmp = null;
   try {
     bmp = await withTimeout(createImageBitmap(blob), 8000);

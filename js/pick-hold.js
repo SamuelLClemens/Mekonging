@@ -23,7 +23,7 @@ const SESSION_KEY = 'mk-session';
 let SID = null;
 // One id per session, kept in sessionStorage so a reload keeps it. Where storage throws (private mode, blocked site data) the id lives
 // in memory, which makes a reload the end of the session: a hold is never kept past what the page can prove.
-export function pickSession() {
+function pickSession() {
   if (SID) return SID;
   const fresh = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   try {

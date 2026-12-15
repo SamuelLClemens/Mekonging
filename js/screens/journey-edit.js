@@ -11,7 +11,7 @@ import { field, locationSelect, spotForKey } from '../ui-widgets.js';
 import { getLastFix, todayKey } from '../state.js';
 
 // "1.352° N, 103.820° E": what a pin with no name reads as.
-export function fmtPt(p) {
+function fmtPt(p) {
   return `${Math.abs(p.lat).toFixed(3)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lng).toFixed(3)}° ${p.lng >= 0 ? 'E' : 'W'}`;
 }
 

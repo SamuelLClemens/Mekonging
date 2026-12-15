@@ -144,7 +144,7 @@ function periodClusters() {
   });
   return clusters;
 }
-export function cycleStats() {
+function cycleStats() {
   const cl = periodClusters();
   if (!cl.length) return null;
   const starts = cl.map((c) => c[0]);
@@ -180,12 +180,12 @@ export const SYMPTOMS = [
   { id: 'poorsleep', label: 'Poor sleep' }, { id: 'headspin', label: 'Dizziness' }, { id: 'dehydrated', label: 'Dehydrated' },
 ];
 const SYMPTOM_LABEL = Object.fromEntries(SYMPTOMS.map((s) => [s.id, s.label]));
-export function symptomLabel(id) { return SYMPTOM_LABEL[id] || id; }
+function symptomLabel(id) { return SYMPTOM_LABEL[id] || id; }
 function clamp1to5(v) { const n = Math.round(Number(v)); return isFinite(n) ? Math.max(1, Math.min(5, n)) : null; }
 export function setMood(date, v) { const d = ensureDay(date); d.mood = (v === '' || v == null) ? null : clamp1to5(v); pruneDay(date); save(); }
 export function setEnergy(date, v) { const d = ensureDay(date); d.energy = (v === '' || v == null) ? null : clamp1to5(v); pruneDay(date); save(); }
-export function setDesire(date, v) { const d = ensureDay(date); d.desire = (v === '' || v == null) ? null : Math.max(0, Math.min(5, Math.round(Number(v)))); pruneDay(date); save(); }
-export function setDayNote(date, note) { const d = ensureDay(date); d.note = String(note || '').slice(0, 280); pruneDay(date); save(); }
+function setDesire(date, v) { const d = ensureDay(date); d.desire = (v === '' || v == null) ? null : Math.max(0, Math.min(5, Math.round(Number(v)))); pruneDay(date); save(); }
+function setDayNote(date, note) { const d = ensureDay(date); d.note = String(note || '').slice(0, 280); pruneDay(date); save(); }
 export function toggleSymptom(date, id) {
   const d = ensureDay(date);
   if (!Array.isArray(d.symptoms)) d.symptoms = [];
@@ -249,7 +249,7 @@ const PREG_MS = [
 function pregMilestone(weeks) { const m = PREG_MS.find((x) => weeks < x.upto) || PREG_MS[PREG_MS.length - 1]; return m ? m.text : ''; }
 
 export function getPregnancy() { return p().pregnancy; }
-export function isPregnancyActive() { const pr = p().pregnancy; return !!(pr && pr.active); }
+function isPregnancyActive() { const pr = p().pregnancy; return !!(pr && pr.active); }
 // mode: 'edd' (value = due date) or 'lmp' (value = first day of last period).
 export function setPregnancy({ mode, value, note } = {}) {
   if (!mode || !value) return null;

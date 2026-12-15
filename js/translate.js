@@ -66,7 +66,7 @@ const MAX_CHARS = 450;
 const GTX_MAX_CHARS = 1800;
 
 // True only when the user has supplied their own endpoint (an advanced option).
-export function isConfigured() {
+function isConfigured() {
   return !!(store.profile && store.profile.translateEndpoint);
 }
 
@@ -111,7 +111,7 @@ function cacheSet(text, target, src, out) {
 
 // Whether a phrase can be answered with no connection at all. Lets the UI offer a
 // previously-translated phrase while offline instead of refusing outright.
-export function isCached(text, target, source = 'en') {
+function isCached(text, target, source = 'en') {
   const q = (text || '').trim();
   if (!q) return false;
   return cacheGet(q, target, source || 'en') != null;
