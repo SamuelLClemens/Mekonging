@@ -16,6 +16,7 @@ import {
   allHubSpots, getCachedMany, maybeRefreshMany, maybeRefreshWeather, getCachedWeather, wmo, spotKey, sourceDay,
 } from './weather.js';
 import { dateLocale } from './i18n.js';
+import { spreadOffsets, controlBoxes, clusterByPixels } from './map-pins.js';
 import { getWxSource, wxSourceSeg } from './weather-ui.js';
 import { SATELLITE_TILES, STREET_TILES, tileUrlsForBounds, tileUrlsForArea } from './map-tiles.js';
 
@@ -777,6 +778,9 @@ export async function initWeatherMap(containerEl, opts = {}) {
     if (!ready) return;
     const w = containerEl.clientWidth || 340, hgt = containerEl.clientHeight || 320;
     const placed = [];
+    // A chip whose 44 px tap box would reach under a map button stays hidden (never half covered).
+    const ctls = controlBoxes(containerEl);
+    const underCtl = (b) => ctls.some((r) => b.x0 < r.x1 && r.x0 < b.x1 && (b.y1 - 44) < r.y1 && r.y0 < b.y1);
     const meets = (b) => placed.some((p) => b.x0 < p.x1 + 3 && p.x0 < b.x1 + 3 && b.y0 < p.y1 + 3 && p.y0 < b.y1 + 3);
     const order = items.filter((d) => d.key === selKey).concat(items.filter((d) => d.key !== selKey && d.hub));
     const shown = new Set();
@@ -789,7 +793,7 @@ export async function initWeatherMap(containerEl, opts = {}) {
       for (const mode of ['full', 'short']) {
         const cw = m[mode + 'W'], ch = 24;
         const b = { x0: p.x - cw / 2, y0: p.y - 12 - ch, x1: p.x + cw / 2, y1: p.y - 12 };
-        if (d.key !== selKey && (meets(b) || b.x0 < 0 || b.x1 > w)) continue;
+        if (d.key !== selKey && (meets(b) || underCtl(b) || b.x0 < 0 || b.x1 > w || b.y1 - 44 < 0)) continue;
         placed.push(b);
         m.el.dataset.mode = mode;
         shown.add(d.key);
@@ -2114,6 +2118,7 @@ export async function initMap(containerEl, opts = {}) {
     return ratingColor(effectiveRating(p.id, p.rating));
   };
   let markers = [];
+  let singles = [];   // numbered pins, for spreadPins()
   let lastList = opts.places || [];
   function fit(list) {
     const pts = (list || []).filter((p) => p.coords).map((p) => [p.coords.lng, p.coords.lat]);
@@ -2122,7 +2127,7 @@ export async function initMap(containerEl, opts = {}) {
     try {
       const b = new maplibregl.LngLatBounds(pts[0], pts[0]);
       pts.forEach((c) => b.extend(c));
-      map.fitBounds(b, { padding: 46, maxZoom: 14, duration: 400 });
+      map.fitBounds(b, { padding: opts.numbered ? { top: 46, bottom: 46, left: 46, right: 72 } : 46, maxZoom: 14, duration: 400 });
     } catch { /* noop */ }
   }
   // A numbered round badge marker (matches the numbered list rows) when opts.numbered is set;
@@ -2172,21 +2177,13 @@ export async function initMap(containerEl, opts = {}) {
     el.addEventListener('click', open);
     el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') open(ev); });
     markers.push(m);
+    if (opts.numbered && !opts.showLabels) singles.push({ m, p });
   }
-  // Greedy pixel-space clustering so dense areas (e.g. Bangkok) stay readable when zoomed out:
-  // a point within CLUSTER_PX of an existing cluster centre joins it, else it starts a new one.
-  const CLUSTER_PX = 46;
-  function clusterByPixels(list) {
-    const clusters = [];
-    (list || []).forEach((p) => {
-      if (!p.coords) return;
-      let xy; try { xy = map.project([p.coords.lng, p.coords.lat]); } catch { return; }
-      let hit = null;
-      for (const c of clusters) { const dx = c.x - xy.x, dy = c.y - xy.y; if (dx * dx + dy * dy <= CLUSTER_PX * CLUSTER_PX) { hit = c; break; } }
-      if (hit) hit.members.push(p); else clusters.push({ x: xy.x, y: xy.y, members: [p] });
-    });
-    return clusters;
+  // Pins closer than a thumb (46 px) are pushed apart (map-pins.js); re-run on every zoom.
+  function spreadPins() {
+    try { spreadOffsets(singles.map((s) => map.project([s.p.coords.lng, s.p.coords.lat])), 46).forEach((o, i) => singles[i].m.setOffset(o)); } catch { /* noop */ }
   }
+  const CLUSTER_PX = 46;   // clusterByPixels() (map-pins.js)
   function addCluster(members) {
     const first = members[0];
     const el = document.createElement('div');
@@ -2212,13 +2209,15 @@ export async function initMap(containerEl, opts = {}) {
   function drawMarkers(list) {
     markers.forEach((m) => { try { m.remove(); } catch { /* noop */ } });
     markers = [];
+    singles = [];
     // Cluster only when asked (the Places living map) and only while zoomed out enough that pins
     // would overlap; past clusterMaxZoom every place shows as its own numbered pin.
     if (opts.cluster && map.getZoom() < (opts.clusterMaxZoom || 11)) {
-      clusterByPixels(list).forEach((c) => { if (c.members.length > 1) addCluster(c.members); else addSingle(c.members[0]); });
+      clusterByPixels(map, list, CLUSTER_PX).forEach((c) => { if (c.members.length > 1) addCluster(c.members); else addSingle(c.members[0]); });
     } else {
       (list || []).forEach((p) => addSingle(p));
     }
+    spreadPins();
   }
   function setPlaces(list) { lastList = list || []; drawMarkers(lastList); fit(lastList); }
   function setColorMode(mode) { colorMode = mode === 'category' ? 'category' : 'rating'; drawMarkers(lastList); }
@@ -2239,6 +2238,7 @@ export async function initMap(containerEl, opts = {}) {
   // When clustering is on, re-run the split after the view settles so cluster counts and the
   // pin/cluster boundary always match the current zoom. drawMarkers does not call fit(), so a
   // fitBounds/flyTo → moveend → drawMarkers pass simply re-draws; it never loops.
+  if (!opts.cluster && opts.numbered) map.on('zoomend', spreadPins);
   if (opts.cluster) {
     map.on('zoomend', () => drawMarkers(lastList));
     map.on('moveend', () => drawMarkers(lastList));
