@@ -60,7 +60,6 @@ const TILE_CACHE_MAX = 3000;   // cap stored satellite tiles; evict oldest when 
 const TTS_CACHE = 'mk-tts-v2';
 const TTS_HOST = 'translate.google.com';
 const TTS_CACHE_MAX = 4000;
-
 // MEDIA_CACHE holds the identify field guide's own bytes: every photo under img/ and every
 // call recording under audio/. It exists as a SEPARATE cache for one reason, and it is a bug
 // fix rather than a feature.
@@ -444,6 +443,7 @@ const PRECACHE = [
   'js/audio-packs.js',
   'js/icons.js',
   'js/map-tiles.js',
+  'js/map-pins.js',
   'js/market-api.js',
   'js/market-art.js',
   'js/market-config.js',
