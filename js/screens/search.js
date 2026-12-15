@@ -163,6 +163,11 @@ export function searchScreen() {
         out.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-2) var(--sp-0h) 0' }, 'Or type any word — places, phrases, wildlife and prices are all searchable. Pick a category above to browse the nearest places to you.'));
       } else {
         out.append(h('p', { class: 'muted' }, 'Nothing found. Try another word or category.'));
+        // MK-E15: an empty result offers a way on: example searches, and a button that clears the word.
+        out.append(h('div', { class: 'chips search-launch' }, [
+          ...(q.length >= 2 ? [h('button', { class: 'chip', onclick: () => setQuery('') }, 'Clear search')] : []),
+          ...SEARCH_EXAMPLES.slice(0, 4).map((s) => h('button', { class: 'chip', onclick: () => setQuery(s) }, s)),
+        ]));
       }
     }
   }

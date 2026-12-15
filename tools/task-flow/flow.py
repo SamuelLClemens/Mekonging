@@ -35,7 +35,7 @@ try:
         print('T1 emergency from home')
         print(' tap', tap('Emergency help'), 'hash', c.js('location.hash'))
         text(600); print('  tel links', c.js("document.querySelectorAll('a[href^=tel]').length"))
-        c.js('history.back()'); c.pump(1.2); print(' after back, hash', repr(c.js('location.hash')), 'home text', c.js(TEXT % 60))
+        c.js('history.back()'); c.pump(1.2); print(' after back, hash', repr(c.js('location.hash')), 'home text', c.js(TEXT % 700))
         print('T2 places')
         print(' tap', tap('Places'), 'hash', c.js('location.hash')); c.pump(1.5)
         ctl(40); text(500)
