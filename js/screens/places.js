@@ -28,7 +28,7 @@ import { h, geolocate, bearing, compass, fmtDistance, titleCase, mapsUrl, money 
 import {
   haversineKm, distanceChip, withinNear, withinDayTrip, rankNearMe, attrTag, starsStr, isMarket, placeBucket,
   catColor, catTag, tierColor, swatch, citySlug, PRICE_TIER_LABEL, inkOn, tierBadge, PLACE_BUCKETS, BUCKET_COLOR,
-  bucketColor, personalScore, placeWhen, CATEGORY_FAMILIES, photoBlock, sourcesNote,
+  bucketColor, personalScore, placeWhen, CATEGORY_FAMILIES, photoBlock, sourcesNote, estimatedNote,
 } from '../render-utils.js';
 import { VERDICT_RANK } from '../data/month-verdict.js';
 import {
@@ -1266,7 +1266,7 @@ export function placeScreen(id) {
   const secretsCard = localSecretsCard(p);
   if (secretsCard) wrap.append(secretsCard);
   wrap.append(actions, yourLayer(p));
-  if (p.sources && p.sources.length) wrap.append(sourcesNote(p.sources, p.verified, p));
+  wrap.append(p.sources && p.sources.length ? sourcesNote(p.sources, p.verified, p) : estimatedNote());
   mount(wrap, backHash);
 }
 

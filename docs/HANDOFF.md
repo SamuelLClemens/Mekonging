@@ -10,6 +10,8 @@
 - MK-M1 | [PR 238](https://github.com/SamuelLClemens/Mekonging/pull/238): measured C1, C6, C11, C15, C16 on `mk-v0.714.0`; `tools/task-flow/flow.py` (C11). Scores in `docs/SCORE-2026-12-14.md`.
 - MK-P2 part 1 | [PR 239](https://github.com/SamuelLClemens/Mekonging/pull/239), `mk-v0.715.0`: weather calendar contrast, `#places` search focus ring, three right-to-left arrows mirrored; smoke baseline emptied except one CI-font entry.
 - MK-E15 part 1 | `mk-v0.716.0`: Home shows one prompt at a time (location card, then the storage warning, then the download line); an empty search offers "Clear search" and example searches. Measured with `tools/task-flow/flow.py` at 375 px.
+- MK-C12 part 1 | [PR 241](https://github.com/SamuelLClemens/Mekonging/pull/241), `mk-v0.717.0`: ten design points measured (`tools/design-audit/measure.py`), C12 = 5, to-do list in `docs/DESIGN-LEADERS.md`; hub labels, place-row names and the weather plan heading fixed. Open: leader pair screenshots (MK-C12b), spacing sweep, card look, icon family (owner desk).
+- MK-T16 | `mk-v0.718.0`: a place with fewer than 3 independent source organisations shows "Sources (N), estimated" and the sheet says so (738 of 1209 records); new guard `check-estimated.py`. Privacy inventory S22 closed (the live fix never reaches the weather hosts) and three shipped lines that say "stays on your device" are listed with proposed wording for counsel (L9); no string changed.
 
 ## Not done
 - Phase 2 (building): first the three rescue backups (MK-R1), then MK-ORG (harvest lines, stale branches), MK-M1 (measure the UNKNOWN criteria), MK-P2. Order and reasons in `docs/PLAN.md`.

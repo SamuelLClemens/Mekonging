@@ -638,8 +638,32 @@ const SRC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 // already uses for its dialogs) listing the sources. Signature and every one of the 20+
 // existing call sites are unchanged, so this applies everywhere sourcesNote is already used
 // without touching another file.
+// MK-T16: a place fact needs 3 independent sources or it is shown as an estimate. "Independent" is
+// counted as distinct organisation names, so three pages of one site count once.
+export function sourceCount(sources) {
+  return new Set((sources || []).map((s) => String((s && s.org) || s || '').trim().toLowerCase()).filter(Boolean)).size;
+}
+const EST_TEXT = 'Fewer than 3 independent sources: treat this place’s details as an estimate and check locally.';
+// The chip a place shows when it has no source at all.
+export function estimatedNote() {
+  return h('button', { type: 'button', class: 'src-note-btn', onclick: () => {
+    let close = null;
+    const backdrop = h('div', { class: 'sheet-backdrop center' });
+    backdrop.append(h('div', { class: 'sheet confirm-card', role: 'dialog', 'aria-label': 'Estimated' }, [
+      h('h3', {}, 'Estimated'),
+      h('p', { class: 'disclaimer' }, 'No source is listed for this place: treat its details as an estimate and check locally.'),
+      h('div', { class: 'confirm-actions' }, [h('button', { class: 'btn ghost', type: 'button', onclick: () => close && close() }, 'Close')]),
+    ]));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close && close(); });
+    close = openModal(backdrop);
+  } }, [
+    h('span', { class: 'src-note-ic', 'aria-hidden': 'true', html: SRC_ICON }),
+    h('span', { class: 'src-note-lbl' }, 'Estimated, no source'),
+  ]);
+}
 export function sourcesNote(sources, verified, place) {
   if (!sources || !sources.length) return null;
+  const estimated = !!place && sourceCount(sources) < 3;
   function openSheet() {
     let close = null;
     const backdrop = h('div', { class: 'sheet-backdrop center' });
@@ -652,6 +676,7 @@ export function sourcesNote(sources, verified, place) {
     const dialog = h('div', { class: 'sheet confirm-card', role: 'dialog', 'aria-label': 'Sources' }, [
       h('h3', {}, 'Sources'),
       list,
+      ...(estimated ? [h('p', { class: 'disclaimer', style: 'margin-top: var(--sp-3)' }, EST_TEXT)] : []),
       h('p', { class: 'disclaimer', style: 'margin-top: var(--sp-3)' },
         `${verified ? `Verified ${verified}. ` : ''}Guidance only — verify locally.`),
       h('div', { class: 'confirm-actions' }, [
@@ -664,7 +689,7 @@ export function sourcesNote(sources, verified, place) {
   }
   return h('button', { type: 'button', class: 'src-note-btn', onclick: openSheet }, [
     h('span', { class: 'src-note-ic', 'aria-hidden': 'true', html: SRC_ICON }),
-    h('span', { class: 'src-note-lbl' }, `Sources (${sources.length})`),
+    h('span', { class: 'src-note-lbl' }, estimated ? `Sources (${sourceCount(sources)}), estimated` : `Sources (${sources.length})`),
   ]);
 }
 
