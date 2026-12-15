@@ -46,7 +46,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.716.0';
+const CACHE_VERSION = 'mk-v0.717.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -478,7 +478,7 @@ const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
   'css/refined.css': '312d4b51',
-  'css/style.css': 'f6c17787',
+  'css/style.css': '73692c9e',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
@@ -735,7 +735,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '0e0f4350',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '18bfa239',
+  'js/main.js': '7beb48c1',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': 'b4bb1c0d',
   'js/market-api.js': 'b1c4e23e',
