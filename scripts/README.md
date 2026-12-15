@@ -9,7 +9,7 @@ Twenty-six guards, plus the content validator below. Each one exists because the
 them; each prints one line and exits non-zero on failure.
 
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive uptime freshness border-status share-tags estimated storage-keys em-dash copy-rules innerhtml; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive uptime freshness border-status share-tags estimated csp-hosts storage-keys em-dash copy-rules innerhtml; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -42,6 +42,7 @@ list above, so a new guard goes in both places.
 | `check-offline-screens` | a shipped `js/` or `css/` file that is neither in `PRECACHE` nor exempt by name with a reason; a `PRECACHE` entry missing on disk or listed twice; the whole list over its size budget (24 MB) | on 2026-12-04 a warmed fresh install, taken offline, showed "Not downloaded yet" on Emergency, Border crossings, Route, Currency, Settings and Journey: 44 lazy screen modules, most extracted from `main.js` that day, were never added to `PRECACHE`, and `check-offline-boot` reads only the eager launch path |
 | `check-imports` | a named import with no matching export | a file split leaves them behind and the module simply never loads |
 | `check-undefined` | an identifier used but never declared, imported or parametered | ES modules are strict mode, so this is a ReferenceError waiting for the right tap. Caught `wxMetric` and `weatherKey`, the same refactor missed them two comments apart |
+| `check-csp-hosts` | the CSP line in `index.html` and the hosts the code fetches disagreeing, either way | a new data host (the tides source) blocked silently, or a host kept after its last use |
 | `check-net-gates` | an `online()` gate that can render nothing | shipped three times in three files: Home lost its weather section, rates froze 8% out, and Talk lost live translation entirely |
 | `check-lazy-data` | a route reading a lazy data module it does not gate | the read succeeds against an empty default, so a visa screen with no visa rules still looks like a visa screen |
 | `check-preloads` | `<link rel=modulepreload>` drifting from the real eager graph | cold-start cost, and the list is hand-kept |

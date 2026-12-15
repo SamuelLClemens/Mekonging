@@ -422,7 +422,7 @@ order in section 2: each needs the owner's scope, then a slice entry, before any
 
 | Ask | Dates | Status | Note |
 |---|---|---|---|
-| Weather: tides, wave heights, sunrise and sunset | 2026-09-22, 2026-09-25 | not built | Also asked: rainfall percentage and snow in the weather view. Needs a keyless source (no new third-party host without the owner). |
+| Weather: tides, wave heights, sunrise and sunset | 2026-09-22, 2026-09-25 | tides and waves shipped (f2cfd77, Open-Meteo marine, already in the CSP); sun and moon shipped | Still open: rainfall percentage and snow in the weather view. |
 | Ingredients for food | 2026-10-03 and earlier | not built | |
 | Family supplies (diapers), local shopping and market schedules | 2026-10-14 | not built | |
 | Cambodia interior depth | 2026-10-04 | unconfirmed | Check against F1b and the D-series before scoping. |
@@ -572,7 +572,7 @@ Model: Sonnet medium unless the row says otherwise. Every slice is proven at 375
 | 6 | MK-P3D (new id for the design pass), then MK-P3 | Opus high design, then split `map.js` and `style.css` under the limit; speed | C13 7 to 9, C9 8 to 9, C1 8 to 9 | No file over the limit, baseline list empty; 4 Lighthouse runs, median 90 or more | L | no |
 | 7 | MK-RL (new, measuring) | Measure rate limits and write the Supabase rule tests | C14 gets a number | Dated report; tests ready for L6 | S | owner runs L6 |
 | 8 | MK-S14 | Remove the 705 inline styles and `unsafe-inline`; add `frame-ancestors` | C14 5 to 7 | CSP without `unsafe-inline`; 0 console CSP errors | L | no |
-| 9 | MK-TIDES (new id; owner allowed one keyless host on 2026-12-14) | Tides, with the host in the CSP line and `docs/csp.md`, guarded | C7 | 375 px: tide table for one coast town; guard passes | M | no |
+| 9 | MK-TIDES (new id; owner allowed one keyless host on 2026-12-14; shipped 2026-12-15 without a new host: the Open-Meteo marine host was already allowed) | Tides, with the host in the CSP line and `docs/csp.md`, guarded | C7 | 375 px: tide table for one coast town; guard passes | M | no |
 | 10 | MK-P1 phases 3 to 5 | Cloudflare Pages test copy, DNS switch, HSTS; then rename the branch to `main` | C3 2 to 9, C14 7 to 9 | `curl -I` shows 8 of 8 headers | M | yes: 31 small steps (L1) |
 | 11 | MK-PH, L4, L5 | Real-phone check, Supabase backup check, restore rehearsal | C5 7 to 9 | Owner answers "worked"; restore log dated | S | yes |
 | 12 | MK-L8 (new) | Owner chooses: name readers, or show fewer languages, or keep all with a "machine translation" label | C8 1 to 9 by either route | Choice recorded with its date; signed brief per language kept | S | yes |

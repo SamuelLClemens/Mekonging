@@ -1,5 +1,8 @@
 # Handoff: 2026-12-14 (score and plan, docs only, no release)
 
+## MK-TIDES (2026-12-15, no version bump: scripts and docs only)
+Tides and waves were already shipped (commit f2cfd77, Sea & tides card; Open-Meteo marine host already in the CSP line), so no new host was added. New guard `scripts/check-csp-hosts.py` (in `guards.yml` and `scripts/README.md`) compares the CSP line with the hosts the code fetches, both ways; it fired in both negative tests. Proof at 375 px: Phuket card with real marine data (4 tide turns, waves, 7-day highs, 0 overflow). Stale rows fixed in `docs/PLAN.md` and `docs/IDEAS.md`. Open: rainfall percentage and snow in Weather.
+
 ## Shipped
 - Score `docs/SCORE-2026-12-14.md` (16 criteria, old ten average 4.9, 13 of 16 scored, C11, C12, C15 UNKNOWN) and the plan section "Score and plan to reach 9 everywhere" in `docs/PLAN.md`. No shipped file, no version bump.
 - Also true on `origin/feat/scaffold-bangkok-slice`: MK-UPD1 (PR 234, `mk-v0.713.0`: migration guard, old-copy update proof, worker deletes only its own caches) and the MK-13 clock pin (PR 233). The older entries below predate both.
