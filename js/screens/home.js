@@ -183,13 +183,15 @@ export function homeScreen() {
   // if the app is never added to the Home Screen — see storageSafetyNudge() below. The
   // persistent reminder lives in Settings (settingsScreen, always visible while at risk);
   // this is the single interruption that makes sure it gets seen at least once.
-  const ssn = storageSafetyNudge();
+  // MK-E15: Home shows ONE prompt at a time. The location card or banner (above) goes first,
+  // then this storage warning, then the download line: each waits until the one before is gone.
+  const ssn = ask || holding ? null : storageSafetyNudge();
   if (ssn) wrap.append(ssn);
 
   // The field-guide download announces itself while it runs (js/offline-pack.js). It is the
   // one thing in this app that uses the network without being asked, so it does not get to be
   // invisible: the line says what is happening, and it carries the off-switch.
-  const packLine = packStatusLine();
+  const packLine = ask || ssn ? null : packStatusLine();
   if (packLine) wrap.append(packLine);
 
   // H2/H3 — Quick access: phase switcher + Calendar / Budget / Weather (Scrapbook, post) /

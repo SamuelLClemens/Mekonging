@@ -7,6 +7,9 @@
 ## Also shipped on 2026-12-14
 - MK-R1 | [PR 236](https://github.com/SamuelLClemens/Mekonging/pull/236), merge `3395646`, `mk-v0.714.0`: 41 Cambodia places from a rescue backup (Phnom Penh 26, Siem Reap 31). The other two backups were already on the tip (see `docs/PLAN.md`, "MK-R1").
 - MK-ORG | `tools/smoke/rtl.py` waits for a loaded body before each planted control page (CI run on PR 236 crashed with a null body once; the same job passed on rerun). 36 unrecorded harvest lines are in `docs/IDEAS.md`.
+- MK-M1 | [PR 238](https://github.com/SamuelLClemens/Mekonging/pull/238): measured C1, C6, C11, C15, C16 on `mk-v0.714.0`; `tools/task-flow/flow.py` (C11). Scores in `docs/SCORE-2026-12-14.md`.
+- MK-P2 part 1 | [PR 239](https://github.com/SamuelLClemens/Mekonging/pull/239), `mk-v0.715.0`: weather calendar contrast, `#places` search focus ring, three right-to-left arrows mirrored; smoke baseline emptied except one CI-font entry.
+- MK-E15 part 1 | `mk-v0.716.0`: Home shows one prompt at a time (location card, then the storage warning, then the download line); an empty search offers "Clear search" and example searches. Measured with `tools/task-flow/flow.py` at 375 px.
 
 ## Not done
 - Phase 2 (building): first the three rescue backups (MK-R1), then MK-ORG (harvest lines, stale branches), MK-M1 (measure the UNKNOWN criteria), MK-P2. Order and reasons in `docs/PLAN.md`.

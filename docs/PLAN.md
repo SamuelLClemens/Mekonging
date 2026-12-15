@@ -527,3 +527,91 @@ Not reachable by a session alone, written to the owner desk: C8 (native readers 
 
 - MK-M1 follow-ups found by measuring (2026-12-14): Home shows three prompts at once on first open (location, offline download, notice); an empty search offers no suggestion; the speed gap to 90 is LCP 4.1 to 4.6 s (CLS 0.05 to 0.10); C12 needs leader screenshots (Google Maps, Wanderlog), still to do.
 - MK-P2 part 1 shipped in `mk-v0.715.0` (2026-12-14): dark weather calendar contrast, focus ring on the `#places` search, three right-to-left arrows mirrored; smoke baseline emptied except the CI-font clip. Still open in MK-P2: topbar icon width (owner ruling on the owner desk), crowded map pins (`docs/IDEAS.md`), the Persian row clip (nowrap hours chip in `details.place-qrow`), 2 markers covered by the map style toggle on `#weather-th`.
+
+## Fable plan to 9 and 10 (2026-12-14, copied from the control room's plans folder)
+
+### Mekonging: plan to 9 and 10 on all 16 criteria
+
+Written by Fable, 2026-12-14. Sources: `docs/SCORE-2026-12-14.md`, a Sonnet digest of `docs/PLAN.md` (529 lines) and `docs/IDEAS.md` on `origin/feat/scaffold-bangkok-slice`, the handoff note of 2026-12-14, `status/Mekonging.md`, `OWNER-PLAN.md`.
+Every "to" value is ESTIMATED until measured on the real screen. Nothing from the current plan is removed: this file reorders and adds.
+Legal, consent and licence points are not answered here: they go to Omer Hanegbi or Omri Siri.
+Already merged this week (not planned again): MK-R1, MK-ORG, MK-M1, MK-P2 part 1, MK-P1b code half.
+
+## 1. The 16 criteria
+
+| C | Today | Target | The one cause of the gap |
+|---|---|---|---|
+| C1 Speed | 8 | 9 | Lighthouse 85, largest paint 4.1 to 4.6 s |
+| C2 Accessibility | 6 | 9 | Topbar icons under 44 px (owner ruling needed) |
+| C3 Headers | 2 | 9 | GitHub Pages sends 0 of 8 headers |
+| C4 Privacy and secrets | 6 | 9 | Inventory has UNKNOWN rows; consent text unsigned (L9) |
+| C5 Updates, no data loss | 7 | 9 | No phone proof (L13), backups (L4) or restore test (L5) |
+| C6 Layout 375 px | 6 | 9 | 10 map pins under 44 px; 2 controls covered on the weather page |
+| C7 Content | 6 (ESTIMATED) | 9 | Market closed; city floor of 30 places not met; visa and first-aid unsigned |
+| C8 Translations | 1 | 9 | 0 of 29 languages reviewed |
+| C9 Tests and guards | 8 | 9 | `map.js` and `style.css` are over the size limit, only baselined |
+| C10 Owner and legal | 3 | 9 | 16 launch items: 13 owner, 3 counsel |
+| C11 Task flow | 6 | 9 | Home shows 3 prompts at once; empty search gives no help |
+| C12 Design vs leader | UNKNOWN | 9 | Leader screenshots never taken |
+| C13 Code quality | 6 | 9 | `map.js` 2,365 lines, `style.css` 4,517 lines, 705 inline styles |
+| C14 Security in depth | 5 | 9 | Meta CSP only, `unsafe-inline` styles, rate limits unknown |
+| C15 Engagement | 5 | 9 | No reason to return |
+| C16 Trust and honesty | 6 | 9 | Records with fewer than 3 sources are not labelled |
+
+## 2. Slices in build order
+
+Model: Sonnet medium unless the row says otherwise. Every slice is proven at 375 px and 1280 px. One releasing slice at a time (stacked).
+
+| # | Id | What it does | Moves (ESTIMATED) | Done when | Size | Owner |
+|---|---|---|---|---|---|---|
+| 1 | MK-E15 | One prompt on Home, suggestions on empty search, first run under 60 s, a "your trip today" reason to return | C11 6 to 8, C15 5 to 8 | 375 px: first useful screen in under 60 s and 3 taps; reopen shows the saved trip | M | no |
+| 2 | MK-C12 (MK-M1 leftover) | Screenshots next to Google Maps (map, place card) and Wanderlog (trip list), 10 points; then fix every miss; finish the 78-route audit | C12 UNKNOWN to 9 | Pairs at 375 px in `docs/`; 10 of 10 | M | no |
+| 3 | MK-P2 rest | Spread crowded pins to 44 px targets, uncover the 2 weather controls, Persian row clip | C6 6 to 9, C2 6 to 8 | Tap audit at 375 px: 0 under 44 px outside the topbar | M | topbar: owner ruling |
+| 4 | MK-T16, "re-cite 144 homepage-only entries" | Label records under 3 sources ESTIMATED; privacy text matches the network log; fill the UNKNOWN inventory rows | C16 6 to 9, C4 6 to 8 | Guard counts 0 unlabelled records; text matches the log | M (Haiku low for re-citing) | no |
+| 5 | MK-C13 | Remove 26 unused exports; review 234 comment-only catches | C13 6 to 7 | Unused-export count 0 | S | no |
+| 6 | MK-P3D (new id for the design pass), then MK-P3 | Opus high design, then split `map.js` and `style.css` under the limit; speed | C13 7 to 9, C9 8 to 9, C1 8 to 9 | No file over the limit, baseline list empty; 4 Lighthouse runs, median 90 or more | L | no |
+| 7 | MK-RL (new, measuring) | Measure rate limits and write the Supabase rule tests | C14 gets a number | Dated report; tests ready for L6 | S | owner runs L6 |
+| 8 | MK-S14 | Remove the 705 inline styles and `unsafe-inline`; add `frame-ancestors` | C14 5 to 7 | CSP without `unsafe-inline`; 0 console CSP errors | L | no |
+| 9 | MK-TIDES (new id; owner allowed one keyless host on 2026-12-14) | Tides, with the host in the CSP line and `docs/csp.md`, guarded | C7 | 375 px: tide table for one coast town; guard passes | M | no |
+| 10 | MK-P1 phases 3 to 5 | Cloudflare Pages test copy, DNS switch, HSTS; then rename the branch to `main` | C3 2 to 9, C14 7 to 9 | `curl -I` shows 8 of 8 headers | M | yes: 31 small steps (L1) |
+| 11 | MK-PH, L4, L5 | Real-phone check, Supabase backup check, restore rehearsal | C5 7 to 9 | Owner answers "worked"; restore log dated | S | yes |
+| 12 | MK-L8 (new) | Owner chooses: name readers, or show fewer languages, or keep all with a "machine translation" label | C8 1 to 9 by either route | Choice recorded with its date; signed brief per language kept | S | yes |
+| 13 | L2c-3d, L2c-3e, L2d, F5c, F5e, 55 species names | Finish strings (Haiku low) | C8 | Key parity guard green | M | native speaker for names |
+| 14 | A2a, E8 first-aid (D-06), L10, L11 | Visa facts and first-aid lines, each with its official source and the owner's sign-off | C7 6 to 8, C16 | Each line shows its source; sign-off dated | M | yes: sources, sign-off |
+| 15 | D-08 city floor, MK-D-LA, Cambodia leftovers, Chiang Rai, Sukhothai, B5 to B8, city-depth slices "C1 to C8" (plan ids), route gap re-scan | 30 sourced places per city, 3 sources each | C7 8 to 9 | Guard: every city at 30 or more | L (Sonnet research, Haiku checks) | no |
+| 16 | M4b-2, M4c, M5, A4, M6 onward, M9, M10 | Market | C7 | Per slice | L | yes: Market actions; counsel |
+| 17 | MK-LEGAL (new id), L9 | One grouped message for counsel: translation notice, speech endpoints, licences, consent | C10 3 to 9, C4 8 to 9 | Each item answered with a date | S | counsel |
+| 18 | A3, A5, Q3 to Q7, T1 to T15, old T16, F9, G1 to G4, R1 to R3, D5 tidy, D6, L3, L4 phrasebooks, L5 Talk | Kept in the plan's own order | C7, C11, C12 | Per slice | varies | L5: counsel |
+| 19 | MK-P7 part 2 | On-device error counter | C5, C9 | Counter shows in Settings, no personal data | S | sending: owner |
+| 20 | MK-18 hygiene | Stale branches and worktrees (keep the three screenshot branches) | C10 | Owner approved the list | S | yes |
+| 21 | Ideas kept | Ingredients, family supplies, hospital layer, fruit guide, Talk speed controls, jellyfish warnings, kids mode, allergy markers, ferries and trains, price in chosen currency, trip sharing, traveller circle, access map, daily error total | C7, C15 | Per idea | S to L | some |
+
+## 3. Design leaders
+
+- Google Maps for the map and place card. Take: pins that group when crowded, a bottom sheet with one main action, a search bar that suggests before typing.
+- Wanderlog for the trip list. Take: days as cards, drag order, one "add place" button.
+
+## 4. Owner list
+
+1. Do the Cloudflare Pages move (31 small steps, one at a time, walkthrough ready).
+2. Rule on the topbar icons: larger icons, or fewer icons.
+3. Do the phone check; check Supabase backups; say yes to the restore rehearsal; run the SQL tests (L6).
+4. Choose the language route (MK-L8) and name readers for Thai, Vietnamese, Khmer and Lao first.
+5. Give the visa sources; sign the first-aid lines and their wording.
+6. Do the Market actions (L6, L7) or decide Market stays closed.
+7. Approve the stale branch list.
+8. For Omer Hanegbi or Omri Siri: translation notice, speech endpoints, licences, consent text, Market terms.
+
+## 5. What cannot reach 9 without people
+
+- C3 and C14: need item 1. C2: needs item 2. C5: needs item 3.
+- C8: needs item 4. C7: needs items 5 and 6. C10: needs items 1 to 8.
+
+## 6. Build first (nothing needed from the owner)
+
+1. MK-E15
+2. MK-C12
+3. MK-T16 (then MK-C13)
+
+Expected average (ESTIMATED): today 5.4 over 15 scored; code only: about 7.3; with every owner and counsel item done: 9.1.
+
