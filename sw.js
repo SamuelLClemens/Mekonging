@@ -42,11 +42,10 @@
 // Four caches outlive a release: SHELL_CACHE, TILE_CACHE, TTS_CACHE and MEDIA_CACHE. activate()
 // empties the rest of the world around those four, which on the first launch after this change
 // includes every old mk-v* shell — one last full re-download, and then never again.
-
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.719.0';
+const CACHE_VERSION = 'mk-v0.720.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -478,7 +477,7 @@ const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
   'css/refined.css': '312d4b51',
-  'css/style.css': '73692c9e',
+  'css/style.css': '04169926',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
@@ -735,9 +734,10 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '0e0f4350',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '576d657b',
+  'js/main.js': 'e1a8dc73',
+  'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
-  'js/map.js': 'b4bb1c0d',
+  'js/map.js': '4e424b19',
   'js/market-api.js': 'b1c4e23e',
   'js/market-art.js': '8473a6c4',
   'js/market-config.js': '448a3b57',
