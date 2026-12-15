@@ -38,7 +38,7 @@ export function areaFor(lat, lng) {
   return null;
 }
 
-export async function loadArea(key) {
+async function loadArea(key) {
   if (cache.has(key)) return cache.get(key);
   const loader = LOADERS[key];
   if (!loader) return null;

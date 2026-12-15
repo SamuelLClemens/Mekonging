@@ -622,3 +622,4 @@ Expected average (ESTIMATED): today 5.4 over 15 scored; code only: about 7.3; wi
 
 - MK-E15 part 2 shipped (`mk-v0.719.0`, 2026-12-15): "your trip today" card on Home. Open: a streak or daily tip is not built; first run under 60 s is not re-timed.
 - MK-P2 rest shipped in `mk-v0.720.0` (2026-12-15): see `docs/HANDOFF.md`. Still open from MK-P2: topbar icon width (owner ruling).
+- MK-C13 shipped in `mk-v0.721.0` (2026-12-15): see `docs/CODE-QUALITY.md`. Open: 23 dead functions, the two library upgrades, `noteError` (MK-P7 part 2).

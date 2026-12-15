@@ -112,7 +112,7 @@ export function transCode(code) {
 }
 
 // Languages that can repaint the interface (a bundled dictionary exists).
-export function uiLangs() { return LANGS.filter((l) => l.ui); }
+function uiLangs() { return LANGS.filter((l) => l.ui); }
 
 // True when the language has machine-made interface text still waiting for a native review
 // (UI_STRING_MACHINE in js/data/ui-strings.js, backed by scripts/ui-strings-review.json).
@@ -147,7 +147,7 @@ export function uiLang() {
 }
 
 export function uiLangMeta() { return LANG_BY_CODE[uiLang()] || LANG_BY_CODE[FALLBACK]; }
-export function isRTL() { return uiLangMeta().dir === 'rtl'; }
+function isRTL() { return uiLangMeta().dir === 'rtl'; }
 
 // Picking a language says more than which words to show (direct request): it is also the best
 // single guess at which currency the traveller thinks in and which temperature scale they
@@ -638,8 +638,8 @@ function mtSave(lang, cache) {
 
 // How many strings are already cached for this language (Settings shows this so the user can
 // see the feature has actually banked something, and can clear it).
-export function mtCacheSize(lang) { return Object.keys(mtLoad(lang || uiLang())).length; }
-export function mtClear(lang) {
+function mtCacheSize(lang) { return Object.keys(mtLoad(lang || uiLang())).length; }
+function mtClear(lang) {
   try { localStorage.removeItem(MT_KEY + (lang || uiLang())); } catch { /* noop */ }
 }
 

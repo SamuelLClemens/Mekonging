@@ -25,11 +25,11 @@ export const EXP_CATS = [
   { id: 'other', label: 'Other', emoji: '•', color: '#8A8A8A' },
 ];
 
-export const EXP_CAT = Object.fromEntries(EXP_CATS.map((c) => [c.id, c]));
+const EXP_CAT = Object.fromEntries(EXP_CATS.map((c) => [c.id, c]));
 
-export const EXP_CUSTOM_MAX = 6;
+const EXP_CUSTOM_MAX = 6;
 
-export const EXP_CUSTOM_PALETTE = ['#B15C2E', '#4E7A51', '#7A5CB1', '#2E7AB1', '#B15C8E', '#6B7A2E'];
+const EXP_CUSTOM_PALETTE = ['#B15C2E', '#4E7A51', '#7A5CB1', '#2E7AB1', '#B15C8E', '#6B7A2E'];
 
 export function customExpCats() { const p = store.profile.prefs; return Array.isArray(p.customExpCats) ? p.customExpCats : []; }
 
@@ -39,7 +39,7 @@ export function expCatLookup(id) { return expCatsAll().find((c) => c.id === id) 
 
 export function expCatOf(b) { return (b && b.category && expCatsAll().some((c) => c.id === b.category)) ? b.category : 'other'; }
 
-export function addCustomExpCat(label) {
+function addCustomExpCat(label) {
   const name = String(label || '').trim().slice(0, 20);
   if (!name) return null;
   const cats = customExpCats();
@@ -52,7 +52,7 @@ export function addCustomExpCat(label) {
   return cat;
 }
 
-export function removeCustomExpCat(id) {
+function removeCustomExpCat(id) {
   store.profile.prefs.customExpCats = customExpCats().filter((c) => c.id !== id);
   (store.trip.budgetLog || []).forEach((b) => { if (b.category === id) b.category = 'other'; });
   save();
@@ -125,7 +125,7 @@ export function expCatPicker(current) {
 //   * 40 entries, not 6. Six was a chip-row budget: a seventh chip wrapped the row to a third
 //     line. A dropdown is the same height whether it holds three entries or thirty, which is
 //     exactly why this control belongs in one.
-export function frequentExpenseTitles() {
+function frequentExpenseTitles() {
   const counts = new Map();   // key: lowercased title -> { title, n, last, cats: Map<category,count> }
   (store.trip.budgetLog || []).forEach((b, i) => {
     const t = (b.note || '').trim();
@@ -160,7 +160,7 @@ export function frequentExpenseTitles() {
 // Returns the wrapper with `.get()` for the typed-or-picked title. Direct node references
 // throughout: mount()'s automatic folding re-parents a card's children, so anything looked up
 // through the wrapper from a later handler would come back null.
-export function expTitlePicker(catPicker, opts = {}) {
+function expTitlePicker(catPicker, opts = {}) {
   const seen = frequentExpenseTitles();
   const input = h('input', {
     type: 'text', 'aria-label': 'Details (optional)',
@@ -259,7 +259,7 @@ export function fmtLogDate(iso) {
   return isNaN(d) ? iso : d.toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' });
 }
 
-export function fmtLogDateFor(b) {
+function fmtLogDateFor(b) {
   if (b && b.monthly && b.date) {
     const d = new Date(`${b.date}T00:00`);
     if (!isNaN(d)) return d.toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' });

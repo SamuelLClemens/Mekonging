@@ -11,7 +11,7 @@
 
 // The outline's ids are ISO 3166-1 alpha-2: `vi` is the US Virgin Islands there and Vietnam is `vn`, while this
 // app's own id for Vietnam is `vi`. WORLD_TO_APP is the only place the two meet.
-export const WORLD_TO_APP = { th: 'th', vn: 'vi', kh: 'kh', la: 'la' };
+const WORLD_TO_APP = { th: 'th', vn: 'vi', kh: 'kh', la: 'la' };
 // How far from land a fix is still named for the nearest country. Decision 26 measured it: the longest reach an
 // island of the four countries needed was 92 km (Con Dao at 0.05 degrees); the open Gulf of Thailand is 153 km from
 // land and stays unnamed, which a reach above 150 km would turn into Thailand.
@@ -25,7 +25,7 @@ export const COAST_KM = 20;
 // reads Malaysia off the outline, while Mawlamyine (189 km from Mae Sariang) and Penang (165 km from Satun) really are
 // Myanmar's and Malaysia's. Inside a polygon it always decides: no list place of the four countries lies inside another
 // country's polygon beyond the 10 km band.
-export const ANCHOR_KEEPS_KM = 100;
+const ANCHOR_KEEPS_KM = 100;
 
 // Does the outline's answer settle the country, given the km to the nearest city of the four countries (null: none)?
 export const worldDecides = (world, nearKm) => !!world && (world.exact || nearKm == null || nearKm > ANCHOR_KEEPS_KM);
@@ -43,7 +43,7 @@ let _world = null;      // { polys, names, table } once loaded
 let _settled = false;   // the load has run, whether or not it worked: render() waits only until then
 let _loading = null;
 
-export const worldReady = () => !!_world;
+const worldReady = () => !!_world;
 export const worldSettled = () => _settled;
 
 function pointInRing(lng, lat, ring) {

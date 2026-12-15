@@ -139,7 +139,7 @@ function keepSession(data) {
 
 // Forget this device's session without asking the server. Used when the server already refused
 // it, after an account is deleted, and by "Reset everything" in Settings.
-export function forgetMarketSession() {
+function forgetMarketSession() {
   live = null;
   try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(RECENT_KEY); } catch { /* nothing to remove */ }
 }

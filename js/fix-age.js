@@ -20,7 +20,7 @@ import { pickStatusLines } from './pick-hold.js';
 const tf = (key, ...v) => t(key).replace(/\{(\d)\}/g, (_, n) => (v[+n] === undefined ? '' : v[+n]));
 
 // "5 min", "1 hour", "3 days": a length of time in the largest whole unit, because "3 days" says all a traveller needs.
-export function durationText(ms) {
+function durationText(ms) {
   const min = Math.floor(ms / 60000);
   if (min < 60) return tf('{0} min', Math.max(1, min));
   const hr = Math.floor(min / 60);
@@ -30,7 +30,7 @@ export function durationText(ms) {
 }
 export function agoText(ms) { return ms < 60000 ? t('just now') : tf('{0} ago', durationText(ms)); }
 // When the fix was taken, on this phone's own clock and in the language of the screen: "Fri, Nov 13, 2:05 PM".
-export function takenText(fix) {
+function takenText(fix) {
   if (!fix || typeof fix.at !== 'number') return '';
   try {
     return new Date(fix.at).toLocaleString(dateLocale(), { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -42,7 +42,7 @@ export function takenText(fix) {
 // This keeps the last failure for the session (memory only: it is a fact about now, not data to keep). A failure is only SHOWN
 // beside an old fix: a stationary phone times out every few seconds without anything being wrong, and a fresh fix needs no excuse.
 let _err = null;
-export function classifyLocationError(err) {
+function classifyLocationError(err) {
   const c = err && err.code;   // GeolocationPositionError: 1 permission denied, 2 position unavailable, 3 timeout
   return c === 1 ? 'denied' : c === 3 ? 'timeout' : 'unavailable';
 }
@@ -54,7 +54,7 @@ export function noteLocationError(err) {
   return changed;
 }
 export function noteLocationOk() { const had = !!_err; _err = null; return had; }
-export function lastLocationError() { return _err; }
+function lastLocationError() { return _err; }
 export function errorText(kind) {
   return kind === 'denied' ? t('Could not update: location is turned off for this app.')
     : kind === 'timeout' ? t('Could not update: it took too long. Try again in the open.')

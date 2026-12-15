@@ -21,8 +21,8 @@ export function setActiveCountry(cc) { activeCountry = cc; }
 // else — a wake lock, a mic stream, an object URL — via the more general liveCleanup callback.
 let liveMapCtrl = null;   // the map controller for the current #map view, if any
 let liveCleanup = null;   // per-screen teardown (e.g. release the screen wake lock)
-export function getLiveMapCtrl() { return liveMapCtrl; }
-export function setLiveMapCtrl(ctrl) { liveMapCtrl = ctrl; }
+function getLiveMapCtrl() { return liveMapCtrl; }
+function setLiveMapCtrl(ctrl) { liveMapCtrl = ctrl; }
 export function getLiveCleanup() { return liveCleanup; }
 export function setLiveCleanup(fn) { liveCleanup = fn; }
 // Called once per render(), before the next screen builds. Disposes any live map (frees the

@@ -4,7 +4,7 @@
 // main.js supplies the data and the file contents.
 
 const enc = new TextEncoder();
-export function strToU8(s) { return enc.encode(s); }
+function strToU8(s) { return enc.encode(s); }
 
 // --- CRC-32 (needed by both ZIP and XLSX, which is itself a ZIP) --------------
 const CRC_TABLE = (() => {

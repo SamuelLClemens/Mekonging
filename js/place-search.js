@@ -27,7 +27,7 @@ const CITY_AKA = {
 };
 // Forgives the usual differences: accents (Huế), case, punctuation, and Ko, Koh or Kaoh for an
 // island (GeoNames writes "Ko Mak" in Thailand and "Kaôh" in Cambodia; travellers write "Koh").
-export function foldPlace(s) {
+function foldPlace(s) {
   return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b(koh|kaoh)\b/g, 'ko').trim();
 }
@@ -158,7 +158,7 @@ function rankCities(q) {
   return hits;
 }
 // The curated cities only, best first.
-export function findCities(q) { return rankCities(q).map((x) => x.s); }
+function findCities(q) { return rankCities(q).map((x) => x.s); }
 
 // ---- THE OFFLINE PLACE LIST ------------------------------------------------------------------
 // Explicit loaders, one per country, so the import guards can see each file.
@@ -197,7 +197,7 @@ export function loadPlaceList() {
   return listLoading;
 }
 
-export function listSpot(e) {
+function listSpot(e) {
   return { gz: true, country: e.cc, city: e.name, lat: e.lat, lng: e.lng, local: e.local, prov: e.prov, kind: e.kind };
 }
 export function placeLabel(s) {

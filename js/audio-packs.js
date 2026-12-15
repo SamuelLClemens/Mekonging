@@ -52,7 +52,7 @@ export const CLIP_BYTES = 17100;
 // is the likelier one to be evicted under storage pressure. Safari and Firefox were not
 // measured, so padsOpaque() names only Chromium and nobody else is shown a figure.
 export const QUOTA_CLIP_BYTES = 7 * 1048576;
-export function padsOpaque() {
+function padsOpaque() {
   try {
     const ua = navigator.userAgentData;
     return !!(ua && Array.isArray(ua.brands) && ua.brands.some((b) => /Chromium/.test(b.brand)));
@@ -86,7 +86,7 @@ export function packUrls(code) {
 
 // Phrasebook languages with an actual audio source to download — see the header comment for
 // why this is Thai/Vietnamese/Khmer today and nobody else.
-export function downloadableLanguages() {
+function downloadableLanguages() {
   return Object.keys(LANGUAGES)
     .map((code) => ({ code, book: LANGUAGES[code], urls: packUrls(code) }))
     .filter((l) => l.urls.length > 0);
@@ -112,7 +112,7 @@ export async function estimateStorage() {
 // reports done; `onProgress(done, total)` fires as clips land. A pack the allowance cut short is
 // not recorded as saved, and the clips it did store are removed again: kept, they would hold
 // most of a language's quota cost with no ✓ beside them and no Remove button to free it.
-export function downloadPack(code, onProgress) {
+function downloadPack(code, onProgress) {
   const urls = packUrls(code);
   if (!urls.length || !swReady()) return Promise.resolve({ ok: 0, total: 0, quotaHit: false });
   return new Promise((resolve) => {
@@ -161,7 +161,7 @@ export async function downloadPacks(codes, onProgress, force = false) {
 // other languages' clips, and anything cached incidentally from ordinary tap-to-speak use, are
 // left alone. Always clears the app's own record even if the service worker is unavailable, so
 // a stale "downloaded" flag never outlives what it described.
-export function removePack(code) {
+function removePack(code) {
   const urls = packUrls(code);
   return new Promise((resolve) => {
     if (!swReady() || !urls.length) {
@@ -184,7 +184,7 @@ export function removePack(code) {
 // packs to Safari's 7-day storage eviction with no warning, so ask right when it would matter —
 // after a pack finishes downloading — rather than only in Settings, where nobody not already
 // looking for it will see it. Returns null once installed (nothing to ask).
-export function installNudge() {
+function installNudge() {
   if (isStandalone()) return null;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
   if (getDeferredInstallPrompt()) {

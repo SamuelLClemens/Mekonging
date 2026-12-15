@@ -586,7 +586,7 @@ function graticule(step = 30) {
 // WHEN A COUNTRY IS ADDED TO THE APP, EXTEND THIS BOX — it is the single place that decides
 // how far out every map can go, and a new country outside it would be unreachable on the map
 // even though its data had loaded. Re-check the fit on a 375px screen after changing it.
-export const REGION_BOUNDS = [[92.0, 2.0], [115.0, 27.5]];   // [[west, south], [east, north]]
+const REGION_BOUNDS = [[92.0, 2.0], [115.0, 27.5]];   // [[west, south], [east, north]]
 
 function pointsFC(points) {
   return {

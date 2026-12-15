@@ -830,7 +830,7 @@ export function deleteJourney(id) {
 // --- travel calendar ---------------------------------------------------------
 // Order by date then time; undated-time items sort to the end of their day.
 function calKey(x) { return `${x.date} ${x.time || '99:99'}`; }
-export function calCompare(a, b) { const ka = calKey(a), kb = calKey(b); return ka < kb ? -1 : (ka > kb ? 1 : 0); }
+function calCompare(a, b) { const ka = calKey(a), kb = calKey(b); return ka < kb ? -1 : (ka > kb ? 1 : 0); }
 export function addCalendarItem(item) {
   // Clamp the rating to an integer 0–5 so star rendering (String.repeat) can never throw.
   const rating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
@@ -900,7 +900,7 @@ export function addJellyReport(id, report) {
 // change and existing stored ids are unaffected.
 let _seq = 0;
 let _idSource = null;
-export function setIdSource(fn) { _idSource = (typeof fn === 'function') ? fn : null; }
+function setIdSource(fn) { _idSource = (typeof fn === 'function') ? fn : null; }
 // Exported so other modules mint ids in the same format rather than inventing a second
 // convention (js/trail.js's manually-added stops, first caller outside this file).
 export function uid(prefix) {
@@ -1140,7 +1140,7 @@ export function addMessage(userId, { from, text, name = '' }) {
   const msg = { from: mine ? 'me' : 'them', text: String(text).slice(0, 800), name: String(name || '').slice(0, 40), at: todayKey(), read: mine };
   getThread(userId).push(msg); save(); return msg;
 }
-export function threadUserIds() { const t = store.social.threads || {}; return Object.keys(t).filter((k) => Array.isArray(t[k]) && t[k].length); }
+function threadUserIds() { const t = store.social.threads || {}; return Object.keys(t).filter((k) => Array.isArray(t[k]) && t[k].length); }
 export function markThreadRead(userId) {
   const th = getThread(userId);
   let changed = false;

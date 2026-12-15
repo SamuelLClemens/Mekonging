@@ -133,7 +133,7 @@ export function placeArtNode(key, cls) {
 }
 
 // Bytes of every drawing, for the PR's size line.
-export function placeArtBytes() {
+function placeArtBytes() {
   const enc = (s) => (typeof TextEncoder === 'function' ? new TextEncoder().encode(s).length : s.length);
   return PLACE_ART_KEYS.reduce((n, k) => n + enc(ART[k]), enc(GROUND));
 }

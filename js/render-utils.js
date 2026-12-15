@@ -90,7 +90,7 @@ export function estDriveMin(km, cc) {
 // rather than statistical noise: Thailand at 50-90 km holds both a 59-minute motorway run to
 // Ayutthaya and a 2h20m mountain drive to Pai, and from two coordinates alone there is no way
 // to know which road connects them.
-export function driveRange(km, cc) {
+function driveRange(km, cc) {
   if (km == null) return null;
   const c = curveFor(cc);
   if (!c) return null;
@@ -108,7 +108,7 @@ export function withinDayTrip(km, cc) { const m = estDriveMin(km, cc); return m 
 // in the very same tier. nearBand subdivides "near" into the two plain-km rings a traveller
 // already reasons in (an easy walk, a short ride) plus whatever is left of the drive-time
 // ceiling, so distance always wins before quality gets a say.
-export function nearBand(km) {
+function nearBand(km) {
   if (km == null) return 3;
   if (km <= 2) return 0;
   if (km <= 10) return 1;
@@ -197,7 +197,7 @@ export function distanceChip(p) {
 // tags — "Good with kids", "Good in the rain", "Open now", stay type, "may not suit you" —
 // which used to be one flat colour. attrClass() maps a chip's text/emoji to a semantic
 // colour class so every kind of tag on the site reads at a glance. attrTag() builds the pill.
-export function attrClass(text) {
+function attrClass(text) {
   const t = String(text).toLowerCase();
   if (/may not suit|not a good fit|⚠/.test(t)) return 'at-warn';
   if (/closed/.test(t)) return 'at-closed';
@@ -288,7 +288,7 @@ export function catColor(cat) { return FAMILY_COLOR[catFamily(cat)] || FAMILY_CO
 // culture beats park, etc.) — used to colour map pins by category. 'practical' sits last:
 // an info/money/health card that ALSO carries a real physical category (e.g. a transport
 // how-to) should still read as that stronger category, not as generic "practical" brown.
-export const FAMILY_PRIORITY = ['beach', 'culture', 'nature', 'market', 'nightlife', 'wellness', 'food', 'stay', 'transport', 'practical'];
+const FAMILY_PRIORITY = ['beach', 'culture', 'nature', 'market', 'nightlife', 'wellness', 'food', 'stay', 'transport', 'practical'];
 // The place's single most-identifying family. One implementation, imported by main.js's
 // placeFamily() too, so the colour and the placeholder emoji can never disagree.
 export function placeFamilyKey(p) {

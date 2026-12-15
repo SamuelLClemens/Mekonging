@@ -150,7 +150,7 @@ export function regionNow(ms = Date.now()) {
 // region these guides cover (with a margin) and are not the (0,0) null island. This stops
 // a stray/miskeyed coordinate from sending the traveller to the wrong place; such a link
 // falls back to a name search instead.
-export function coordsLookValid(coords) {
+function coordsLookValid(coords) {
   if (!coords || coords.lat == null || coords.lng == null) return false;
   const { lat, lng } = coords;
   if (Math.abs(lat) < 0.01 && Math.abs(lng) < 0.01) return false;

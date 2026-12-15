@@ -29,10 +29,10 @@ function b64urlDecode(s) {
 }
 
 // --- payload envelope --------------------------------------------------------
-export function encodePayload(type, data) {
+function encodePayload(type, data) {
   return b64urlEncode(JSON.stringify({ v: PV, t: type, d: data }));
 }
-export function decodePayload(str) {
+function decodePayload(str) {
   let obj;
   try { obj = JSON.parse(b64urlDecode(str)); } catch { return null; }
   if (!obj || typeof obj !== 'object' || obj.v !== PV || typeof obj.t !== 'string') return null;

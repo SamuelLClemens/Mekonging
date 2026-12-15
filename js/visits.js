@@ -44,7 +44,7 @@ export function setVisitsShareEnabled(on) { bucket().share = !!on; save(); }
 export function visitsFeedUrl() { return bucket().feed || ''; }
 export function setVisitsFeedUrl(url) { bucket().feed = (url || '').trim(); save(); }
 
-export function snapCell(lat, lng) {
+function snapCell(lat, lng) {
   const la = Math.round(lat / GRID) * GRID;
   const ln = Math.round(lng / GRID) * GRID;
   // Normalise -0 to 0 and clamp longitude into [-180, 180) so a cell key is stable.
@@ -81,7 +81,7 @@ export function clearVisits() { bucket().cells = {}; save(); }
 // validated and clamped before it is allowed near the map: coordinates in range, count a
 // positive number, nothing else read at all. Anything malformed is dropped silently rather
 // than failing the whole fetch — one bad row must not blank the map.
-export function normaliseFeed(raw) {
+function normaliseFeed(raw) {
   const rows = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.points) ? raw.points : []);
   const out = [];
   for (const r of rows.slice(0, 20000)) {

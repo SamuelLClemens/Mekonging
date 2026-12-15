@@ -63,10 +63,10 @@ export function stopPlayback() {
   try { fn(); } catch { /* ignore */ }
 }
 
-export function isPlaying() { return !!stopFn || !!taskFn; }
+function isPlaying() { return !!stopFn || !!taskFn; }
 
 // Subscribe to playing-state changes. Returns an unsubscribe function.
-export function onPlaybackChange(cb) {
+function onPlaybackChange(cb) {
   listeners.add(cb);
   return () => listeners.delete(cb);
 }

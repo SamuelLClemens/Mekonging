@@ -174,7 +174,7 @@ export function updateTrailStops(ids, patch = {}) {
 
 // Remove one merged stop's point(s) — same `ids` shape as updateTrailStops. Erasing all
 // pins (clearTrail) already exists above; this is the single-stop version of the same idea.
-export function deleteTrailStops(ids) {
+function deleteTrailStops(ids) {
   const set = new Set(ids || []);
   if (!set.size) return 0;
   const b = bucket();
@@ -202,7 +202,7 @@ function validPoint(lat, lng) {
 // The override for one source, or {} when it has none.
 export function journeyOverride(key) { return bucket().over[key] || {}; }
 
-export function setJourneyOverride(keys, patch = {}) {
+function setJourneyOverride(keys, patch = {}) {
   const over = bucket().over;
   let n = 0;
   (keys || []).forEach((key) => {

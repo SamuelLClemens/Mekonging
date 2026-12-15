@@ -72,7 +72,7 @@ export const REPORT_LABEL = {
 };
 export const SORT_LABEL = { newest: 'Newest', soonest: 'Soonest', price_up: 'Price: low to high', price_down: 'Price: high to low' };
 
-export const intentLabel = (l) => INTENT_LABEL[l.kind + ':' + l.intent] || (KIND_META[l.kind] ? KIND_META[l.kind].one : 'Listing');
+const intentLabel = (l) => INTENT_LABEL[l.kind + ':' + l.intent] || (KIND_META[l.kind] ? KIND_META[l.kind].one : 'Listing');
 
 // The detail chips a listing page shows, in reading order.
 export function detailChips(l) {

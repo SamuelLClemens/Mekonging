@@ -27,13 +27,13 @@ import { MarketError, marketSession, marketMe, fixtureMode, marketErrorText } fr
 
 export const KINDS = ['item', 'meetup', 'room', 'ride'];   // 'cash' stays off until legal clears it (section 14)
 export const ITEM_CATEGORIES = ['carseat', 'stroller', 'carrier', 'toys', 'kids-clothing', 'bicycle', 'camping', 'clothing', 'books', 'other'];
-export const ACTIVITIES = ['food', 'sights', 'outdoors', 'cowork', 'sport', 'other'];
-export const ROOM_TYPES = ['private', 'shared', 'whole'];
+const ACTIVITIES = ['food', 'sights', 'outdoors', 'cowork', 'sport', 'other'];
+const ROOM_TYPES = ['private', 'shared', 'whole'];
 export const CURRENCIES = ['THB', 'VND', 'KHR', 'LAK', 'USD'];
-export const SORTS = ['newest', 'soonest', 'price_up', 'price_down'];
+const SORTS = ['newest', 'soonest', 'price_up', 'price_down'];
 export const REPORT_REASONS = ['scam', 'drugs', 'unsafe', 'harassment', 'spam', 'minor', 'other'];
 export const MAX_PAGE_SIZE = 50;
-export const MAX_PAGE = 199;
+const MAX_PAGE = 199;
 
 // The columns a listing row carries (the server's private.listing_json plus status and updated_at).
 export const LISTING_COLUMNS = [
@@ -247,14 +247,14 @@ export async function getListing(id) {
 }
 
 // The caller's own listings in any status but deleted, newest first.
-export async function myListings() {
+async function myListings() {
   const rows = await call('/rest/v1/rpc/market_my_listings', { body: {} }, true);
   return Array.isArray(rows) ? rows : [];
 }
 
 // Post a listing. Resolves to the stored row (no owner, with status and mine). Rejects with a
 // MarketError whose code is a key of COPY: print listingErrorText(err), never a server message.
-export async function postListing(fields) {
+async function postListing(fields) {
   const id = newListingId();
   await call('/rest/v1/listings', { body: { ...insertBody(fields), id }, prefer: 'return=minimal' }, true);
   const row = await getListing(id);
@@ -270,8 +270,8 @@ async function setStatus(id, status) {
   if (!Array.isArray(rows) || !rows.length) throw new MarketError('gone');
   return rows[0];
 }
-export const closeListing = (id) => setStatus(id, 'closed');
-export const deleteListing = (id) => setStatus(id, 'deleted');
+const closeListing = (id) => setStatus(id, 'closed');
+const deleteListing = (id) => setStatus(id, 'deleted');
 
 // Report a listing. `note` is optional, up to 300 characters.
 export async function reportListing(id, reason, note) {
