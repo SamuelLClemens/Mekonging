@@ -73,7 +73,7 @@ sent nowhere; the rows below name the keys read from the code. All storage goes 
 | S19 | Cache Storage | `mk-media-v1` | Place photos and wildlife sounds the traveller chose to keep | Offline media | `sw.js:82` |
 | S20 | localStorage (test only) and sessionStorage (test only) | `mk-market-fixture`, `mk-market-fixture-listings` | Fixture data for local testing; only read when `?market=fixture` is on 127.0.0.1 | Tests | `js/market-fixture.js:16`, `js/market-fixture-listings.js:20` |
 | S21 | Device permission | Notifications | Local reminders; permission is asked when the traveller turns reminders on | Reminders | `js/reminders.js:37` to `js/reminders.js:42` |
-| S22 | Device permission | Location | The position is read when the traveller allows it; it is saved in S1 as `lastFix` and used to pick the nearest anchor (the weather request sends the anchor's coordinates, row H3; whether any call site passes the live fix straight to H3 to H5 was not checked per call: UNKNOWN) | Nearby places, weather | `js/util.js:189`, `js/main-location.js:233`, `js/state.js:982` |
+| S22 | Device permission | Location | The position is read when the traveller allows it; it is saved in S1 as `lastFix` and used to pick the nearest anchor (the weather request sends the anchor's coordinates, row H3; read in code 2026-12-15: no call site passes the live fix to H3 to H5. The weather, sea and air requests take `spot.lat` and `spot.lng` of an anchor city or of the nearest offline-list place within 25 km of the fix (`js/fix-place.js:96-106` builds that place from the list entry's own coordinates and keeps the fix apart in `fixLat` and `fixLng`; `js/weather.js:353-358`, `:622-626`, `:673-676` read the spot only). `js/screens/today.js:109` reads the fix to rank places on the device and sends nothing) | Nearby places, weather | `js/util.js:189`, `js/main-location.js:233`, `js/state.js:982` |
 | S23 | Device permission | Camera, microphone | Camera for sign translation (the frame is read on the device; text recognition runs from `lib/tesseract`, self-hosted); microphone for voice notes (stored in S3) | Features | `js/screens/signtranslate.js:83`, `js/screens/journal.js:444` |
 | S24 | Reset | "Erase everything" | Clears local and session storage and deletes `mk-vault` and `mk-media` | The traveller's own deletion | `js/state.js:603` to `js/state.js:614` |
 
@@ -122,6 +122,15 @@ searches. Every call sends the project's publishable key (`js/market-config.js:9
 - What Cloudflare Turnstile (H12) reads from the browser.
 - The mail provider and its retention for sign-in emails (V1), and whether Supabase logs Market searches (V3).
 - Which speech service the browser uses for voice input (U5).
-- Whether any call site passes the live position, not an anchor, to H3 to H5 (S22).
 - Retention and logging at GitHub Pages and Cloudflare (O1, O2).
 - The `Mekonging Xcode/` iOS wrapper: it copies the web app in (`CLAUDE.md`); its own network and storage behaviour was not read in this pass.
+
+## Shown text against the network (read in code, 2026-12-15, MK-T16)
+Three shipped lines say more than the network log supports. The exact fix never leaves the device, but a town or village
+position does (rows H3 to H5, S22). The wording is for the owner and counsel (L9), so no string was changed here.
+| Text | Where | What the log shows | Proposed wording (for Omer Hanegbi or Omri Siri) |
+|---|---|---|---|
+| "Nothing is sent anywhere, this stays on your device." | `js/main-focus.js:627` | With location on, weather asks Open-Meteo about the nearest town or village (coordinates of that place, not of the phone) | "Your exact position stays on your device. Weather asks for the nearest town only." |
+| "One tap, and weather, near-me and the closest help follow you. It stays on your device." | `js/location-ask.js:43`, `js/main-shell.js:262` | Same as above | "... Your exact position stays on your device; weather asks for the nearest town." |
+| "... weather for your actual spot. It stays on your device and works offline ..." | `js/main-shell.js:264`, `:265` | Same as above | "... weather for the nearest town. Your exact position stays on your device ..." |
+The first-open log (MK-M1, 2026-12-14) matched rows H2, H3 and the map tiles (H1); nothing else was contacted.
