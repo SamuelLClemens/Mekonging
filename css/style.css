@@ -851,7 +851,7 @@ html[data-theme="dark"] .btn.ghost { color: var(--teal); }
 .hub-row:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .hub-ic { flex: none; width: 28px; text-align: center; font-size: 1.3rem; line-height: 1; }
 .hub-txt { flex: 1 1 auto; min-width: 0; }
-.hub-lbl { display: block; font-weight: 700; }
+.hub-lbl { display: block; font-weight: 700; font-size: var(--fs-sm); }
 .hub-sub { display: block; color: var(--ink-soft); font-size: var(--fs-sm); margin-top: 1px; }
 .hub-go { flex: none; color: var(--ink-soft); font-size: 1.2rem; }
 /* The three budget colours already used by Home's and You's status chips, so a hub row
@@ -1644,7 +1644,7 @@ html[data-theme="dark"] .rn-filter-fold.is-on > summary .rn-filter-state { color
    unrelated forecast-calendar grid class of the same name below) was removed along with
    planCalendarCard() — see the real `.wx-cal` grid rule further down this file. The unit-chip
    row (.wx-units) went when every printed unit became its own switch (.u-tap, below). */
-.wx-plan-h { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); margin: 18px 2px 8px; }
+.wx-plan-h { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); margin: 18px 0 8px; }
 
 /* "Search any city" matches under Look up another city (cityFinder in js/screens/weather.js). */
 .wx-find-hit { gap: var(--sp-2); }
@@ -3057,7 +3057,7 @@ html[data-theme="dark"] .place-qrow { background: rgba(255,255,255,0.045); box-s
 .pqr-num { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 12px;
   font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .pqr-main { flex: 1 1 auto; min-width: 0; }
-.pqr-name { font-weight: 700; font-size: 15px; line-height: 1.2; }
+.pqr-name { font-weight: 700; font-size: var(--fs-sm); line-height: 1.2; }
 .pqr-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 3px; font-size: 12px; }
 .pqr-rating { color: var(--gold, #E0A100); font-weight: 700; }
 .pqr-price { color: var(--muted, #7a7a7a); }
