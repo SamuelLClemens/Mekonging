@@ -619,3 +619,5 @@ Expected average (ESTIMATED): today 5.4 over 15 scored; code only: about 7.3; wi
 - MK-C12 shipped in part (`mk-v0.717.0`, 2026-12-15): ten design points measured (`tools/design-audit/measure.py`), C12 = 5, results and the to-do list in `docs/DESIGN-LEADERS.md`. Open: MK-C12b (leader pair screenshots), spacing tokens sweep, card look, icon family (owner ruling).
 
 - MK-T16 shipped (`mk-v0.718.0`, 2026-12-15): estimated label on places under 3 source organisations, `check-estimated.py`, privacy inventory S22 closed, wording for three lines proposed to counsel. The old "144 homepage-only" figure is stale: `check-sources.py` counts 21.
+
+- MK-E15 part 2 shipped (`mk-v0.719.0`, 2026-12-15): "your trip today" card on Home. Open: a streak or daily tip is not built; first run under 60 s is not re-timed.
