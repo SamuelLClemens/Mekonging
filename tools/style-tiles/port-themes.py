@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Port the four new themes from round2.json into css/style.css (Phase 3 of the retro redesign).
+"""Port the four new themes from round2.json into css/themes.css (Phase 3 of the retro redesign).
 
-    python3 tools/style-tiles/port-themes.py            # rewrite the generated block in css/style.css
+    python3 tools/style-tiles/port-themes.py            # rewrite the generated block in css/themes.css
     python3 tools/style-tiles/port-themes.py --check    # exit 1 if the block is not what round2.json produces
 
 round2.json is the single source of every value (VISUAL_DIRECTION_PROMPT.md section 6, Phase 3: "port the
-values from round2.json; do not retype them"). The block lands between the two marker comments at the end of
-css/style.css, so a tie in specificity is won by the theme. It holds, per theme:
+values from round2.json; do not retype them"). The block lands between the two marker comments between the
+cascade layers (css/themes.css, linked after the screens), so a tie in specificity is won by the theme. It holds, per theme:
 
   * `:root[data-skin="<id>"][data-theme="light"|"dark"]` token blocks (specificity 0,3,0, so a light block
     can never leak into dark mode): the role tokens mapped onto the app's own tokens, the Phase 2 chrome
@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 import measure as m  # noqa: E402
 import preview as pv  # noqa: E402
 
-CSS = os.path.join(ROOT, 'css', 'style.css')
+CSS = os.path.join(ROOT, 'css', 'themes.css')
 REFINED = os.path.join(ROOT, 'css', 'refined.css')
 BEGIN = '/* ==== BEGIN GENERATED THEMES (tools/style-tiles/port-themes.py; do not edit by hand) ==== */'
 END = '/* ==== END GENERATED THEMES ==== */'
@@ -193,7 +193,7 @@ def main():
     spec = json.load(open(os.path.join(HERE, 'round2.json'), encoding='utf-8'))
     block, report = build(spec)
     vblock, vcount = build_viz(spec)
-    jobs = [(CSS, BEGIN, END, block, 'css/style.css'), (REFINED, VIZ_BEGIN, VIZ_END, vblock, 'css/refined.css')]
+    jobs = [(CSS, BEGIN, END, block, 'css/themes.css'), (REFINED, VIZ_BEGIN, VIZ_END, vblock, 'css/refined.css')]
     splices = [(path, name) + splice(path, b, e, blk) for path, b, e, blk, name in jobs]
     if '--check' in sys.argv:
         stale = [name for _, name, cur, new in splices if new != cur]
@@ -208,7 +208,7 @@ def main():
     for path, name, cur, new in splices:
         if new != cur:
             open(path, 'w', encoding='utf-8').write(new)
-    print(f'wrote {len(block)} bytes of generated themes to css/style.css and {len(vblock)} bytes of viz tokens ({vcount} surfaces) '
+    print(f'wrote {len(block)} bytes of generated themes to css/themes.css and {len(vblock)} bytes of viz tokens ({vcount} surfaces) '
           f'to css/refined.css; --teal-deep per theme/mode:')
     for sid, mode, deep in report:
         print(f'  {sid:8s} {mode:5s} {deep}  white {m.contrast("#FFFFFF", deep):.2f}:1')

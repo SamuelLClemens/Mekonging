@@ -1,0 +1,496 @@
+/* --- interface language: the topbar flag, its picker, and right-to-left support ---------- */
+/* The flag control sits in the topbar alongside net/saved/settings/SOS. It inherits
+   .topbar-ic's invisible 44x44 tap target, so the emoji can stay visually small without
+   becoming a tiny touch target — the same trade the other header icons make. */
+.topbar-lang { font-size: 1.2rem; }
+/* Reclaiming the width the flag cost the title.
+   The flag makes this a SIX-control header (back · flag · net · saved · settings · SOS). At
+   375px that left the title column 29px against the 48px it needed, truncating the Hebrew for
+   "Currency" from מטבע to מטו — precisely the squeeze the 2-line-clamp comment further up this
+   file warns about. Tightening the header's own gap (12→8px) and the icon buttons' horizontal
+   padding (4→2px) returns ~40px to the title, putting it slightly AHEAD of where it was before
+   the flag existed rather than merely level. No tap target shrinks: the 44x44 minimum comes
+   from the invisible ::before boxes on .topbar-ic/.topbar-sos, which padding does not touch. */
+/* 5px rather than --sp-2's 8px, and only on this row. Six gaps at 3px each return 18px to the
+   title column — 102px to 120px. 6px was tried first and measured 114px, which carried every
+   title but left "Contributions" (115px mixed, the widest in the app) overflowing by one
+   pixel; a single pixel of margin is not a margin, and any font fallback or longer
+   translation would take it. Nothing leaves the row and no icon shrinks: the tap targets are
+   the invisible 44x44 ::before boxes, which a gap change does not touch. */
+.topbar { gap: 5px; padding-inline: var(--sp-3); }
+.topbar-ic { padding-inline: 2px; }
+.topbar .back { display: inline-flex; align-items: baseline; gap: 3px; }
+/* The last of the width the title was missing. At 375px the header spends 254 of its 319
+   usable pixels on the back button and five fixed controls, leaving the screen NAME 65px —
+   enough for about six uppercase characters per line, so "Getting around", "Border
+   crossings", "Market produce" and "Identify food" all overflowed the 2-line clamp and were
+   cut off. The clamp is a backstop against a broken-looking header, not a fix for a title
+   nobody can read.
+   Dropping the word "Back" below 420px returns ~34px to the title — the largest saving
+   available without removing a control, which is not a call to make in CSS. The chevron
+   stays, the tap target is untouched, and the button keeps aria-label="Back". */
+@media (max-width: 420px) {
+  .topbar .back-label { display: none; }
+}
+/* The second half of the same fix. With 102px the title still overflowed its two lines on
+   "Border crossings", "Pre-trip checklist" and "⚠️ Common scams" — measured, not guessed.
+   The clamp's middle term drops 4.8vw -> 4.4vw, which is 16.5px at 375px instead of 18px and
+   clears all three. It stays above the 1rem floor at every width down to 364px, and above
+   528px the --fs-h1 ceiling governs exactly as before, so nothing changes on a tablet or
+   desktop. A slightly smaller title that can be read in full beats a larger one cut off
+   mid-word. */
+/* A long SINGLE word cannot wrap, so the 2-line clamp further up this file cannot rescue it —
+   it just clips. "CURRENCY" needs 104px and gets 73 at 375px wide, and renders as "CURREN"
+   (this predates the flag; the flag left it 9px better off, not worse). Translation makes it
+   routine rather than occasional: German and Dutch build one long compound where English used
+   two short words — Grenzübergänge, Grensovergangen for "Border crossings". Permitting a break
+   inside a word gives the clamp its second line back, so these degrade to two tidy lines
+   instead of a cut-off word.
+   `break-word` rather than `anywhere` so a word only breaks when it genuinely cannot fit on a
+   line of its own, and `hyphens: auto` so the break is marked with a hyphen instead of looking
+   like a typo — that hyphenation is language-aware, and works precisely because applyDocLang()
+   now keeps <html lang> accurate for whichever language is active. */
+/* A title may wrap onto its second line at a SPACE — "Share my / journey" reads fine — but it
+   must never break inside a word. `overflow-wrap: break-word` was doing exactly that, and
+   `hyphens: auto` never softened it because the hyphenation dictionary does not apply to
+   text-transformed uppercase, so the break arrived with no hyphen to explain it. Anything
+   still too wide is now ellipsised by the -webkit-line-clamp above, which is a legible
+   failure rather than a confusing one. */
+.topbar h1 { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+/* The language picker used to be a 30-row scrollable list, which needed this sheet pinned into
+   a flex column (heading/filter/Close held in place, only the list itself scrolling) just to
+   keep the filter box and Close button on screen alongside it. Replaced by a single <select>
+   (see languageSheet() in js/main.js) short enough that the generic .sheet's own scroll-the-
+   whole-body behaviour is plenty — only the width cap below is still needed. */
+.lang-sheet { max-width: 520px; }
+/* The language <select> itself (languageSheet(), js/main.js) shipped with no context class,
+   so it fell back to plain browser sizing — a narrow, short box floating in the middle of an
+   otherwise roomy dialog. Matched to the same treatment every other select in the app gets in
+   its own context (.translate-card select, .fx-line select…): full width, a real 44px tap
+   target, and the app's own border/background rather than the platform default. */
+.lang-sheet select {
+  display: block; width: 100%; font-family: inherit; font-size: var(--fs-body); color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3); min-height: 48px; margin-bottom: var(--sp-3);
+}
+.lang-sheet select:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+.lang-mt { display: flex; gap: var(--sp-3); align-items: flex-start; margin: 0 0 var(--sp-4); cursor: pointer; }
+.lang-mt input { margin-top: 3px; flex: none; }
+/* Talk's source-language picker. It shipped as a bare, unstyled <select>, which was easy to
+   overlook while it held two options — but on the dark themes it renders as a white box in the
+   middle of a dark card, and it now holds thirty flagged languages, so it is the first thing
+   the eye lands on. Matched to the tokens the app's other selects already use (.field select,
+   .talk-top-row select) and given the 44px minimum height the rest of the controls observe. */
+.translate-card select {
+  width: 100%; font-family: inherit; font-size: var(--fs-body); color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-2); min-height: 44px;
+}
+
+/* The place picker (locationSelect(), js/ui-widgets.js — onboarding's "Choose your location"
+   GPS fallback, and every manual pick of where you are): a search box with at most six matches
+   under it (traveller fix F1). It replaced the F-08 .loc-select, a native <select>, and keeps that
+   box's 44px minimum. The matches reuse the Weather finder's .wx-find-* rules; .loc-hit lets a
+   long name with its local script wrap at 375px instead of pushing the province off the edge. */
+.loc-pick .search {
+  display: block; width: 100%; font-family: inherit; font-size: var(--fs-body); color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-2); min-height: 44px;
+}
+.loc-pick .search:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+.loc-now { margin: 0 0 var(--sp-2); font-weight: 700; color: var(--ink); }
+.loc-now:empty { display: none; }
+/* Two classes, so they beat .btn.block's centring once a long name wraps onto its own line. */
+.btn.loc-hit { flex-wrap: wrap; justify-content: flex-start; min-height: 44px; }
+.loc-hit-name { min-width: 0; overflow-wrap: anywhere; text-align: start; }
+/* The picked place's own pin on the maps (setPlacePin in js/map.js). */
+.place-pin {
+  font-size: var(--fs-lg); width: 34px; height: 34px; line-height: 30px; text-align: center;
+  background: var(--card); border: 2px solid var(--orange); border-radius: 50%; cursor: default;
+}
+.translate-card select:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+
+/* --- right-to-left ---------------------------------------------------------------------- */
+/* Hebrew, Arabic, Persian and Urdu set <html dir="rtl"> (js/i18n.js). Flexbox, grid and text
+   alignment mirror themselves from that attribute alone, so this block only has to correct
+   the places where the stylesheet hard-codes a physical side. Anything using logical
+   properties (text-align: start, padding-inline, inset-inline) needs nothing here. */
+html[dir="rtl"] { text-align: right; }
+html[dir="rtl"] .city-pick,
+html[dir="rtl"] .sight-cap,
+html[dir="rtl"] .srch-place-text { text-align: right; }
+/* Numeric and Latin-script runs (prices, times, phone numbers, romanisation) must stay
+   left-to-right inside an RTL paragraph, or "1669" and "07:00–17:00" render reversed. */
+html[dir="rtl"] .bp-roman,
+html[dir="rtl"] .price,
+html[dir="rtl"] .tel,
+html[dir="rtl"] code { direction: ltr; unicode-bidi: embed; text-align: left; }
+/* The tab bar is a flex row and mirrors on its own; the icons above the labels must not. */
+html[dir="rtl"] .tabbar button { direction: rtl; }
+
+/* Screen-level help, folded away. The standing explainer paragraph at the top of a screen
+   cost three or four lines and pushed the real content below the fold on a phone; this is
+   the same text behind a single small row. Sized as a proper 44px touch target via padding
+   rather than height, so the collapsed row still measures ~28px of visible ink. */
+/* Help behind an icon. Closed, this is a single ⓘ on its own short row and nothing else —
+   the label is carried by aria-label/title and only becomes visible once the hint is open.
+   The whole point is that a screen opens with its content, not with its instructions. */
+.screen-hint { margin: 0 0 var(--sp-1); }
+.screen-hint > summary {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
+  color: var(--ink-soft); font-size: var(--fs-sm); font-weight: 600;
+  padding: 2px 0; user-select: none; min-height: 24px;
+}
+.screen-hint > summary::-webkit-details-marker { display: none; }
+.screen-hint > summary:hover { color: var(--ink); }
+.screen-hint[open] > summary { color: var(--teal-deep); }
+.screen-hint-ic { font-size: 1.15rem; line-height: 1; }
+/* Hidden until open, but never display:none — a screen reader should still be able to reach
+   the name, and the ::before tap target of neighbouring controls must not collapse onto it. */
+.screen-hint-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.screen-hint[open] .screen-hint-lbl { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+.screen-hint > p { margin: 0; }
+/* Sat on its own line by default; pulled up beside a heading where a screen puts it there. */
+.screen-hint.hint-inline { display: inline-block; vertical-align: middle; margin: 0 0 0 4px; }
+
+/* World map of visits (#visitors). Fixed aspect so the container has a size before
+   MapLibre measures it — a zero-height container is the classic reason a GL map paints
+   nothing. Capped in absolute terms so it never eats a tall phone screen whole. */
+.visit-map {
+  width: 100%; aspect-ratio: 16 / 10; max-height: 46vh; min-height: 220px;
+  margin-top: var(--sp-3); border-radius: var(--r-md, 12px); overflow: hidden;
+  border: 1px solid var(--line); background: #9FD3CE;
+}
+.switch-row {
+  display: flex; align-items: center; gap: var(--sp-3); cursor: pointer;
+  padding: var(--sp-2) 0; font-weight: 600;
+}
+.switch-row input { width: 20px; height: 20px; flex: none; accent-color: var(--teal); }
+
+/* Error-boundary technical details. The exception text is real and worth keeping — it is
+   what makes a bug report actionable — but it is written for whoever fixes the bug, not
+   whoever hit it, so it sits behind a disclosure under plain-language copy rather than
+   being the entire explanation a traveller is given. */
+.err-detail { margin-top: var(--sp-4); }
+.err-detail > summary { cursor: pointer; color: var(--ink-soft); font-size: var(--fs-sm); padding: var(--sp-2) 0; }
+.err-detail .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-label); white-space: pre-wrap; word-break: break-word; margin-top: var(--sp-4);
+}
+
+/* Minimise-all: one small control, right-aligned above the first section, so it reads as a
+   property of the screen rather than a member of any one section. */
+/* A control carried in a section summary (Back to's "Clear") sits beside the fold arrow, not
+   floating in the middle of the row — summary is space-between and would otherwise strand it
+   between the title and the chevron. */
+.home-group-d > summary > .chip { margin-left: auto; }
+
+/* --- every dropdown looks like a dropdown ---------------------------------------
+   A <select> here was left with whatever chevron the platform chose to draw, which on iOS
+   and on several Android browsers is nearly invisible against a dark card — so a control
+   that opens a menu of options read as a plain box, and travellers did not know to tap it.
+
+   The arrow is drawn from two gradients rather than an SVG so it takes its colour from the
+   theme's own --ink-soft and stays legible on all seven skins with nothing to re-export.
+
+   On !important: this app styles selects PER CONTEXT (.field select, .talk-top-row select,
+   .fx-line select, .plan-picker select, .rn-filter-row select …) and every one of those sets
+   `background:` as a shorthand, which resets background-image to none. A chevron declared on
+   a bare `select` selector therefore loses to all of them no matter where it sits in the
+   file. Forcing only the arrow properties is what lets one rule reach every select in the
+   app, including ones added later; the background COLOUR is untouched, so each context keeps
+   its own surface. */
+select {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%) !important;
+  background-position: right 15px center, right 10px center !important;
+  background-size: 6px 6px, 6px 6px !important;
+  background-repeat: no-repeat !important;
+  padding-right: 30px !important;
+}
+/* Right-to-left interface languages (Arabic, Hebrew, Farsi, Urdu): the arrow belongs on the
+   side the text ends on, not stranded across the field from it. */
+[dir="rtl"] select {
+  background-position: left 15px center, left 10px center !important;
+  padding-right: var(--sp-3) !important;
+  padding-left: 30px !important;
+}
+/* Which country this screen is about. Sits directly under the topbar on country-scoped
+   screens, quiet enough not to compete with the heading and specific enough to answer the
+   question the heading cannot. */
+.country-context {
+  margin: 0 0 var(--sp-3); font-size: var(--fs-sm); font-weight: 700;
+  color: var(--ink-soft); letter-spacing: 0.02em;
+}
+
+/* Talk — My translations: the intro line under the heading and the footer under the list.
+   Classes rather than inline margins because the spacing guard ratchets inline declarations
+   down and these are the same two gaps every card in the app already uses. Safe at (0,1,0):
+   collapsibleCard() replaces the <h2> with a <summary>, so `.card > :first-child` binds to
+   that summary and never to these. */
+.mytr-note { margin: 0 0 var(--sp-2); }
+.mytr-foot { margin: var(--sp-2) 0 0; }
+
+/* Talk — "Translate & save to my dictionary" sits under the primary Translate row, full width.
+   Keeping a phrase forever is the deliberate action of the two, so it gets its own line and
+   spells itself out rather than competing for space with the one used ten times a day. */
+/* Talk's three actions — Translate, Speak, and Translate & save — as one grid rather than a
+   `row-between` pair plus a separately-spaced third. row-between pushed the first two to the
+   card's opposite edges with a hole between them and gave the third its own margin, so three
+   buttons sat at three different widths under two different gaps. Here the top two are equal
+   columns, the save button spans both, and every gap is the same token. `.one-up` is for the
+   browsers with no SpeechRecognition, where there is no Speak button to sit beside. */
+.talk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-2); }
+.talk-actions.one-up { grid-template-columns: 1fr; }
+.talk-actions .btn { width: 100%; justify-content: center; text-align: center; }
+.talk-actions .talk-save { grid-column: 1 / -1; }
+
+/* B3: the phrase field's own small ✕, top-right corner (never bottom — .ta's resize handle
+   already lives there). Reserves room on the right of the text itself via padding, rather
+   than floating on top of it, so a long phrase never runs under the button. Hidden until
+   there is something to clear (see phrasebook.js's syncInputX). */
+.ta-wrap { position: relative; }
+.ta-wrap .ta { padding-right: calc(var(--sp-3) + 28px); }
+.ta-clear-x {
+  position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink-soft);
+  font-size: 13px; line-height: 1; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.ta-clear-x:hover { color: var(--ink); border-color: var(--orange); }
+.ta-clear-x[hidden] { display: none; }
+
+/* Listening reads as a STATE of the same button, not a different button: the fill is
+   untouched (all three actions are deliberately one colour) and the change is a ring that
+   breathes. Anyone who has asked not to see motion gets the static ring. */
+.talk-actions .is-listening { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), var(--shadow-soft); animation: talk-listening 1.4s ease-in-out infinite; }
+@keyframes talk-listening {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), var(--shadow-soft); }
+  50%      { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.65), var(--shadow-soft); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk-actions .is-listening { animation: none; }
+}
+/* Why the mic stopped (permission, no speech, no connection) — one quiet line under the
+   buttons, empty and hidden the rest of the time. */
+.talk-mic-note { margin: var(--sp-2) 0 0; }
+.talk-mic-note[hidden] { display: none; }
+
+/* The translation player (phrasebook.js translationPlayer): Play/Pause filling the line, a Stop
+   beside it only while a phrase is under way, and the three speeds as equal segments on their
+   own line, so the speeds never shift as Stop comes and goes or the Play label changes. */
+.tr-player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.tr-player .tr-play { flex: 1 1 auto; justify-content: center; }
+.tr-player .tr-stop { flex: none; width: 48px; padding: 0; justify-content: center; }
+.tr-player .tr-stop[hidden] { display: none; }
+.tr-speeds { display: flex; gap: var(--sp-2); flex: 1 1 100%; }
+.tr-speeds .chip { flex: 1 1 0; font-variant-numeric: tabular-nums; }
+
+/* Screen-level section folds created by autoFoldSections() (js/main.js). The card variant
+   reuses .card's own box; the heading-run variant has no box of its own, so it just needs the
+   heading to read as a heading and the cards under it to keep their normal spacing. */
+.autofold-run > summary { font-size: var(--fs-h2); margin: var(--sp-4) 0 var(--sp-2); }
+.autofold-run > summary:first-of-type { margin-top: var(--sp-2); }
+
+/* Journey map, full screen. A CSS class rather than the Fullscreen API: iOS Safari does not
+   implement requestFullscreen for anything but a <video>, and a phone is exactly where a
+   traveller needs the whole screen to read a map. The map's ResizeObserver handles the canvas. */
+.jr-map-toggles { display: flex; flex-wrap: wrap; gap: var(--sp-1h); margin-top: var(--sp-2); }
+.jr-tog { min-height: 36px; padding: 0 12px; font-weight: 700; opacity: 0.6; }
+.jr-tog[aria-pressed="true"] { opacity: 1; background: var(--orange); color: #fff; border-color: var(--orange); }
+html[data-theme="dark"] .jr-tog[aria-pressed="true"] { color: var(--bg); }
+.jr-map-tools { display: flex; justify-content: flex-end; margin-top: var(--sp-2); }
+.jr-map-live.is-full {
+  position: fixed; inset: 0; z-index: 60;
+  width: 100vw; height: 100vh; max-height: none; min-height: 0; aspect-ratio: auto;
+  border: 0; border-radius: 0;
+}
+/* Full screen means full screen: the tab bar goes too, or it eats the bottom of the map and
+   sits on top of the only way out. The close control then has to be unmissable, so it is
+   pinned bottom-right above the safe area with a solid background of its own. */
+body.jr-map-is-full { overflow: hidden; }
+body.jr-map-is-full .tabbar { display: none; }
+.jr-map-full-btn.jr-map-full-open {
+  position: fixed; z-index: 61;
+  right: var(--sp-3); bottom: calc(var(--sp-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--card); border-color: var(--line); box-shadow: var(--shadow-soft);
+}
+
+/* --- Learn more about <language>: the closed-by-default primer at the foot of Talk ------- */
+/* One card that is itself the fold, with its categories as folds inside it. Nothing here
+   opens on its own: a traveller who wants a phrase to point at in a market must never have to
+   scroll past an essay to reach one, which is also why it sits last on the screen. */
+.lg-card > summary { cursor: pointer; font-weight: 700; font-size: var(--fs-h3); list-style: none; padding: var(--sp-1) 0; }
+.lg-card > summary::-webkit-details-marker { display: none; }
+.lg-card > summary::after { content: '⌄'; float: right; opacity: 0.6; transition: transform var(--dur) var(--ease); }
+.lg-card[open] > summary::after { transform: rotate(180deg); }
+.lg-wrap { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-2); }
+.lg-intro { margin: 0; }
+.lg-sec > summary { cursor: pointer; font-weight: 700; padding: var(--sp-2) 0; }
+.lg-sec + .lg-sec { border-top: 1px solid var(--hairline, rgba(128,128,128,0.22)); }
+.lg-body { display: flex; flex-direction: column; gap: var(--sp-2); padding-bottom: var(--sp-2); }
+.lg-body p { margin: 0; }
+.lg-tips { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: var(--sp-1); }
+
+/* A lesson line reuses .phrase so it sits at the same rhythm as the phrasebook rows above it,
+   and gets the same 🔊 control in the same place. */
+.lg-lesson-txt { min-width: 0; }
+.lg-say { font-weight: 700; }
+.lg-native { font-size: var(--fs-lg); line-height: 1.5; }
+.lg-means { margin-top: 2px; }
+.lg-note { font-size: var(--fs-xs); margin-top: 2px; }
+.lg-sources { margin: var(--sp-1) 0 0; }
+
+/* The colour key, directly under the map's category chips rather than at the foot of the
+   screen. Same collapsed treatment as the filter blocks it used to sit among. */
+.places-map-key { margin-top: var(--sp-2); }
+
+/* The You hub's quick-access group now carries a real heading so it can fold like every other
+   section on that screen. Sized as a section label rather than a card title — it names a strip
+   of chips, not a body of content. */
+.you-chips-head { margin: 0 0 var(--sp-2); font-size: var(--fs-sm); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* --- Identify: the country scope control -----------------------------------------
+   One compact control on every identify screen (nature, produce, sounds, dangerous) so the
+   scope reads the same on all of them, rather than four flag chips plus an "All" above every
+   list — the same pass that collapsed the weather metrics and the expense categories. */
+.id-country-pick { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-2) 0; }
+.id-country-pick > span { flex: 0 0 auto; font-size: var(--fs-sm); color: var(--ink-soft); font-weight: 600; }
+.id-country-pick select { flex: 1 1 auto; min-width: 0; font-family: inherit; font-size: var(--fs-base); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); background: var(--card); color: var(--ink); min-height: 44px; }
+.id-country-count { margin: 0 0 var(--sp-2); }
+
+/* --- Places: the ONE category picker -----------------------------------------------
+   Replaces .layer-chip, a button per category (up to nine, wrapping to three rows above the
+   map, permanently). Reads as a single control that names what is showing; opens a checkbox
+   list so "one, several or all" is unambiguous. Same pass as the Right-now filter. */
+.layer-pick { margin: var(--sp-2) 0; }
+.layer-pick > summary {
+  display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
+  min-height: 44px; padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card);
+  font-size: var(--fs-sm); font-weight: 700; color: var(--ink);
+}
+.layer-pick > summary:hover { background: color-mix(in srgb, var(--teal) 8%, var(--card)); }
+.layer-pick-lbl { flex: 0 0 auto; }
+.layer-pick-state {
+  flex: 1 1 auto; min-width: 0; margin-left: auto; text-align: right;
+  font-size: var(--fs-label); font-weight: 600; color: var(--ink-soft);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.layer-pick.is-on > summary { border-color: var(--teal-deep); background: color-mix(in srgb, var(--teal) 12%, var(--card)); }
+.layer-pick.is-on > summary .layer-pick-state { color: var(--teal-deep); font-weight: 800; }
+html[data-theme="dark"] .layer-pick.is-on > summary { border-color: var(--teal); }
+html[data-theme="dark"] .layer-pick.is-on > summary .layer-pick-state { color: var(--teal); }
+/* Two columns at phone width: nine categories in one column is a long scroll inside a
+   control that exists to save vertical space. */
+.layer-pick-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px var(--sp-3); margin-top: var(--sp-2); }
+.layer-pick-row { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; font-size: var(--fs-sm); cursor: pointer; }
+.layer-pick-row input { flex: none; width: 18px; height: 18px; accent-color: var(--teal-deep); }
+.layer-pick-all { grid-column: 1 / -1; margin: 0 0 var(--sp-1); min-height: 40px; }
+
+/* --- Culture & etiquette (#etiquette-{cc}) ----------------------------------------
+   Cards are ranked by consequence, and the left stripe carries that rank so the page can be
+   skimmed for severity alone. The "against the law" group is never folded (see
+   js/screens/etiquette.js), so its stripe is the one that must read as a warning. */
+.etiq-card { border-left: 4px solid var(--line); margin: var(--sp-2) 0; }
+.etiq-law { border-left-color: #C0392B; }
+.etiq-never { border-left-color: #B5400F; }
+.etiq-avoid { border-left-color: #8F6A00; }
+.etiq-do { border-left-color: #1F7A48; }
+.etiq-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.etiq-badge { flex: none; color: #fff; font-size: var(--fs-label); font-weight: 800; padding: 3px 9px; border-radius: var(--r-pill); letter-spacing: 0.01em; }
+.etiq-group { font-size: var(--fs-label); }
+.etiq-text { margin: 0; font-weight: 600; }
+/* The reason sits in from the rule it explains, so the two do not read as one paragraph. */
+.etiq-why { margin: var(--sp-2) 0 0; padding-left: var(--sp-3); border-left: 2px solid var(--line); font-size: var(--fs-sm); }
+.etiq-fold, .etiq-region { margin: var(--sp-3) 0; }
+
+/* --- Planning: the forecast at every planned stop (plannedStopsOutlook, main.js) --------
+   One comparable row per stop, replacing a second copy of the focus city's forecast. The
+   row is a button — it opens that stop's full forecast — so it takes a real tap target. */
+.stopwx-list { display: flex; flex-direction: column; gap: 2px; margin-top: var(--sp-2); }
+.stopwx-row {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%;
+  min-height: 44px; padding: var(--sp-2) 0; text-align: start; cursor: pointer;
+  background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font-family: inherit;
+}
+.stopwx-row:last-child { border-bottom: 0; }
+/* City over its dates rather than beside them. Side by side, the forecast column took the
+   width and the city clipped to "Bang…" / "Chian…" — the one thing the row must get right. */
+.stopwx-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.stopwx-city { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stopwx-date { font-size: var(--fs-label); font-variant-numeric: tabular-nums; }
+.stopwx-fc { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* A seasonal norm is not a forecast, so it is styled as a verdict rather than as numbers. */
+.stopwx-season { flex: 0 0 auto; font-size: var(--fs-label); font-weight: 700; }
+.stopwx-season.v-best { color: var(--good); }
+.stopwx-season.v-avoid { color: var(--warn); }
+.stopwx-season.v-mixed, .stopwx-season.v-shoulder { color: var(--ink-soft); }
+
+/* --- Trip plans: an editable suggestion (js/screens/trip.js) ---------------------------
+   The stops were a read-only list; each row now carries a nights stepper and a drop control
+   so a plan can be reshaped before it is taken. Grid rather than flex so the stepper and the
+   drop button line up down the column whatever length the city names are. */
+.plan-start { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-2); font-size: var(--fs-sm); color: var(--ink-soft); font-weight: 600; }
+.plan-start input { flex: 1 1 auto; min-width: 0; font-family: inherit; font-size: var(--fs-base); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); background: var(--card); color: var(--ink); min-height: 44px; }
+.plan-stops { display: flex; flex-direction: column; }
+.plan-stop { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+.plan-stop:last-child { border-bottom: 0; }
+.plan-stop-main { min-width: 0; }
+/* The "why" line is worth reading while choosing and not worth three wrapped lines per stop
+   on a card that already holds three stops and a stepper each. Two lines, then ellipsis. */
+.plan-stop-main > .tiny { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.plan-nights { display: flex; align-items: center; gap: 2px; }
+.plan-step { min-width: 36px; min-height: 36px; padding: 0; font-size: 1.05rem; line-height: 1; }
+.plan-n { min-width: 1.6em; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.plan-drop { min-width: 36px; min-height: 36px; padding: 0; color: var(--ink-soft); }
+.plan-total { margin: var(--sp-2) 0 0; font-weight: 600; }
+
+/* --- Explore: within-region month exceptions (zoneExceptions, main.js) -----------------
+   "Poor in Jun, Jul — but still good in Sapa" needs to read as a correction to the verdict
+   directly above it, not as another fact about the region, so it takes the verdict's own
+   colours and sits tight under it. */
+.zone-exc { display: block; font-size: var(--fs-label); font-weight: 700; margin-top: 2px; }
+.zone-exc.is-best { color: var(--good); }
+.zone-exc.is-avoid { color: var(--warn); }
+/* Spacing for the region-detail verdict and its exception lines, on the parent rather than
+   inline on each child — inline margins here were three off-scale 6px values and the spacing
+   guard was right to say so. */
+.zone-facts > .zone-when, .zone-facts > .zone-exc { margin: 0 0 var(--sp-2); }
+
+/* ---- Form fields in a dark theme ----
+   An <input>, <textarea> or <select> that no component rule styles used to keep the browser's white field,
+   which glared on every dark theme (the Your space name box was one). color-scheme tells the browser the page
+   is dark (native fields, pickers and scrollbars follow); the :where() rules give an otherwise-unstyled field
+   the card colour, ink and a line border at ZERO specificity, so every component rule above still wins. */
+html[data-theme="dark"] { color-scheme: dark; }
+:where(html[data-theme="dark"]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"], [type="color"], [type="image"]), textarea, select) {
+  color: var(--ink); background-color: var(--card); border: 1px solid var(--line);
+}
+::placeholder { color: var(--ink-soft); opacity: 1; }
+
+/* ===== F5: line boxes for the scripts that stack marks, app-wide =====
+   Thai, Lao and Khmer put vowels and tone marks above and below the letter, and Vietnamese sets a tone mark on a
+   vowel that already has its own. A line box of 1.1 to 1.22 em that also hides its overflow (the tab bar's
+   ellipsis labels, the clamped title in the top bar) cuts those marks off. tools/lang-check measured it on the
+   rendered screens: the tab label "สถานที่" (Places) lost 2.3 px of ink above its box and read "สถานที", the
+   top-bar title "ฉุกเฉิน" lost 1.4 px below, and in Khmer 355 of 426 tab labels and 25 titles lost ink.
+   S1's tokens (--lh-script, --lh-vi, css/refined.css) already do this inside [data-refined]; this is the same
+   rule for the shared chrome and every screen that is not refined yet. html:is(:lang(..)) outranks the
+   single-class rules it replaces, and a native-script span inside another language keeps the rule too. */
+html:is(:lang(th), :lang(lo), :lang(km)) :is(
+  .tabbar button > span:last-child, .topbar h1, .btn, .chip, .hub-lbl, .status-lbl, .phase-lbl, .cat-title,
+  .home-section, h1, h2, h3, .card h2, .card h3, .t, .explore-name, .cal-wk, .tile, .zone-why, .sight-name, .book-title,
+  .btn span, .chip span, .tile span, .status-txt) { line-height: var(--lh-script, 1.7); }
+html:lang(vi) :is(
+  .tabbar button > span:last-child, .topbar h1, .btn, .chip, .hub-lbl, .status-lbl, .phase-lbl, .cat-title,
+  .home-section, h1, h2, h3, .card h2, .card h3, .t, .explore-name, .cal-wk, .tile, .zone-why, .sight-name, .book-title,
+  .btn span, .chip span, .tile span, .status-txt) { line-height: var(--lh-vi, 1.6); }
+/* F5b: Khmer needs 1.4 or more. Two components set 1.35 for the Latin text they were drawn for: the pills on a place card and the swap
+   calculator's lines. Nothing was cut off (a pill is one line, the paragraph hides nothing), but the translated text now reaches both
+   (tools/lang-check: 40 pills and one paragraph under 1.4 in km before, none after). */
+html:lang(km) :is(.attr-tag, .swap-calc) { line-height: 1.45; }
+

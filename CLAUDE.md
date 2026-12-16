@@ -62,7 +62,7 @@ relevant section of the docs below, not the whole repo.
 
 ## Guards (run before every commit; CI runs the same list)
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes icons emergency-world keepalive uptime freshness border-status share-tags storage-keys em-dash copy-rules file-sizes innerhtml; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens css-order font-sizes icons emergency-world keepalive uptime freshness border-status share-tags storage-keys em-dash copy-rules file-sizes innerhtml; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -92,7 +92,7 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
   line in `js/data/place-merges.js` in the same commit, or travellers' saved data is lost.
 - The journey screen builds its stops from trail points, journal entries and trip stops. A change to an entry's or trip stop's stop is
   a journey override (`js/trail.js`, `profile.trail.over`), never an edit to the entry; `js/screens/journey-edit.js` is the one stop form.
-- `js/theme.js` plus `DESIGN_SYSTEM.md` own colour and skins; the default is "Mekong Retro". `css/style.css` is the stylesheet. The Market's rules are in `css/market.css`, loaded lazily by `js/screens/market-parts.js` (`check-contrast` reads it).
+- `js/theme.js` plus `DESIGN_SYSTEM.md` own colour and skins; the default is "Mekong Retro". the stylesheet is six linked sheets (`style-base`, `style-screens`, `style-polish`, `style-i18n`, `themes`, `style-late`, then `refined.css`; order in `scripts/css_bundle.py`, guarded by `check-css-order`). A new rule goes in the file whose range holds its screen, never reordered. Never give a changed file an old URL: the shell cache is reconciled file by file, so a reused name serves a mix of old and new (measured, `docs/SPLIT-MAP-STYLE.md` 2.6). The Market's rules are in `css/market.css`, loaded lazily by `js/screens/market-parts.js` (`check-contrast` reads it).
 - `css/refined.css` (S1) holds the refined tokens and components (`--viz-*` generated). The refined `--fs-*` scale applies only inside `[data-refined]`; R1 to R3 add it per screen group. New chrome uses `icons/ui.svg` (`js/icons.js`), new sizes use `--fs-*`.
 - `Mekonging Xcode/` is a live iOS WKWebView wrapper (`sync-web.sh` copies the web app in). Never delete or edit it as
   a side effect; exclude it from greps.

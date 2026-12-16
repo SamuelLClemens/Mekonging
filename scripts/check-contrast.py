@@ -35,10 +35,15 @@ handled:
 KNOWN, ACCEPTED EXCEPTIONS live in EXCEPTIONS below, each with a reason and a measured ratio.
 An exception is a decision someone made on the record, not a way to silence this.
 """
+import os
 import re
 import sys
 
-CSS = 'css/style.css'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import css_bundle  # noqa: E402
+
+# The skin blocks and screen rules are read as one text, in the order index.html links the sheets
+# (scripts/css_bundle.py), so a cut of css/style.css changes nothing here.
 # css/refined.css (slice S1) holds the generated --viz-* tokens for every surface, so it joins the cascade after
 # style.css, as index.html links it.
 REFINED = 'css/refined.css'
@@ -385,7 +390,7 @@ def css_text_for_heat(rules):
 
 def main():
     show_all = '--all' in sys.argv
-    raw = read(CSS)
+    raw = css_bundle.style_text()
     css = strip_comments(raw)
     modes = skin_modes(read(THEME))
     surfaces, pending = build_surfaces(css + '\n' + strip_comments(read(REFINED)), modes)

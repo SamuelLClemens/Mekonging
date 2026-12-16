@@ -24,6 +24,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import css_bundle  # noqa: E402
+
 PENDING = set()
 MODES = {'light', 'dark', 'auto'}
 
@@ -61,7 +64,7 @@ def main():
             errors.append(f'PENDING names {sid!r}, which theme.js does not define (remove it from both guards)')
 
     # 1. CSS blocks
-    css = strip_comments(read('css/style.css'))
+    css = strip_comments(css_bundle.style_text())
     base, light, dark, anyskin = set(), set(), set(), set()
     for sel in re.findall(r'([^{}]+)\{', css):
         for part in sel.split(','):

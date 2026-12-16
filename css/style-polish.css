@@ -1,0 +1,789 @@
+/* ============================================================================
+   DESIGN REFRESH v2 — expert polish layer (2026-07, mk-v0.93.0)
+   Additive, token-level. Fluid type, layered depth, tasteful entrance motion,
+   refined micro-states. Fully honours reduced-motion. No identity change:
+   the 1970s sunset palette and motifs are kept; this makes them sing.
+   ========================================================================== */
+
+:root {
+  /* Elevation tiers with a warm tint (matches the paper palette). */
+  --elev-1: 0 1px 2px rgba(var(--shadow-tint),0.05), 0 3px 10px -4px rgba(var(--shadow-tint),0.12);
+  --elev-2: 0 2px 5px rgba(var(--shadow-tint),0.07), 0 14px 34px -10px rgba(var(--shadow-tint),0.20);
+  --elev-3: 0 4px 10px rgba(var(--shadow-tint),0.09), 0 26px 56px -14px rgba(var(--shadow-tint),0.26);
+  /* Glass edge: a hairline top highlight that reads as a lit bevel. */
+  --edge-hi: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0));
+  --card-wash: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 46%);
+  --dur-fast: 140ms;
+}
+html[data-theme="dark"] {
+  --elev-1: 0 1px 2px rgba(0,0,0,0.4), 0 3px 10px -4px rgba(0,0,0,0.5);
+  --elev-2: 0 2px 6px rgba(0,0,0,0.45), 0 16px 36px -10px rgba(0,0,0,0.6);
+  --elev-3: 0 4px 12px rgba(0,0,0,0.5), 0 28px 60px -14px rgba(0,0,0,0.7);
+  --edge-hi: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0));
+  --card-wash: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 46%);
+}
+
+/* Brand-tinted selection + thin scrollbar — small touches that read as care. */
+::selection { background: rgba(214,51,108,0.24); }
+* { scrollbar-width: thin; scrollbar-color: var(--sun-deep) transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: var(--sun-deep); border-radius: 999px; border: 2px solid var(--bg); }
+
+/* Display headings: tighter tracking + optical line-height for a crafted look. */
+.hero h1 { line-height: 1.04; }
+h2, h3, .cat-title, .topbar h1, .home-section { text-wrap: balance; }
+
+/* --- Cards: layered depth + lit top edge + subtle top-light wash ---------- */
+.card { position: relative; box-shadow: var(--elev-1); background-image: var(--card-wash); background-repeat: no-repeat; }
+.card::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--edge-hi); pointer-events: none;
+}
+
+/* --- Tiles: crisper hover lift, gradient icon disc gains a ring ----------- */
+.tile { position: relative; box-shadow: var(--elev-1); overflow: hidden; }
+.tile::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--grad-sun); opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.tile:hover { box-shadow: var(--elev-2); }
+.tile:hover::after { opacity: 1; }
+.tile:active { transform: translateY(-1px) scale(0.995); }
+.tile .ic { box-shadow: var(--tile-ring); transition: transform var(--dur) var(--ease); }
+.tile:hover .ic { transform: scale(1.06) rotate(-3deg); }
+
+/* --- Section headers: a short gradient accent bar ------------------------- */
+.home-section { display: flex; align-items: center; gap: var(--sp-2); }
+.home-section::before {
+  content: ''; width: 22px; height: 3px; border-radius: 999px; background: var(--grad-sun); flex: none;
+}
+
+/* --- Buttons: glossy top sheen + tactile press --------------------------- */
+.btn { position: relative; overflow: hidden; }
+.btn:not(.ghost)::before {
+  content: ''; position: absolute; inset: 0 0 50% 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0)); pointer-events: none;
+}
+.btn:active { transform: translateY(0) scale(0.98); filter: brightness(0.98); }
+
+/* --- Chips: active state gets a soft glow -------------------------------- */
+.chip[aria-pressed="true"], .country-chip[aria-pressed="true"] { box-shadow: var(--glow-chip); }
+.country-chip[aria-pressed="true"] { box-shadow: var(--glow-country); }
+.chip, .country-chip { transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease); }
+.chip:active, .country-chip:active { transform: scale(0.95); }
+
+/* --- Bottom tab bar: active tab gains a gradient indicator + lift --------- */
+.tabbar button { position: relative; transition: color var(--dur) var(--ease); }
+.tabbar button .ic { transition: transform var(--dur) var(--ease); }
+.tabbar button[aria-current="page"] .ic { transform: translateY(-2px); }
+.tabbar button[aria-current="page"]::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 3px; border-radius: 0 0 999px 999px; background: var(--pip-brand);
+}
+
+/* --- Bubbles / boards: gentle depth --------------------------------------- */
+.bubble { box-shadow: var(--elev-1); }
+.route-opt.best, .banner { box-shadow: var(--elev-1); }
+
+/* --- Entrance motion: each screen's cards & tiles rise in (staggered) ------
+   Runs on every screen mount (the SPA replaces #app), so navigation feels
+   alive. Kept short and soft. Disabled for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  .screen > .card, .screen > .grid > .tile, .screen > .region-map, .screen > .banner {
+    animation: riseIn 380ms var(--ease) both;
+  }
+  .screen > .grid > .tile:nth-child(2) { animation-delay: 40ms; }
+  .screen > .grid > .tile:nth-child(3) { animation-delay: 80ms; }
+  .screen > .grid > .tile:nth-child(4) { animation-delay: 120ms; }
+  .screen > .grid > .tile:nth-child(5) { animation-delay: 160ms; }
+  .screen > .grid > .tile:nth-child(6) { animation-delay: 200ms; }
+  .screen > .grid > .tile:nth-child(n+7) { animation-delay: 240ms; }
+  .screen > .card:nth-of-type(2) { animation-delay: 60ms; }
+  .screen > .card:nth-of-type(3) { animation-delay: 110ms; }
+  .screen > .card:nth-of-type(n+4) { animation-delay: 150ms; }
+  /* Hero sun: a slow, calm breathing glow. */
+  .hero::before { animation: sunGlow 9s var(--ease) infinite; }
+}
+@keyframes riseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes sunGlow {
+  0%, 100% { opacity: 0.78; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.95; transform: translateX(-50%) scale(1.06); }
+}
+/* Respect the app's own reduced-motion switch too. */
+html[data-reduced-motion="on"] .screen > .card,
+html[data-reduced-motion="on"] .screen > .grid > .tile,
+html[data-reduced-motion="on"] .hero::before { animation: none !important; }
+
+/* Unread badge on a home tile (e.g. Travel circle: items shared with you). */
+.tile-badge {
+  position: absolute; top: 10px; right: 12px; z-index: 1;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--magenta);
+  box-shadow: 0 2px 6px -1px rgba(214,51,108,0.6); border: 1.5px solid var(--card);
+}
+
+/* "1.2 km · ~15 min walk · NE" from the user's last GPS fix, shown on cards + detail. */
+.dist-chip {
+  display: inline-block; font-size: 0.76rem; font-weight: 700; line-height: 1.5;
+  color: #fff; background: var(--grape); border-radius: 999px; padding: 2px 10px;
+}
+/* Glance weather badge on a place card (placeWeatherBadge, js/place-ui.js) — the nearest
+   hub's last-cached current conditions, same pill shape as .dist-chip beside it. */
+.wx-chip {
+  display: inline-block; font-size: 0.76rem; font-weight: 700; line-height: 1.5;
+  color: #fff; background: #2C7DA0; border-radius: 999px; padding: 2px 10px;
+}
+/* Embedded results map on the Places screen: give the empty canvas a resting shape. */
+.places-map { box-shadow: var(--elev-1); background: var(--card); }
+.places-map .maplibregl-ctrl-bottom-left, .places-map .maplibregl-ctrl-bottom-right { font-size: 10px; }
+
+/* Near-me: compact "name … distance" rows (scannable, low-scroll). */
+.near-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: start; }
+.near-row .near-name { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.near-row .dist-chip { flex: none; }
+/* Near-me directory rows reuse the suggestion-row shell (clickable body + action column). */
+.near-open { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.near-open .near-name { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.near-open .dist-chip { flex: 0 1 auto; max-width: 100%; }   /* a translated drive time is longer: wrap inside the pill, never leave the screen (F5e) */
+.near-item.is-done { opacity: 0.62; }
+.near-item.is-done .near-name { text-decoration: line-through; text-decoration-color: var(--line); }
+.rn-act.done.on { color: var(--green, #4a7a5a); font-weight: 800; }
+.arrival-item { border-top: 1px solid var(--edge-hi, rgba(0,0,0,0.08)); padding: 6px 0; }
+.arrival-item summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+/* Collapsed "first hour" once past arrival: a quiet, tappable header; children indent when open. */
+.arrival-fold > summary { cursor: pointer; font-weight: 800; padding: 2px 0; list-style-position: inside; }
+.arrival-fold[open] > summary { margin-bottom: 6px; }
+.arrival-fold > .arrival-item:first-of-type { border-top: none; }
+
+/* "Further afield / next destinations": a quiet, collapsed tier below the near-me list. */
+.near-afield { margin-top: 10px; }
+.near-afield > summary { cursor: pointer; font-weight: 800; padding: 2px 0; list-style-position: inside; }
+.near-afield[open] > summary { margin-bottom: 4px; }
+.near-afield-body { display: flex; flex-direction: column; gap: 6px; }
+
+/* Traveller board (cash swap / rides / stays / kids / gear): chips, cards, actions. */
+.bb-chips { margin: 8px 0 4px; }
+/* Active category chip adopts its category colour, so the board reads at a glance. */
+.bb-chip[aria-pressed="true"] { background: var(--chip, var(--teal-deep)); border-color: var(--chip, var(--teal-deep)); color: #fff; }
+/* Market accounts (js/screens/market-account.js, slice M3b). Every control is at least 48 px tall,
+   clear of the 44 px tap floor with room to spare; a checkbox row is a <label>, so the whole row
+   is the checkbox's tap target. Spacing comes from gap, not margins on each child. */
+.mka-body, .mka-card, .mka-form { display: flex; flex-direction: column; gap: var(--sp-3); }
+.mka-card > *, .mka-form > *, .mka-form .field { margin: 0; }
+.mka-form .field input { min-height: 48px; margin-top: var(--sp-1); }
+.mka-card .btn { min-height: 48px; }
+.mka-tick { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; cursor: pointer; }
+.mka-tick input { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--teal-deep); }
+.mka-terms > summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 700; }
+.mka-terms ul { margin: 0 0 var(--sp-2); padding-left: var(--sp-5); }
+.mka-captcha { min-height: 65px; }
+.mka-err { color: var(--warn); font-weight: 700; }
+.mka-err:empty { display: none; }
+.mka-busy { color: var(--ink-soft); }
+.mka-who { display: flex; align-items: center; gap: var(--sp-3); }
+.mka-who > div { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.mka-avatar { font-size: 2.2rem; line-height: 1; }
+.mka-name { font-weight: 700; font-size: var(--fs-h3); }
+.mka-who p { margin: 0; }
+.mka-card p { overflow-wrap: anywhere; }
+.mka-state { font-weight: 700; }
+.mka-line { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0 0 var(--sp-3); }
+.mka-line p { margin: 0; font-weight: 700; }
+.mka-line .btn { flex: 0 0 auto; min-height: 48px; }
+.listing-card { border-left: 4px solid var(--cat, var(--teal-deep)); }
+.listing-stale { color: var(--warn); font-weight: 600; }
+.listing-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.listing-actions .btn { flex: 1 1 auto; margin-top: 0; }
+.swap-calc { line-height: 1.35; }
+
+/* Local Secrets: a progressive-disclosure drawer of per-place tips + a contribute CTA. */
+.local-secrets > summary { cursor: pointer; font-weight: 800; padding: 2px 0; list-style-position: inside; }
+.local-secrets[open] > summary { margin-bottom: 6px; }
+.secret-item { border-top: 1px solid var(--hair, rgba(128,128,128,.25)); padding: 8px 0; }
+.secret-item:first-of-type { border-top: none; }
+.secret-add { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--hair, rgba(128,128,128,.3)); }
+.secret-cta { display: block; font-weight: 800; color: var(--orange, #d97706); margin-bottom: 6px; }
+.secret-add .ta { width: 100%; }
+
+/* Place-detail "Find it" orientation block. */
+.local-name { font-size: 1.15rem; font-weight: 700; color: var(--grape); margin: 2px 0 6px; }
+/* --grape on the dark grape card is 2.27:1. Same problem and same fix as `.phrase .native`
+   above, which was already handled; this one was missed. --ink-soft keeps the lilac
+   character and reads 7.51:1. Matters because the local-script name is the line you show a
+   driver when the English one means nothing to them. */
+html[data-theme="dark"] .local-name { color: var(--ink-soft); }
+.recognition {
+  background: rgba(30,158,90,0.10); border-left: 3px solid var(--sage, #6E9A52);
+  border-radius: 8px; padding: 8px 12px; margin: 4px 0 8px; line-height: 1.45;
+}
+[data-theme="dark"] .recognition { background: rgba(110,154,82,0.18); }
+.mini-map { box-shadow: var(--elev-1); background: var(--card); }
+
+/* Markets: day/hours info block + "on today" chip. Gold ties to the map's market layer. */
+.market-info .market-type { font-weight: 700; margin: 2px 0 6px; }
+.market-info .mkt-status { font-weight: 800; margin: 8px 0 0; }
+.mkt-status.on { color: var(--good); }
+.mkt-status.off { color: var(--warn); }
+.mkt-chip {
+  display: inline-block; font-size: 0.76rem; font-weight: 700; line-height: 1.5;
+  border-radius: 999px; padding: 2px 10px;
+  background: rgba(224,161,0,0.16); color: #8a6300;
+}
+.mkt-chip.on { background: rgba(31,122,71,0.16); color: var(--good); }
+[data-theme="dark"] .mkt-chip { color: #E0A100; }
+[data-theme="dark"] .mkt-chip.on { color: #7ED9A6; }
+
+/* Beach & swimming safety block + card chip. */
+.beach-info .beach-lg { font-weight: 800; margin: 4px 0; }
+.beach-info .beach-lg.on { color: var(--good); }
+.beach-info .beach-lg.off { color: var(--warn); }
+.beach-info .beach-jelly { font-weight: 700; margin: 6px 0 2px; }
+.beach-info .beach-jelly.on { color: var(--warn); }
+.beach-info .beach-jelly.off { color: var(--muted, #667); }
+.small { font-size: 0.82rem; }
+.beach-info .beach-sea { margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: rgba(40,120,200,0.10); }
+.beach-info .beach-sea-line { font-weight: 700; margin: 0; }
+.beach-info .beach-sea-line.on { color: var(--good); }
+.beach-info .beach-sea-line.off { color: var(--warn); }
+[data-theme="dark"] .beach-info .beach-sea { background: rgba(80,150,220,0.14); }
+.beach-info .swim-verdict { font-weight: 800; margin: 2px 0 6px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,0.04); }
+.beach-info .swim-verdict.on { color: var(--good); }
+.beach-info .swim-verdict.off { color: var(--warn); }
+[data-theme="dark"] .beach-info .swim-verdict { background: rgba(255,255,255,0.06); }
+.beach-chip {
+  display: inline-block; font-size: 0.76rem; font-weight: 700; line-height: 1.5;
+  border-radius: 999px; padding: 2px 10px;
+  background: rgba(31,122,71,0.16); color: var(--good);
+}
+.beach-chip.off { background: rgba(196,90,60,0.16); color: var(--warn); }
+.beach-chip.jelly { background: rgba(150,60,180,0.18); color: #7a2e93; }
+[data-theme="dark"] .beach-chip.jelly { color: #D69BE8; }
+
+/* Community jellyfish sightings. */
+.jelly-reports { margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: rgba(150,60,180,0.08); }
+.jelly-reports .jelly-head { font-weight: 700; margin: 0 0 4px; }
+.jelly-reports .sev-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.jelly-reports .jelly-note-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.18); font: inherit; box-sizing: border-box; }
+.jelly-reports .jelly-form summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+[data-theme="dark"] .jelly-reports { background: rgba(150,60,180,0.14); }
+[data-theme="dark"] .jelly-reports .jelly-note-input { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.05); color: inherit; }
+
+/* Air-quality readout (US AQI bands). */
+.air-block { margin: 6px 0; }
+.aqi-line { font-weight: 700; margin: 0; }
+.aqi-line.good { color: var(--good); }
+.aqi-line.mod { color: #7A5F00; }
+.aqi-line.usg { color: #9A4A00; }
+.aqi-line.unhealthy { color: var(--warn); }
+.aqi-line.vunhealthy { color: #8A2BE2; }
+.aqi-line.hazard { color: #7D1128; }
+[data-theme="dark"] .aqi-line.mod { color: #E0C000; }
+[data-theme="dark"] .aqi-line.usg { color: #F0A050; }
+[data-theme="dark"] .aqi-line.vunhealthy { color: #C79BF0; }
+[data-theme="dark"] .aqi-line.hazard { color: #E8788C; }
+
+/* One-time "use my location" invite on Home. */
+.geo-invite { border-left: 3px solid var(--grape); }
+
+/* ---- Wave 5: visual polish — rhythm, calm surfaces, real states ------------- */
+/* Display type should not ride the 1.5 body line-height; tighten heading rhythm. */
+h1, h2, h3, .topbar h1, .home-section, .cat-title { line-height: 1.18; }
+.card h2, .card h3 { line-height: 1.2; }
+/* Empty states: constrained measure + centred so they read as intentional, not broken. */
+.empty { font-size: var(--fs-sm); line-height: 1.55; max-width: 42ch; margin-inline: auto; }
+/* Loading states (previously none): subtle skeleton shimmer + inline spinner. */
+.skeleton { position: relative; overflow: hidden; background: var(--line);
+  border-radius: var(--r-sm); min-height: 14px; }
+.skeleton::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-100%); animation: mk-shimmer 1.3s infinite; }
+@keyframes mk-shimmer { 100% { transform: translateX(100%); } }
+.spinner { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em;
+  margin-right: 0.4em; border: 2px solid var(--line); border-top-color: var(--teal);
+  border-radius: 50%; animation: mk-spin 0.7s linear infinite; }
+@keyframes mk-spin { 100% { transform: rotate(360deg); } }
+html[data-reduced-motion="on"] .skeleton::after,
+html[data-reduced-motion="on"] .spinner { animation: none; }
+/* The active tab lifts a touch so the current section is unmistakable. */
+.tabbar button[aria-current="page"] { font-weight: 800; }
+.tabbar button[aria-current="page"] .ic { transform: translateY(-1px) scale(1.08); }
+
+/* Month-grid travel calendar */
+.cal-head { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 8px; }
+.cal-head strong { min-width: 150px; text-align: center; }
+/* minmax(0, 1fr), not 1fr: a grid track's default min-width is `auto`, meaning it refuses to
+   shrink below its content. That was invisible while the weekday headers were the hard-coded
+   English "Mon"…"Sun", but they now come from the platform's locale data for whichever of the
+   29 interface languages is active, and Thai renders "อังคาร"/"พฤหัส" where English had three
+   letters. Left at 1fr those would push all seven columns wider than the viewport and give the
+   page a horizontal scroll at 375px. minmax(0, …) lets the tracks shrink; the wrapping rules
+   on .cal-wk below then let the label use two short lines instead of overflowing. */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-wk {
+  text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--ink-soft); padding: 2px 0;
+  min-width: 0; overflow-wrap: anywhere; line-height: 1.15;
+}
+.cal-cell { aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; padding: 4px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; font: inherit; cursor: pointer; }
+.cal-cell.cal-empty { border: none; background: none; cursor: default; }
+.cal-day { font-size: 13px; font-weight: 600; line-height: 1; }
+.cal-cell.cal-today { box-shadow: inset 0 0 0 2px var(--orange); }
+.cal-cell.cal-sel { background: var(--orange); border-color: var(--orange); color: #fff; }
+html[data-theme="dark"] .cal-cell.cal-sel, html[data-theme="dark"] .cal-cell.cal-sel .cal-day { color: var(--bg); }
+.cal-cell.cal-sel .cal-day { color: #fff; }
+.cal-dots { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; min-height: 8px; }
+.cal-dot { width: 6px; height: 6px; border-radius: 50%; }
+.cal-dot-inline { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: middle; margin-right: 3px; }
+.cal-thumb { width: 100%; max-height: 190px; object-fit: cover; border-radius: var(--r-md); margin: 8px 0 4px; display: block; border: 1px solid var(--line); cursor: pointer; background: var(--card-2, rgba(0,0,0,.05)); }
+/* Private personal calendar (cycle/mood/intimacy/pregnancy) */
+.field-lbl { font-size: .82rem; font-weight: 700; opacity: .72; margin: 2px 0; }
+.personal-card { border: 1px solid var(--line); }
+.preg-banner { border: 2px solid #B5179E; }
+
+/* ===== button/chip text fit — long labels wrap neatly and never overflow ===== */
+.btn, .chip {
+  white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.22;
+}
+/* keep a leading emoji from being squeezed or split off its label */
+.btn { padding-top: var(--sp-2); padding-bottom: var(--sp-2); }
+.chip { padding-top: 6px; padding-bottom: 6px; }
+/* full-width buttons align their (possibly multi-line) text centrally */
+.btn.block { text-align: center; }
+
+/* ===== contributions (levels + points) ===== */
+.contrib-hero { text-align: center; }
+.contrib-badge { font-size: 2.6rem; line-height: 1; margin-bottom: 4px; }
+.contrib-bar { height: 12px; border-radius: var(--r-pill); background: rgba(128,128,128,0.18); overflow: hidden; }
+.contrib-bar > span { display: block; height: 100%; background: var(--grad-sun); border-radius: var(--r-pill);
+  transition: width var(--dur) var(--ease); }
+.contrib-row { padding: var(--sp-2) 0; border-bottom: 1px dashed var(--line); }
+.contrib-row:last-child { border-bottom: none; }
+.contrib-suggest { justify-content: space-between; text-align: start; }
+
+/* ===== journal multi-photo thumbnails + scrapbook photo gallery ===== */
+.photo-thumbs { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.photo-thumb { position: relative; width: 84px; height: 84px; }
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); background: rgba(128,128,128,0.08); }
+.photo-thumb-x { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%;
+  border: none; cursor: pointer; background: var(--magenta); color: #fff; font-size: 13px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-soft); }
+.photo-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); margin-top: var(--sp-2); }
+.gallery-cell { position: relative; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm);
+  overflow: hidden; cursor: pointer; background: rgba(128,128,128,0.08); aspect-ratio: 1 / 1; font: inherit; }
+.gallery-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 6px; font-size: 0.7rem;
+  color: #fff; background: linear-gradient(transparent, rgba(0,0,0,0.6)); text-align: start;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== update-ready + undo toast (mk-v0.168.0; undo mk-v0.274.0) ==== */
+.update-toast, .snack-toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 60; display: flex; align-items: center; gap: var(--sp-3);
+  max-width: calc(100% - 32px); padding: 10px 12px 10px 16px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--r-pill); box-shadow: var(--shadow); font-size: var(--fs-sm);
+}
+.snack-toast .grow { flex: 1; min-width: 0; }
+.update-toast-btn { min-height: 40px; padding: 0 16px; border: none; border-radius: var(--r-pill);
+  background: var(--grad-sun); color: var(--on-fill); font: inherit; font-weight: 700; cursor: pointer; }
+.update-toast-x { min-height: 40px; min-width: 40px; border: none; background: none; color: var(--ink-soft);
+  font-size: 1rem; cursor: pointer; }
+
+/* ===== dietary highlighting + allergy/give-back (food profile) ====== */
+:root { --diet-ok: #2E9E5B; --diet-bad: var(--warn); }
+html[data-theme="dark"], html[data-skin="night"], html[data-skin="psychnight"] { --diet-ok: #47C97E; }
+.species-card.food-ok { border: 2px solid var(--diet-ok); }
+.species-card.food-bad { border: 2px solid var(--diet-bad); }
+.food-flag { display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--r-pill);
+  font-size: 0.8rem; font-weight: 800; color: #fff; flex: none; }
+.food-flag.ok { background: #1F7A47; }
+.food-flag.bad { background: #B23A16; }
+.diet-legend .food-flag { min-width: 18px; height: 18px; font-size: 0.7rem; vertical-align: middle; }
+/* Visible allergy warning on a dish list card — so the flagged allergen is perceivable
+   without hovering a tooltip and without relying on colour alone. */
+.food-warn { margin-top: 2px; font-size: var(--fs-sm); font-weight: 700; color: var(--diet-bad); }
+/* Spice caution for travellers with a baby/kids or who dislike heat — guidance, not a safety
+   flag, so it uses the warm amber tone rather than the red allergen colour. */
+.food-spice { margin-top: 2px; font-size: var(--fs-sm); font-weight: 600; color: var(--warn); }
+.diet-banner { border-radius: var(--r-sm); padding: 8px 10px; margin: 8px 0;
+  font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.diet-banner.ok { background: rgba(46, 158, 91, 0.14); border: 1px solid var(--diet-ok); }
+.diet-banner.bad { background: rgba(178, 58, 22, 0.16); border: 1px solid var(--diet-bad); }
+.allergy-card { border: 1px solid var(--warn); }
+.give-back { border: 1px solid var(--magenta); }
+/* Daily-habit morning strip on Today's plan */
+.daily-strip { border: 1px solid var(--teal); }
+.daily-strip .strip-row { justify-content: flex-start; text-align: start; gap: 10px; margin-top: 6px; }
+.daily-strip .strip-ic { font-size: 1.1rem; flex: none; }
+.daily-strip .strip-txt { text-align: start; min-width: 0; }
+.strip-budget { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.strip-budget .strip-amt { width: 92px; flex: none; }
+.strip-budget .strip-note { flex: 1 1 120px; min-width: 100px; }
+.strip-budget .strip-cur { font-weight: 700; flex: none; }
+.strip-budget .strip-add { flex: none; padding: 8px 14px; }
+/* Attention line for the backup reminder */
+.nudge-line { font-size: var(--fs-sm); font-weight: 600; color: var(--ink);
+  background: var(--sun-soft, rgba(240, 180, 40, 0.16)); border: 1px solid var(--sun, #E0A21A);
+  border-radius: var(--r-sm); padding: 8px 10px; }
+/* Emergency: hospital rows + first-aid do/don't lists */
+.sos-hosp { background: var(--surface-2, rgba(0,0,0,0.03)); }
+.sos-aid { margin: 2px 0 4px; padding-left: 18px; }
+.sos-aid li { margin: 3px 0; font-size: var(--fs-sm); line-height: 1.4; }
+.sos-aid.dont li { color: var(--warn); }
+
+/* Transport: per-place "Getting here & away" connection rows */
+.transit-row { padding: var(--sp-2) 0; border-top: 1px solid var(--line, rgba(0,0,0,0.08)); }
+.transit-row:first-of-type { border-top: 0; }
+.transit-row .fair { white-space: nowrap; }
+.transit-lines { margin: 4px 0 0; padding-left: 1.1rem; }
+.transit-lines li { margin: 1px 0; font-size: var(--fs-sm); }
+table.rent-price { border-collapse: collapse; width: 100%; margin: 6px 0 0; font-size: var(--fs-sm); }
+table.rent-price th, table.rent-price td { border: 1px solid var(--line, rgba(0,0,0,0.1)); padding: 5px 8px; text-align: start; }
+table.rent-price th { background: var(--bg); font-weight: 800; }
+
+/* Guided "walk-me" tour (TUT-1) overlay CSS removed along with the feature. */
+
+/* NAV-1 — value-first stepped first run + Home "here is what I set up" recap */
+.welcome-hero { margin-bottom: 6px; }
+.welcome-progress { display: flex; gap: 8px; justify-content: center; margin: 2px 0 14px; }
+.welcome-progress .wp-dot { width: 26px; height: 6px; border-radius: 999px; background: var(--line, rgba(0,0,0,.15)); }
+.welcome-progress .wp-dot.on { background: var(--sun, #E0A21A); }
+.welcome-progress .wp-dot.done { background: var(--sun-deep, #C98A12); }
+.welcome-nav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.welcome-nav .btn { min-height: 46px; }
+.welcome-skip { margin-top: 8px; }
+.welcome-more { margin-top: 12px; }
+
+/* The .net-choice block that used to sit here — a two-option "data, or fully offline?" answer —
+   went with onboarding's network step (see welcomeScreen in js/main.js). The app now uses a
+   connection when it has one instead of asking, and the state lives in the topbar signal icon,
+   so there is nothing left on any screen carrying these classes. */
+/* A disabled "Next →" must still read as text, not as a smudge: dim the whole control, and
+   say why with the cursor rather than by making the label unreadable. */
+.welcome-nav .btn[disabled] { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
+
+/* The field-guide download, reporting itself on Home (packStatusLine, js/screens/home.js).
+   Quiet by construction: this is a background task announcing itself, not something asking to
+   be dealt with, so it gets a normal card and no accent, no alarm colour and no progress bar
+   racing across the screen. The percentage in the text is the progress indicator. */
+.pack-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.pack-line-txt { margin: 0; flex: 1 1 auto; min-width: 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+.pack-line-act { flex: none; display: flex; gap: var(--sp-2); }
+/* A secondary control inside a status line, not a call to action — small enough to stay
+   subordinate to the sentence beside it, still a 34px target. */
+.tiny-btn { min-height: 34px; padding: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); }
+
+/* Settings → offline field guide: which tiers are on the device. */
+.pack-state { margin: var(--sp-1) 0 var(--sp-2); }
+.pack-count { margin: var(--sp-2) 0 0; }
+.pack-tiers { list-style: none; margin: 0 0 var(--sp-2); padding: 0; }
+.pack-tier { display: flex; align-items: baseline; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--ink-soft); }
+.pack-tier.is-done { color: var(--ink); }
+.pt-ic { flex: none; width: 16px; text-align: center; font-weight: 700; }
+.pt-size { margin-left: auto; padding-left: var(--sp-2); white-space: nowrap; color: var(--ink-soft); }
+.pack-tier.is-done .pt-ic { color: var(--good); }
+.pack-btns { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+/* "Best for <name>" (foryouScreen, js/screens/you.js).
+   The screen ranks places and now has to SHOW its reasoning, so the layout is built around a
+   reason line rather than a name and a star count. Two densities on purpose: the lead pick
+   gets the photograph at full width because it is the screen's answer to "where should I go",
+   and the runners-up get a 44px thumbnail because they are a shortlist to scan. */
+.fy-controls > summary { font-weight: 700; }
+.fy-controls-body { padding-top: var(--sp-2); }
+.fy-lbl { margin: var(--sp-2) 0 var(--sp-1); }
+.fy-hero-name { margin: var(--sp-2) 0 var(--sp-1); font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700; }
+.fy-hero-blurb { margin: 0 0 var(--sp-2); }
+/* The reason line is the point of the card, so it is the one thing here that takes an accent —
+   as TEXT on --card, which is what scripts/check-contrast.py measures. */
+.fy-hero-why { margin: 0 0 var(--sp-3); color: var(--teal-deep); font-weight: 600; }
+.fy-plan-title { margin: 0 0 var(--sp-2); }
+
+.fy-pick {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%; text-align: start;
+  background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer;
+  padding: var(--sp-2) 0; color: var(--ink); font-family: inherit; font-size: var(--fs-body);
+  min-height: 56px;
+}
+.fy-pick:first-of-type { border-top: 0; }
+.fy-pick-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-0h); }
+.fy-pick-name { font-weight: 600; }
+.fy-pick-meta { color: var(--ink-soft); font-size: var(--fs-sm); }
+.fy-pick-why { color: var(--teal-deep); font-size: var(--fs-sm); }
+.fy-common { margin: 0 0 var(--sp-2); color: var(--teal-deep); }
+.fy-pick-warn { color: var(--warn); font-size: var(--fs-sm); }
+/* Tabular figures so a column of ratings lines up on the decimal point. */
+.fy-pick-rate { flex: none; color: var(--ink-soft); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+/* No signal while data is ON is a fact about the room, not a setting — so the icon dims
+   rather than changing colour, which would read as a warning about something to fix. */
+.topbar-net.is-nosignal { opacity: 0.6; }
+.setup-recap { border: 1px solid var(--sun, #E0A21A); background: var(--sun-soft, rgba(240,180,40,.12)); margin-bottom: 10px; }
+/* F-02: the recap's heading IS its own disclosure now (setupRecapCard(), js/screens/welcome.js)
+   — closed by default so the itemised list no longer stands open on every first viewport. Same
+   weight as the old bare <strong> it replaces; the chevron itself comes from the generic
+   `details > summary::after` rule above, flex-aligned to the right by `display: flex` here. */
+.recap-detail > summary { display: flex; align-items: center; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.recap-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.recap-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; line-height: 1.45; }
+.recap-list .recap-ic { flex: 0 0 auto; font-size: 17px; line-height: 1.3; }
+
+/* Personal identifier — save-to-identifier toggle + the YOU-hub saved list */
+.id-pin-btn { margin: 2px 0 8px; }
+.id-pin-btn.on { background: var(--sun, #E0A21A); border-color: var(--sun-deep, #C98A12); color: #241a03; }
+.id-saved-row { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; }
+.id-saved-row:first-of-type { margin-top: 4px; }
+.id-saved-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: start;
+  background: rgba(0,0,0,0.03); border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: var(--r-2, 10px);
+  padding: 9px 11px; cursor: pointer; font: inherit; color: inherit; }
+.id-saved-main:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+html[data-theme="dark"] .id-saved-main { background: rgba(255,255,255,0.05); }
+.id-saved-emoji { flex: 0 0 auto; font-size: 22px; line-height: 1; }
+.id-saved-txt { display: flex; flex-direction: column; min-width: 0; }
+.id-saved-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.id-saved-sub { font-size: 12px; opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.id-remove { flex: 0 0 auto; align-self: center; }
+
+/* Quick-pin star on the identify browse cards (food / produce / wildlife). The card
+   becomes a flex row: a transparent main button + the star, so both stay real buttons. */
+.id-cardrow { gap: 4px; flex-wrap: wrap; }
+.id-cardmain { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--sp-3, 12px);
+  text-align: start; background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.id-cardmain:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: var(--r-2, 10px); }
+.id-star { flex: 0 0 auto; align-self: center; background: none; border: none; cursor: pointer;
+  font-size: 20px; line-height: 1; padding: 6px 4px; color: var(--muted, #8A8F98); }
+.id-star.on { color: var(--sun, #E0A100); }
+.id-star:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+/* Plays a species' call from the browse row, beside the star. Only rendered for the 50
+   species that have a recording, so it is never a dead control; sized to the star's own
+   rhythm so the pair reads as one set of controls rather than a button next to a glyph. */
+.id-play { flex: 0 0 auto; align-self: center; background: none; border: none; cursor: pointer;
+  font-size: 18px; line-height: 1; padding: 6px 5px; color: var(--teal-deep, #0A615B); }
+.id-play.is-playing { color: var(--warn, #C2570F); }
+.id-play[disabled] { opacity: .5; cursor: default; }
+.id-play:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+/* The recordist credit, or why a call would not play. Takes its own row under the controls
+   (hence flex-wrap on .id-cardrow) and collapses while empty, so a card that has never been
+   played is exactly as tall as one with no call at all. */
+.id-callstatus { flex: 0 0 100%; font-size: 12px; line-height: 1.4; margin-top: 4px; color: var(--muted, #8A8F98); }
+.id-callstatus:empty { display: none; }
+
+/* My identifier: per-row controls, tag chips, note, and the inline edit panel. */
+.id-viewtoggle { margin: 4px 0 10px; }
+.id-saved-block { margin-top: 8px; }
+.id-saved-block:first-of-type { margin-top: 4px; }
+.id-saved-block .id-saved-row { margin-top: 0; }
+.id-row-ctrls { flex: 0 0 auto; align-self: center; display: flex; align-items: center; gap: 4px; }
+.id-row-ctrls .chip { padding: 5px 8px; }
+.id-move[disabled] { opacity: .35; cursor: default; }
+.id-editbtn.on { background: var(--teal-deep); color: #fff; border-color: transparent; }
+.id-saved-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.id-tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px;
+  background: rgba(22,163,154,0.14); color: var(--teal-deep); white-space: nowrap; }
+html[data-theme="dark"] .id-tag { background: rgba(22,163,154,0.28); color: var(--teal, #38C6B4); }
+.id-saved-note { font-size: 12px; opacity: .8; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.id-edit-panel { margin: 6px 0 2px; padding: 10px 11px; border-radius: var(--r-2, 10px);
+  background: rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 6px; }
+html[data-theme="dark"] .id-edit-panel { background: rgba(255,255,255,0.06); }
+.id-edit-label { font-size: 11px; font-weight: 700; opacity: .65; text-transform: uppercase; letter-spacing: .03em; }
+.id-edit-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.id-tag.removable { cursor: pointer; border: none; font-size: 12px; padding: 3px 10px; }
+.id-tag.removable .x { margin-left: 6px; opacity: .7; }
+.id-tag-add { display: flex; gap: 6px; }
+.id-tag-addbtn { flex: 0 0 auto; }
+.id-tag-input, .id-note-input { flex: 1 1 auto; min-width: 0; padding: 8px 10px; border-radius: var(--r-2, 10px);
+  border: 1px solid var(--line, rgba(0,0,0,.12)); background: var(--card, #fff); color: inherit; font: inherit; }
+
+/* Weather visualisation — hourly watch-face ring + month calendar (mk-v0.327.0) */
+.wx-viz .wx-metric-row { margin: 2px 0 8px; justify-content: center; }
+/* The metric picker is now one labelled <select> ("Colour by") instead of six chips that
+   wrapped to two rows above the ring. Laid out as a single centred row. */
+/* Segmented metric picker (weather-ui.js). One row, six equal segments, hairline dividers
+   instead of six separate borders so it reads as one control. The pressed segment takes the
+   card's own accent rather than a tint, because at this size a tint is not readable as
+   "selected" on the darker skins. */
+.wx-metric-seg { display: flex; width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--card); }
+.wx-seg {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 1px; padding: var(--sp-2) 2px; min-height: 44px;
+  border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+  font-family: inherit; cursor: pointer; transition: background var(--dur) var(--ease);
+}
+.wx-seg:first-child { border-left: 0; }
+.wx-seg-ic { font-size: 1rem; line-height: 1; }
+.wx-seg-lbl { font-size: var(--fs-label); font-weight: 600; line-height: 1; white-space: nowrap; }
+.wx-seg:hover { background: color-mix(in srgb, var(--teal) 8%, transparent); }
+.wx-seg[aria-pressed="true"] { background: var(--teal-deep); color: #fff; }
+.wx-seg[aria-pressed="true"] .wx-seg-lbl { font-weight: 800; }
+html[data-theme="dark"] .wx-seg[aria-pressed="true"] { background: var(--teal); color: #0B1B1F; }
+/* "Upcoming forecast" folded closed by default — it is the tallest block in the card and a
+   look-ahead, so the card opens on the next 24 hours instead. */
+.wx-cal-fold > summary { cursor: pointer; margin: var(--sp-3) 0 var(--sp-2); font-weight: 700; }
+.wx-cal-fold > summary::marker { color: var(--muted); }
+.wx-ring-wrap { display: flex; justify-content: center; margin: 2px 0; }
+/* A bit bigger everywhere there is room — the ring is a scalable SVG (its label padding is
+   part of the same viewBox, see wxHourlyRingSvg), so growing it never risks clipping a label
+   the way a fixed-size raster would. Measured against the card's own content width (343px
+   card - 2*16px padding = 311px at a 375px phone) so the ring still sits with a little air
+   inside the card at the narrowest common width, while smaller/older phones (down to ~320px)
+   end up bigger than the old min(80vw,290px) cap too, not just capped the same. */
+.wx-ring { width: min(85vw, 300px); height: auto; }
+/* Hour labels around the ring — bumped from 11px/muted (hard to read at a glance, especially
+   at Home's old compact size) to 12px/bolder and full ink contrast instead of muted grey, plus
+   a short tick connecting each label to its wedge and an accent-coloured "now" label — so it
+   reads clearly which segment is which hour without needing to interpolate. */
+.wx-ring-lbl { font-size: 12px; fill: var(--ink, #2A2118); font-weight: 700; }
+.wx-ring-lbl-now { fill: var(--accent, #C0431A); }
+.wx-ring-tick { stroke: var(--muted, #8a8a8a); stroke-width: 1.4; }
+.wx-ring-now { fill: var(--accent, #C0431A); }
+.wx-ring-val { font-size: 30px; font-weight: 800; fill: var(--ink, #2A2118); }
+.wx-ring-sub { font-size: 13px; font-weight: 600; fill: var(--ink, #2A2118); }
+.wx-ring-sub2 { font-size: 10px; fill: var(--muted, #8a8a8a); letter-spacing: .1em; }
+html[data-theme="dark"] .wx-ring-lbl { fill: #F3ECDD; }
+html[data-theme="dark"] .wx-ring-val, html[data-theme="dark"] .wx-ring-sub { fill: #F3ECDD; }
+/* Tap-to-inspect: each hour wedge is clickable; the selected one gets an accent outline and
+   its full-layer breakdown appears in .wx-hour-detail, just below the ring. */
+.wx-wedge { cursor: pointer; }
+.wx-wedge:hover { opacity: 0.85; }
+.wx-wedge-sel { stroke: var(--accent, #C0431A); stroke-width: 2.5; }
+.wx-hour-detail { margin: 8px 0 4px; padding: 10px 12px; border-radius: var(--r-md, 10px); background: rgba(0,0,0,0.045); }
+html[data-theme="dark"] .wx-hour-detail { background: rgba(255,255,255,0.06); }
+.wx-detail-head { margin-bottom: 6px; font-size: var(--fs-sm); }
+.wx-detail-row { display: flex; justify-content: space-between; font-size: var(--fs-sm); padding: 2px 0; }
+.wx-detail-lbl { color: var(--ink-soft); }
+.wx-detail-val { font-weight: 700; }
+.wx-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.wx-cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted, #8a8a8a); padding-bottom: 2px; }
+.wx-cal-cell { min-height: 46px; border-radius: 8px; background: rgba(0,0,0,0.045); padding: 3px 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.wx-cal-cell.empty { background: none; }
+.wx-cal-cell.today { outline: 2px solid var(--accent, #C0431A); outline-offset: -1px; }
+.wx-cal-num { font-size: 11px; font-weight: 700; color: #1e1e1e; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.wx-cal-emo { font-size: 15px; line-height: 1.15; }
+.wx-cal-v { font-size: 10px; font-weight: 700; color: #1e1e1e; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+html[data-theme="dark"] .wx-cal-cell { background: rgba(255,255,255,0.06); }
+
+/* "Right now" card: current conditions + air quality + UV, one card with thin dividers
+   instead of three stacked cards saying the same "this is now" in three different boxes. */
+.wx-now-div { height: 1px; background: var(--line, rgba(0,0,0,.12)); margin: 10px 0; }
+/* A saved forecast read later: how old "now" is (audit F-21). */
+.wx-age { margin: var(--sp-1) 0 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+
+/* Label-over-value facts, two columns: "Right now" and each opened 7-day row. */
+.wx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-2); }
+.wx-stat { display: flex; flex-direction: column; min-width: 0; }
+.wx-stat-lbl { font-size: var(--fs-label); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+.wx-stat-val { font-weight: 700; overflow-wrap: anywhere; }
+.wx-day-stats { margin: var(--sp-1) 0 var(--sp-2); }
+.wx-sun-line, .wx-moon-line { margin: 0; }
+.wx-moon-line { margin-top: var(--sp-1); }
+
+/* Sea & tides: coastal cities only. Severity colours match the beach card's sea line. */
+.wx-sea-h { margin: 0 0 var(--sp-1h); }
+.wx-sea-line { font-weight: 700; margin: 0; }
+.wx-sea-line.on { color: var(--good); }
+.wx-sea-line.off { color: var(--warn); }
+.wx-sea-sub { margin: var(--sp-1) 0 0; }
+.wx-tide-now { font-weight: 700; margin: 0 0 var(--sp-1h); }
+/* One tide per row: two columns squeezed "Sat 03:45 AM" onto three lines at 375px. */
+.wx-tides { display: flex; flex-direction: column; gap: 4px; }
+.wx-tide { display: grid; grid-template-columns: 14px 3.2em 1fr auto; align-items: baseline; gap: 6px; font-size: var(--fs-sm); }
+.wx-tide-ic { font-size: 11px; }
+.wx-tide.low .wx-tide-ic { color: var(--ink-soft); }
+.wx-tide-lbl { font-weight: 700; }
+.wx-tide-t { white-space: nowrap; }
+.wx-tide-h { font-weight: 700; white-space: nowrap; text-align: right; }
+.wx-sea-days-h { font-size: var(--fs-label); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: var(--sp-1); }
+.wx-sea-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.wx-sea-day { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 8px; background: rgba(40, 120, 200, 0.10); font-size: 12px; min-width: 0; overflow-wrap: anywhere; text-align: center; }
+.wx-sea-day.off { background: rgba(214, 120, 40, 0.16); }
+.wx-sea-day-v { font-weight: 700; }
+.wx-sea-foot { margin: var(--sp-2) 0 0; }
+
+/* Compact 5-day strip inside the real map's weather-pin popup (js/map.js weatherStripNode). */
+.mk-wx-strip { display: flex; gap: 6px; margin-top: 6px; }
+.mk-wx-strip-day { display: flex; flex-direction: column; align-items: center; flex: 1 1 0; min-width: 0; font-size: 11px; text-align: center; }
+.mk-wx-strip-d { font-weight: 700; color: var(--ink-soft); }
+.mk-wx-strip-e { font-size: 15px; line-height: 1.2; }
+.mk-wx-strip-t { font-weight: 600; white-space: nowrap; }
+
+/* Forecast-source picker (weather-ui.js wxSourceSeg): the multi-model average plus each named
+   model. Same control as the ring's .wx-metric-seg above — a different axis (which source, not
+   which measurement) — shared by the Weather screen's 10-day card and this map popup, so
+   picking a source in either place looks and behaves identically. */
+.wx-source-seg { display: flex; width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--card); }
+/* Compact variant for the map popup, which is only 280px wide: a row instead of a column,
+   smaller type, so five segments still fit next to the strip below them. */
+.mk-wx-source-seg { margin-top: 6px; }
+.mk-wx-source-seg .wx-seg { flex-direction: row; min-height: 30px; padding: 3px 2px; font-size: 10px; }
+.mk-wx-source-seg .wx-seg-lbl { font-size: 10px; }
+
+/* A printed unit that switches when tapped (°C/°F, km/h/mph, mm/in, m/ft, km/mi, hPa/inHg). The
+   dotted underline is the whole affordance: it costs no space, which was the point. */
+.u-tap { cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: 3px; }
+.u-tap:hover { text-decoration-style: solid; }
+.u-tap:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+/* A unit tap re-renders the Weather screen and puts the traveller back at the same scroll
+   position. With the app-wide `content-visibility: auto` every off-screen card is a 90px
+   placeholder until painted, so the rebuilt page was far shorter than the one it replaced and the
+   restore landed somewhere else entirely. This screen is about ten cards; render them all. */
+.wx-screen .card { content-visibility: visible; }
+
+/* Hourly detail strip: next 24 hours, all metrics (temp/rain/wind) at once — the ring above
+   shows one metric at a time by design, this is its detailed, scrollable companion. */
+.wx-hourly-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 2px 0 4px; }
+.wx-hourly-row { display: flex; gap: 8px; padding-bottom: 4px; }
+.wx-hourly-cell { flex: 0 0 auto; min-width: 58px; text-align: center; padding: 8px 4px;
+  border-radius: var(--r-md); background: rgba(0,0,0,0.045); }
+.wx-hourly-t { font-size: var(--fs-label); font-weight: 700; color: var(--ink-soft); }
+.wx-hourly-emo { font-size: 1.3rem; line-height: 1.3; margin: 2px 0; }
+.wx-hourly-temp { font-weight: 800; color: var(--ink); font-size: var(--fs-sm); }
+.wx-hourly-pp, .wx-hourly-wind { font-size: 10px; color: var(--muted, #8a8a8a); }
+html[data-theme="dark"] .wx-hourly-cell { background: rgba(255,255,255,0.06); }
+
+/* Journal voice notes (mk-v0.329.0) */
+.entry-audio { width: 100%; margin: 4px 0; }
+.jr-audio-box { margin-top: 6px; }
+.entry-audio-wrap { margin-top: 8px; }
+.jr-rec-stop { background: var(--magenta, #C0431A); color: #fff; border-color: transparent; }
+
+/* Places quick-view collapsible rows (mk-v0.330.0) */
+.place-qrow { border-left: 3px solid var(--cat, var(--teal, #16A39A)); border-radius: 10px;
+  background: var(--card, #fff); margin: 6px 0; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+html[data-theme="dark"] .place-qrow { background: rgba(255,255,255,0.045); box-shadow: none; }
+.pqr-summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 10px 12px; }
+.pqr-summary::-webkit-details-marker { display: none; }
+.pqr-num { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 12px;
+  font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.pqr-main { flex: 1 1 auto; min-width: 0; }
+.pqr-name { font-weight: 700; font-size: var(--fs-sm); line-height: 1.2; }
+.pqr-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 3px; font-size: 12px; } .pqr-meta > * { min-width: 0; max-width: 100%; } .pqr-meta .attr-tag { white-space: normal; }
+.pqr-rating { color: var(--gold, #E0A100); font-weight: 700; }
+.pqr-price { color: var(--muted, #7a7a7a); }
+.pqr-star { flex: 0 0 auto; background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer;
+  color: var(--gold, #E0A100); padding: 2px; }
+.pqr-chev { flex: 0 0 auto; opacity: .5; transition: transform .15s ease; }
+.place-qrow[open] .pqr-chev { transform: rotate(180deg); }
+.pqr-body { padding: 0 12px 12px; }
+.pqr-photo { width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; margin: 4px 0 8px; }
+.pqr-compare { flex: 0 0 auto; background: none; border: none; font-size: 17px; line-height: 1; cursor: pointer;
+  color: var(--ink-soft, #7a7a7a); padding: 2px; }
+.pqr-compare[aria-pressed="true"] { color: var(--orange); }
+
+/* Compare tray (Places) — docked above the tab bar, only visible once >=1 place is ticked. */
+.compare-tray {
+  position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  z-index: 11; max-width: 720px; margin: 0 auto;
+  background: var(--card); border-top: 3px solid transparent; border-image: var(--rule-brand) 1;
+  padding: var(--sp-3) var(--sp-4); box-shadow: var(--shadow-up);
+}
+.compare-table { display: flex; flex-direction: column; gap: 0; overflow-x: auto; }
+.compare-row { display: grid; grid-template-columns: 84px repeat(auto-fit, minmax(0, 1fr)); gap: 8px;
+  padding: 8px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.compare-row:last-child { border-bottom: none; }
+.compare-row.compare-head { border-bottom: 2px solid var(--line); }
+.compare-label { font-size: 12px; }
+.compare-cell { font-size: 13px; word-break: break-word; }
+
