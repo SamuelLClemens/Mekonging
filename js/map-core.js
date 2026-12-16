@@ -28,7 +28,7 @@ const SATELLITE_ATTR = 'Imagery © Esri — Source: Esri, Maxar, Earthstar Geogr
 // satellite imagery, so it needs no new CSP entry and no API key. Shown when the user picks
 // "Map" instead of "Satellite"; like satellite it is cached to mk-tiles for offline reuse and
 // falls back to the self-hosted geometry basemap when a tile cannot load.
-export const STREET_ATTR = 'Streets © Esri — HERE, Garmin, USGS, © OpenStreetMap contributors';
+export const STREET_ATTR = 'Streets © Esri \u2014 HERE, Garmin, USGS, © OpenStreetMap contributors';
 
 // How far each Esri basemap is actually surveyed in this region — NOT how far MapLibre will
 // let you zoom.

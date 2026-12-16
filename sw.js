@@ -747,7 +747,7 @@ const MANIFEST = {
   'js/main-shell.js': '0e0f4350',
   'js/main-things.js': '2ff70dff',
   'js/main.js': '3097b1a4',
-  'js/map-core.js': 'c95b48b9',
+  'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
   'js/map-views.js': '6f281c44',
