@@ -1,3 +1,8 @@
+# Handoff: 2026-12-16 (MK-P3D PR 3 and PR 4)
+
+## MK-P3D PR 3 and PR 4 (2026-12-16)
+PR 3 ([PR 251](https://github.com/SamuelLClemens/Mekonging/pull/251), tools only): `scripts/map-probe.js`, `tools/map-probe/`. PR 4, `mk-v0.723.0`: `js/map-core.js` and `js/map-views.js` cut out of `js/map.js` (2,365 to 1,848 lines), probe equal in all five modes, details in `docs/SPLIT-MAP-STYLE.md` 2.8. Next: PR 5 (layer contract and `map-layers-poi.js`), one release at a time. Open from PR 2: the A/A speed run, the country route sweep and a real-phone check (owner desk MK2-3); the MANIFEST block should leave `sw.js` (ceiling 1,514).
+
 # Handoff: 2026-12-14 (score and plan, docs only, no release)
 
 ## MK-P3D (2026-12-16, no version bump: design document only)
