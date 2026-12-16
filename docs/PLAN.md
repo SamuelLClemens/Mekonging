@@ -623,3 +623,5 @@ Expected average (ESTIMATED): today 5.4 over 15 scored; code only: about 7.3; wi
 - MK-E15 part 2 shipped (`mk-v0.719.0`, 2026-12-15): "your trip today" card on Home. Open: a streak or daily tip is not built; first run under 60 s is not re-timed.
 - MK-P2 rest shipped in `mk-v0.720.0` (2026-12-15): see `docs/HANDOFF.md`. Still open from MK-P2: topbar icon width (owner ruling).
 - MK-C13 shipped in `mk-v0.721.0` (2026-12-15): see `docs/CODE-QUALITY.md`. Open: 23 dead functions, the two library upgrades, `noteError` (MK-P7 part 2).
+
+- MK-P3D follow-ups added 2026-12-16 (PR 3, from the PR 2 session): (1) move the generated MANIFEST block out of `sw.js`, which sits at its recorded ceiling of 1,510 lines and gains two lines per new shipped file (`scripts/file-size-baseline.json`; owner desk MK2-2); (2) an A/A speed run on the 7-sheet CSS split (the 10-run figures of `docs/SPLIT-MAP-STYLE.md` 2.6 had no A/A control) and the route sweep on the 4 country entries that PR 2 replaced with byte identity plus the digest.

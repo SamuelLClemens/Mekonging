@@ -169,6 +169,10 @@ One helper, `scripts/css_bundle.py`, returns the stylesheet list by reading the 
 
 ---
 
+### 2.7 PR 3 as built (2026-12-16, no version bump)
+
+`scripts/map-probe.js`, `tools/map-probe/probe.py` and `tools/map-probe/README.md` (tools only, nothing shipped). Software GL works with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist` (the "UNTESTED" flag set of 5.2 is now tested): `initMap` reaches 35 layers and 13 source ids, and the hospital, ATM, bus, trail, bike and scenic sources fill from the shipped data (hospitals 7,094, ATMs 238, bus 13,144 features). Measured on `72e632c`, all five modes (full, embed, cluster, weather, visit): noise 0, before equals after. Planted defect (two layer click handlers swapped) printed `moved 2`, exit 1. The first version sorted the handler log and missed that plant; the log now keeps init order. A paint change was not planted. Limits are in the tool's README.
+
 ## 3. Ordered list of PRs
 
 All are strictly stacked (each releases a version). Each PR runs the guard list from `CLAUDE.md` locally first and is pushed once. "Digest" is `tools/style-digest/digest.py`, "probe" is the map probe of section 5, "sweep" is `scripts/route-sweep.js`.
