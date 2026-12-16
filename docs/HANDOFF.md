@@ -1,5 +1,8 @@
 # Handoff: 2026-12-14 (score and plan, docs only, no release)
 
+## MK-P3D (2026-12-16, no version bump: design document only)
+`docs/SPLIT-MAP-STYLE.md`: how to bring `js/map.js` (2,365 lines; `initMap` alone is 1,444) and `css/style.css` (4,517 lines) under 1,500. JS: five new files (`map-core`, `map-views`, `map-layers-poi`, `map-layers-transit`, `map-overlays`), `map.js` stays a facade with a frozen export set and controller; layer factories take `{ map, maplibregl, ... }` (measured: the layer blocks read no other `initMap` local). CSS: six contiguous eager pieces in the old order (cut points checked at depth 0), proved by byte identity plus the computed-style digest; nothing goes to `refined.css`. Nine PRs listed with guard, proof, risk and rollback. Next: MK-P3 step 2 (the CSS cut), then the map probe (step 3). Not verified: the software-GL flags for the probe in headless Chrome (marked UNTESTED in the document); PR 9 (lazy layers) is a behaviour change and needs its own measurement.
+
 ## MK-C12b (2026-12-16, no version bump: tool and docs only)
 Leader pair measured at 375 px with `tools/design-audit/leaders.py` (Wanderlog 3 pages, Google Maps search and shell). Result in `docs/DESIGN-LEADERS.md`: touch and spacing thresholds stay, the leaders do not meet them either; C12 stays 5. Open: per-control pressed-state and slow-link loading tests on Mekonging, which would move points 9 and 10.
 
