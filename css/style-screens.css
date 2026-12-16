@@ -1,0 +1,1173 @@
+/* --- phrasebook --- */
+/* Talk redesign: language dropdown + My Dictionary shortcut, replacing the old row of 8
+   language chips (lang-tabs) — a wall of buttons to save space on and not overwhelm with. */
+.talk-top-row { display: flex; gap: var(--sp-2); align-items: center; margin-bottom: var(--sp-3); flex-wrap: wrap; }
+.talk-top-row select {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; font-family: inherit; font-size: var(--fs-base);
+  border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3);
+  background: var(--card); color: var(--ink);
+}
+.talk-top-row .btn { flex: none; }
+.cat-title { font-size: var(--fs-h3); color: var(--head-accent, var(--magenta)); margin: var(--sp-4) 0 var(--sp-2);
+  text-transform: uppercase; letter-spacing: 0.04em; }
+/* Talk T2: folded, ranked phrase categories — same visual pattern as Places' rank/collapse
+   fold (.place-cat-group etc.), reused here under its own name for clarity in this section. */
+.place-cat-group, .phrase-cat-group { border: 1px solid var(--line); border-left: 4px solid var(--cat, var(--ink-soft)); border-radius: var(--r-lg); margin: var(--sp-2) 0; overflow: hidden; }
+.place-cat-summary, .phrase-cat-summary { cursor: pointer; list-style: none; user-select: none; font-weight: 800; color: var(--ink); background: var(--card); padding: var(--sp-4); display: flex; align-items: center; justify-content: space-between; }
+/* Chevron and rotation inherited from the shared `details > summary` rule. */
+.place-cat-summary::after, .phrase-cat-summary::after { font-size: var(--fs-sm); }
+.place-cat-summary:hover, .phrase-cat-summary:hover { filter: brightness(0.98); }
+.place-cat-body, .phrase-cat-body { padding: var(--sp-2) var(--sp-2) var(--sp-4); }
+/* Talk T3: jump-chip row above the phrase list; the Emergency chip gets a coral accent so it
+   reads as the "reach it fast" one, matching the app's existing SOS colour language. */
+/* Emergency & health, marked on the fold itself. Only the 4px left border is coloured —
+   the summary text stays --ink so no contrast ratio changes on any skin. */
+.phrase-cat-sos { --cat: var(--warn); }
+.phrase {
+  display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0;
+  border-bottom: 1px dashed var(--line);
+}
+.phrase .en { font-weight: 800; }
+.phrase .native { font-size: 1.2rem; color: var(--grape); }
+html[data-theme="dark"] .phrase .native { color: var(--pink); }
+.phrase .roman { color: var(--ink-soft); font-size: var(--fs-sm); font-style: italic; }
+.phrase .note { color: var(--ink-soft); font-size: var(--fs-sm); }
+.phrase .grow { flex: 1; min-width: 0; }
+.lbl { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin-right: var(--sp-1); }
+.speak {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--grad-teal); color: #fff; font-size: 1.1rem;
+}
+.speak:hover { filter: brightness(1.08); }
+.speak[disabled] { opacity: 0.3; cursor: not-allowed; filter: grayscale(1); }
+/* A speaker toggled into its own Stop control while playing, or the translation player's Play
+   toggled into Pause — see js/screens/phrasebook.js. Distinct from the ready-to-play gradient so
+   the same button reads as a different action, not a state of the phrase. */
+.speak.is-playing, .btn.is-playing { background: var(--warn); }
+.btn.is-playing { color: var(--on-fill); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }   /* --btn-ink may be dark; the danger fill needs white */
+.phrase-ctrls { flex: none; display: flex; gap: var(--sp-1); align-items: center; }
+.phrase .grow.tappable { cursor: pointer; border-radius: var(--r-2); }
+.phrase .grow.tappable:hover { background: rgba(0,0,0,0.03); }
+.phrase .grow.tappable:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Personal phrasebook: essentials, pins, and per-row pin/hide/reorder controls */
+.essentials-cat { border-left-color: var(--teal); }
+.pins-card { border: 1px dashed var(--grape); }
+.phrase.essential { border-bottom-style: solid; }
+.num-chips, .phrase-chips { gap: var(--sp-1); }
+.num-chips .chip, .phrase-chips .chip { display: inline-flex; gap: 4px; align-items: baseline; }
+.num-chips .chip [lang], .phrase-chips .chip [lang] { font-size: 1.05rem; }
+/* Talk redesign: a pinned phrase's compact chip carries a small marker so it stands out
+   without needing its own pin button (pin/hide/copy live in the tap-to-show-large view). */
+.phrase-chip.pinned { border-color: var(--sun); }
+.chip-pin-dot { font-size: 0.85rem; }
+/* Secondary controls (pin, hide, reorder, restore) sit quieter than copy/speak. */
+.speak.pin, .speak.hide, .phrase-ctrls .speak[title="Move up"], .phrase-ctrls .speak[title="Move down"], .phrase-ctrls .speak[title="Restore"] {
+  width: 34px; height: 34px; font-size: 0.95rem; background: transparent; color: var(--ink-soft); border: 1px solid var(--line);
+}
+.speak.pin:hover, .speak.hide:hover { background: rgba(0,0,0,0.05); filter: none; }
+.speak.pin.on { background: var(--sun); color: var(--ink); border-color: transparent; }
+.hidden-reveal { margin-top: var(--sp-3); }
+.hidden-reveal summary { cursor: pointer; color: var(--ink-soft); font-size: var(--fs-sm); padding: var(--sp-2) 0; }
+.hidden-reveal .phrase { opacity: 0.72; }
+
+/* Personal dictionary: per-phrase notes shown under a saved phrase. */
+.dict-card { border: 1px dashed var(--grape); }
+.dict-note-wrap { margin: 2px 0 var(--sp-2); }
+.dict-note { color: var(--ink-soft); font-size: var(--fs-sm); font-style: italic; padding: 2px 0 4px; }
+.dict-note[hidden] { display: none; }
+.dict-note-edit { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--sp-2); font: inherit; margin-top: 4px; background: var(--card); color: var(--ink); }
+.dict-note-save { width: auto; padding: 6px 14px; margin-top: 4px; }
+/* .btn sets display:inline-flex at the same specificity as the [hidden] UA default, which
+   wins the cascade and defeats it — pre-existing bug (every note editor's "Save note" button
+   stayed visible even with the hidden attribute set), noticed while building the custom-
+   translation note editor above; same fix pattern as .dict-note[hidden] just above. */
+.dict-note-save[hidden] { display: none; }
+
+/* Expenses vs budget: donut, legend, progress bar, projection, category chips. */
+.budget-head { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
+.budget-donut { flex: none; width: 118px; height: 118px; }
+.donut { width: 118px; height: 118px; transform: rotate(0deg); }
+.donut-top { font-size: 7px; font-weight: 800; fill: var(--ink); }
+.donut-sub { font-size: 3.1px; fill: var(--ink-soft); letter-spacing: 0.3px; }
+.budget-legend { flex: 1 1 150px; min-width: 150px; display: flex; flex-direction: column; gap: 4px; }
+.blg-row { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
+.blg-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.blg-lbl { flex: 1; }
+.blg-val { font-weight: 600; }
+.budget-bar { height: 9px; border-radius: 6px; background: var(--line); overflow: hidden; margin-top: var(--sp-3); }
+.budget-bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 6px; }
+.budget-bar-fill.over { background: var(--magenta); }
+.budget-proj { margin: 4px 0 0; font-size: var(--fs-sm); font-weight: 600; }
+.budget-proj.under { color: var(--teal-deep, var(--teal)); }
+/* Over budget is a warning, and --warn is the token for that — it also happens to be the
+   only one of the two that clears AA on every surface (5.51-6.49 vs --magenta's 2.78 on
+   tropical). The semantic fix and the contrast fix are the same edit. */
+.budget-proj.over { color: var(--warn); }
+.budget-set { margin-top: var(--sp-3); }
+.budget-set summary { cursor: pointer; color: var(--ink-soft); font-size: var(--fs-sm); padding: var(--sp-2) 0; }
+/* --sun is a light fill on six of the seven skins, but --ink flips to a light cream on the dark
+   ones, so the active chip painted cream-on-amber at 1.37-2.37:1. A fixed dark ink is right for
+   every skin whose --sun is warm (5.97-10.02:1); Silk alone makes --sun a deep green, where
+   white is the readable choice (5.13:1). */
+.exp-cat-pick .chip.on { background: var(--sun); color: var(--badge-ink); border-color: transparent; font-weight: 700; }
+:root[data-skin="silk"] .exp-cat-pick .chip.on { color: #fff; }
+/* expCatPicker is now a <select> plus one optional action row (＋ New category / ✕ Remove this
+   one), replacing the wrap-to-three-rows wall of one chip per category. The select inherits the
+   app's normal form styling; only the action row needs laying out. gap on the parent rather
+   than margins on the children, per the spacing pass. */
+.exp-cat-pick { display: flex; flex-direction: column; gap: var(--sp-2); }
+.exp-cat-pick > select { width: 100%; }
+.exp-cat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+/* Settings → Home screen: the Quick access chip chooser. Two columns at phone width so the
+   ten options do not become a long scroll, one column if the labels need the room. Each row
+   is a <label> wrapping its checkbox, so the whole row is the tap target — min-height keeps
+   it over the WCAG 2.5.8 minimum. */
+.qc-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-1) var(--sp-3); }
+.qc-choice { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; cursor: pointer; font-size: var(--fs-sm); }
+.qc-choice input { flex: 0 0 auto; }
+/* Spacing laid out by the card via gap rather than a margin on each child, so this section
+   adds no inline spacing declarations (see scripts/check-spacing.py). */
+.qc-card { display: flex; flex-direction: column; gap: var(--sp-2); }
+.qc-card > h2, .qc-card > p { margin: 0; }
+.exp-cat-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+/* Custom expense categories: the in-place "+ Add" text field inside expCatPicker (mirrors
+   .id-tag's shape). */
+.exp-cat-new { font-family: inherit; font-size: var(--fs-sm); padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--r-pill, 999px); background: var(--card); color: var(--ink); min-width: 0; width: 120px; }
+/* min-height: the label is the tap target for the checkbox it wraps, and it measured 88x22 on
+   a 375px screen — under the 24px WCAG 2.5.8 minimum. The row is flex-centred, so the extra
+   two pixels go to the target and nothing moves visually. */
+.exp-monthly-toggle { display: flex; align-items: center; gap: 6px; min-height: 24px; font-size: var(--fs-sm); color: var(--ink-soft); margin: var(--sp-2) 0; cursor: pointer; }
+.exp-monthly-toggle input { margin: 0; }
+/* Cash withdrawals: its own accent so the wheel reads as a distinct tool from the day-to-day
+   category donut just above it, plus the 14-day spend sparkline. A fold nested inside this
+   card (Recent withdrawals) still wants the same breathing room .budget-set gets above it. */
+.withdrawals-card { border-top: 4px solid #B15C2E; }
+.withdrawals-card .foldcard { margin-top: var(--sp-3); }
+/* Trip-elapsed vs. budget-withdrawn pace: two slim reused .budget-bar tracks, each with its
+   own fill colour so the two clocks stay visually distinct at a glance. */
+.pace-row { margin-top: var(--sp-3); }
+.pace-lbl { display: block; font-size: var(--fs-xs); color: var(--ink-soft); }
+.pace-row .budget-bar.pace-bar { margin-top: 3px; }
+.pace-fill-trip { background: var(--ink-soft); }
+.pace-fill-wd { background: #B15C2E; }
+/* Daily spend trend: each bar stacks one segment per category (colour from expCatsAll()),
+   bottom-up in a fixed order via column-reverse, so the same category always occupies the
+   same band from one day's bar to the next. */
+.spark-row { display: flex; align-items: flex-end; gap: 3px; height: 64px; margin-top: 4px; }
+.spark-bar { flex: 1 1 0; height: 100%; display: flex; flex-direction: column-reverse; min-width: 0; border-radius: 3px 3px 0 0; overflow: hidden; }
+.spark-bar span { display: block; width: 100%; min-height: 2px; }
+/* Modernised expense form + log row */
+.exp-add-card .field { margin-top: var(--sp-3); }
+/* "On what?" — the remembered-titles dropdown stacked over the free-text field, as one
+   field. Replaces .exp-title-chips, a row of one-tap buttons that grew a new control for
+   every repeated expense; see expTitlePicker in js/budget-ui.js. */
+.exp-title-pick { display: flex; flex-direction: column; gap: var(--sp-2); }
+.exp-title-pick select, .exp-title-pick input { width: 100%; }
+/* Compact variant: same fields, same labels, same placeholder text — only the vertical
+   rhythm tightens (card padding, field-to-field gaps, label-to-input gap). Used on Home's
+   "Budget" fold, where this same shared card sits inside an already-scrolling stack of
+   collapsibles and should take up less room without shortening a single word of copy. */
+.exp-add-compact { padding: var(--sp-3); }
+.exp-add-compact h2 { margin: 0 0 var(--sp-1); }
+.exp-add-compact .field { margin-top: var(--sp-2); margin-bottom: var(--sp-2); }
+.exp-add-compact .field label { margin-bottom: 2px; }
+.exp-add-compact .exp-title-pick { gap: var(--sp-1); }
+.exp-add-compact .btn.block { margin-top: var(--sp-2); }
+.exp-row {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-2); border-radius: var(--r-lg);
+  border-bottom: 1px solid var(--line);
+}
+.exp-row:last-child { border-bottom: none; }
+.exp-row-cat {
+  flex: none; width: 34px; height: 34px; border-radius: var(--r-pill);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.exp-row-mid { flex: 1 1 auto; min-width: 0; }
+.exp-row-note { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exp-row-date { font-size: var(--fs-xs); margin-top: 1px; }
+.exp-row-amt { flex: none; text-align: right; font-size: var(--fs-sm); }
+.exp-row-approx { display: block; font-size: var(--fs-xs); }
+.exp-row-actions { flex: none; display: flex; gap: 4px; }
+
+/* "Show to a local": full-screen, very large native script */
+.bigphrase {
+  position: fixed; inset: 0; z-index: 200; background: var(--cream);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.bigphrase-inner { max-width: 92vw; text-align: center; }
+.bp-en { font-size: 1.1rem; color: var(--ink-soft); margin-bottom: 16px; }
+.bp-script { font-size: 13vw; line-height: 1.18; color: var(--ink); font-weight: 800; word-break: break-word; }
+.bp-roman { font-size: 1.6rem; color: var(--teal-deep); margin-top: 16px; font-style: italic; }
+html[data-theme="dark"] .bp-roman { color: var(--teal); }
+.bp-note { font-size: 1rem; color: var(--ink-soft); margin-top: 12px; }
+.bp-actions { display: flex; gap: 10px; justify-content: center; margin-top: 22px; }
+.bp-hint { margin: var(--sp-2) 0 0; }
+
+/* Map city markers: a count bubble at region zoom, a small place-name label zoomed in */
+.linklike { background: none; border: none; padding: 0; color: var(--teal-deep); font: inherit; text-decoration: underline; cursor: pointer; }
+/* S8/F-24: "Open your dictionary →" (js/screens/phrasebook.js) measured 152x21, under the 24px
+   minimum. Scoped to this one inline text link rather than every .linklike (most already sit
+   inside a row with its own padding) — same invisible-::before fix as the topbar icons and
+   .info-tip above (search "44x44 and centred"): the tappable area grows, the underlined text
+   does not. */
+.linklike-tap44 { position: relative; display: inline-block; }
+.linklike-tap44::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
+html[data-theme="dark"] .linklike { color: var(--teal); }
+.mk-city { font-family: var(--font-ui, system-ui, sans-serif); font-weight: 700; white-space: nowrap; user-select: none; line-height: 1; }
+.mk-city.bubble { color: #fff; background: var(--teal-deep); padding: 4px 9px; border-radius: 999px;
+  font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.5); }
+.mk-city.label { color: var(--ink); background: transparent; font-size: 11px; font-weight: 800;
+  text-shadow: 0 0 3px var(--card), 0 0 4px var(--card), 0 0 4px var(--card); }
+html[data-theme="dark"] .mk-city.label { color: #fff; text-shadow: 0 0 3px #000, 0 0 4px #000; }
+.banner {
+  background: linear-gradient(135deg, rgba(242,169,59,0.22), rgba(214,51,108,0.16));
+  border: 1px solid var(--line); color: var(--ink);
+  border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); font-size: var(--fs-sm); margin-bottom: var(--sp-3);
+}
+
+
+/* Read-aloud reader: a play/pause button + a speed toggle. Compact so it sits under a
+   paragraph without dominating it. */
+.read-aloud { display: flex; gap: var(--sp-2); align-items: center; margin-top: var(--sp-2); flex-wrap: wrap; }
+.read-aloud .read-play { flex: 0 1 auto; }
+.read-aloud .read-rate { flex: 0 0 auto; min-width: 56px; font-variant-numeric: tabular-nums; }
+.read-aloud .read-play.playing { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+/* --- places --- */
+.tier { font-size: var(--fs-label); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+        padding: 3px var(--sp-2); border-radius: var(--r-pill); color: #fff; }
+.tier.low { background: var(--tier-low); }
+/* White on --tier-mid (#E07A1F) measures 3.01:1 at this size; the same fill with --badge-ink
+   reaches 5.67:1, so the price band keeps its orange and the "$$" becomes readable. */
+.tier.mid { background: var(--tier-mid); color: var(--badge-ink); }
+.tier.high { background: var(--tier-high); }
+.tier.any { background: var(--grape); }
+.cats { display: flex; gap: var(--sp-1); flex-wrap: wrap; }
+.cat-tag { font-size: var(--fs-label); color: #fff; background: var(--teal-deep);
+           border-radius: var(--r-pill); padding: 3px var(--sp-2); text-transform: capitalize; }
+/* Round colour swatch used to key filter chips to the same colours as the tags/legend. */
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+          vertical-align: middle; box-shadow: 0 0 0 1px rgba(0,0,0,0.18); }
+.color-key .cat-tag { text-transform: none; }
+/* "Things to do" — a list-first screen: compact header, then reachable picks in cards
+   that carry a recognition thumbnail and short "why now" reason chips. */
+.todo-card { text-align: start; width: 100%; display: flex; gap: 10px; align-items: stretch; }
+.todo-body { flex: 1 1 auto; min-width: 0; }
+.todo-thumb { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 10px; object-fit: cover; align-self: center; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+.todo-thumb-ph { display: flex; align-items: center; justify-content: center; font-size: 1.6rem; line-height: 1; }
+.todo-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0; }
+.todo-reason { font-size: var(--fs-label); background: rgba(0,0,0,0.06); border-radius: var(--r-pill); padding: 2px 8px; }
+[data-theme="dark"] .todo-reason { background: rgba(255,255,255,0.09); }
+/* Compact conditions header — glanceable, never pushes the list below the fold. */
+.todo-header { margin-bottom: 6px; }
+.todo-scope { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0; }
+.todo-scope-city { font-weight: 700; }
+.todo-cond { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.todo-cond-chip { font-size: var(--fs-label); background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--r-pill); padding: 3px 9px; white-space: nowrap; }
+[data-theme="dark"] .todo-cond-chip { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); }
+.todo-filter { margin-top: 8px; }
+.todo-tier { display: flex; align-items: baseline; gap: 6px; font-size: var(--fs-h3); margin: 14px 0 6px; }
+/* "Plan ahead" — a quiet disclosure so it never competes with the picks by default. */
+.todo-plan-d { margin-top: 10px; }
+/* Leading ▸/▾ replaced by the shared trailing chevron (see `details > summary`); flex so
+   the chevron lands at the trailing edge rather than immediately after the label. */
+.todo-plan-d > summary { cursor: pointer; font-size: var(--fs-sm); color: var(--ink-soft); list-style: none; padding: 4px 0; display: flex; align-items: center; }
+.todo-plan { margin-top: 6px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.place-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); }
+/* Category colour-coding: an inset accent bar keyed to the place's bucket, so stay /
+   eat / see / nature / nightlife read apart at a glance. --cat is set inline. */
+.place-card { position: relative; overflow: hidden; }
+.place-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--cat, transparent); }
+.cat-title-bar { border-left: 5px solid var(--cat, var(--magenta)); padding-left: var(--sp-2); }
+.save-star { border: none; background: none; cursor: pointer; font-size: 1.5rem; color: var(--sun-deep); line-height: 1; }
+/* Two-column place card: a full-height recognition thumbnail on the left, content on the
+   right. The thumbnail is calm (photo, or neutral-tinted family emoji) so lists stay slick. */
+.pc-row { display: flex; gap: 12px; align-items: stretch; }
+.pc-body { flex: 1 1 auto; min-width: 0; }
+.pc-thumb { flex: 0 0 auto; width: 92px; align-self: stretch; min-height: 92px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+.pc-thumb.ph { display: flex; align-items: center; justify-content: center; font-size: 1.9rem; line-height: 1; background: rgba(0,0,0,0.05); }
+[data-theme="dark"] .pc-thumb.ph { background: rgba(255,255,255,0.06); }
+@media (max-width: 360px) { .pc-thumb { width: 72px; min-height: 72px; } }
+
+/* Number badge on a place card — the SAME number and colour as its map pin, so the list and
+   the living map cross-reference. Sits top-left, over the accent bar. */
+.place-card.has-num { }
+.pc-num { position: absolute; top: 6px; left: 8px; z-index: 2; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; border: 2px solid var(--card); box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  color: #fff; font-weight: 800; font-size: 11px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.place-card.has-num .pc-row { padding-left: 18px; }
+
+/* Numbered round map marker (matches .pc-num). White ring so any colour reads on the basemap. */
+.mk-numpin { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.45); color: #fff; font-weight: 800; font-size: 12px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  font-family: var(--font-ui, system-ui, sans-serif); }
+/* Numbered pin + visible name label (Your journey map). A separate wrapper from .mk-numpin
+   alone so the label's box never shifts the marker's own anchor point — the wrapper is fixed
+   to exactly the badge's size, and the label is positioned below it without affecting that. */
+.mk-numpin-lbl { position: relative; width: 22px; height: 22px; }
+.mk-numpin-lbl .mk-numpin { position: absolute; inset: 0; }
+.mk-pin-name {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px;
+  font-size: 11px; font-weight: 600; white-space: nowrap; max-width: 130px; overflow: hidden;
+  text-overflow: ellipsis; background: rgba(255,255,255,0.92); color: #1E1E1E;
+  padding: 1px 6px; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); pointer-events: none;
+}
+[data-theme="dark"] .mk-pin-name { background: rgba(30,24,46,0.92); color: #FFF6E2; }
+/* Selected pin (tapped from the map or the stops list below it) — an outline ring rather than
+   a colour change, so it never has to fight the marker's own inline background colour. */
+.mk-pin-selected { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 999px; z-index: 5; }
+/* One glyph per leg on the journey map (Your journey) — a lighter, secondary marker than the
+   numbered stop pins, so it reads as context on the route rather than competing with them. */
+.mk-leg-glyph { width: 22px; height: 22px; border-radius: 999px; background: rgba(30,24,46,0.72);
+  font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.mk-leg-glyph[role="button"] { cursor: pointer; }
+.mk-leg-glyph[role="button"]:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+
+/* Cluster badge: shown when many pins would overlap at low zoom; tap to zoom into its members. */
+.mk-cluster { min-width: 30px; height: 30px; padding: 0 7px; border-radius: 999px; border: 2px solid #fff;
+  /* --ink is the dominant TEXT colour, so it is light on every dark skin: white-on-cream at
+     1.25:1 made this badge's count invisible on four of the seven skins. --cream is whatever
+     that skin's page colour is, so it is always the opposite of --ink (11.91-16.29:1). */
+  background: var(--ink, #2b2b2b); box-shadow: 0 1px 5px rgba(0,0,0,0.5); color: var(--cream, #fff); font-weight: 800;
+  font-size: 13px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  font-family: var(--font-ui, system-ui, sans-serif); }
+
+/* On-map Map/Satellite basemap toggle (Places living map). A horizontal two-button segment; the
+   active basemap is highlighted. Sits in the map's top-left control stack. */
+.mk-style-toggle { display: flex; overflow: hidden; }
+.mk-style-toggle button { width: 34px; height: 30px; border: none; background: #fff; cursor: pointer;
+  font-size: 15px; line-height: 30px; padding: 0; }
+.mk-style-toggle button + button { border-left: 1px solid rgba(0,0,0,0.15); }
+.mk-style-toggle button[aria-pressed="true"] { background: var(--teal); }
+[data-theme="dark"] .mk-style-toggle button { background: #2a2140; }
+[data-theme="dark"] .mk-style-toggle button + button { border-left-color: rgba(255,255,255,0.15); }
+[data-theme="dark"] .mk-style-toggle button[aria-pressed="true"] { background: var(--teal); }
+
+/* The living map at the top of Places — the one section on the whole screen that is never
+   collapsible, drawn big since it is the focus. Its layer chips and the mode/back control sit
+   right below it. */
+.places-map-section { margin: 4px 0 8px; }
+.places-map-section > .places-map-head { display: flex; align-items: center;
+  padding: var(--sp-2) 0; margin: 0; font-weight: 800; color: var(--ink); }
+.places-map-section .places-map { height: 320px; border-radius: 16px; overflow: hidden; position: relative; }
+@media (min-width: 700px) { .places-map-section .places-map { height: 420px; } }
+.layer-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.layer-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); border-radius: var(--r-pill); padding: 4px 10px; font-weight: 700; font-size: var(--fs-sm); cursor: pointer; }
+.layer-chip[aria-pressed="true"] { border-color: transparent; color: #fff; }
+.layer-chip .layer-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.places-mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 4px; }
+.places-mode-bar .mode-state { color: var(--ink-soft); font-size: var(--fs-sm); font-weight: 700; }
+
+.list-note { display: flex; gap: var(--sp-2); padding: var(--sp-2) 0; }
+.list-note::before { content: "✷"; color: var(--orange); }
+.warn-note { display: flex; gap: var(--sp-2); padding: var(--sp-2) 0; color: var(--warn); font-weight: 600; }
+.warn-note::before { content: "⚠"; }
+
+/* Common-scams cards: a left accent and colour-coded "what happens" / "avoid it" lines so a
+   traveller can scan the setup and the defence at a glance. */
+.scam-card { border-left: 4px solid var(--magenta); }
+.scam-card .scam-how { color: var(--warn); }
+.scam-card .scam-how strong { color: var(--warn); }
+.scam-card .scam-avoid strong { color: var(--teal, var(--green, var(--sun-deep))); }
+
+/* --- prices --- */
+.price-item { padding: var(--sp-3) 0; border-bottom: 1px dashed var(--line); }
+.price-item .fair { font-weight: 800; color: var(--teal-deep); }
+html[data-theme="dark"] .price-item .fair { color: var(--teal); }
+.price-item .better { color: var(--good); font-size: var(--fs-sm); }
+.price-item .scam { color: var(--warn); font-size: var(--fs-sm); }
+
+/* --- routes --- */
+.route-opt { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3);
+             margin-top: var(--sp-2); background: var(--card); }
+.route-opt.best { border-color: var(--orange); background: linear-gradient(135deg, rgba(242,169,59,0.18), rgba(232,99,42,0.10)); }
+.route-opt .mode { font-weight: 800; }
+.pill-best { font-size: var(--fs-label); font-weight: 800; background: var(--grad-sun); color: var(--on-fill);
+             border-radius: var(--r-pill); padding: 3px var(--sp-2); text-transform: uppercase; }
+.border-flag { font-size: var(--fs-sm); color: var(--magenta-deep); font-weight: 700; }
+.pill-tag { font-size: var(--fs-label); font-weight: 700; border: 1px solid var(--line);
+            border-radius: var(--r-pill); padding: 2px var(--sp-2); margin-right: var(--sp-1); white-space: nowrap; }
+.route-legs, .route-timetable ul, .route-kids ul { margin: var(--sp-1) 0 0; padding-left: var(--sp-4); font-size: var(--fs-sm); }
+.route-legs li, .route-timetable li, .route-kids li { margin-top: var(--sp-0h); }
+.route-timetable { margin-top: var(--sp-2); font-size: var(--fs-sm); }
+.route-ops { margin-top: var(--sp-2); font-size: var(--fs-sm); }
+.prices-in { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); font-size: var(--fs-sm); font-weight: 700; }
+.prices-in select { flex: 1; min-width: 0; }
+.route-ops summary { cursor: pointer; font-weight: 700; }
+.route-branches { margin: var(--sp-1) 0; padding-left: var(--sp-4); font-size: var(--fs-label); }
+.route-kids { margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); border: 1px solid var(--line); background: var(--card); }
+/* --- journey planner --- */
+.plan-picker { display: flex; flex-direction: column; gap: var(--sp-2); }
+.plan-field { display: flex; flex-direction: column; gap: 4px; }
+.plan-field .lbl { font-size: var(--fs-label); font-weight: 800; text-transform: uppercase; color: var(--ink-soft); letter-spacing: 0.04em; }
+.plan-picker select { width: 100%; min-height: 44px; font-family: inherit; font-size: var(--fs-base); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); background: var(--card); color: var(--ink); }
+.swap-btn { min-height: 40px; }
+.plan-chain { font-weight: 800; color: var(--teal-deep); line-height: 1.4; }
+.plan-leg { border-left: 3px solid var(--teal); padding: var(--sp-2) 0 var(--sp-2) var(--sp-3); margin-top: var(--sp-3); }
+.plan-leg-head { font-weight: 800; margin-bottom: 2px; }
+.sos-loc { background: var(--card); border-left: 3px solid var(--magenta); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); font-weight: 600; margin: 0 0 var(--sp-3); }
+/* F8: the lines of a location note (Emergency, hospital, Home) and the Settings readout */
+.sos-loc .fix-line { margin: 0 0 var(--sp-1); }
+.sos-loc .fix-line:last-child { margin-bottom: 0; }
+.sos-loc .fix-fail, .fix-home .fix-fail { margin: var(--sp-1) 0; font-weight: 600; }
+.sos-loc .fix-fail:empty, .fix-home .fix-fail:empty { display: none; }
+.loc-status { white-space: pre-wrap; margin: var(--sp-1h) 0; }
+/* F6: the note a hand-picked place leaves on Home, Weather, Today and Places while it holds over the live fix, and the line that says a hold ended */
+.pick-hold { background: var(--card); border-inline-start: 3px solid var(--orange); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); margin: 0 0 var(--sp-3); }
+.pick-hold .hold-line { margin: 0 0 var(--sp-1); font-weight: 600; }
+.pick-hold .hold-end { margin: 0 0 var(--sp-2); }
+.pick-hold .hold-end:last-child { margin-bottom: 0; }
+.pick-hold .hold-back { margin: 0; }
+.pick-ended .ja-main { cursor: default; font-weight: 600; }
+/* --- context-aware "right now" home feed --- */
+.net-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 10px; padding: 8px 12px; border-radius: var(--r-md, 12px); background: var(--card); border: 1px solid var(--line); }
+.welcome .card h2 { margin-top: 0; }
+.access-focus { border-left: 4px solid var(--teal); }
+.right-now { border-top: 4px solid var(--teal); }
+.rn-head { display: flex; align-items: center; gap: var(--sp-3); }
+/* Home's primary action, slotted in under .rn-head. The class existed with no rule behind it
+   while the spacing was written inline twice in js/main.js, the second write silently
+   discarding the first. One declaration, on the scale. */
+.home-next-best { margin-block: var(--sp-2) var(--sp-1); }
+.rn-emoji { font-size: 30px; line-height: 1; }
+.rn-title { font-weight: 800; font-size: var(--fs-lg); color: var(--ink); }
+.rn-sub { font-size: var(--fs-sm); }
+.rn-list { display: flex; flex-direction: column; gap: var(--sp-1); margin-bottom: var(--sp-1); }
+/* Category chips (grow, wrap) + a price select (stays put at the end) sharing one row —
+   the merged Right-now card's filter, defaulting from the traveller's own profile. */
+.rn-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
+.rn-filter-row .chips { flex: 1 1 auto; margin: 0; gap: 6px; }
+/* Compact variant for this one dense row: smaller text and tighter padding so several
+   chips share a line instead of stacking one-per-row — the 44px tap target is unchanged,
+   only the font and horizontal padding shrink. */
+.rn-filter-row .chip { font-size: var(--fs-label); padding: 4px 10px; gap: 3px; }
+.rn-filter-row .chip .swatch { width: 8px; height: 8px; }
+.rn-filter-row select { flex: 0 0 auto; font-size: var(--fs-sm); padding: 4px var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); color: var(--ink); }
+/* The filter panel above now lives inside a <details> that is closed by default, so the picks
+   lead the card instead of the controls for the picks. The summary carries the applied state
+   ("Everything", or "Culture, Nature · Budget") so a folded-away active filter is still
+   visible — a hidden filter would be worse than the chip wall this replaced. */
+/* The filter control reads as a button, not a caption. It was a borderless text row that
+   travellers had no reason to think was tappable; it is now a bordered pill with a 44px
+   target, one-word label, and the applied filters shown as a value beside it. `.is-on` takes
+   the accent so an active filter is visible while the panel is collapsed. */
+.rn-filter-fold { margin: 0 0 var(--sp-2); }
+.rn-filter-fold > summary {
+  display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
+  font-size: var(--fs-sm); color: var(--ink); font-weight: 700;
+  padding: var(--sp-2) var(--sp-3); min-height: 44px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card);
+}
+.rn-filter-fold > summary:hover { background: color-mix(in srgb, var(--teal) 8%, var(--card)); }
+.rn-filter-lbl { flex: 0 0 auto; }
+/* The value sits at the trailing edge but before the chevron, and truncates rather than
+   wrapping the pill to two lines when several categories are on. */
+.rn-filter-fold > summary .rn-filter-state {
+  flex: 1 1 auto; min-width: 0; margin-left: auto; text-align: right;
+  font-size: var(--fs-label); font-weight: 600; color: var(--ink-soft);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rn-filter-fold.is-on > summary { border-color: var(--teal-deep); background: color-mix(in srgb, var(--teal) 12%, var(--card)); }
+.rn-filter-fold.is-on > summary .rn-filter-state { color: var(--teal-deep); font-weight: 800; }
+html[data-theme="dark"] .rn-filter-fold.is-on > summary { border-color: var(--teal); }
+html[data-theme="dark"] .rn-filter-fold.is-on > summary .rn-filter-state { color: var(--teal); }
+.rn-filter-fold[open] > summary { margin-bottom: var(--sp-2); }
+/* Categories, price tier, the fit warning and the why-now reason share ONE wrapping row per
+   pick now, instead of two stacked rows — five picks, five fewer rows of height. */
+.rn-tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) 6px; margin: 3px 0; }
+.rn-item { display: flex; align-items: stretch; gap: var(--sp-2); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; border-left: 4px solid var(--cat, var(--line)); }
+.rn-open { flex: 1; min-width: 0; text-align: start; cursor: pointer; font-family: inherit; color: var(--ink); background: none; border: none; padding: var(--sp-2) var(--sp-3); }
+.rn-open:active { transform: scale(0.99); }
+/* Small recognition thumbnail on "near me" rows (arrival hub + Home right-now). */
+.rn-open.has-thumb { display: flex; align-items: center; gap: 10px; }
+.rn-textcol { flex: 1; min-width: 0; }
+.rn-thumb { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 8px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+.rn-thumb.ph { display: flex; align-items: center; justify-content: center; font-size: 1.2rem; line-height: 1; background: rgba(0,0,0,0.05); }
+[data-theme="dark"] .rn-thumb.ph { background: rgba(255,255,255,0.06); }
+.near-text { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.near-tags { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+
+/* Forward-looking weather line inside the "right now" card (arrived/travelling): what the
+   weather is about to do, so the traveller plans around it — not just this minute. */
+.rn-forecast { display: flex; align-items: flex-start; gap: var(--sp-2); margin: 8px 0 2px; font-size: var(--fs-sm); color: var(--ink-soft); }
+.rn-fc-emoji { flex: 0 0 auto; font-size: 1.1rem; line-height: 1.3; }
+/* Home's full-width buttons, all on the scale. Each of these used to be set inline, and the
+   two that also had a class here (.rn-cooloff, and .home-next-best above) had the same value
+   written in both places — the inline one winning, so the rule was decorative. Home showed
+   10px, 6px and 2px gaps on adjacent full-width buttons before this. */
+.rn-cooloff { margin-top: var(--sp-2); }
+.home-search { margin-block: var(--sp-2) var(--sp-1); }
+.rn-geo-upgrade { margin-top: var(--sp-1); }
+
+/* Planning-stage destination outlook: a compact multi-day forecast for where you are going. */
+.home-outlook { border-top: 4px solid var(--teal); }
+/* .outlook-days / .outlook-day went with destinationOutlookCard (see the note in js/main.js);
+   .od-emoji survives because plannedStopsOutlook still uses it for the condition glyph. */
+.od-emoji { font-size: 1.05rem; line-height: 1; text-align: center; }
+
+/* Weather section: per-city panels. The old trip-itinerary calendar's CSS (.wx-cal-leg/-leghead/
+   -day/-date/-emoji/-temp, plus a first `.wx-cal { border-top... }` rule that collided with the
+   unrelated forecast-calendar grid class of the same name below) was removed along with
+   planCalendarCard() — see the real `.wx-cal` grid rule further down this file. The unit-chip
+   row (.wx-units) went when every printed unit became its own switch (.u-tap, below). */
+.wx-plan-h { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); margin: 18px 0 8px; }
+
+/* "Search any city" matches under Look up another city (cityFinder in js/screens/weather.js). */
+.wx-find-hit { gap: var(--sp-2); }
+.wx-find-cc { margin-inline-start: auto; font-weight: 400; font-size: var(--fs-sm); }
+.wx-find-note { margin: var(--sp-1) 0 0; }
+.wx-find-note:empty { display: none; }
+
+.wx-cities { display: flex; flex-direction: column; gap: var(--sp-2); }
+.wx-city { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4); box-shadow: var(--shadow-soft); }
+.wx-city > summary { list-style: none; cursor: pointer; }
+.wx-city > summary::-webkit-details-marker { display: none; }
+.wx-city-sum { display: flex; align-items: center; gap: 8px; }
+.wx-city-emoji { font-size: 1.3rem; line-height: 1; flex: 0 0 auto; }
+.wx-city-name { font-weight: 800; color: var(--ink); }
+.wx-city-dates { font-size: var(--fs-label); }
+.wx-city-now { margin-left: auto; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.wx-city-sum::after { content: '⌄'; margin-left: 4px; opacity: 0.55; transition: transform var(--dur) var(--ease); }
+.wx-city[open] .wx-city-sum::after { transform: rotate(180deg); }
+.wx-city-day { padding: 4px 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+
+/* Colour-coded attribute / status chips (kids, rain, open/closed, fit, stay type, …).
+   Category tags keep their family colours; these carry meaning by hue so the traveller reads
+   status at a glance. Solid fills with white (or dark) text stay legible in light and dark. */
+.attr-tag { display: inline-block; font-size: var(--fs-label); font-weight: 800; color: #fff;
+  border-radius: var(--r-pill); padding: 2px 8px; line-height: 1.35; white-space: nowrap; }
+/* Four of these fills are too light to carry white text at 11px (measured against #fff:
+   at-kids 3.19, at-heat 3.68, at-cool 2.96, at-veg 3.30). They keep their hue — the hue is the
+   meaning — and take --badge-ink instead, which lifts them to 5.36 / 4.64 / 5.76 / 5.18. */
+.attr-tag.at-kids   { background: #d97706; color: var(--badge-ink); }   /* amber — family */
+.attr-tag.at-rain   { background: #2563eb; }   /* blue — good in the rain / indoor */
+.attr-tag.at-heat   { background: #0891b2; color: var(--badge-ink); }   /* cyan — cool off from the heat */
+.attr-tag.at-cool   { background: #0ea5b7; color: var(--badge-ink); }   /* teal — cool morning hours */
+.attr-tag.at-evening{ background: #6d28d9; }   /* violet — evening / sunset / nightlife */
+.attr-tag.at-market { background: #0f766e; }   /* deep teal — market on today */
+.attr-tag.at-open   { background: #15803d; }   /* green — open now */
+.attr-tag.at-veg    { background: #16a34a; color: var(--badge-ink); }   /* green — veg/diet-friendly */
+.attr-tag.at-access { background: #7c3aed; }   /* purple — accessibility note */
+.attr-tag.at-stay   { background: #4f46e5; }   /* indigo — stay type / length */
+.attr-tag.at-info   { background: var(--teal-deep); }  /* neutral — budget/interest */
+.attr-tag.at-warn   { background: #b91c1c; }   /* red — may not suit you */
+.attr-tag.at-closed { background: #6b7280; }   /* grey — closed right now */
+@media (prefers-color-scheme: dark) {
+  .attr-tag.at-info { background: #2b7a72; }
+  .attr-tag.at-closed { background: #4b5563; }
+}
+:root[data-theme="dark"] .attr-tag.at-info { background: #2b7a72; }
+:root[data-theme="dark"] .attr-tag.at-closed { background: #4b5563; }
+/* Street-food "rate the classics" rows: thumbnail + name/city, tap to open. */
+.sf-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; background: none; border: none; cursor: pointer; font-family: inherit; color: var(--ink); padding: 6px 0; }
+.sf-text { min-width: 0; }
+.sf-name { font-weight: 700; }
+.rn-actions { flex: none; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+.rn-act { flex: 1; min-width: 44px; min-height: 44px; border: none; background: none; cursor: pointer; font-size: 1rem; color: var(--ink-soft); font-family: inherit; padding: 0 var(--sp-2); }
+.rn-act + .rn-act { border-top: 1px solid var(--line); }
+.rn-act:hover { background: rgba(0,0,0,0.05); }
+.rn-act.done:hover { color: var(--green, #4a7a5a); }
+.rn-reset { margin-top: var(--sp-1); background: none; border: none; cursor: pointer; font-family: inherit; font-size: var(--fs-sm); color: var(--ink-soft); text-decoration: underline; padding: 2px 0; }
+.rn-item-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-2); }
+.rn-name { font-weight: 700; flex: 1 1 100%; min-width: 0; }
+.rn-tag { flex: none; font-size: var(--fs-label); font-weight: 800; color: #fff; background: var(--teal-deep); border-radius: var(--r-pill); padding: 2px 8px; }
+.rn-meta { font-size: var(--fs-sm); margin-top: 2px; }
+.rn-events { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-2) 0; }
+.rn-event { width: 100%; text-align: start; cursor: pointer; font-family: inherit; color: var(--ink); background: linear-gradient(135deg, rgba(242,169,59,0.16), rgba(214,51,108,0.10)); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); }
+.rn-event-when { font-weight: 800; color: var(--magenta-deep); }
+/* --- history & orientation --- */
+.history-card { border-left: 4px solid var(--gold, var(--orange)); }
+.knownfor { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-2) 0; }
+.kf-tag { font-size: var(--fs-label); font-weight: 700; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px 10px; }
+.culture-tip { font-size: var(--fs-sm); color: var(--ink-soft); margin: var(--sp-2) 0 0; }
+
+/* --- info accordion --- */
+.acc { border-bottom: 1px dashed var(--line); }
+.acc summary { cursor: pointer; padding: var(--sp-3) 0; font-weight: 700; font-size: var(--fs-h3); list-style: none; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "✸"; float: right; color: var(--orange); }
+.acc[open] summary::after { content: "✷"; }
+.acc p { margin: var(--sp-1) 0; }
+
+/* --- settings form --- */
+.field { margin-bottom: var(--sp-4); }
+.field label { display: block; font-weight: 700; margin-bottom: var(--sp-1); }
+.field input, .field select {
+  width: 100%; font-family: inherit; font-size: var(--fs-body); color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-md); padding: var(--sp-3);
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--orange); }
+
+/* --- your notes & review --- */
+.ta {
+  width: 100%; min-height: 80px; font-family: inherit; font-size: var(--fs-body); color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-md); padding: var(--sp-3); resize: vertical;
+}
+.ta:focus { outline: none; border-color: var(--orange); }
+.stars { display: flex; gap: var(--sp-1); }
+.star { border: none; background: none; cursor: pointer; font-size: 1.7rem; color: var(--sun-deep); line-height: 1; padding: 0; }
+.review-orig, .review-yours { border-left: 4px solid var(--teal); padding: var(--sp-2) var(--sp-3); margin: var(--sp-3) 0; border-radius: 0 var(--r-sm) var(--r-sm) 0; background: rgba(22,163,154,0.08); }
+.review-yours { border-left-color: var(--coral, #E8632A); background: rgba(232,99,42,0.09); }
+.rlabel { display: inline-block; font-size: var(--fs-label); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal-deep); margin-bottom: var(--sp-1); }
+.review-yours .rlabel { color: var(--orange); }
+html[data-theme="dark"] .review-orig .rlabel { color: var(--teal); }
+
+/* --- travel journal (antique book) --- */
+.book.closed {
+  display: block; width: 230px; height: 310px; margin: var(--sp-5) auto; cursor: pointer;
+  position: relative; border: none; padding: 0; border-radius: 6px 12px 12px 6px;
+  background: linear-gradient(135deg, #6B3415 0%, #46210C 60%, #2F1607 100%);
+  box-shadow: var(--shadow), inset 0 0 0 2px rgba(217,162,62,0.5), inset 0 0 0 8px rgba(217,162,62,0.12);
+  transition: transform var(--dur) var(--ease);
+}
+.book.closed:hover { transform: translateY(-3px) rotate(-0.5deg); }
+.book-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; border-radius: 6px 0 0 6px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.35), transparent); }
+.book-cover { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--sp-2); color: #F0CE84; text-align: center; padding: var(--sp-4); }
+.book-emboss { font-size: var(--fs-label); letter-spacing: 0.22em; opacity: 0.85; }
+.book-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; line-height: 1.15;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.4); }
+.book-flour { color: #D9A23E; letter-spacing: 0.3em; }
+.book-count { margin-top: var(--sp-4); font-size: var(--fs-sm); opacity: 0.8; text-transform: uppercase; letter-spacing: 0.12em; }
+
+.book-open { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: var(--r-md); overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--line); }
+@media (max-width: 520px) { .book-open { grid-template-columns: 1fr; } }
+.page { background:
+    repeating-linear-gradient(transparent, transparent 27px, rgba(120,90,50,0.12) 28px),
+    linear-gradient(180deg, #FBF1DA, #F4E6C8); color: #4A3520; padding: var(--sp-5) var(--sp-4); min-height: 260px; }
+.page-left { background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(120,90,50,0.12) 28px), linear-gradient(90deg, #EFDFBE, #FBF1DA); text-align: center; }
+.page-single { border: 1px solid var(--line); border-radius: var(--r-md); }
+.page-enter { animation: pageIn var(--dur) var(--ease); transform-origin: left center; }
+@keyframes pageIn { from { transform: rotateY(-14deg); opacity: 0.5; } to { transform: rotateY(0); opacity: 1; } }
+.page-head { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: #8A5A2A; font-size: var(--fs-sm); margin-bottom: var(--sp-2); }
+.page-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: #5A3A18; }
+.toc { margin: 0; padding-left: var(--sp-5); }
+.toc li { margin: var(--sp-2) 0; }
+.toc-link { border: none; background: none; cursor: pointer; font-family: inherit; color: #5A3A18; text-align: start; font-size: var(--fs-body); padding: 0; }
+.toc-link:hover { text-decoration: underline; }
+.toc-date { font-size: var(--fs-label); color: #8A5A2A; }
+.stamp { display: flex; flex-wrap: wrap; gap: var(--sp-3); font-size: var(--fs-sm); color: #8A5A2A; border-bottom: 1px dashed rgba(120,90,50,0.4); padding-bottom: var(--sp-2); margin-bottom: var(--sp-3); letter-spacing: 0.02em; }
+.entry-title { font-family: var(--font-display); color: #5A3A18; margin: 0 0 var(--sp-2); }
+.entry-body p { margin: 0 0 var(--sp-3); }
+
+/* --- the live journey map (#journey) ---
+   Now the same engine as Places and Visitors: a live MapLibre canvas, satellite by default
+   with the self-hosted country/Mekong geometry as its always-offline fallback (js/map.js).
+   The parchment SVG this replaced lives on at js/journey-share.js — the shareable/preview
+   page still needs a static, self-contained drawing it can hand to someone as a file, which
+   a live WebGL map cannot be. */
+.jr-live-wrap { margin: 0 0 var(--sp-3); }
+.jr-map-live {
+  /* Taller than it was (16/10, 46vh, 220px floor). The journey map is the point of this
+     screen and it was a letterbox strip: at 375px it stood 220px high, which is not enough
+     to tell one river bend from another, let alone find a street. A 4:3 box up to 62vh
+     still leaves the stops list visibly below it on every phone. */
+  position: relative;
+  width: 100%; aspect-ratio: 4 / 3; max-height: 62vh; min-height: 300px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-soft);
+  overflow: hidden; background: #9FD3CE;
+}
+/* Sits over the map until the imagery lands, so the offline cream-and-borders fallback is
+   never mistaken for the finished map. Pointer-events off: panning and zooming work
+   underneath it from the first frame. */
+.jr-map-loading {
+  position: absolute; inset: auto 0 0 0; z-index: 2; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: var(--sp-2); font-size: var(--fs-sm);
+  color: var(--ink); background: color-mix(in srgb, var(--card) 86%, transparent);
+  border-top: 1px solid var(--line);
+}
+.jr-map-hint { margin: var(--sp-2) 0 0; }
+@media (min-width: 700px) { .jr-map-live { aspect-ratio: 16 / 9; } }
+.jr-panel:empty { display: none; }
+.jr-stop h3 { font-size: var(--fs-body); }
+/* Photos from one stop: a scrolling strip, so twelve pictures never push the stops list
+   off the screen. The strip scrolls, the page does not. */
+.jr-photos { display: flex; gap: var(--sp-2); overflow-x: auto; padding: var(--sp-2) 0; }
+.jr-photo-btn { flex: none; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: none; cursor: pointer; line-height: 0; }
+.jr-photo { width: 88px; height: 88px; object-fit: cover; border-radius: var(--r-sm); display: block; }
+/* One stop in the ordered list. Same shape as a hub row so the app has one list idiom. */
+.jr-row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; text-align: start;
+  background: none; border: none; border-top: 1px solid var(--line); padding: var(--sp-2) 0;
+  cursor: pointer; font-family: inherit; color: var(--ink); min-height: 52px; }
+.jr-row:first-of-type { border-top: none; }
+.jr-row-n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--orange);
+  color: #fff; font-weight: 800; font-size: var(--fs-sm); display: flex; align-items: center; justify-content: center; }
+.jr-row-txt { flex: 1 1 auto; min-width: 0; }
+.jr-row-lbl { display: block; font-weight: 700; }
+.jr-row-sub { display: block; color: var(--ink-soft); font-size: var(--fs-sm); }
+.jr-row-go { flex: none; color: var(--ink-soft); font-size: 1.2rem; }
+/* Edit/Remove for a stop with its own trail.js record — a quiet sub-row rather than crowding
+   chips into .jr-row itself (which is a <button>; a chip inside it would be a nested control).
+   38px left-indent roughly matches .jr-row-n's 26px badge plus its row gap, so the chips line
+   up under the label rather than the number. */
+.jr-row-actions { display: flex; gap: var(--sp-2); padding: 0 0 var(--sp-2) 38px; }
+/* Every stop has these now, so the sub-row is plain chips. The stop form (js/screens/journey-edit.js) adds a
+   stop or edits one; an edit sits in the stops list, so it has no card of its own. */
+.jr-form { margin-top: var(--sp-2); }
+.jr-form-nested { margin: var(--sp-2) 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); }
+.jr-form h3 { margin: 0 0 var(--sp-2); }
+.jr-form-note { margin: 0 0 var(--sp-2); }
+/* The picker prints the chosen place itself; the form says where the stop is once, in .jr-form-where. */
+.jr-form .loc-now { display: none; }
+.jr-form-where { margin: 0 0 var(--sp-2); font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.jr-form-where:empty, .jr-form-status:empty, .jr-form-err:empty { display: none; }
+.jr-form-status, .jr-form-err { margin: var(--sp-1) 0 0; }
+.jr-form-actions { margin-top: var(--sp-2); }
+/* While a form waits for a tap on the journey map: a banner above it, a frame and a crosshair on it. */
+.jr-pick-hint { margin: 0 0 var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md);
+  background: var(--teal-deep); color: var(--on-fill); font-size: var(--fs-sm); font-weight: 700; }
+.jr-pick-hint[hidden] { display: none; }
+.jr-map-live.is-picking { outline: 3px solid var(--orange); outline-offset: 2px; cursor: crosshair; }
+.jr-map-live.is-picking .maplibregl-canvas { cursor: crosshair; }
+/* A pin under the finger (the blue "you are here" disc, a numbered stop) would swallow the tap. */
+.jr-map-live.is-picking .maplibregl-marker { pointer-events: none; }
+
+.journey-wrap { display: flex; justify-content: center; margin-bottom: var(--sp-3); }
+.journey-svg { width: 100%; max-width: 360px; background: var(--sunburst), var(--card); border-radius: var(--r-lg); }
+/* The share-a-journey preview. The SVG carries its own sea-coloured backdrop (it has to, so
+   the same markup survives being written into a standalone file), so this only frames it. */
+.journey-preview { display: flex; justify-content: center; }
+.journey-preview .jr-map { width: 100%; max-width: 420px; height: auto; border-radius: var(--r-lg); border: 1px solid var(--line); }
+/* Was --sun-deep, which the Tropical skin redefines to a mid green (3.12:1 on its white card).
+   --gold is the rating colour used by .pqr-rating and .pqr-star and is theme-aware. */
+.stars-static { color: var(--gold, var(--sun-deep)); font-size: 1.1rem; letter-spacing: 1px; }
+.rating-block { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-2) 0; }
+.rev-link { font-size: var(--fs-sm); font-weight: 700; }
+.src-link { color: var(--teal-deep); text-decoration: underline; font-style: normal; }
+
+/* --- nature field guide --- */
+.species-card { display: flex; align-items: center; gap: var(--sp-3); width: 100%; text-align: start; cursor: pointer; font-family: inherit; color: var(--ink); }
+.species-emoji { font-size: 1.9rem; line-height: 1; flex: none; }
+.species-emoji.big { font-size: 2.6rem; }
+/* Recognition photo (dishes / produce / wildlife list rows) — same footprint as the emoji. */
+.species-photo { width: 46px; height: 46px; flex: none; border-radius: 10px; object-fit: cover; background: var(--line); }
+.species-photo.big { width: 64px; height: 64px; border-radius: 12px; }
+.species-head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.sci { font-style: italic; color: var(--ink-soft); font-size: var(--fs-sm); }
+
+/* --- bottom tab bar --- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  /* The home-indicator safe-area inset is ADDED to the bar height (not subtracted from the
+     content box, which border-box would otherwise do), so icon + label always fit on notched
+     phones instead of the label being clipped out of a collapsed 66px box. */
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  display: flex; max-width: 720px; margin: 0 auto;
+  background: var(--card); border-top: 3px solid transparent;
+  border-image: var(--rule-brand) 1; padding-bottom: env(safe-area-inset-bottom);
+  /* A shadow lifts the bar above the page so it always reads as a pinned layer, and
+     `contain: layout` isolates it from page reflow so it never rides up on scroll. */
+  box-shadow: var(--shadow-up); contain: layout;
+}
+.tabbar button {
+  flex: 1; min-width: 0; border: none; background: none; cursor: pointer; font-family: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--ink-soft); font-size: var(--fs-label); font-weight: 700;
+  /* No side padding: six 62.5px slots leave German "Entdecken" and Dutch "Verkennen" (60 px) 1 px
+     short of a slot with 2px each side, which ellipsised them the day Market became the sixth tab. */
+  padding: 0;
+}
+/* Six tabs share the bar, so labels must never wrap or overflow their slot. */
+.tabbar button > span:last-child {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.1;
+}
+.tabbar button .ic { font-size: 1.3rem; display: block; }
+.tabbar button .ic svg { width: 25px; height: 25px; display: block; }
+.tabbar button[aria-current="page"] { color: var(--orange); }
+
+/* --- stripe band: the component (tokens at the top of this file; paints nothing until a theme sets --stripe-*) --- */
+.stripe-band { display: block; height: 6px; background: var(--stripes, none); }
+.stripe-crown { width: 64px; height: 32px; margin: 0 auto var(--sp-3); background: var(--stripes-crown, none); }
+/* The Welcome sweep. Put it inside a position:relative; isolation:isolate wrapper that sets --sun-y
+   (the sun's centre from the wrapper's top; the logo puts it at a tenth of its width). The disc of
+   --stripe-gap round the sun keeps the sun's rays off the stripes; a theme sets --stripe-gap to the
+   surface behind the logo. */
+.stripe-sweep {
+  position: absolute; z-index: -1; left: 50%; width: 1312px; height: 1312px; pointer-events: none;
+  top: calc(var(--sun-y, 32px) - 1300px); transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 50% 1300px, var(--stripe-gap, transparent) 0 calc(var(--sun-y, 32px) * 0.98), transparent calc(var(--sun-y, 32px) * 0.98 + 0.5px)),
+    var(--stripes-ring, none);
+}
+
+/* --- save sheet (modal) --- */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 50; background: var(--scrim);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet {
+  width: 100%; max-width: 720px; max-height: 82vh; overflow-y: auto;
+  background: var(--card); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  border-top: 4px solid transparent; border-image: var(--rule-brand) 1;
+  padding: var(--sp-5) var(--sp-4) var(--sp-6); box-shadow: var(--shadow);
+}
+.sheet h3 { font-family: var(--font-display); margin: 0 0 var(--sp-3); color: var(--orange); text-transform: uppercase; letter-spacing: 0.03em; }
+/* Centered confirmation dialog (confirmAction) — reuses the sheet chrome but sits centred with
+   all corners rounded, rather than anchored to the bottom edge like the slide-up sheets. */
+.sheet-backdrop.center { align-items: center; padding: var(--sp-4); }
+.confirm-card { max-width: 440px; border-radius: var(--r-lg); }
+.confirm-actions { display: flex; gap: var(--sp-3); justify-content: flex-end; flex-wrap: wrap; }
+.btn.danger { background: var(--warn); border-color: var(--warn); color: var(--on-fill); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.coll-row {
+  display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0;
+  border-bottom: 1px dashed var(--line); cursor: pointer; font-weight: 600;
+}
+.coll-row input { width: 22px; height: 22px; accent-color: var(--orange); }
+
+/* --- country-picker region map (offline SVG, clickable) --- */
+.region-map {
+  position: relative; margin-bottom: var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  /* Sea fills the card; the SVG is transparent and the countries float on it, so the
+     letterboxing from the tall map blends seamlessly. */
+  background: var(--sea);
+}
+/* Capped, responsive height keeps the map compact on a phone instead of dominating
+   the screen; the map scales to fit and centres. */
+.region-svg { display: block; width: 100%; height: clamp(230px, 40vh, 380px); }
+.ctry-group { cursor: pointer; }
+.ctry {
+  stroke: var(--map-stroke); stroke-width: 2.5; stroke-linejoin: round;
+  transform-box: fill-box; transform-origin: center;
+  transition: filter var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.ctry-group:hover .ctry,
+.ctry-group:focus-visible .ctry {
+  filter: brightness(1.1) drop-shadow(0 3px 7px rgba(0,0,0,0.28));
+  transform: translateY(-2px);
+}
+.ctry-group:focus { outline: none; }
+.ctry-group:focus-visible .ctry { stroke-width: 4; }
+.ctry-label { pointer-events: none; }
+/* the Mekong River, drawn over the country fills and under the labels */
+.mekong-group { pointer-events: none; }
+.mekong-casing { fill: none; stroke: var(--map-stroke); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.mekong { fill: none; stroke: var(--river); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.mekong-name { font-family: var(--font-display); font-weight: 800; font-size: 21px; letter-spacing: 3px;
+  fill: var(--river-ink); paint-order: stroke; stroke: var(--map-halo); stroke-width: 4px; stroke-linejoin: round; }
+.ctry-flag { font-size: 52px; }
+.ctry-name {
+  font-family: inherit; font-weight: 800; font-size: 34px; fill: var(--map-label);
+  paint-order: stroke; stroke: var(--map-label-halo); stroke-width: 5px; stroke-linejoin: round;
+  letter-spacing: 0.02em;
+}
+.region-cap {
+  display: block; text-align: center; padding: var(--sp-2);
+  font-size: var(--fs-label); color: var(--ink-soft);
+  text-transform: uppercase; letter-spacing: 0.06em; background: var(--card);
+}
+
+/* --- Weather screen forecast map (real MapLibre map, js/map.js initWeatherMap) --- */
+.wx-map-canvas { width: 100%; height: clamp(300px, 55vh, 520px); background: var(--sea); }
+.wx-mchip {
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer;
+  padding: 3px 8px; min-height: 24px; border-radius: 999px; font: 800 12px/1.2 system-ui, sans-serif;
+  color: var(--ink); background: var(--card); border: 1px solid rgba(0,0,0,0.28);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.wx-mchip.on { background: #C0431A; color: #fff; border-color: #fff; z-index: 2; }
+.wx-mchip[data-mode="short"] .wx-mchip-name { display: none; }
+.wx-mchip-wx:empty { display: none; }
+.wx-mchip:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+
+/* Zoom +/- control for the offline SVG region/city maps (js/svg-pan-zoom.js). Positioned over
+   the map itself, not the caption strip below it. */
+.svg-zoom-ctrl {
+  position: absolute; top: var(--sp-2); right: var(--sp-2); z-index: 2;
+  display: flex; flex-direction: column; gap: 1px;
+  border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-soft);
+}
+.svg-zoom-btn {
+  width: 34px; height: 34px; border: none; background: var(--card); color: var(--ink);
+  font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.svg-zoom-btn:active { background: var(--line); }
+.svg-zoom-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+
+.fx-result { font-weight: 800; font-size: var(--fs-h2); color: var(--teal-deep); margin-top: var(--sp-3); }
+html[data-theme="dark"] .fx-result { color: var(--teal); }
+/* Shared amount/currency <-> amount/currency control (fxConverterControl): two compact stacked
+   boxes either side of a round "=" button that doubles as swap, used by both the standalone
+   Currency screen and the Budget fold. */
+/* Amount and its currency on ONE line, the two lines stacked from → to with the swap control
+   between them. See fxConverterControl in js/main.js for why this replaced the side-by-side
+   columns. The currency select is sized to its flag+symbol content and the number takes the
+   rest, so the figure — the thing actually being read — gets the width.
+   min-width: 11ch is a floor, not a hint — VND/KHR/LAK amounts routinely run to 9 digits
+   (hundreds of millions), and a bare `min-width: 0` let flex-shrink squeeze the field down to
+   a few visible characters on narrow phones, scrolling the digits a traveller just typed out
+   of view. flex-wrap on the row means the select gives way (drops to its own line) before the
+   number ever does, on any screen narrower than the two can share. */
+.fx-line { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.fx-line input { flex: 1 1 auto; min-width: 11ch; }
+/* The flag + symbol select only ever holds a handful of characters ("🇦🇺 A$" is the longest
+   option) — the chevron every select inherits was still reserving 30px of padding for a 6px
+   glyph on top of that, though, which is more box than the content needs. Pulled in to 22px,
+   the same tightening .fx-line-single already uses, so the space goes back to the amount/
+   result fields beside it instead of sitting empty inside the currency picker (direct request:
+   "the flag and currency symbol should have enough space for all the options... but not more"). */
+.fx-line select { flex: 0 0 auto; width: auto; padding-right: 22px !important; background-position: right 8px center !important; }
+.fx-line input, .fx-line select { font-family: inherit; font-size: var(--fs-base); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); background: var(--card); color: var(--ink); }
+.fx-line .fx-out { font-weight: 800; color: var(--teal-deep); }
+html[data-theme="dark"] .fx-line .fx-out { color: var(--teal); }
+/* The hairline runs the full width with the button sitting on it, so the two rows read as one
+   control with a direction rather than as two unrelated fields. */
+.fx-swap-row { display: flex; justify-content: center; align-items: center; margin: var(--sp-2) 0; position: relative; }
+.fx-swap-row::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+.fx-swap-row .fx-eq { position: relative; }
+.fx-rate { margin: var(--sp-3) 0 0; font-weight: 700; font-size: var(--fs-sm); color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; }
+.fx-eq { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 800; font-size: 1.1rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.fx-eq:hover { background: var(--sun); border-color: transparent; }
+/* opts.oneLine (fxConverterControl): the whole calculator — amount, both currencies, swap,
+   result — on one row, with the rate as the only second line. For Home's Budget fold, where
+   the four-line stacked layout ran taller than the fold's other rows. Inputs are narrower
+   here than .fx-line's (smaller padding) because five controls share one row instead of two
+   per row; the figure still gets readonly-bold treatment so the result reads as the answer,
+   not another input.
+
+   The amount used to be pinned to 48px, and the row was five flex children with the two
+   selects locked at `flex: 0 0 auto`. Measured at 375px the fixed furniture (2 selects at
+   81px, the swap at 26px, four 6px gaps) ate 212px of a 343px row, leaving the amount 62px
+   and the result 69px — so 250000 clipped as you typed it and the answer rendered "8,308,6".
+   A readonly result that silently loses its leading digits is the worse half of that: there
+   is no caret to scroll it back into view, so the number on screen is simply wrong.
+
+   Three changes, in order of how much room each returns:
+   - The two figures now size themselves to their content in `ch` (fxConverterControl's
+     sizeFields), so they are never narrower than the number they hold. VND and LAK amounts
+     run to seven and eight digits; no fixed width survives that.
+   - Each number is grouped with its own currency in an .fx-pair, and the row may wrap. When
+     both pairs no longer fit it becomes two clean lines — each figure still beside its own
+     currency — instead of clipping. It stays one line whenever there is room.
+   - The chevron every select inherits was reserving 30px of padding for a 6px glyph. Pulled
+     in to 22px here, which hands 8px per select back to the figures.
+   Spin buttons are suppressed too: on a free-form amount they are useless, unhittable at
+   this size, and cost ~17px of the typing area in Chromium. */
+.fx-line-single { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-1h); }
+.fx-line-single .fx-pair { display: flex; align-items: center; gap: var(--sp-1h); flex: 0 1 auto; min-width: 0; }
+.fx-line-single .fx-pair input { flex: 0 1 auto; width: auto; min-width: 4ch; }
+.fx-line-single .fx-pair select { flex: 0 0 auto; padding-right: 22px !important; background-position: right 8px center !important; }
+.fx-line-single input, .fx-line input { font-variant-numeric: tabular-nums; }
+.fx-line-single input[type="number"]::-webkit-outer-spin-button,
+.fx-line-single input[type="number"]::-webkit-inner-spin-button,
+.fx-line input[type="number"]::-webkit-outer-spin-button,
+.fx-line input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.fx-line-single input[type="number"], .fx-line input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.fx-line-single select { flex: 0 0 auto; width: auto; }
+.fx-line-single input, .fx-line-single select { font-family: inherit; font-size: var(--fs-sm); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-1) var(--sp-1h); background: var(--card); color: var(--ink); }
+.fx-line-single .fx-out { font-weight: 800; color: var(--teal-deep); text-align: right; }
+html[data-theme="dark"] .fx-line-single .fx-out { color: var(--teal); }
+.fx-line-single .fx-eq { width: 26px; height: 26px; font-size: 0.9rem; }
+.fx-widget-oneline .fx-rate { margin-top: var(--sp-1h); }
+
+/* --- map --- */
+#map-canvas {
+  width: 100%; height: 62vh; min-height: 360px; border-radius: var(--r-lg);
+  border: 1px solid var(--line); overflow: hidden; margin-bottom: var(--sp-3); background: var(--card);
+}
+.map-toolbar { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+.map-hint { font-size: var(--fs-sm); color: var(--ink-soft); margin: 0 0 var(--sp-2); }
+.maplibregl-ctrl-group { border-radius: var(--r-md) !important; }
+/* The attribution plate paints its own near-white background, so the link cannot inherit the
+   app's accent: --teal is a bright #2ED3B7 on some skins and measured 1.67-3.12:1 there. This
+   is required attribution — it has to be readable on every skin. */
+/* :root, not a bare class: `html[data-theme="dark"] a { color: var(--teal) }` further up is
+   more specific than a plain descendant selector and was still winning. */
+:root .maplibregl-ctrl-attrib a { color: #0B4F8A; }
+:root .maplibregl-ctrl-attrib, :root .maplibregl-ctrl-attrib-inner { color: #1F2328; }
+
+/* offline map search */
+.map-search-wrap { margin-bottom: var(--sp-2); }
+.map-search { width: 100%; padding: 10px 14px; font: inherit; color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-pill); }
+.map-search:focus { outline: none; border-color: var(--orange); }
+.map-search-results:not(:empty) { margin-top: var(--sp-1); max-height: 230px; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); padding: 6px; }
+.btn.toggle-on { background: var(--teal); color: var(--on-fill); border-color: var(--teal); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+
+/* map key (legend): pins + every line, grouped and swatched */
+/* Leading ▸/▾ replaced by the shared trailing chevron (see `details > summary`). */
+.map-key summary { font-weight: 800; cursor: pointer; color: var(--teal-deep); list-style: none; display: flex; align-items: center; }
+.map-key summary::after { color: var(--orange); }
+html[data-theme="dark"] .map-key summary { color: var(--teal); }
+.key-subhead { font-weight: 800; color: var(--orange); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 5px; }
+.key-grid { display: flex; flex-wrap: wrap; gap: 7px 18px; }
+.key-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.line-swatch { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.key-label { font-weight: 600; }
+.key-sub { color: var(--ink-soft); }
+.key-note { font-size: 12px; color: var(--ink-soft); margin: 6px 0 0; }
+/* ring round each key dot so low-luminance fills keep a visible edge on both cards */
+:root { --key-dot-ring: rgba(0, 0, 0, 0.45); }
+html[data-theme="dark"] { --key-dot-ring: rgba(255, 255, 255, 0.45); }
+
+/* perf: skip rendering offscreen cards/rows in long lists */
+.card, .species-card, .phrase, .price-item { content-visibility: auto; contain-intrinsic-size: auto 90px; }
+
+/* home quick actions (search + emergency) */
+.home-actions { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.home-actions .btn { flex: 1; justify-content: center; }
+
+/* global search results */
+.srch { justify-content: flex-start; text-align: start; margin-bottom: var(--sp-2); }
+
+/* emergency / SOS */
+.sos-card { border-color: var(--coral); }
+.sos-num { background: var(--coral); font-size: 1.05rem; margin-bottom: var(--sp-2); }
+
+/* accessibility: text size scales the rem-based type */
+html[data-text="s"] { font-size: 15px; }
+html[data-text="l"] { font-size: 18.5px; }
+
+/* pre-trip checklist */
+.ck-row { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-3) var(--sp-1); border-bottom: 1px dashed var(--line); cursor: pointer; }
+.ck-row input { width: 22px; height: 22px; accent-color: var(--orange); flex: none; margin-top: 2px; }
+.ck-row.done { opacity: 0.55; }
+.ck-row.done strong { text-decoration: line-through; }
+/* A small "tailored to your profile" tag on personalised checklist items. */
+.for-you-tag { margin-left: 6px; font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--teal-deep); background: rgba(20,160,160,0.14);
+  border-radius: 999px; padding: 1px 7px; vertical-align: middle; }
+html[data-theme="dark"] .for-you-tag { color: var(--teal); }
+
+/* Journey companion cards (countdown before you leave, recap when back) */
+.companion-card { border: 1px solid var(--teal); }
+.countdown-num { font-size: var(--fs-lg); font-weight: 800; }
+.countdown-num b { font-size: 1.6em; color: var(--teal-deep); }
+html[data-theme="dark"] .countdown-num b { color: var(--teal); }
+.companion-todo { padding: 3px 0; color: var(--ink-soft); }
+/* Gamification level badge on the Welcome-back recap — links through to the full
+   Your-contributions breakdown, same level system used there. */
+.recap-level { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start;
+  margin: 6px 0 4px; padding: 8px 10px; border-radius: var(--r-2, 10px);
+  border: 1px solid var(--line, rgba(0,0,0,.12)); background: rgba(0,0,0,0.035);
+  font: inherit; color: inherit; cursor: pointer; }
+.recap-level-emoji { font-size: 1.6rem; line-height: 1; }
+html[data-theme="dark"] .recap-level { background: rgba(255,255,255,0.06); }
+.recap-stats { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 6px 0 2px; }
+.recap-stat { font-size: var(--fs-sm); color: var(--ink-soft); }
+.recap-stat b { font-size: 1.3em; color: var(--ink); }
+
+/* trip planner + journal photo */
+.bestof-card { width: 100%; text-align: start; cursor: pointer; font-family: inherit; color: var(--ink); }
+.trip-stop { padding: var(--sp-2) 0; border-bottom: 1px dashed var(--line); }
+/* Arrive/leave date range for a stop: the two pickers sit side by side and each keeps a small
+   caption, wrapping to a stacked layout on narrow phones. */
+.trip-dates { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.trip-date-lbl { display: flex; flex-direction: column; gap: 2px; flex: 1 1 130px; min-width: 130px;
+  font-size: var(--fs-label); color: var(--ink-soft); }
+.trip-date-lbl input { width: 100%; }
+/* S4 — places tagged to a trip leg (or left unscheduled): a quiet, indented sub-list so it
+   reads as nested under its stop rather than as another top-level itinerary row. */
+.trip-visits { margin: 2px 0; }
+.trip-visit { padding: 4px 0 4px 22px; align-items: flex-start; }
+/* A visit row is now name + chips on one line with an optional note beneath, so the
+   flex-start alignment moves to the inner row and the note inherits the 22px indent. */
+.trip-visit > .row-between { align-items: flex-start; }
+.trip-visit-note { margin-top: var(--sp-1); white-space: pre-wrap; }
+
+/* The destructive-but-not-primary outline that four call sites were each spelling out
+   inline as `color:var(--warn); border-color:var(--warn)`. */
+.danger-outline { color: var(--warn); border-color: var(--warn); }
+.prompt-body { margin: 0 0 var(--sp-3); }
+/* The recovery card stacks two buttons; the second needs the gap the card does not give. */
+.vault-rec-remove { margin-top: var(--sp-2); }
+
+/* Inbox: an item stays unread until the traveller acts on it (see inboxScreen). The dot
+   carries its own aria-label, so the colour is not the only thing saying "unread". */
+.inbox-dot { color: var(--orange); margin-right: var(--sp-1); font-size: .7em; vertical-align: middle; }
+.inbox-markall { margin-bottom: var(--sp-3); }
+.card.inbox-unread { border-left: 3px solid var(--orange); }
+.entry-photo { width: 100%; border-radius: var(--r-md); margin: var(--sp-2) 0; display: block; border: 1px solid var(--line); }
+
+.empty { text-align: center; color: var(--ink-soft); padding: var(--sp-6) var(--sp-4); }
+.disclaimer { font-size: var(--fs-sm); color: var(--ink-soft); font-style: italic; margin-top: var(--sp-3); }
+.fact-fresh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin: var(--sp-2) 0; font-size: var(--fs-sm); }
+
+/* Small "Sources (n)" trigger that opens sourcesNote()'s sheet — quiet enough to sit on every
+   card that has one without competing with the card's own content, but a real 44px target. */
+.src-note-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: var(--sp-1h) var(--sp-3); margin-top: var(--sp-3);
+  font-family: inherit; font-size: var(--fs-sm); font-style: italic; color: var(--ink-soft);
+  background: transparent; border: 1px solid var(--line); border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.src-note-btn:active { transform: scale(0.97); }
+.src-note-ic svg { width: 15px; height: 15px; display: block; }
+.src-list { margin: 0; padding-left: 1.2em; }
+.src-list li { margin-bottom: var(--sp-2); }
+.src-list li:last-child { margin-bottom: 0; }
+a { color: var(--teal-deep); }
+html[data-theme="dark"] a { color: var(--teal); }
+
+/* Dark surfaces: the deep variants disappear on them, so every rule that uses one switches
+   back to the bright token. The five rules that already did this (.card h3, .btn.ghost,
+   .bp-roman, .linklike, .rn-wx-link) had the right idea; these were simply missed, and
+   scripts/check-contrast.py measured what that cost — --teal-deep reads 2.12:1 on the
+   classic dark card. The two info/hint summaries are the mirror image: they used the bright
+   --teal on light surfaces, where it reads 2.73:1, and now take --teal-deep there. */
+html[data-theme="dark"] .plan-chain,
+html[data-theme="dark"] .rlabel,
+html[data-theme="dark"] .src-link,
+html[data-theme="dark"] .info-tip[open] > summary,
+html[data-theme="dark"] .fy-hero-why,
+html[data-theme="dark"] .fy-pick-why,
+html[data-theme="dark"] .fy-common,
+html[data-theme="dark"] .screen-hint[open] > summary { color: var(--teal); }
+html[data-theme="dark"] .border-flag,
+html[data-theme="dark"] .rn-event-when { color: var(--magenta); }
+
+/* Identify photos — self-hosted, openly licensed; a placeholder slot shows until
+   the real image is bundled (photos are filled in a dedicated pass). */
+.id-photo { margin: var(--sp-2) 0; }
+.id-photo img { width: 100%; height: auto; display: block; border-radius: var(--r-md); border: 1px solid var(--line); }
+.id-photo figcaption { font-size: var(--fs-sm); color: var(--ink-soft); margin-top: var(--sp-1, 4px); }
+.id-photo.placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 132px; background: var(--card-2, rgba(0, 0, 0, 0.04)); border: 1px dashed var(--line); border-radius: var(--r-md); color: var(--ink-soft); }
+.id-photo .id-photo-emoji { font-size: 2.4rem; line-height: 1; }
+
+/* Visible keyboard focus ring on every interactive control (WCAG 2.4.7). */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--r-sm);
+}
+.search:focus-visible, .field input:focus-visible, .field select:focus-visible, .ta:focus-visible {
+  outline: 3px solid var(--orange); outline-offset: 1px;
+}
+html[data-theme="dark"] a:focus-visible, html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] summary:focus-visible, html[data-theme="dark"] [tabindex]:focus-visible { outline-color: var(--sun); }
+
+/* Travel circle (backendless share / connect / message) */
+.tiny { font-size: var(--fs-sm); }
+.avatar { font-size: 1.55rem; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--card-2, rgba(0, 0, 0, 0.05)); border: 1px solid var(--line); flex: 0 0 auto; }
+.contact-row { padding: var(--sp-2, 8px) 0; border-top: 1px solid var(--line); gap: 10px; }
+.contact-row:first-of-type { border-top: 0; }
+.contact-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.contact-id strong { display: block; }
+.contact-id .tiny { overflow-wrap: anywhere; }
+.thread { display: flex; flex-direction: column; gap: 8px; }
+.bubble { max-width: 82%; padding: 8px 12px; border-radius: 14px; overflow-wrap: anywhere; }
+.bubble.me { align-self: flex-end; background: var(--teal); color: #fff; border-bottom-right-radius: 4px; }
+.bubble.them { align-self: flex-start; background: var(--card-2, rgba(0, 0, 0, 0.06)); border-bottom-left-radius: 4px; }
+.bubble .who { font-size: var(--fs-sm); opacity: 0.75; display: block; margin-bottom: 2px; }
+
+/* Local noticeboard */
+.board-row { padding: var(--sp-2, 8px) 0; border-top: 1px dashed var(--line); }
+.board-row:first-of-type { border-top: 0; }
+.board-post { padding: var(--sp-2, 8px) 0; border-top: 1px solid var(--line); }
+.board-post:first-of-type { border-top: 0; }
+

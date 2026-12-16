@@ -45,7 +45,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.721.0';
+const CACHE_VERSION = 'mk-v0.722.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -86,7 +86,12 @@ const CRITICAL = ['index.html'];
 const PRECACHE = [
   'index.html',
   'manifest.webmanifest',
-  'css/style.css',
+  'css/style-base.css',
+  'css/style-screens.css',
+  'css/style-polish.css',
+  'css/style-i18n.css',
+  'css/themes.css',
+  'css/style-late.css',
   'css/refined.css',
   'icons/icon.svg',
   'icons/ui.svg',
@@ -477,12 +482,17 @@ const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
   'css/refined.css': '312d4b51',
-  'css/style.css': '04169926',
+  'css/style-base.css': '7449f4cf',
+  'css/style-i18n.css': '08654745',
+  'css/style-late.css': '1240ccb6',
+  'css/style-polish.css': 'be1a7d3c',
+  'css/style-screens.css': '355832f2',
+  'css/themes.css': 'fe6bf1d9',
   'icons/apple-touch-icon.png': '406984b1',
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
   'icons/ui.svg': '8b29a252',
-  'index.html': 'ecbc00f8',
+  'index.html': 'd90d9851',
   'js/app-state.js': '434ed0ea',
   'js/audio-control.js': '00073798',
   'js/audio-packs.js': 'b4bc59a7',
@@ -734,7 +744,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '0e0f4350',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '4b9bcd95',
+  'js/main.js': '524dbdf2',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
   'js/map.js': '1b939f9c',

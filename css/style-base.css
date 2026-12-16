@@ -1,0 +1,1126 @@
+/* Mekong design system — 1970s Cambodian psychedelic.
+   Warm sunset palette (golden ochre, burnt orange, hot magenta, turquoise, grape),
+   sunburst motifs, groovy uppercase headings, soft rounded shapes. Token-driven,
+   dark mode via html[data-theme="dark"]. Body text stays at readable contrast. */
+
+/* --- display face -----------------------------------------------------------------------
+   Self-hosted, per the standing rule that anything the UI needs must not depend on a CDN.
+   Be Vietnam Pro, SIL OFL 1.1 (lib/fonts/OFL.txt). Two weights, because 700 and 800 are the
+   only weights any display-face element asks for; latin + vietnamese subsets only, 67.7 KB.
+
+   It is not the narrowest candidate and not the smallest. It was chosen for one measured
+   reason: every place name in the app renders through h2 (js/screens/places.js), so the
+   thousands of Vietnamese names in the data are set in this face for every traveller,
+   whatever language the UI is in. Vietnamese stacks two marks on one vowel (ố = o + circumflex
+   + acute). Measured at 100px against a 74px cap-height O, 'Avenir Next' gives that stack
+   17px of rise and one clear pixel row between the marks — it squashes them into an ascent
+   drawn for Latin. Be Vietnam Pro gives it 37px and five clear rows.
+
+   Latin-Extended is deliberately absent: no catalogue needs it yet. Add it when cs/pl/tr
+   are actually translated. Thai, Khmer, Lao, Arabic and CJK headings fall back to the
+   system face by design — no font this size covers them, and the system face renders them
+   better than a subset would. */
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(../lib/fonts/bevietnampro-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(../lib/fonts/bevietnampro-700-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url(../lib/fonts/bevietnampro-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url(../lib/fonts/bevietnampro-800-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+:root {
+  /* Sunset psychedelia */
+  --sun: #F2A93B;        --sun-deep: #E07A1F;
+  /* --orange was #CC5500. It is the screen title (h1) and the active tab-bar label, so it is
+     the most-read text in the app in daylight mode, and it measured 3.62:1 on the page and
+     4.01:1 on a card. #B04A00 is the same hue two steps deeper: 4.61 and 5.11, and it still
+     carries white as a fill at 5.49:1. The dark theme keeps its own brighter --orange. */
+  --orange: #B04A00;     --magenta: #D6336C;   --pink: #EE6CA0;
+  /* --magenta is a light coral-pink: correct as a fill or a border, and 4.29:1 as TEXT on
+     the cream card, which is under AA. --magenta-deep is its text variant, exactly as
+     --teal-deep is --teal's. Each light skin sets its own; the dark surfaces keep the
+     bright --magenta and the rules switch back to it (see the dark block below). */
+  --magenta-deep: #C42A5F;   /* 4.29 -> 5.08:1 on #FFF6E2 */
+  --teal: #16A39A;       --teal-deep: #0A615B;
+  --grape: #6A4C93;      --grape-deep: #4A3068;
+  --olive: #9C9A3A;
+
+  /* Warm paper neutrals */
+  --cream: #F7EAD0;      --card: #FFF6E2;      --line: #E7CFA6;
+  --ink: #3A2415;        --ink-soft: #7A5A3C;
+
+  /* Roles */
+  --good: #1F7A47;       --warn: #A8380F;   /* darkened for AA contrast on cream (5.45:1) */
+  --tier-low: #1F7A47;   --tier-mid: #E07A1F;  --tier-high: #D6336C;
+
+  /* --muted and --gold were used by eleven rules but never defined anywhere, so every one of
+     them silently fell through to its hard-coded fallback and ignored the theme. Measured on
+     the light card (#FFF6E2) and the dark one (#2C1A4A): the muted greys #7a7a7a / #8a8a8a /
+     #8A8F98 land at 3.99 / 3.21 / 3.02 on light and 3.61 / 4.49 / 4.77 on dark — each fails on
+     one side or the other. --ink-soft is the theme's own muted-text colour and reaches 5.04 to
+     8.71 on every skin, so --muted simply aliases it. --gold needs a real value per theme: the
+     rating star and "* 4.8" line sat at 2.07-2.27 on light surfaces.
+     --badge-ink is the dark text for solid badges whose fill is too light for white; the
+     category hues stay exactly as they are and the LABEL changes instead, because those hues
+     are the map legend's colour language and appear on every pin.
+     --head-accent lets a skin whose --magenta is too light for body-size headings override
+     just that use without changing the colour everywhere else. */
+  --muted: var(--ink-soft);
+  --gold: #8F6800;        /* 4.85:1 on the cream card; the dark themes brighten it below */
+  --badge-ink: #241A10;
+  --head-accent: #C5275E;   /* --magenta itself reads 3.88:1 as a section heading on the page */
+
+  /* Signature gradients */
+  --grad-sun: linear-gradient(135deg, #E07A1F 0%, #E8632A 45%, #D6336C 100%);
+  --grad-teal: linear-gradient(135deg, #16A39A 0%, #6A4C93 100%);
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(232,99,42,0.16) 0deg 9deg, rgba(242,169,59,0.10) 9deg 18deg);
+
+  /* Radius / spacing / type */
+  --r-pill: 999px; --r-lg: 24px; --r-md: 16px; --r-sm: 10px;
+  /* The spacing scale, and the two half-steps below it.
+     --sp-1..6 is a 4px scale and was the whole of it. The code disagreed, at volume: 135
+     inline declarations used 6px and 112 used 2px, against 335 off-scale uses in total. That
+     is not 247 mistakes — it is the design's actual rhythm, and a scale with nothing between
+     "touching" and 4px cannot express a caption sitting under its label. So the two smallest
+     steps are named rather than left as raw pixels for every author to re-invent. Everything
+     else that was off the scale (10, 14, 18, 22, 5, 3px — 88 uses) snapped ONTO it; those
+     were genuine drift. */
+  --sp-0h: 2px; --sp-1: 4px; --sp-1h: 6px;
+  --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  /* Type scale. One declaration site: the fluid display/h1/h2 values below used to live in a
+     second :root block further down, which silently won, so these three were read as 2.2/1.45/
+     1.18rem by anyone auditing this line and were in fact dead. Same computed values, one home.
+
+     --fs-lg was 1.18rem and fixed. Once h2 became fluid, lg quietly overtook it: 18.88px against
+     h2's 18.20px at 375px, a "large text" token 3.7% bigger than the section heading beside it,
+     and six of its seven uses are weight-800 titles. It tracks h2 now.
+
+     --fs-h3 was 1.02rem — 2% over body, which is not a heading. 1.0625rem gives it 6.25%.
+     The gap between body and h2 is only 2.2px at 375px, so h3 also leans on weight and colour
+     (.card h3 is --teal-deep, .cat-title is --head-accent); size alone cannot carry it here.
+
+     --fs-base equals --fs-body today but must NOT be folded into it: all four uses are form
+     controls, and iOS zooms the page when an input is under 16px. It is pinned for that reason,
+     independently of whatever body text does.
+
+     --fs-xs was used seven times and never defined, so every site silently took its own inline
+     fallback — six said 0.78rem and .explore-tag said 0.72rem. One value now. */
+  --fs-display: clamp(2.05rem, 1.5rem + 3.4vw, 2.95rem);
+  --fs-h1: clamp(1.35rem, 1.18rem + 0.9vw, 1.6rem);
+  --fs-h2: clamp(1.12rem, 1.02rem + 0.5vw, 1.28rem);
+  --fs-lg: var(--fs-h2); --fs-h3: 1.0625rem;
+  --fs-body: 1rem; --fs-base: 1rem; --fs-sm: 0.875rem; --fs-xs: 0.78rem; --fs-label: 0.7rem;
+
+  /* softer, layered shadows for a modern feel */
+  --shadow-tint: 120, 50, 20;   /* r, g, b of the warm shadow; a theme re-tints every shadow by changing this */
+  --shadow: 0 12px 32px -8px rgba(var(--shadow-tint), 0.16), 0 2px 6px rgba(var(--shadow-tint), 0.06);
+  --shadow-soft: 0 4px 14px -4px rgba(var(--shadow-tint), 0.12);
+  --shadow-up: 0 -2px 14px rgba(58, 36, 21, 0.14);   /* the tab bar and compare tray, lifted off the page */
+  --scrim: rgba(58, 36, 21, 0.5);                     /* behind a sheet or dialog */
+  --dur: 220ms; --ease: cubic-bezier(0.34, 0.02, 0.2, 1);
+
+  /* ---- Chrome tokens (Phase 2 of the retro redesign; VISUAL_DIRECTION_PROMPT.md section 6) ----
+     Every value below is what the selector used to hard-code, so nothing moves. A theme changes
+     the look by redefining these, never by overriding a selector.
+
+     Country colours. The map, the Explore cards and (later) the wayfinding read these four; no
+     chrome element outside the country screens may use them (they are not roles). */
+  --country-th: #C25E3A; --country-vi: #9C5780; --country-kh: #E0A526; --country-la: #6E9A52;
+  /* The label on a brand fill (--grad-sun, --teal-deep, a tile badge). */
+  --on-fill: #fff;
+  /* Role hues that used to borrow a country's value, so a re-coloured country would have dragged
+     them along: the Journal and Cash-swap/Exchange doors, the calendar's holiday and own-plan
+     layers, the budget's Stay category. Same values as today, now independent of --country-*. */
+  --role-journal: #C25E3A; --role-exchange: #9C5780; --role-holiday: #E0A526;
+  --role-mine: #C25E3A; --role-stay: #9C5780;
+  /* The primary button. Classic overrides all three (below); every other skin keeps the
+     gradient and the white label it has always had. */
+  --btn-bg: var(--grad-sun); --btn-ink: #fff; --btn-ink-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  /* The Back pill in the topbar. */
+  --back-bg: var(--teal-deep); --back-ink: #fff;
+  /* The home hero: the sky wash, and the sun that rises behind the wordmark. */
+  --hero-wash:
+    radial-gradient(125% 100% at 50% -12%, rgba(242,169,59,0.55) 0%, rgba(232,99,42,0.34) 34%, rgba(214,51,108,0.20) 58%, rgba(106,76,147,0.10) 100%),
+    repeating-conic-gradient(from 0deg at 50% -2%, rgba(232,99,42,0.16) 0deg 7deg, rgba(242,169,59,0) 7deg 14deg);
+  --hero-sun: radial-gradient(circle, #FFEFC2 0%, #F2A93B 42%, rgba(232,99,42,0) 70%);
+  /* Glows on a pressed chip, and the ring round a tile icon. */
+  --glow-chip: 0 3px 10px -3px rgba(22,163,154,0.5);
+  --glow-country: 0 3px 12px -3px rgba(214,51,108,0.5);
+  --tile-ring: inset 0 0 0 1px rgba(232,99,42,0.18);
+  /* The brand rule: the tab bar's top edge, the sheet's and the compare tray's, and the tab
+     pip. A flat gradient today; the retro theme makes it the four-stripe band (--stripe-*). */
+  --rule-brand: var(--grad-sun);
+  --pip-brand: var(--grad-sun);
+  /* The illustrated map: sea, coast strokes, the river and the labels laid over the countries. */
+  --sea: radial-gradient(125% 95% at 50% 36%, #C7E9E4 0%, #7FC3BD 100%);
+  --map-stroke: #FFFDF5; --map-halo: rgba(255,253,245,0.92);
+  --river: #2C7DA0; --river-ink: #1B5C7A;
+  --map-label: #fff; --map-label-halo: rgba(0,0,0,0.4);
+
+  /* ---- Stripe band (VISUAL_DIRECTION_PROMPT.md section 3.1) ----
+     Nothing paints until a theme sets --stripe-1 to --stripe-4 (top to bottom: Thailand, Vietnam,
+     Cambodia, Laos) on :root / the skin block, because each token below holds var(--stripe-N) and
+     is therefore invalid, and so "none", without them. The classes further down use them; a
+     theme attaches the classes (or the tokens) to its own surfaces. The straight band: */
+  --stripes: linear-gradient(to bottom, var(--stripe-1) 0 25%, var(--stripe-2) 25% 50%, var(--stripe-3) 50% 75%, var(--stripe-4) 75% 100%);
+  /* The empty-state crown: four 5px rings round a point on the bottom edge. */
+  --stripes-crown: radial-gradient(circle at 50% 100%, transparent 0 12px, var(--stripe-4) 12px 17px, var(--stripe-3) 17px 22px, var(--stripe-2) 22px 27px, var(--stripe-1) 27px 32px, transparent 32px);
+  /* The Welcome sweep: four 8px rings of a 640px circle, centred 644px above the sun. */
+  --stripes-ring: radial-gradient(circle at 50% 50%, transparent 0 624px, var(--stripe-1) 624px 632px, var(--stripe-2) 632px 640px, var(--stripe-3) 640px 648px, var(--stripe-4) 648px 656px, transparent 656px);
+
+  --bg: var(--cream);
+  --tabbar-h: 66px;
+  --font: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  /* 'Avenir Next' is Apple-only and 'Trebuchet MS' is absent from Android, so before the
+     self-hosted face above, every heading on Android silently fell back to the body face. */
+  --font-display: 'Be Vietnam Pro', 'Avenir Next', 'Trebuchet MS', var(--font);
+}
+
+html[data-theme="dark"] {
+  /* Psychedelic night: deep grape, neon accents */
+  --cream: #201038; --card: #2C1A4A; --line: #4A2F6E;
+  --ink: #F7E4C4; --ink-soft: #C9A9D9;
+  --sun: #F6BD55; --orange: #FF7A40; --magenta: #FF5C95; --teal: #2FD0C4;
+  --gold: #E0A100;   /* 6.85:1 on --card; the light-theme value would be muddy here */
+  /* The :root value of --head-accent is a deep magenta tuned for cream paper; on this surface
+     the skin's own bright --magenta is the readable one. The three dark SKINS inherit this
+     line, because none of them sets --head-accent and they all carry data-theme="dark". */
+  --head-accent: var(--magenta);
+  --warn: #FF6B4A;   /* brighter warning text so it stays AA-readable on the dark surface (6.25:1) */
+  --good: #34C77B;   /* same reason as --warn above, which was brightened but this was not: the
+                        light-mode #1F7A47 is tuned for cream and lands at 2.91:1 on the dark
+                        card, failing AA everywhere it is used as text — the "✓ Better:" line on
+                        Fair prices, the market open/closed status, the beach swim verdict and
+                        the good-air AQI line. #34C77B reads 7.09:1 on --card, 8.05:1 on --cream. */
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(255,122,64,0.16) 0deg 9deg, rgba(47,208,196,0.10) 9deg 18deg);
+  --shadow: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-soft: 0 3px 10px rgba(0,0,0,0.4);
+  --shadow-up: 0 -2px 16px rgba(0, 0, 0, 0.5);
+  /* --teal is deliberately bright on dark themes, which makes a white label on the Back pill
+     1.92:1. The label takes the page colour instead (9.17:1), correct for every skin because
+     --cream is whatever that skin's page colour is. */
+  --back-bg: var(--teal); --back-ink: var(--cream);
+}
+
+/* ---- Named visual themes (skins) — chosen in Settings -----------------------
+   Each redefines the palette leaves; components stay token-driven so they reskin
+   for free. Placed after the dark block so night (which rides data-theme=dark)
+   wins on shared tokens. */
+:root[data-skin="classic"] {
+  /* The one intended visual change of Phase 2: the primary button. White on the #E07A1F stop of
+     the old gradient was 3.01:1, under AA for a 16px bold label. A two-stop gradient between the
+     logo's own sun and sun-deep, with the dark badge ink, reads 8.55:1 on #F2A93B and 5.08:1 on
+     #E8632A, in both modes. Other fills (chips, phase switch, pills) keep their white labels. */
+  --btn-bg: linear-gradient(135deg, #F2A93B 0%, #E8632A 100%);
+  --btn-ink: var(--badge-ink); --btn-ink-shadow: none;
+}
+:root[data-skin="night"] {
+  --cream: #141017; --bg: #141017; --card: #1E1822; --line: #332A3C;
+  --ink: #F3EEE6; --ink-soft: #A79C8C;
+  --sun: #F5A524; --sun-deep: #E08A10; --orange: #F5A524; --magenta: #FF5C8A; --pink: #FF5C8A;
+  /* --teal-deep is a FILL that carries white text (.chip[aria-pressed], .cat-tag,
+     .attr-tag.at-info). Setting it to the bright accent put white on #2ED3B7 — 1.89:1, so the
+     pressed-chip and category labels were unreadable. Deepened to 4.63:1; --teal, the accent,
+     is untouched and --grad-teal still starts from the bright value. */
+  --teal: #2ED3B7; --teal-deep: #1C8372; --grape: #8564BD;   /* --grape carries white on .tier.any: 4.25 -> 4.61 */
+  --gold: #E0A100;
+  --grad-sun: linear-gradient(135deg, #F5A524 0%, #FF5C8A 100%);
+  --grad-teal: linear-gradient(135deg, #2ED3B7 0%, #8A6BC0 100%);
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(245,165,36,0.10) 0deg 9deg, rgba(255,92,138,0.06) 9deg 18deg);
+  --shadow-soft: 0 4px 16px -4px rgba(0,0,0,0.6);
+}
+:root[data-skin="silk"] {
+  --cream: #F3F1EC; --bg: #F3F1EC; --card: #FFFFFF; --line: #E3DED2;
+  --ink: #222019; --ink-soft: #6B635A;
+  --sun: #0E7C66; --sun-deep: #0A5E4D; --orange: #0E7C66; --magenta: #E24E1B; --pink: #E24E1B;
+  --magenta-deep: #C2430F;   /* 3.93 -> 5.12:1 on #FFFFFF */
+  --head-accent: #C04217;   /* --magenta as a section heading measured 3.48:1 on this paper */
+  --teal: #0E7C66; --teal-deep: #1B4038; --grape: #6A4C93;
+  --grad-sun: linear-gradient(135deg, #0E7C66 0%, #1B4038 100%);
+  --grad-teal: linear-gradient(135deg, #0E7C66 0%, #1B4038 100%);
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(14,124,102,0.06) 0deg 10deg, rgba(226,78,27,0.04) 10deg 20deg);
+  --shadow-soft: 0 4px 14px -6px rgba(30,60,50,0.16);
+}
+:root[data-skin="tropical"] {
+  --cream: #FBFBF9; --bg: #FBFBF9; --card: #FFFFFF; --line: #E7EDEA;
+  --ink: #212529; --ink-soft: #66707A;
+  --sun: #12B886; --sun-deep: #0CA678; --orange: #0E7C66; --magenta: #FF6B6B; --pink: #FF922B;
+  --magenta-deep: #C92A2A;   /* Open Color red-9, this palette's own darker step: 2.78 -> 5.46:1 on #FFFFFF */
+  --head-accent: #D73232;   /* --magenta as a section heading measured 2.68:1 on this page; 4.62:1 now */
+  --gold: #8F6800;
+  --teal: #1098AD; --teal-deep: #0B7285; --grape: #7048E8;
+  --grad-sun: linear-gradient(135deg, #12B886 0%, #1098AD 100%);
+  --grad-teal: linear-gradient(135deg, #1098AD 0%, #7048E8 100%);
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(18,184,134,0.08) 0deg 9deg, rgba(255,146,43,0.05) 9deg 18deg);
+  --r-lg: 22px; --shadow-soft: 0 6px 18px -8px rgba(18,184,134,0.30);
+}
+:root[data-skin="psych"] {
+  /* 1960s–70s Cambodian rock: vintage sleeve paper + swirling saturated warmth. */
+  --cream: #F6E7C4; --bg: #F6E7C4; --card: #FFF4D6; --line: #E3C98C;
+  --ink: #3A2410; --ink-soft: #7A5A2C;
+  --sun: #E8A33D; --sun-deep: #D9541E; --orange: #BA3B11; --magenta: #D6336C; --pink: #E84C88;
+  --magenta-deep: #C42A5F;   /* 4.21 -> 4.99:1 on #FFF4D6 */
+  /* --orange is this skin's h1 colour and measured 4.24:1 on its own paper; --magenta as a
+     section heading measured 3.77:1. Both nudged a shade deeper to clear 4.5. */
+  --head-accent: #C1275D;
+  --teal: #1FA6A0; --teal-deep: #0E6E68; --grape: #7B3FA0;
+  --grad-sun: linear-gradient(135deg, #D9541E 0%, #D6336C 50%, #7B3FA0 100%);
+  --grad-teal: linear-gradient(135deg, #1FA6A0 0%, #7B3FA0 100%);
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(217,84,30,0.18) 0deg 8deg, rgba(232,163,61,0.12) 8deg 16deg, rgba(214,51,108,0.13) 16deg 24deg);
+  --shadow-soft: 0 5px 16px -6px rgba(120,50,20,0.22);
+}
+:root[data-skin="psychnight"] {
+  /* Cambodian psych as a black-light poster: near-black ground, electric neons. */
+  --cream: #120A1C; --bg: #120A1C; --card: #1C1030; --line: #3A2258;
+  --ink: #F6E9C9; --ink-soft: #C9A9D9;
+  --sun: #FF6A2B; --sun-deep: #E24E1B; --orange: #FF3D9A; --magenta: #FF3D9A; --pink: #FF6A2B;
+  /* Same fill-token fix as Night Market: white on #26E0C8 measured 1.67:1. --grape carries
+     white on the "Any price" tier badge and measured 3.59:1, so it is deepened a shade too. */
+  --teal: #26E0C8; --teal-deep: #138375; --grape: #A13AFF;
+  --gold: #E0A100;
+  --grad-sun: linear-gradient(135deg, #F0561A 0%, #FF3D9A 50%, #B15CFF 100%);
+  --grad-teal: linear-gradient(135deg, #26E0C8 0%, #B15CFF 100%);
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(255,61,154,0.16) 0deg 8deg, rgba(38,224,200,0.10) 8deg 16deg, rgba(255,106,43,0.12) 16deg 24deg);
+  --shadow-soft: 0 4px 16px -4px rgba(0,0,0,0.7);
+}
+:root[data-skin="expedition"] {
+  /* Luxury Expedition: deep near-black forest ground, rich jade/emerald, glowing
+     sunset-orange highlights, elegant serif headlines. Rides the dark token set. */
+  --cream: #0F1512; --bg: #0F1512; --card: #18211C; --line: #2B3A32;
+  --ink: #F3ECDD; --ink-soft: #A6B2A6;
+  --sun: #F2A44E; --sun-deep: #E07A33; --orange: #EC8340; --magenta: #E4795A; --pink: #E4795A;
+  --teal: #23A579; --teal-deep: #138560; --grape: #7E6BA8;   /* --teal-deep nudged: 4.33 -> 4.61 white */
+  --gold: #E0A100;
+  --grad-sun: linear-gradient(135deg, #F2A44E 0%, #E4663B 100%);
+  --grad-teal: linear-gradient(135deg, #23A579 0%, #148A63 100%);
+  --sunburst: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(242,164,78,0.10) 0deg 9deg, rgba(35,165,121,0.07) 9deg 18deg);
+  --shadow: 0 10px 30px rgba(0,0,0,0.55);
+  --shadow-soft: 0 6px 20px -6px rgba(0,0,0,0.6);
+  --font-display: 'Cochin', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --r-lg: 20px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font); font-size: var(--fs-body); color: var(--ink);
+  background: var(--bg); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  /* Double-tapping a card or control used to zoom the WHOLE PAGE, leaving the layout scaled
+     and misaligned until the traveller pinched back out. `manipulation` removes the
+     double-tap-zoom gesture while leaving genuine pinch-zoom intact.
+     Note this is the only half of it that can actually be fixed: iOS Safari has ignored
+     `user-scalable=no` since iOS 10, so blocking pinch-zoom outright is not available — and
+     blocking it would break the page for anyone who needs to enlarge text. */
+  touch-action: manipulation;
+}
+/* Belt and braces against the other cause of a "zoomed out" phone layout: one over-wide child
+   makes the whole document scrollable sideways and the browser shrinks to fit. Measured clean
+   at 375px today (scrollWidth === clientWidth), and this keeps it that way. */
+html, body { max-width: 100%; overflow-x: hidden; }
+html[data-reduced-motion="on"] *, html[data-reduced-motion="on"] *::before {
+  animation: none !important; transition: none !important;
+}
+
+#app { max-width: 720px; margin: 0 auto; min-height: 100vh; position: relative; }
+/* #app receives focus on every SPA navigation (see mount()) so screen readers announce the
+   new screen; it is not a user-tabbable control, so no visible focus ring is wanted here. */
+#app:focus { outline: none; }
+.screen { padding: var(--sp-4) var(--sp-4) calc(var(--tabbar-h) + var(--sp-6)); position: relative; z-index: 1; }
+/* Visually-hidden but available to assistive tech (the live-region announcer). */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Skip link: hidden until focused, then pinned to the top inline-start edge so keyboard users
+   can jump straight into the content.
+   Hidden by CLIPPING, not by `left: -9999px`. An element parked far off the left edge creates
+   no scrollable overflow in a left-to-right page, so that idiom looked harmless for years —
+   but the moment the document became `dir="rtl"` for Hebrew and Arabic, the very same offset
+   landed in the scrollable direction and gave every RTL page an 11,000px horizontal scroll
+   (confirmed: scrollWidth 11279 against a 1280 viewport). Clipping takes up no space in
+   either direction, and the logical `inset-inline-start` / `border-end-end-radius` below pin
+   the revealed chip to the correct corner in both. */
+.skip-link {
+  position: absolute; top: 0; inset-inline-start: 0; z-index: 1000;
+  width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  background: var(--card); color: var(--ink); border-end-end-radius: var(--r-md);
+  font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { width: auto; height: auto; padding: 10px 14px; overflow: visible; clip: auto; }
+
+h2, h3, .cat-title, .topbar h1 { font-family: var(--font-display); }
+
+/* --- base vertical rhythm, on the token scale -------------------------------------------
+   Nothing here set a margin for `p` until now, so every paragraph in the app inherited the
+   UA default of `1em 0`. Two consequences, both measured:
+
+     1. The gap SCALED WITH FONT SIZE, so the same "one paragraph gap" computed to 13.12px
+        inside a 0.82rem context and 18.72px inside a 1.17rem one. Both showed up in a sweep
+        of 68 routes, alongside 16px — three different values for one intended gap.
+     2. Because the default was never typeset deliberately, 317 separate call sites each
+        invented their own paragraph margin inline to escape it. That is the actual origin of
+        the 818 inline spacing declarations, not carelessness at the call sites.
+
+   var(--sp-4) is 16px, which is exactly what the UA default collapses to BETWEEN two
+   paragraphs at the body size — so inter-paragraph rhythm is unchanged on every screen. What
+   changes is that a paragraph no longer carries a LEADING top margin (which is what the
+   inline `margin-top:0` resets were there to cancel) and the value no longer drifts with
+   font size. Every scoped `p` rule in this file is more specific and still wins. */
+p { margin: 0 0 var(--sp-4); }
+
+/* A card's own padding already provides the space above its first child and below its last.
+   87 inline `margin-top:0` declarations existed only to say this, one element at a time. */
+.card > :first-child, .screen > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+
+/* Stack utilities: the parent owns the gap between its children, so a child never carries a
+   margin to space itself from a sibling it cannot see. This is the shape every converted
+   block below takes — `gap` cannot collapse, cannot double, and cannot leave a stray margin
+   behind when the last child is conditionally absent, which margin-based spacing all can. */
+/* The gap above a full-width action button that follows content.
+   This replaced 101 inline margins that were doing one job with two values — 58 said 8px
+   and 43 said 6px — so the same button sat at a different distance from the paragraph above
+   it depending on which screen you opened. 6px was off the scale entirely. Both are --sp-2
+   now, which is also what a density or skin change can finally reach.
+   Inside a stack the parent owns the gap and `margin-block: 0 !important` below takes it back. */
+.btn-spaced { margin-top: var(--sp-2); }
+.stack-1, .stack-2, .stack-3, .stack-4, .stack-5, .stack-6 { display: flex; flex-direction: column; }
+.stack-1 { gap: var(--sp-1); }
+.stack-2 { gap: var(--sp-2); }
+.stack-3 { gap: var(--sp-3); }
+.stack-4 { gap: var(--sp-4); }
+.stack-5 { gap: var(--sp-5); }
+.stack-6 { gap: var(--sp-6); }
+/* A stacked parent owns every gap, so its children must not add their own.
+   !important, and it has to be: this selector is (0,1,0), which loses to `.card h2`
+   (0,1,1) and to any inline style. Both were live cases — a stacked card's h2 kept its
+   8px bottom margin on top of the 8px gap, and shareButton's inline margin did the same,
+   each producing a 16px gap in a stack where every other gap was 8. A utility whose entire
+   job is to override is the one place !important is the right tool; without it the contract
+   in the line above is a comment rather than a rule. */
+.stack-1 > *, .stack-2 > *, .stack-3 > *, .stack-4 > *, .stack-5 > *, .stack-6 > * { margin-block: 0 !important; }
+
+/* --- splash --- */
+.splash { display: grid; place-content: center; min-height: 80vh; text-align: center; background: var(--sunburst); }
+.splash-logo-svg { width: min(80vw, 330px); height: auto; }
+.splash-sub { color: var(--ink-soft); }
+/* Before js/theme-boot.js or applyTheme() has stamped data-theme (a blocked script, a first paint on a
+   cold start), the splash follows the device: the retro poster's cream by day, its navy by night. */
+:root:not([data-theme]) { --bg: #F3EBDA; --cream: #F3EBDA; --ink: #17203A; --ink-soft: #4A5470; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bg: #131A2E; --cream: #131A2E; --ink: #F3E8D2; --ink-soft: #B8B3A8; } }
+.logo-wrap { text-align: center; }
+.logo { width: min(72vw, 300px); height: auto; display: block; margin: 0 auto var(--sp-1); }
+
+/* --- top bar --- */
+.topbar {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3); background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+/* Hard 2-line ceiling: the topbar shares its row with up to 5 fixed-width controls (back +
+   net/saved/settings/SOS), leaving very little width for the title on mobile — as little as
+   ~59px per line at 375px wide. Left unbounded, a title that overflows that budget just keeps
+   wrapping (confirmed: 4 lines for "Health & wildlife hazards", 3 for "Weather & forecast",
+   "Export & share", "Festivals & events" — pushing the whole page down and reading as broken).
+   Clamping to 2 lines with an ellipsis means no title can ever blow up the header like that
+   again, however long a future one turns out to be — a title that still needs it shortened
+   for clarity gets that PLUS this backstop, not one or the other. */
+/* Tracking was 0.03em, set when the display face was 'Avenir Next'. Be Vietnam Pro carries
+   wider uppercase sidebearings of its own, so 0.03em on top of it double-counted and cost
+   'Plan your next stop' the third line this column does not have. Measured over the ten
+   longest titles in this 102px column: Avenir at 0.03em averages 183.05px, Be Vietnam Pro
+   at 0.015em averages 184.98px — parity, with real tracking still on the uppercase. */
+/* NOT uppercase, and the reason is measured rather than stylistic. This column is 102px of a
+   343px row at 375px, and uppercase costs 22-28% of a word's width: "Contributions" sets at
+   147px uppercase and 115px mixed, "Accessibility" at 134 and 108. Vietnamese pays the same
+   tax, 18-22% ("Bảng tin địa phương": 200px against 164px). At the old spec NONE of the nine
+   single-word titles in the app fitted the column — every one of them broke mid-word, so the
+   traveller read DOCUMENT/S and ACCESSIBILI/TY. In mixed case six of the nine fit the same
+   102px unchanged, and all nine fit the 115px the tightened row gap below now provides.
+   Shortening the titles was tried twice, ten of them across two sessions, and the tenth one
+   still did not fit; dropping a control cannot work either, since removing one buys 34px and
+   the widest title needs 45. The tracking goes with it: letter-spacing on a column this
+   narrow is width spent on air. */
+.topbar h1 { font-size: clamp(1rem, 4.4vw, var(--fs-h1)); margin: 0; flex: 1; min-width: 0; color: var(--orange); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* Filled with --teal-deep, not --teal: white on the light-mode --teal (#16A39A) is only
+   3.12:1, under AA for this 14px bold label. The deep teal takes the same white label to
+   7.6:1 and matches the ghost button and card headings that already use it. */
+.topbar .back {
+  border: none; background: var(--back-bg); color: var(--back-ink); cursor: pointer;
+  border-radius: var(--r-pill); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); font-weight: 700;
+}
+.topbar .back:hover { filter: brightness(1.08); }
+/* --teal is deliberately bright on dark themes (see the dark block), which makes the white
+   label on this filled pill 1.92:1 — the Back button is on nearly every screen, so this is
+   the most-seen contrast failure in the app. Painting the label in the page background
+   colour instead keeps the same bright pill and reaches 9.17:1, and stays correct for every
+   skin because --cream is whatever that skin's page colour is. (--back-bg / --back-ink, set in
+   the dark block at the top of this file.) */
+/* W8 mobile pass: these buttons measure ~30x30 (topbar-ic) and ~34x37 (topbar-sos) on
+   screen — both under the 44x44 minimum touch target, and there is no room to grow that
+   visually without re-squeezing the h1 title column the 2-line clamp above just fixed
+   (the topbar already spends its whole width on up to 5 fixed controls, see that comment).
+   Fix: `position: relative` + an invisible ::before sized to 44x44 and centred on each
+   button extends the TAPPABLE area only, so the visible icon/pill stays exactly as small
+   as it already needs to be. */
+/* .back joins them. It was already only 32px tall — under the minimum before this release
+   touched it — and hiding the word "Back" below 420px takes it to 29px wide as well, so it
+   needs the same invisible box the icons have had. Nothing visible changes. */
+.topbar-ic, .topbar-sos, .topbar .back { position: relative; }
+.topbar-ic::before, .topbar-sos::before, .topbar .back::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
+.topbar-ic {
+  border: none; background: transparent; cursor: pointer; color: var(--ink-soft);
+  line-height: 1; padding: var(--sp-1) var(--sp-1); border-radius: var(--r-pill); flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.topbar-ic svg { width: 22px; height: 22px; display: block; }
+.topbar-ic:hover { background: rgba(128, 128, 128, 0.14); color: var(--orange); }
+.topbar-sos {
+  border: none; background: transparent; cursor: pointer; font-size: var(--fs-h2);
+  line-height: 1; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-pill); flex: none;
+}
+.topbar-sos:hover { background: rgba(214, 51, 108, 0.16); }
+.topbar-net { font-size: 1.15rem; }
+.rn-wx-link {
+  border: none; background: none; padding: 0; cursor: pointer; font: inherit;
+  color: var(--teal-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
+}
+/* Dark surfaces need the bright teal (the deep teal would vanish); light keeps the deep
+   teal so this underlined link clears AA on cream (6.1:1 vs the 2.6:1 of plain --teal). */
+html[data-theme="dark"] .rn-wx-link { color: var(--teal); }
+.rn-wx-link:hover { filter: brightness(1.1); }
+/* --- Every fold carries the arrow (site-wide rule) ---------------------------------
+   Anything expandable or collapsible must show a chevron, so a traveller can see that
+   it opens without tapping to find out. Declared ONCE here on `details > summary`
+   rather than per component: six folds — Log an expense (.now-spend-log), .hidden-reveal,
+   .budget-set, .todo-plan-d, .place-qrow and .fold — had no marker at all, and three
+   more swapped ▾/▴ glyphs while the rest rotated a ⌄, so the same gesture looked like
+   three different controls. Every fold added in future inherits this instead of needing
+   its own rule.
+   `margin-left: auto` pushes the chevron to the trailing edge inside the summaries that
+   are flex containers (most of them) and is inert in the ones that are not, where the
+   chevron simply follows the label.
+   The opt-out is `.no-caret`, plus the two disclosures whose <summary> IS an icon —
+   .info-tip's ⓘ and .screen-hint's ⓘ — where the icon is already the affordance and a
+   second glyph beside it would read as two controls. */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after {
+  content: '⌄'; display: inline-block; flex: none; font-size: 1.05em; line-height: 1;
+  color: var(--ink-soft); margin-left: auto; padding-left: var(--sp-2);
+  transition: transform var(--dur) var(--ease);
+}
+details[open] > summary::after { transform: rotate(180deg); }
+details.info-tip > summary::after,
+details.screen-hint > summary::after,
+details.no-caret > summary::after { content: none; padding-left: 0; }
+
+.filters-collapse { margin: 4px 0 10px; }
+.filters-collapse > summary {
+  cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-weight: 700; font-size: var(--fs-sm); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-pill);
+  padding: var(--sp-2) var(--sp-4); user-select: none;
+}
+/* Chevron and its rotation come from the shared `details > summary` rule above; this only
+   trims it to the pill's smaller type. The pill is inline-flex and sized to its content,
+   so the shared `margin-left: auto` must not stretch it — hence the explicit margin. */
+.filters-collapse > summary::after { font-size: var(--fs-label); margin-left: 0; }
+.filters-collapse > summary:hover { filter: brightness(0.98); }
+.filters-collapse > div { margin-top: var(--sp-2); }
+
+/* Inline "ⓘ" help disclosure (js/ui-widgets.js infoTip()) — the <summary> is only the icon,
+   so it costs no standing space until the traveller taps it. */
+.info-tip { display: inline-block; vertical-align: middle; margin-left: var(--sp-2); }
+.info-tip > summary {
+  position: relative; cursor: pointer; list-style: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; color: var(--ink-soft); font-size: 0.85rem; user-select: none;
+}
+/* S8/F-24: measured 20x20 on SOS and Talk, under the 24px minimum. Same fix as the topbar
+   icons above (search "44x44 and centred") — an invisible ::before extends the TAPPABLE area
+   only, so the visible ⓘ stays exactly as small as the rest of this disclosure is built to be. */
+.info-tip > summary::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
+.info-tip > summary::-webkit-details-marker { display: none; }
+.info-tip > summary:hover { color: var(--ink); }
+.info-tip[open] > summary { color: var(--teal-deep); }
+.info-tip > p { margin: 4px 0 0; }
+
+/* Places for you — collapsible category sections + city drill-down */
+.place-cat-group { border: 1px solid var(--line); border-left: 4px solid var(--cat, var(--ink-soft)); border-radius: var(--r-lg); margin: var(--sp-2) 0; overflow: hidden; }
+.place-cat-summary { cursor: pointer; list-style: none; user-select: none; font-weight: 800; color: var(--ink); background: var(--card); padding: var(--sp-4); display: flex; align-items: center; justify-content: space-between; }
+/* Chevron and rotation inherited from the shared `details > summary` rule. */
+.place-cat-summary::after { font-size: var(--fs-sm); }
+.place-cat-summary:hover { filter: brightness(0.98); }
+.place-cat-body { padding: var(--sp-2) var(--sp-2) var(--sp-4); }
+.closest-card { border-left-color: #0F9D8C; }
+.city-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--sp-2); }
+.city-pick { display: flex; flex-direction: column; text-align: start; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--card); cursor: pointer; color: var(--ink); }
+.city-pick:hover { filter: brightness(0.98); }
+.city-pick-thumb { width: 100%; height: 84px; object-fit: cover; display: block; background: var(--line); }
+.city-pick-thumb.ph { display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.city-pick-name { font-weight: 700; padding: var(--sp-2) var(--sp-2) 0; }
+.city-pick-count { padding: 0 var(--sp-2) var(--sp-2); color: var(--ink-soft); font-size: var(--fs-sm); }
+
+/* Explore tab: large country cards, each in its own accent colour (--ec). */
+.explore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); }
+.explore-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start;
+  padding: var(--sp-3); border: 1px solid var(--line); border-left: 5px solid var(--ec, var(--teal));
+  border-radius: var(--r-lg); background: var(--card); cursor: pointer; color: var(--ink);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.explore-card:hover { border-color: var(--ec, var(--teal)); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(58, 36, 21, 0.12); }
+.explore-flag { font-size: 1.9rem; line-height: 1.1; }
+.explore-name { font-weight: 800; font-size: var(--fs-lg); }
+.explore-sub { color: var(--ink-soft); font-size: var(--fs-sm); }
+.explore-facts { color: var(--ink-soft); font-size: var(--fs-sm); margin-top: 2px; }
+.explore-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.explore-tag {
+  font-size: var(--fs-xs); line-height: 1.4; padding: 1px 7px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ec, var(--teal)) 14%, transparent);
+  color: var(--ink); border: 1px solid color-mix(in srgb, var(--ec, var(--teal)) 35%, transparent);
+}
+.explore-lead { border-left: 5px solid var(--ec, var(--teal)); }
+.explore-lead h2 { font-size: var(--fs-lg); }
+/* Collapsible card: an existing .card whose <h2> heading became the <summary>. */
+.foldcard > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; font-weight: 800; font-size: var(--fs-lg); color: var(--ink);
+}
+.foldcard > summary::-webkit-details-marker { display: none; }
+.foldcard > summary::after { content: '⌄'; font-size: 1.1em; opacity: 0.6; transition: transform var(--dur) var(--ease); }
+.foldcard[open] > summary::after { transform: rotate(180deg); }
+
+/* Region/province maps: clickable coloured provinces (pure offline SVG). */
+.regions-map { position: relative; width: 100%; border-radius: var(--r-lg); overflow: hidden; background: color-mix(in srgb, var(--teal) 12%, var(--card)); }
+/* 62vh made a tall country (Vietnam especially) fill almost the whole screen, pushing the
+   province list below the fold on every phone. 48vh keeps the shape readable while leaving
+   the list it exists to navigate visible at the same time. */
+.regions-svg { width: 100%; height: auto; display: block; max-height: 48vh; }
+.prov-group { cursor: pointer; outline: none; }
+.prov { stroke: var(--card); stroke-width: 0.8; transition: fill-opacity var(--dur) var(--ease); }
+.prov-group:hover .prov, .prov-group:focus-visible .prov { fill-opacity: 0.9 !important; }
+.prov-group.active .prov { stroke: var(--ink); stroke-width: 1.4; }
+.prov-group:focus-visible .prov { stroke: var(--ink); stroke-width: 1.4; }
+/* Travel regions (js/data/zones.js): a zone is drawn as one shape made of its provinces'
+   paths, so the country reads as 4-6 tappable areas rather than 184. Same interaction
+   affordances as .prov-group, applied to the grouped shape. */
+.zone-group { cursor: pointer; outline: none; }
+.zone { stroke: var(--card); stroke-width: 0.8; transition: fill-opacity var(--dur) var(--ease); }
+.zone-group:hover .zone, .zone-group:focus-visible .zone { fill-opacity: 0.92 !important; }
+.zone-group.active .zone { stroke: var(--ink); stroke-width: 1.4; }
+.zone-group:focus-visible .zone { stroke: var(--ink); stroke-width: 1.4; }
+/* The region chooser: one tappable row per region, carrying its tagline and live counts. */
+.zone-list { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-3) 0; }
+.zone-row {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%; text-align: start;
+  padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: var(--card); color: inherit; font: inherit; cursor: pointer;
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.zone-row:hover, .zone-row:focus-visible { border-color: var(--teal); transform: translateY(-1px); }
+.zone-emoji { flex: none; font-size: 1.5rem; line-height: 1; }
+.zone-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.zone-name { font-weight: 800; }
+.zone-tag { font-size: var(--fs-sm); opacity: .85; }
+.zone-count { font-size: var(--fs-xs); }
+.zone-go { flex: none; opacity: .5; font-size: 1.2rem; }
+/* --- "where to go in <month>" on the region chooser ------------------------------------- */
+/* The verdict is a text label rather than a filled pill on purpose: --good and --warn are
+   tuned as TEXT colours in both palettes (see their comments in the token block), while the
+   same values as a fill would put white on #34C77B at 1.9:1 in the dark theme. */
+.zone-when-wrap { margin: var(--sp-3) 0; }
+.zone-when-head { margin: 0 0 var(--sp-2); }
+/* Twelve short chips WRAP rather than scroll horizontally, which is the better answer on a
+   phone: three tidy rows show every month at once, with no hidden content behind a swipe and
+   no scroll gesture competing with the page's own. It inherits .chips' flex-wrap and only
+   tightens the spacing. */
+.month-strip { margin-bottom: var(--sp-2); }
+/* Tighter horizontal padding than a normal chip so six months fit a 375px row and the strip
+   is two rows rather than three. min-height stays at the base rule's 44px — the tap target
+   is not what is being trimmed. */
+.month-strip .chip { flex: none; padding-inline: var(--sp-1); }
+.zone-when { font-size: var(--fs-label); font-weight: 800; margin-top: 1px; }
+.zone-when.is-best { color: var(--good); }
+.zone-when.is-avoid { color: var(--warn); }
+.zone-when.is-mixed, .zone-when.is-shoulder { color: var(--ink-soft); }
+.zone-why { font-size: var(--fs-xs); line-height: 1.35; margin-top: 2px; }
+/* The region facts block: a definition grid, deliberately terse — label left, fact right. */
+.zone-lead { margin: 0 0 var(--sp-3); font-weight: 600; }
+.zone-dl { display: grid; grid-template-columns: minmax(84px, auto) 1fr; gap: var(--sp-1) var(--sp-3); margin: 0; }
+.zone-dl dt { font-size: var(--fs-sm); font-weight: 700; opacity: .62; }
+.zone-dl dd { margin: 0; font-size: var(--fs-sm); }
+/* "Travelling as" — one line that both states the active profile and edits it. Deliberately
+   a single row, not a chip row: the profile rarely changes once set, so a permanent control
+   would cost space on every screen for something almost nobody taps twice. */
+.travas {
+  display: flex; align-items: center; gap: var(--sp-2); width: 100%;
+  margin: var(--sp-2) 0; padding: var(--sp-2) var(--sp-3);
+  border: 1px dashed var(--line); border-radius: var(--r-pill);
+  background: transparent; color: inherit; font: inherit; font-size: var(--fs-sm);
+  text-align: start; cursor: pointer;
+}
+.travas:hover, .travas:focus-visible { border-color: var(--teal); border-style: solid; }
+.travas.unset { border-color: var(--orange); color: var(--orange); }
+.travas-txt { flex: 1 1 auto; min-width: 0; }
+.travas-edit { flex: none; opacity: .7; }
+/* Profile fit on a place page: what suits, what does not, and what is simply not recorded. */
+.fit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.fit-list li { font-size: var(--fs-sm); padding-left: 1.4em; text-indent: -1.4em; }
+.fit-good::before { content: '\2713\00a0 '; color: var(--teal-deep, var(--teal)); font-weight: 800; }
+.fit-warn::before { content: '\26a0\fe0f\00a0 '; }
+.fit-unknown { opacity: .72; }
+.fit-unknown::before { content: '\2014\00a0 '; }
+
+
+
+/* Home "Signature sights" — a photo-forward horizontal showcase of iconic places. */
+.sights-strip { display: flex; gap: var(--sp-2); overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.sight-card-wrap { position: relative; flex: 0 0 auto; scroll-snap-align: start; }
+.sight-card { position: relative; display: block; width: 158px; height: 200px; border-radius: 16px; overflow: hidden; border: none; padding: 0; cursor: pointer; background: var(--line); }
+.sight-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sight-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.74) 0%, rgba(0,0,0,.18) 46%, rgba(0,0,0,0) 72%); }
+.sight-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px; text-align: start; display: flex; flex-direction: column; gap: 1px; }
+.sight-name { color: #fff; font-weight: 800; font-size: 0.95rem; line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+.sight-city { color: rgba(255,255,255,.92); font-size: 0.78rem; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.sight-save {
+  position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%;
+  border: none; background: rgba(0,0,0,.45); color: #fff; font-size: 1.05rem; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.sight-save:hover { background: rgba(0,0,0,.6); }
+
+/* Country hub "chapter opener" hero band. */
+.country-hero { position: relative; width: 100%; height: 140px; border-radius: 16px; overflow: hidden; margin: 2px 0 8px; background: var(--line); }
+.country-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.country-hero-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.66) 0%, rgba(0,0,0,.1) 55%, rgba(0,0,0,0) 100%); }
+.country-hero-cap { position: absolute; left: 12px; bottom: 10px; color: #fff; font-weight: 800; font-size: 1.35rem; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+
+/* Spring-up bottom filter sheet (Places) — a small grip handle atop the reused .sheet. */
+.filter-sheet .sheet-grip { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 10px; }
+.filter-sheet { animation: filter-sheet-up 0.22s ease-out; }
+@keyframes filter-sheet-up { from { transform: translateY(14%); opacity: 0.5; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .filter-sheet { animation: none; } }
+
+/* Search place results — photo/emoji thumbnail beside the name, so search reads like a guide. */
+.srch-place { display: flex; align-items: center; gap: var(--sp-3); text-align: start; }
+.srch-place-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.srch-place-name { font-weight: 700; }
+.srch-place-sub { font-size: var(--fs-sm); }
+
+/* --- cards & buttons --- */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: var(--sp-4); box-shadow: var(--shadow-soft); margin-bottom: var(--sp-3);
+}
+.card h2 { font-size: var(--fs-h2); margin: 0 0 var(--sp-2); }
+.card h3 { font-size: var(--fs-h3); margin: var(--sp-3) 0 var(--sp-1); color: var(--teal-deep); }
+html[data-theme="dark"] .card h3 { color: var(--teal); }
+/* A heading sharing a flex row with a button or info tip (align-items: center) must carry
+   no margin of its own, or the two rules above push it off-centre against its neighbour.
+   29 call sites across 9 files repeated `style: 'margin:0'` to say exactly this, one
+   heading at a time — and two more (main.js "Your pins", trip.js's plan titles) were never
+   given the override at all, so those two sat visibly misaligned in their row. One rule,
+   scoped to beat the two above on specificity (0,2,1) against their (0,1,1), replaces all
+   of it and fixes the two strays for free. */
+.card .row-between h2, .card .row-between h3 { margin: 0; }
+.muted { color: var(--ink-soft); font-size: var(--fs-sm); }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer;
+  border: none; border-radius: var(--r-pill); padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-body); font-weight: 700; font-family: inherit;
+  background: var(--btn-bg); color: var(--btn-ink); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); box-shadow: var(--shadow-soft);
+  transition: filter var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+/* The label's shadow belongs to the filled button only; the ghost keeps the one it always inherited. */
+.btn:not(.ghost) { text-shadow: var(--btn-ink-shadow); }
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn.ghost { background: none; color: var(--teal-deep); border: 2px solid var(--teal); box-shadow: none; }
+html[data-theme="dark"] .btn.ghost { color: var(--teal); }
+.btn.ghost:hover { background: rgba(22,163,154,0.1); }
+/* A play control (call recording, phrase speaker) toggled into its own Stop while
+   playing — see playCall() in js/main.js and wireSpeak() in js/screens/phrasebook.js. Distinct
+   from the ready-to-play look so the same button reads as a different action, not a state of
+   the sound. */
+.btn.ghost.is-playing { background: var(--warn); color: #fff; border-color: transparent; }
+.btn.block { display: flex; width: 100%; justify-content: center; }
+
+/* --- home hero: psychedelic 60s/70s SE-Asia sunset --- */
+.hero {
+  position: sticky; top: 0; z-index: 6; overflow: hidden; text-align: center; isolation: isolate;
+  padding: calc(var(--sp-6) + 30px) var(--sp-4) var(--sp-5);
+  margin: calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)) var(--sp-5);
+  border-radius: 0 0 34px 34px; box-shadow: var(--shadow-soft);
+  transition: padding var(--dur) var(--ease), border-radius var(--dur) var(--ease);
+  background: var(--hero-wash), var(--card);
+}
+/* warm glowing sun rising behind the wordmark */
+.hero::before {
+  content: ''; position: absolute; z-index: -1; top: -86px; left: 50%; transform: translateX(-50%);
+  width: 220px; height: 220px; border-radius: 50%;
+  background: var(--hero-sun); opacity: 0.85;
+}
+.hero .logo { width: min(74vw, 320px); }
+.hero h1 { font-family: var(--font-display); font-size: var(--fs-display); margin: 0 0 var(--sp-1);
+  background: var(--grad-sun); -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: 0.05em; }
+.hero p { color: var(--ink); margin: var(--sp-2) 0 0; font-weight: 700; font-size: var(--fs-h3); opacity: 0.86; }
+
+.home-actions { display: flex; gap: var(--sp-2); justify-content: center; flex-wrap: wrap; margin-bottom: var(--sp-5); }
+.home-section { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: var(--fs-sm); color: var(--orange); margin: 0 0 var(--sp-2); font-weight: 800; }
+.home-group { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-label);
+  color: var(--ink-soft); font-weight: 700; margin: var(--sp-4) 0 var(--sp-2); }
+.home-group:first-of-type { margin-top: var(--sp-2); }
+
+/* --- journey phase selector --- */
+.phase-prompt { text-align: center; margin-bottom: var(--sp-2); }
+.phase-seg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.phase-btn {
+  display: flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-family: inherit;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: var(--r-2); padding: var(--sp-3); font-weight: 800; font-size: var(--fs-sm);
+  min-height: 56px; text-align: start; transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.phase-btn .phase-emoji { font-size: 1.4rem; line-height: 1; flex: none; }
+.phase-btn .phase-lbl { line-height: 1.15; }
+.phase-btn:active { transform: scale(0.97); }
+.phase-btn[aria-pressed="true"] { border-color: transparent; background: var(--grad-sun); color: var(--on-fill); box-shadow: var(--shadow-soft); }
+.phase-tagline { text-align: center; margin: 0 0 var(--sp-2); font-size: var(--fs-sm); }
+.phase-current { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-1); }
+.phase-current-lbl { font-weight: 800; font-size: var(--fs-sm); }
+.phase-change { font-size: var(--fs-sm); }
+
+/* --- collapsible Home clusters (minimise / maximise) --- */
+.home-group-d { border-top: 1px solid var(--line); }
+.home-group-d > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  padding: var(--sp-3) 0 var(--sp-2); margin: 0;
+}
+.home-group-d > summary::-webkit-details-marker { display: none; }
+.home-group-d > summary::after {
+  content: '⌄'; font-size: 1.1rem; color: var(--ink-soft); transition: transform var(--dur) var(--ease); margin-left: var(--sp-2);
+}
+.home-group-d[open] > summary::after { transform: rotate(180deg); }
+.home-group-d > .grid { padding-bottom: var(--sp-3); }
+
+/* --- feature-hub directory rows (#hub-<id>, see js/nav-groups.js) ---
+   A chip carries one line of text, which is enough for a destination the traveller already
+   knows and not enough for one they are meeting for the first time. A hub row is the same
+   tap target with room for the name AND a line saying what you get, which is what lets the
+   eight hubs replace fifty-odd bare chips without the site becoming harder to learn. */
+/* The eight section doors reuse .tile, but a door carries a two-word name and one short
+   line, not a place's worth of content — at the full tile's 182px on a 375px screen the
+   grid alone was two screens of scrolling, which is the crowding this was meant to fix.
+   Tighter padding, a smaller icon disc and a two-line clamp bring a door to ~125px, so all
+   eight fit in roughly one screen. */
+.door-grid { gap: var(--sp-2); }
+.door-grid .tile { padding: var(--sp-3); gap: 2px; }
+.door-grid .tile .ic { width: 38px; height: 38px; margin-bottom: 0; }
+.door-grid .tile .ic svg { width: 20px; height: 20px; }
+.door-grid .tile .t { font-size: var(--fs-body); line-height: 1.2; }
+.door-grid .tile .d {
+  font-size: var(--fs-sm); line-height: 1.25;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+
+.hub-row {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%; text-align: start;
+  background: var(--card); color: var(--ink); font-family: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-inline-start: 4px solid var(--tile-accent, var(--line));
+  border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); margin-top: var(--sp-2);
+  min-height: 56px; transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.hub-row:hover { border-color: var(--tile-accent, var(--orange)); transform: translateX(2px); }
+.hub-row:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.hub-ic { flex: none; width: 28px; text-align: center; font-size: 1.3rem; line-height: 1; }
+.hub-txt { flex: 1 1 auto; min-width: 0; }
+.hub-lbl { display: block; font-weight: 700; font-size: var(--fs-sm); }
+.hub-sub { display: block; color: var(--ink-soft); font-size: var(--fs-sm); margin-top: 1px; }
+.hub-go { flex: none; color: var(--ink-soft); font-size: 1.2rem; }
+/* The three budget colours already used by Home's and You's status chips, so a hub row
+   showing spend reads the same green/yellow/red as the chip that shows it elsewhere. */
+.hub-row.budget-green { border-inline-start-color: var(--good); }
+.hub-row.budget-yellow { border-inline-start-color: var(--sun-deep); }
+.hub-row.budget-red { border-inline-start-color: var(--magenta); }
+
+/* --- post-travel scrapbook --- */
+.scrap-cover { text-align: center; }
+.scrap-stats { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; }
+.scrap-stat { background: rgba(128,128,128,0.12); border-radius: var(--r-pill); padding: 4px 12px; font-size: var(--fs-sm); }
+.scrap-stat b { color: var(--orange); }
+.scrap-actions { margin: 0 0 var(--sp-3); }
+.scrap-section { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-label); color: var(--ink-soft); margin: var(--sp-4) 0 var(--sp-2); }
+.scrap-h { margin: 0 0 var(--sp-2); }
+.scrap-row { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px dashed var(--line); }
+.scrap-row:last-child { border-bottom: none; }
+.scrap-row.scrap-link { width: 100%; background: none; border-left: none; border-right: none; border-top: none; cursor: pointer; font: inherit; text-align: start; color: var(--ink); }
+.scrap-entry .scrap-date { font-size: var(--fs-sm); color: var(--ink-soft); }
+.scrap-photo { width: 100%; border-radius: var(--r-2); margin: var(--sp-2) 0; display: block; }
+.scrap-text p { margin: var(--sp-1) 0; }
+@media print {
+  .topbar, .tabbar, .scrap-actions, .netstatus { display: none !important; }
+  .screen { padding: 0 !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+  .scrap-photo { break-inside: avoid; }
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.tile {
+  display: flex; flex-direction: column; gap: var(--sp-1); text-align: start; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: var(--sp-4); box-shadow: var(--shadow-soft); font-family: inherit; color: var(--ink);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--tile-accent, var(--orange)); }
+/* soft tinted disc behind each tile icon for visual rhythm (purely decorative) */
+.tile .ic { width: 48px; height: 48px; line-height: 1; color: var(--orange);
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-bottom: 2px;
+  background: rgba(128, 128, 128, 0.12); }
+.tile .ic svg { width: 26px; height: 26px; display: block; }
+.tile:hover .ic { background: rgba(128, 128, 128, 0.2); }
+.tile .t { font-weight: 800; font-size: var(--fs-h3); }
+.tile .d { color: var(--ink-soft); font-size: var(--fs-sm); }
+
+/* ===== modern home + button refresh (mk-v0.159.0) ================= */
+/* Press + keyboard-focus affordances everywhere (reduced-motion switch covers transforms). */
+.btn:active { transform: translateY(0) scale(0.985); }
+.btn:focus-visible, .tile:focus-visible, .chip:focus-visible, .phase-btn:focus-visible {
+  outline: 3px solid var(--sun); outline-offset: 2px;
+}
+.btn { min-height: 48px; letter-spacing: 0.01em; }
+/* Modern tile icon: a solid brand-gradient chip with a white glyph (pairs with the
+   existing hover accent-bar + icon ring defined later in this file). */
+.tile .ic { width: 52px; height: 52px; background: var(--tile-accent, var(--grad-sun)); color: var(--on-fill); }
+.tile .ic svg { width: 26px; height: 26px; }
+.tile .tile-badge { z-index: 1; }
+
+/* Phase-lead: an app-launcher grid — a balanced 2x2 of four equal actions on every
+   journey phase. The primary action keeps emphasis through its solid fill (the other
+   three render as ghost buttons), so the grid stays visually even.
+   Specific enough (.home-actions.phase-lead) to beat the two generic .home-actions rules. */
+.home-actions.phase-lead { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.home-actions.phase-lead .btn { flex: none; justify-content: center; align-items: center; text-align: center;
+  min-height: 58px; border-radius: var(--r-md); padding: var(--sp-3); font-size: var(--fs-sm); box-shadow: var(--shadow-soft); }
+
+/* The single, clear "Explore <country>" gateway — a prominent rounded CTA. */
+.home-explore { min-height: 62px; border-radius: var(--r-lg); font-size: var(--fs-lg);
+  padding: var(--sp-4); box-shadow: var(--shadow); }
+
+/* Reassurance badges under the hero tagline. */
+.hero-badges { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; margin-top: var(--sp-3); }
+.hero-badge { font-size: var(--fs-sm); font-weight: 700; color: var(--ink);
+  background: rgba(255,255,255,0.34); border: 1px solid var(--line); border-radius: var(--r-pill);
+  padding: 4px 12px; backdrop-filter: blur(2px); }
+html[data-theme="dark"] .hero-badge { background: rgba(255,255,255,0.08); }
+
+/* Collapsing home hero: full at the top, a slim sticky bar once scrolled. The wordmark
+   shrinks and the tagline + reassurance badges fold away so the tools take the screen; a
+   chevron (or a tap on the slim bar) expands it back for a peek, and scrolling down again
+   re-minimises it. State classes are toggled in JS (setupHeroScroll/toggleHero). */
+.hero::before { transition: opacity var(--dur) var(--ease); }
+.hero .logo { transition: width var(--dur) var(--ease), margin var(--dur) var(--ease); }
+.hero > p, .hero-badges { max-height: 160px; overflow: hidden;
+  transition: opacity var(--dur) var(--ease), max-height var(--dur) var(--ease), margin var(--dur) var(--ease); }
+.hero.is-collapsed { padding-top: var(--sp-3); padding-bottom: var(--sp-3); border-radius: 0 0 16px 16px; }
+.hero.is-collapsed::before { opacity: 0; }
+.hero.is-collapsed .logo { width: 132px; margin-bottom: 0; }
+.hero.is-collapsed > p, .hero.is-collapsed .hero-badges {
+  opacity: 0; max-height: 0; margin-top: 0; margin-bottom: 0; pointer-events: none; }
+.hero.is-collapsed { cursor: pointer; }
+
+/* Expand / collapse control — shown whenever the hero is slim (Home now starts collapsed, so
+   the chevron must be available even before the hero is stuck to the top of the viewport). */
+.hero-toggle { position: absolute; top: 8px; right: 10px; z-index: 3; display: none;
+  width: 34px; height: 34px; align-items: center; justify-content: center; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  box-shadow: var(--shadow-soft); cursor: pointer; }
+.hero.is-stuck .hero-toggle, .hero.is-collapsed .hero-toggle { display: flex; }
+.hero-toggle .chev { font-size: 1.15rem; line-height: 1; transition: transform var(--dur) var(--ease); }
+.hero:not(.is-collapsed) .hero-toggle .chev { transform: rotate(180deg); }
+
+/* Smaller hero on phones (both the resting size and the collapsed bar). */
+@media (max-width: 560px) {
+  .hero { padding: calc(var(--sp-5) + 10px) var(--sp-4) var(--sp-4); }
+  .hero .logo { width: min(58vw, 230px); }
+  .hero > p { font-size: 1rem; }
+  .hero.is-collapsed .logo { width: 112px; }
+}
+
+/* --- Home top: compact phase switch, at-a-glance status, merged Right-now --- */
+/* Slim one-line phase switcher (replaces the tall 2×2 .phase-seg on Home). */
+.phase-switch { margin-bottom: var(--sp-3); }
+.phase-switch-lbl { display: block; font-size: var(--fs-label); font-weight: 800; color: var(--ink-soft);
+  text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 4px 2px; }
+.phase-seg.compact { display: flex; grid-template-columns: none; gap: 6px; margin-bottom: 0; }
+.phase-seg.compact .phase-btn { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 5px 3px; gap: 2px;
+  flex-direction: column; justify-content: center; text-align: center; font-size: 11px; }
+.phase-seg.compact .phase-btn .phase-emoji { font-size: 1.15rem; }
+.phase-seg.compact .phase-btn .phase-lbl { line-height: 1.05; }
+
+/* At-a-glance status band: four one-tap chips (trip · next plan · spend · offline). */
+.home-status { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; margin: 0 0 var(--sp-3); }
+.status-chip { display: flex; align-items: center; gap: 7px; min-width: 0; cursor: pointer; text-align: start;
+  font-family: inherit; font-weight: 700; font-size: var(--fs-sm); color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent); border: 1px solid var(--line);
+  border-radius: var(--r-2, 12px); padding: 8px 10px; transition: transform var(--dur-fast) var(--ease); }
+.status-chip:active { transform: scale(0.97); }
+.status-ic { flex: none; font-size: 1rem; }
+/* Wraps to a second line rather than truncating or shrinking — a personalised label
+   ("Chittraporn's dictionary") needs to stay fully readable at the same font size,
+   not get cut to "Chittraporn's …" or squeezed smaller to force one line. */
+.status-lbl { min-width: 0; overflow-wrap: break-word; }
+/* You Y2: the trip-in-numbers strip reuses .status-chip's look on a plain (non-button) div —
+   a record, not a control, so no pointer cursor or press animation. */
+.status-chip.static { cursor: default; }
+.status-chip.static:active { transform: none; }
+/* A chip spanning both columns of a two-column chip grid (.home-status), for one that would
+   otherwise sit alone beside an empty gap when the row holds an odd count. */
+.chip-wide { grid-column: 1 / -1; }
+
+/* The You hub's quick access: four equal tiles, and equal is the whole point. Three separate
+   things made them ragged and all three are fixed here rather than nudged:
+     - grid-auto-rows: 1fr, so every row is the same height and a chip whose label wraps
+       cannot leave its neighbour looking short;
+     - the live figure moved onto its own line in the markup, because `Budget · 36 USD` glued
+       into one string is what forced the wrapping in the first place;
+     - the fifth, both-column chip is gone — it was a third route to the same screen.
+   The icon gets a disc so the four read as a set rather than as four different labels that
+   happen to start with an emoji. */
+.you-chips { gap: var(--sp-2); grid-auto-rows: 1fr; padding: 0; margin: 0; }
+.you-chips .status-chip { align-items: center; gap: var(--sp-2); padding: 10px 12px; min-height: 60px; }
+.you-chips .status-ic {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: color-mix(in srgb, var(--teal) 18%, transparent); font-size: 1.05rem;
+}
+.you-chips .status-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+/* Wrap at spaces, never inside a word. The shared .status-lbl carries
+   `overflow-wrap: break-word`, which on a 151px tile split "Chittraporn’s trip" across the
+   apostrophe as "Chittraporn" / "’s trip". Breaking at the space gives "Chittraporn’s" /
+   "trip", which reads. Same rule, and the same reason, as the topbar titles. */
+.you-chips .status-lbl { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.you-chips .status-sub { font-weight: 600; font-size: var(--fs-xs); color: var(--ink-soft); margin-top: 3px; }
+/* The fold wrapper carries the box now, so the inner grid must not add a second one. */
+.foldcard > .you-chips { margin-top: var(--sp-2); }
+
+/* Home Quick access — Budget chip pace ring, once a target + spend both exist: green on
+   track to land under budget, yellow if the current pace projects going over, red if over.
+   -red is also the sitewide "needs your attention" accent — reused as-is (not a new class)
+   for the Travel circle unread badge, and on a plain .chip for the per-contact unread count
+   in circleScreen's contact list. */
+.status-chip.budget-green { border-color: var(--good); border-width: 2px; background: color-mix(in srgb, var(--good) 10%, transparent); }
+.status-chip.budget-yellow { border-color: var(--sun-deep); border-width: 2px; background: color-mix(in srgb, var(--sun-deep) 12%, transparent); }
+.status-chip.budget-red, .chip.budget-red { border-color: var(--magenta); border-width: 2px; background: color-mix(in srgb, var(--magenta) 12%, transparent); }
+
+/* Home's dismissible "Just arrived" chip: a .status-chip-styled main button (arrival guide)
+   plus a small ✕ that hides it — confirmed first, and reachable
+   again from Settings, so it is never a one-tap accidental loss. */
+.just-arrived-chip { display: flex; align-items: stretch; gap: 6px; margin: 0 0 var(--sp-3); }
+.just-arrived-chip .ja-main { flex: 1 1 auto; display: flex; align-items: center; gap: 7px; min-width: 0;
+  cursor: pointer; text-align: start; font-family: inherit; font-weight: 700; font-size: var(--fs-sm); color: var(--ink);
+  background: color-mix(in srgb, var(--orange) 12%, transparent); border: 1px solid var(--orange);
+  border-radius: var(--r-2, 12px); padding: 8px 10px; transition: transform var(--dur-fast) var(--ease); }
+.just-arrived-chip .ja-main:active { transform: scale(0.97); }
+.just-arrived-chip .ja-x { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); opacity: 0.7; font-size: 15px; cursor: pointer; border-radius: var(--r-sm); }
+.just-arrived-chip .ja-x:hover { opacity: 1; }
+
+/* "Planning your next stop" nudge (home.js's nextStopNudgeChip): the reminder IS the button,
+   wearing the same orange pill as the chip row above it so it reads as one family. Both class
+   names sit on the single <button>, so these rules repeat the pill rather than relying on the
+   descendant selector above, which only matches a .ja-main nested inside a .just-arrived-chip. */
+.nsn-btn { width: 100%; display: flex; align-items: center; gap: 7px; min-width: 0;
+  cursor: pointer; text-align: start; font-family: inherit; font-weight: 700;
+  font-size: var(--fs-sm); color: var(--ink);
+  background: color-mix(in srgb, var(--orange) 12%, transparent); border: 1px solid var(--orange);
+  border-radius: var(--r-2, 12px); padding: 8px 10px; margin: 0 0 var(--sp-3);
+  min-height: 44px; transition: transform var(--dur-fast) var(--ease); }
+.nsn-btn:active { transform: scale(0.97); }
+
+/* Turn-by-turn list for offline walking directions (screens/map.js). Numbered because the
+   order is the instruction; distances sit inline so a glance answers "how far until the turn". */
+.walk-steps { margin: 0; padding-left: 1.3em; font-size: var(--fs-sm); line-height: 1.5; }
+.walk-steps li { margin: 0 0 var(--sp-1); }
+.nsn-btn .status-go { margin-left: auto; opacity: 0.75; }
+
+/* Merged Right-now card extras: the phase checklist nudge and the one-tap spend row. */
+.right-now .now-line { margin: 4px 0 2px; text-align: start; }
+.right-now .now-spend { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+/* Budget is now its own home-group-d foldable (see homeFold, js/main.js) rather than nested
+   at the foot of the Right-now card — .now-spend sits directly under its <summary> with
+   nothing above it, so the divider line the merged-card layout needed would just be a stray
+   hairline right under the group heading. */
+.home-group-d > summary + .now-spend { margin-top: 8px; border-top: none; padding-top: 0; }
+/* "＋ Log an expense" — the whole add-expense form, folded closed by default inside Home's
+   Budget section. It was most of that section's height for an action taken a few times a day
+   rather than on every launch. The summary is styled as a full-width control so it reads as
+   the button it replaces. */
+/* Reads as a full-width control, so it takes the conventional disclosure arrow at its right
+   edge (direct request) while the label stays optically centred — hence the absolutely
+   positioned chevron rather than the shared rule's `margin-left: auto`, which would drag
+   the label off centre. */
+.now-spend-log > summary { position: relative; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 44px; margin-top: var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); color: var(--ink); font-weight: 600; }
+.now-spend-log > summary::after { position: absolute; right: var(--sp-3); margin-left: 0; padding-left: 0; }
+.now-spend-log[open] > summary { margin-bottom: var(--sp-2); }
+.now-spend-log .exp-add-card { margin: 0; }
+
+/* --- YOU hub: name-entry prompt (shown only until a name is set — see nameEntryCard()) --- */
+.name-entry-card input { font-size: var(--fs-h3); font-family: var(--font-display); font-weight: 700; }
+
+.country-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.country-chip {
+  display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-family: inherit;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); min-height: 44px;
+  border-radius: var(--r-pill); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); font-weight: 700;
+}
+.country-chip[aria-pressed="true"] { background: var(--grad-sun); color: var(--on-fill); border-color: transparent; }
+.country-chip .flag { font-size: 1.1rem; }
+
+/* --- chips / filters --- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-2) 0 var(--sp-4); }
+/* Explore's country picker: a single dropdown covering every country plus "All". */
+.country-select-row { margin: var(--sp-2) 0 var(--sp-4); }
+.country-select-row select {
+  width: 100%; min-height: 44px; font-family: inherit; font-size: var(--fs-base); font-weight: 700;
+  border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3);
+  background: var(--card); color: var(--ink);
+}
+.chip {
+  cursor: pointer; font-family: inherit; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); border-radius: var(--r-pill); padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm); font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+}
+.chip[aria-pressed="true"] { background: var(--teal-deep); border-color: transparent; color: var(--on-fill); }
+/* Map-layer toggles: independent presses, any combination on at once — unlike the weather
+   widget's metric segments, which are one-of-N. Tighter than a default .chips row because this
+   sits directly under the map and its whole point is costing almost no vertical space. */
+.mk-layer-toggles { gap: var(--sp-1h); margin: var(--sp-2) 0 var(--sp-1); }
+.mk-layer-toggle { min-height: 38px; padding: var(--sp-1h) var(--sp-3); font-size: 13px; }
+.chip .chip-ic { display: inline-flex; margin-right: 6px; }
+.chip .chip-ic svg { width: 16px; height: 16px; display: block; }
+
+.search {
+  width: 100%; font-family: inherit; font-size: var(--fs-body); color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-pill);
+  padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-3);
+}
+.search:focus { outline: none; border-color: var(--orange); }
+.search-launch { gap: var(--sp-2); margin: var(--sp-2) 0 var(--sp-3); }
+

@@ -162,7 +162,7 @@ def load_surfaces():
     cwd = os.getcwd()
     os.chdir(ROOT)
     try:
-        css = cc.strip_comments(cc.read(cc.CSS))     # only the stylesheet that has the skins: viz tokens are not an input
+        css = cc.strip_comments(cc.css_bundle.style_text())     # the sheets that hold the skins, in link order (refined.css excluded): viz tokens are not an input
         surfaces, _ = cc.build_surfaces(css, cc.skin_modes(cc.read(cc.THEME)))
     finally:
         os.chdir(cwd)
