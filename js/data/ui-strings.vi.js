@@ -789,7 +789,7 @@ export const STRINGS = {
     'Showing everything': 'Đang hiển thị tất cả',
     'Tell us who you’re travelling as — results adapt': 'Cho chúng tôi biết bạn đi du lịch với tư cách nào — kết quả sẽ thích ứng',
     'This month': 'Tháng này', 'Trip': 'Chuyến đi', 'Wellness & spa': 'Chăm sóc sức khỏe và spa',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Danh sách rút gọn để quyết định ngay — gần nhất và phù hợp nhất lên đầu. Chạm vào một thẻ danh mục để lọc; bản đồ và danh sách luôn đồng bộ. Muốn duyệt cả một khu vực? Đó là việc của Khám phá.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Danh sách rút gọn để quyết định ngay: gần nhất và phù hợp nhất lên đầu. Chạm vào một thẻ danh mục để lọc; bản đồ và danh sách luôn đồng bộ. Muốn duyệt cả một khu vực? Đó là việc của Khám phá.',
     'culture': 'văn hóa', 'food': 'ẩm thực', 'guesthouse': 'nhà nghỉ', 'health': 'sức khỏe',
     'hike': 'đi bộ đường dài', 'history': 'lịch sử', 'info': 'thông tin', 'market': 'chợ', 'money': 'tiền',
     'nature': 'thiên nhiên', 'nightlife': 'cuộc sống về đêm', 'park': 'công viên', 'stay': 'lưu trú',

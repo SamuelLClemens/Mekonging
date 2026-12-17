@@ -781,7 +781,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'ہمیں بتائیں آپ کس حیثیت سے سفر کر رہے ہیں، نتائج اسی کے مطابق ہوں گے',
     'This month': 'اس مہینے', 'Trip': 'سفر', 'Wat Phra That Doi Suthep': 'وات پھرا تھات دوئی سوتھیپ',
     'Wellness & spa': 'صحت اور سپا',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'آپ کی فوری فیصلے کی مختصر فہرست، سب سے قریب اور سب سے موزوں پہلے۔ فلٹر کے لیے کسی زمرے پر ٹیپ کریں؛ نقشہ اور فہرست ساتھ ساتھ رہتے ہیں۔ پورا علاقہ دیکھنا ہے؟ اس کے لیے «دریافت» ہے۔',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'آپ کی فوری فیصلے کی مختصر فہرست، سب سے قریب اور سب سے موزوں پہلے۔ فلٹر کے لیے کسی زمرے پر ٹیپ کریں؛ نقشہ اور فہرست ساتھ ساتھ رہتے ہیں۔ پورا علاقہ دیکھنا ہے؟ اس کے لیے «دریافت» ہے۔',
     'beach': 'ساحل', 'culture': 'ثقافت', 'food': 'کھانا', 'guesthouse': 'گیسٹ ہاؤس', 'health': 'صحت',
     'hike': 'پیدل سفر', 'history': 'تاریخ', 'hostel': 'ہاسٹل', 'info': 'معلومات', 'market': 'بازار', 'money': 'رقم',
     'nature': 'قدرت', 'nightlife': 'رات کی زندگی', 'park': 'پارک', 'stay': 'قیام', 'streetfood': 'اسٹریٹ فوڈ',

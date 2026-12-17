@@ -751,7 +751,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'ספרו לנו בתור מי אתם מטיילים – התוצאות יותאמו',
     'This month': 'החודש', 'Trip': 'טיול', 'Wat Phra That Doi Suthep': 'וואט פרה ת\'אט דוי סוטפ',
     'Wellness & spa': 'בריאות וספא',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'רשימת ההחלטה המהירה שלכם – הקרוב והמתאים ביותר קודם. הקישו על תג קטגוריה לסינון; המפה והרשימה נשארות מסונכרנות. רוצים לעיין באזור שלם? בשביל זה יש את "גלו".',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'רשימת ההחלטה המהירה שלכם – הקרוב והמתאים ביותר קודם. הקישו על תג קטגוריה לסינון; המפה והרשימה נשארות מסונכרנות. רוצים לעיין באזור שלם? בשביל זה יש את "גלו".',
     'beach': 'חוף', 'culture': 'תרבות', 'food': 'אוכל', 'guesthouse': 'בית הארחה', 'health': 'בריאות',
     'hike': 'טיול רגלי', 'history': 'היסטוריה', 'hostel': 'הוסטל', 'info': 'מידע', 'market': 'שוק', 'money': 'כסף',
     'nature': 'טבע', 'nightlife': 'חיי לילה', 'park': 'פארק', 'stay': 'לינה', 'streetfood': 'אוכל רחוב',

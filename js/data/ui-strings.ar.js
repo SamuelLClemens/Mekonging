@@ -769,7 +769,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'أخبرونا بصفتكم في السفر — وستتكيّف النتائج',
     'This month': 'هذا الشهر', 'Trip': 'رحلة', 'Wat Phra That Doi Suthep': 'وات فرا ذات دوي سوتيب',
     'Wellness & spa': 'العافية والمنتجعات الصحية',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'قائمتكم المختصرة لاتخاذ القرار الآن — الأقرب والأنسب أولاً. اضغطوا على فئة للتصفية؛ وتبقى الخريطة والقائمة متزامنتين. تريدون تصفّح منطقة كاملة؟ هذا ما وُجد له «استكشاف».',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'قائمتكم المختصرة لاتخاذ القرار الآن: الأقرب والأنسب أولاً. اضغطوا على فئة للتصفية؛ وتبقى الخريطة والقائمة متزامنتين. تريدون تصفّح منطقة كاملة؟ هذا ما وُجد له «استكشاف».',
     'beach': 'شاطئ', 'culture': 'ثقافة', 'food': 'طعام', 'guesthouse': 'بيت ضيافة', 'health': 'صحة', 'hike': 'مشي',
     'history': 'تاريخ', 'hostel': 'نُزل', 'info': 'معلومات', 'market': 'سوق', 'money': 'مال', 'nature': 'طبيعة',
     'nightlife': 'حياة ليلية', 'park': 'متنزه', 'stay': 'إقامة', 'streetfood': 'طعام الشارع',

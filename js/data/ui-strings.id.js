@@ -805,7 +805,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Beri tahu kami sebagai siapa Anda bepergian; hasil menyesuaikan',
     'This month': 'Bulan ini', 'Trip': 'Perjalanan', 'Wat Phra That Doi Suthep': 'Wat Phra That Doi Suthep (kuil)',
     'Wellness & spa': 'Kebugaran dan spa',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Daftar pilihan langsung Anda: terdekat dan paling cocok lebih dulu. Ketuk chip kategori untuk menyaring; peta dan daftar tetap sinkron. Ingin menelusuri seluruh wilayah? Itulah gunanya Jelajah.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Daftar pilihan langsung Anda: terdekat dan paling cocok lebih dulu. Ketuk chip kategori untuk menyaring; peta dan daftar tetap sinkron. Ingin menelusuri seluruh wilayah? Itulah gunanya Jelajah.',
     'beach': 'pantai', 'culture': 'budaya', 'food': 'makanan', 'guesthouse': 'rumah tamu', 'health': 'kesehatan',
     'hike': 'mendaki', 'history': 'sejarah', 'info': 'info', 'market': 'pasar', 'money': 'uang', 'nature': 'alam',
     'nightlife': 'hiburan malam', 'park': 'taman', 'stay': 'menginap', 'streetfood': 'jajanan kaki lima',

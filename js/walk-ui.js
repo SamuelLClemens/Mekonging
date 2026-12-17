@@ -52,7 +52,7 @@ export function buildWalkCard(getCtrl, opts = {}) {
     const ctrl = getCtrl();
     if (!ctrl) return;
     const fix = store.profile.prefs.lastFix;
-    if (!fix) { say('Tap “Locate me” first — walking directions start from where you are.'); return; }
+    if (!fix) { say('Tap “Locate me” first. Walking directions start from where you are.'); return; }
     say('Working out the route…');
     const mod = await import('./walk-route.js');
     const res = await mod.routeWalk({ lat: fix.lat, lng: fix.lng }, dest);

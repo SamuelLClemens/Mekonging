@@ -787,7 +787,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Berätta som vem du reser; resultaten anpassas',
     'This month': 'Den här månaden', 'Trip': 'Resa', 'Wat Phra That Doi Suthep': 'Wat Phra That Doi Suthep',
     'Wellness & spa': 'Wellness och spa',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Din kortlista för nu: närmast och bäst matchat först. Tryck på en kategorichip för att filtrera; karta och lista hålls synkade. Vill du bläddra i en hel region? Det är vad Utforska är till för.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Din kortlista för nu: närmast och bäst matchat först. Tryck på en kategorichip för att filtrera; karta och lista hålls synkade. Vill du bläddra i en hel region? Det är vad Utforska är till för.',
     'beach': 'strand', 'culture': 'kultur', 'food': 'mat', 'guesthouse': 'pensionat', 'health': 'hälsa',
     'hike': 'vandring', 'history': 'historia', 'info': 'info', 'market': 'marknad', 'money': 'pengar',
     'nature': 'natur', 'nightlife': 'nattliv', 'park': 'park', 'stay': 'boende', 'streetfood': 'gatumat',

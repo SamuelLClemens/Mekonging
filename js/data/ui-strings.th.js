@@ -778,7 +778,7 @@ export const STRINGS = {
     'Short stay': 'พักสั้น', 'Showing': 'กำลังแสดง', 'Showing everything': 'แสดงทุกอย่าง',
     'Tell us who you’re travelling as — results adapt': 'บอกเราว่าคุณเดินทางในฐานะใคร — ผลลัพธ์จะปรับตาม',
     'This month': 'เดือนนี้', 'Trip': 'ทริป', 'Wellness & spa': 'สุขภาพและสปา',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'รายการคัดสรรสำหรับตัดสินใจทันที — ใกล้ที่สุดและตรงใจที่สุดมาก่อน แตะชิปหมวดหมู่เพื่อกรอง แผนที่และรายการจะซิงก์กัน อยากเลื่อนดูทั้งภูมิภาคหรือ? นั่นคือหน้าที่ของสำรวจ',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'รายการคัดสรรสำหรับตัดสินใจทันที: ใกล้ที่สุดและตรงใจที่สุดมาก่อน แตะชิปหมวดหมู่เพื่อกรอง แผนที่และรายการจะซิงก์กัน อยากเลื่อนดูทั้งภูมิภาคหรือ? นั่นคือหน้าที่ของสำรวจ',
     'culture': 'วัฒนธรรม', 'food': 'อาหาร', 'guesthouse': 'เกสต์เฮาส์', 'health': 'สุขภาพ', 'hike': 'เดินป่า',
     'history': 'ประวัติศาสตร์', 'info': 'ข้อมูล', 'market': 'ตลาด', 'money': 'เงิน', 'nature': 'ธรรมชาติ',
     'nightlife': 'ชีวิตกลางคืน', 'park': 'สวนสาธารณะ', 'stay': 'ที่พัก', 'streetfood': 'อาหารริมทาง',

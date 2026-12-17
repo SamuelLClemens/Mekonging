@@ -635,7 +635,7 @@ export const STRINGS = {
     'Showing': '顯示', 'Showing everything': '顯示全部',
     'Tell us who you’re travelling as — results adapt': '告訴我們您的出行身分，結果會相應調整', 'This month': '本月', 'Trip': '行程',
     'Wat Phra That Doi Suthep': '素帖山寺', 'Wellness & spa': '養生與水療',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '您的「馬上決定」候選清單，最近且最匹配的排在最前。點選類別標籤可篩選；地圖和列表保持同步。想瀏覽整個地區？那是「探索」的用途。',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '您的「馬上決定」候選清單，最近且最匹配的排在最前。點選類別標籤可篩選；地圖和列表保持同步。想瀏覽整個地區？那是「探索」的用途。',
     'beach': '海灘', 'culture': '文化', 'food': '美食', 'guesthouse': '家庭旅館', 'health': '健康', 'hike': '徒步', 'history': '歷史',
     'info': '資訊', 'market': '市集', 'money': '金錢', 'nature': '自然', 'nightlife': '夜生活', 'park': '公園', 'stay': '住宿',
     'streetfood': '街頭小吃', 'viewpoint': '觀景點', 'Set up "For you"': '設定「為您推薦」',

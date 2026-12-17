@@ -119,7 +119,7 @@ export function placesScreen(arg) {
   // phone. Every other control is built below in its own section, and the order of the whole
   // screen is set once, in the one wrap.append() just before renderList().
   const cityCards = [];
-  const hint = screenHint('Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.', 'About this screen');
+  const hint = screenHint('Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.', 'About this screen');
   // Places anchors on where the traveller actually is, and never offers a "browse all of the
   // country" mode any more — that whole-country, grouped-by-category browsing now lives on
   // Explore. An explicit city scope (tapped from Explore, or a "Places in X" link) always wins

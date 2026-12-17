@@ -781,7 +781,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'بگویید با چه نقشی سفر می‌کنید؛ نتایج متناسب می‌شود',
     'This month': 'این ماه', 'Trip': 'سفر', 'Wat Phra That Doi Suthep': 'وات فرا تات دوی سوتپ',
     'Wellness & spa': 'سلامت و آبگرم',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'فهرست کوتاه شما برای تصمیم فوری: نزدیک‌ترین و مناسب‌ترین‌ها اول. برای فیلتر روی یک دسته بزنید؛ نقشه و فهرست همگام می‌مانند. می‌خواهید یک منطقه کامل را مرور کنید؟ «کاوش» برای همین است.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'فهرست کوتاه شما برای تصمیم فوری: نزدیک‌ترین و مناسب‌ترین‌ها اول. برای فیلتر روی یک دسته بزنید؛ نقشه و فهرست همگام می‌مانند. می‌خواهید یک منطقه کامل را مرور کنید؟ «کاوش» برای همین است.',
     'beach': 'ساحل', 'culture': 'فرهنگ', 'food': 'غذا', 'guesthouse': 'مهمان‌خانه', 'health': 'سلامت',
     'hike': 'پیاده‌روی', 'history': 'تاریخ', 'hostel': 'هاستل', 'info': 'اطلاعات', 'market': 'بازار', 'money': 'پول',
     'nature': 'طبیعت', 'nightlife': 'زندگی شبانه', 'park': 'پارک', 'stay': 'اقامت', 'streetfood': 'غذای خیابانی',

@@ -778,7 +778,7 @@ export const STRINGS = {
     'Short stay': 'ພັກສັ້ນ', 'Showing': 'ກຳລັງສະແດງ', 'Showing everything': 'ກຳລັງສະແດງທຸກຢ່າງ',
     'Tell us who you’re travelling as — results adapt': 'ບອກພວກເຮົາວ່າທ່ານເດີນທາງໃນຖານະໃດ — ຜົນລັບຈະປັບຕາມ',
     'This month': 'ເດືອນນີ້', 'Trip': 'ທຣິບ', 'Wellness & spa': 'ສຸຂະພາບ ແລະ ສະປາ',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'ລາຍການຄັດໄວ້ສຳລັບຕັດສິນໃຈທັນທີ — ໃກ້ທີ່ສຸດ ແລະ ກົງໃຈທີ່ສຸດມາກ່ອນ. ແຕະໝວດໝູ່ເພື່ອກັ່ນຕອງ ແຜນທີ່ ແລະ ລາຍການຈະຊິງຄ໌ກັນ. ຢາກເບິ່ງທັງພາກພື້ນບໍ? ນັ້ນແມ່ນໜ້າທີ່ຂອງສຳຫຼວດ.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'ລາຍການຄັດໄວ້ສຳລັບຕັດສິນໃຈທັນທີ: ໃກ້ທີ່ສຸດ ແລະ ກົງໃຈທີ່ສຸດມາກ່ອນ. ແຕະໝວດໝູ່ເພື່ອກັ່ນຕອງ ແຜນທີ່ ແລະ ລາຍການຈະຊິງຄ໌ກັນ. ຢາກເບິ່ງທັງພາກພື້ນບໍ? ນັ້ນແມ່ນໜ້າທີ່ຂອງສຳຫຼວດ.',
     'culture': 'ວັດທະນະທຳ', 'food': 'ອາຫານ', 'guesthouse': 'ເຮືອນພັກ', 'health': 'ສຸຂະພາບ', 'hike': 'ເດີນປ່າ',
     'history': 'ປະຫວັດສາດ', 'info': 'ຂໍ້ມູນ', 'market': 'ຕະຫຼາດ', 'money': 'ເງິນ', 'nature': 'ທຳມະຊາດ',
     'nightlife': 'ຊີວິດກາງຄືນ', 'park': 'ສວນສາທາລະນະ', 'stay': 'ທີ່ພັກ', 'streetfood': 'ອາຫານຂ້າງທາງ',
