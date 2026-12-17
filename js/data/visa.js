@@ -185,141 +185,161 @@ export const VISA = {
     "confidence": "medium"
   },
   "kh": {
-    "summary": "Cambodia entry rules depend on nationality; confirm officially. ASEAN citizens generally enter visa-free (14-30 days); most others use the $30 e-visa or visa-on-arrival for 30 days, while a short list must obtain a visa in advance. An e-Arrival card is also required.",
+    "summary": "Cambodia entry rules depend on nationality; confirm officially. ASEAN citizens enter visa-free for 14 to 60 days. Most others buy a 30-day e-visa or visa on arrival, about USD 30. Some nationalities need a visa in advance. Everyone who arrives by air also files the free e-Arrival card.",
     "options": [
       {
         "type": "visa-free",
-        "who": "ASEAN nationals (Brunei, Indonesia, Laos, Malaysia, Philippines, Singapore, Thailand, Vietnam; Myanmar generally excluded)",
-        "duration": "14-30 days, varies by nationality",
+        "who": "Ordinary passports of Brunei, Indonesia, Laos, Malaysia, Maldives, Myanmar, Philippines, Seychelles, Singapore, Thailand and Vietnam",
+        "duration": "30 days for Indonesia, Laos, Malaysia, Maldives, Philippines, Singapore and Vietnam; 15 for Seychelles; 14 for Brunei and Myanmar; 60 for Thailand (press reports give Thai citizens a shorter stay: confirm). From the Cambodian foreign ministry's list of 20 October 2026.",
         "fee": "None",
-        "howApply": "No advance visa; passport valid 6+ months. Duration is nationality-specific. Complete the e-Arrival card."
+        "howApply": "No visa needed; passport valid 6 months. The visa-free trial for Chinese citizens ended on 15 October 2026; check for a renewal. File the e-Arrival card if you fly in."
       },
       {
         "type": "e-visa",
-        "who": "Most non-ASEAN nationalities (tourist T-class)",
-        "duration": "30 days, single entry; valid for entry within ~3 months of issue",
-        "fee": "USD $30 (reduced from $36 on 1 Jan 2025), plus card processing; extendable once for 30 days (~$30)",
-        "howApply": "Apply online at the official portal evisa.gov.kh; upload photo, pay by card, receive PDF in ~3 business days. Separate e-Arrival card also required."
+        "who": "Most other nationalities (tourist T-class)",
+        "duration": "30 days, single entry. Estimated: enter within about 3 months of issue; one extension of 30 days costs USD 30 to 45 at an agent.",
+        "fee": "USD 30 (estimated)",
+        "howApply": "Apply at the official portal, evisa.gov.kh, at least 4 days before you travel. Upload a photo and pay by card. If you fly in, file the e-Arrival card too."
       },
       {
         "type": "visa-on-arrival",
-        "who": "Most non-ASEAN nationalities arriving at international airports (Phnom Penh/Techo, Siem Reap Angkor, Sihanoukville) and many land/sea crossings",
-        "duration": "30 days, single entry; extendable once for 30 days",
-        "fee": "USD $30 tourist (bring exact USD cash, plus a passport photo)",
-        "howApply": "Complete arrival form at the counter, present photo, pay in USD cash."
+        "who": "Most other nationalities, at the international airports (Techo Phnom Penh, Siem Reap Angkor, Sihanoukville) and major land crossings",
+        "duration": "30 days, single entry; one extension of 30 days",
+        "fee": "USD 30 (estimated)",
+        "howApply": "Fill in the form at the counter and pay in exact USD cash. Carry a passport photo: UK advice says you need one, Canadian advice says you do not."
       },
       {
         "type": "visa-required",
-        "who": "A short list of nationalities not eligible for e-visa/VOA (e.g. certain countries in Africa/Middle East/South Asia such as Afghanistan, Bangladesh, Iran, Iraq, Nigeria, Pakistan, Saudi Arabia, Sri Lanka, Sudan)",
+        "who": "Estimated, because published lists differ: Afghanistan, Algeria, Bangladesh, Iran, Iraq, Nigeria, Pakistan, Saudi Arabia, Sri Lanka and Sudan",
         "duration": "Per visa granted",
         "fee": "Set by embassy",
-        "howApply": "Apply in advance at a Cambodian embassy/consulate; confirm your nationality's status before travel."
+        "howApply": "Ask a Cambodian embassy before you book. It confirms whether your nationality can use the e-visa."
       }
     ],
     "officialEvisa": {
       "name": "eVisa Kingdom of Cambodia - Ministry of Foreign Affairs and International Cooperation",
       "url": "https://www.evisa.gov.kh/"
     },
-    "landBorderNotes": "Visa-on-arrival is available at major land crossings; the e-visa is accepted at four land posts - Poipet & Cham Yeam (Thailand), Bavet (Vietnam), Trapeang Kreal (Laos). Bring exact USD cash for VOA plus a passport photo. Thailand-Cambodia land crossings (Poipet, Cham Yeam) are closed at present (see Border crossings); fly in instead.",
-    "overstay": "USD $10 per day, payable in cash on exit. Overstays of 30+ days require settling the fine plus a ~$30 exit visa, and risk detention, deportation and re-entry bans.",
+    "landBorderNotes": "Visa on arrival is available at major land crossings; bring exact USD cash and a passport photo. The official e-visa list names four land posts: Poipet and Cham Yeam (Thailand), Bavet (Vietnam) and Trapeang Kreal (Laos). The Thailand-Cambodia crossings are closed at present (see Border crossings); fly in instead.",
+    "overstay": "You pay a fine for every day, on departure. Estimated: USD 10 per day; no official source confirms the amount. UK advice says the fine has no upper limit, that you may be detained and deported, and that after 30 days you must leave the country as well as pay.",
     "scams": [
       "Poipet visa overcharge: officials/touts demand payment in Thai baht (~1,200-1,500 THB) or add a fake '100 baht stamp fee' versus the official $30.",
       "Fake pre-border 'visa offices': buses drop travellers at unofficial offices near Aranyaprathet charging $5-20 extra to arrange the visa - apply only at the official counter or evisa.gov.kh.",
       "Bogus e-visa websites: third-party lookalike sites impersonating the government portal charge inflated fees; use only evisa.gov.kh."
     ],
-    "asOf": "2026-07-08",
+    "asOf": "2026-12-17",
     "sources": [
       {
-        "org": "Royal Government of Cambodia - Official eVisa Portal (MFAIC)",
-        "url": "https://www.evisa.gov.kh/"
-      },
-      {
-        "org": "Cambodia eVisa - Ports of entry list",
-        "url": "https://www.evisa.gov.kh/information/port_entry/3"
+        "org": "Cambodian Ministry of Foreign Affairs - Visa exemption list, 20 October 2026",
+        "url": "https://www.mfaic.gov.kh/en/2025-03-26-visa-exemption-list-of-visa-exemption-between-cambodia-and-other-countries-15-22-56"
       },
       {
         "org": "Cambodia e-Arrival (official arrival card)",
         "url": "https://arrival.gov.kh/"
       },
       {
-        "org": "VisasNews - Cambodia lowers electronic visa prices ($36 to $30)",
-        "url": "https://visasnews.com/en/cambodia-lowers-electronic-visa-prices/"
+        "org": "General Department of Immigration, Cambodia",
+        "url": "https://www.immigration.gov.kh/"
       },
       {
-        "org": "U.S. Department of State - Cambodia Travel Advisory",
-        "url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Cambodia.html"
+        "org": "UK Foreign, Commonwealth & Development Office - Cambodia entry requirements",
+        "url": "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements"
       },
       {
         "org": "Government of Canada - Travel Advice for Cambodia",
         "url": "https://travel.gc.ca/destinations/cambodia"
+      },
+      {
+        "org": "Australian Government - Smartraveller: Cambodia",
+        "url": "https://www.smartraveller.gov.au/destinations/asia/cambodia"
+      },
+      {
+        "org": "Cambodia eVisa - Ports of entry list",
+        "url": "https://www.evisa.gov.kh/information/port_entry/3"
       }
     ],
     "confidence": "medium"
   },
   "la": {
-    "summary": "Laos entry rules depend on nationality; confirm officially. ASEAN citizens plus Japan, South Korea, Russia, Belarus, Mongolia and Timor-Leste enter visa-free (30 days); others use the official e-visa or visa-on-arrival. Since 2026 all arrivals must file the Lao Digital Immigration Form (LDIF).",
+    "summary": "Laos entry rules depend on nationality; confirm officially. Most ASEAN citizens, Japan, South Korea, Russia and Mongolia enter visa-free for 30 days. Most others buy a 30-day e-visa (USD 50) or a visa on arrival. At the three main airports and Friendship Bridge I, an arrival form is also needed, on paper or online.",
     "options": [
       {
         "type": "visa-free",
-        "who": "ASEAN nationals (Thailand, Vietnam, Cambodia, Singapore, Malaysia, Indonesia, Philippines, Brunei, Myanmar) plus Japan, South Korea, Russia, Belarus, Mongolia, Timor-Leste; Luxembourg/Switzerland get 15 days",
-        "duration": "30 days (15 days for Luxembourg/Switzerland)",
+        "who": "Brunei, Cambodia, Indonesia, Japan, Malaysia, Mongolia, Philippines, Russia, Singapore, South Korea, Thailand and Vietnam; Luxembourg and Switzerland; Myanmar. Belarus and Timor-Leste are reported visa-free, but the official fee page does not list them: confirm.",
+        "duration": "30 days; 15 for Luxembourg and Switzerland; 14 for Myanmar (official e-visa fee page)",
         "fee": "Free",
-        "howApply": "No visa needed; passport valid 6 months on arrival. Complete the LDIF online within 72h."
+        "howApply": "No visa needed; passport valid 6 months. The immigration department does not extend a visa-free stay, except in an emergency."
       },
       {
         "type": "e-visa",
-        "who": "Most other nationalities not visa-exempt and not on the visa-required list",
-        "duration": "30-day stay; e-visa valid ~60 days from issue, single entry",
-        "fee": "Approx USD 35-52 total (visa fee plus service/processing; varies by nationality)",
-        "howApply": "Apply on the official Lao eVisa portal (laoevisa.gov.la), typically 3 business days"
+        "who": "Most other nationalities. The official site lists who can apply.",
+        "duration": "30 days, single entry; enter within 60 days of approval",
+        "fee": "USD 50 + bank charge",
+        "howApply": "Apply at laoevisa.gov.la, 5 to 60 days before you arrive; about 3 working days. Comoros citizens pay USD 35. The fee is not refunded. Print the approval letter. It is valid at 9 entry points only: see Land borders."
       },
       {
         "type": "visa-on-arrival",
-        "who": "Most non-exempt nationalities; reduced fee for Chinese and Vietnamese citizens",
-        "duration": "30 days, extendable twice up to 90 days total",
-        "fee": "Approx USD 30-45 depending on nationality (about USD 20 for Chinese/Vietnamese); bring USD cash plus one 4x6cm photo",
-        "howApply": "At eligible international airports and designated land/rail checkpoints; need a photo and address of accommodation"
+        "who": "Most nationalities that are not visa-free",
+        "duration": "30 days; can be extended twice, 60 more days in total",
+        "fee": "USD 30 to 45 (estimated)",
+        "howApply": "At Vientiane, Luang Prabang and Pakse airports and some international land crossings. The fee depends on nationality; only travel agents publish it. Bring USD cash, a 4x6 cm photo and the address where you will stay."
       },
       {
         "type": "visa-required",
-        "who": "Nationals of ~30+ listed countries (e.g. Afghanistan, Pakistan, Iran, Iraq, Syria and many others) must obtain a visa in advance",
+        "who": "Nationalities the official e-visa site does not list, for example Afghanistan, Bangladesh, Iran, Iraq, Nigeria, Pakistan, Sudan, Syria and Yemen",
         "duration": "As granted by the issuing mission",
         "fee": "Set by the embassy/consulate",
-        "howApply": "Apply at a Lao embassy or consulate before travel"
+        "howApply": "Ask a Lao embassy or consulate before you book"
       }
     ],
     "officialEvisa": {
       "name": "Lao Official Online Visa (Lao eVisa) - Department of Immigration, Lao PDR",
       "url": "https://laoevisa.gov.la/"
     },
-    "landBorderNotes": "E-visa and VOA are accepted only at designated checkpoints, not all borders (Thai-Lao Friendship Bridges I-IV, Boten/China, and rail). Some are VOA-only. Carry crisp USD cash (~USD 40) plus small kip surcharges. All arrivals by air or land must also complete the LDIF online within 72h and show its QR code.",
-    "overstay": "Overstay is fined per day (commonly cited around USD 10/day; some sources cite higher LAK amounts). No grace period; large fines or blacklisting possible. Pay at airport/border on exit.",
+    "landBorderNotes": "The e-visa works at 9 entry points only: Vientiane, Luang Prabang and Pakse airports; Friendship Bridges I, II and IV; the Boten road crossing; Boten and Khamsavath railway stations. Anywhere else you must buy a visa on arrival, and the e-visa fee is lost. The online form (LDIF) covers the three airports and Friendship Bridge I since 1 September 2025: file it within 3 days before you arrive and again before you leave. Australian and Canadian advice says a paper form is still accepted.",
+    "overstay": "You pay a fine for every day, and you risk arrest. Estimated: USD 10 per day; no official source confirms the amount. UK advice warns of a fine worth USD 2,000, deportation and a ban if a visa is not extended within 90 days. Make sure your passport is stamped when you enter.",
     "scams": [
       "Fake e-visa websites mimicking the official portal that overcharge (reports up to ~USD 135 vs the official ~USD 50); apply only via laoevisa.gov.la",
       "Missing entry-stamp scam - a visa fee is collected at some borders but no entry stamp is given, causing fines on departure; always verify your entry stamp",
       "Unofficial 'stamping/service fees' at land crossings (e.g. Chiang Rai/Thai-Lao borders), including weekend or 'overtime' surcharges"
     ],
-    "asOf": "2026-07-08",
+    "asOf": "2026-12-17",
     "sources": [
       {
-        "org": "Department of Immigration, Lao PDR - Visas",
-        "url": "https://immigration.gov.la/en/visas"
+        "org": "Lao eVisa - Fees and visa-free stays by nationality",
+        "url": "https://laoevisa.gov.la/fee-calculator"
       },
       {
-        "org": "Lao Official Online Visa (Lao eVisa)",
-        "url": "https://laoevisa.gov.la/"
+        "org": "Lao eVisa - Questions and answers, entry points",
+        "url": "https://laoevisa.gov.la/faq"
       },
       {
-        "org": "Department of Immigration, Lao PDR - Lao Digital Immigration Form (LDIF)",
-        "url": "https://www.immigration.gov.la/"
+        "org": "Lao eVisa - Who can apply",
+        "url": "https://laoevisa.gov.la/article/who_can_apply"
       },
       {
-        "org": "U.S. Embassy in Laos - Lao Visa Extension",
-        "url": "https://la.usembassy.gov/lao-visa-extension/"
+        "org": "Department of Immigration, Lao PDR - Visa extension",
+        "url": "https://immigration.gov.la/en/services/1"
       },
       {
-        "org": "Tilleke & Gibbins - Laos Announces Exemptions from Visa Overstay Fines",
-        "url": "https://www.tilleke.com/insights/laos-announces-exemptions-visa-overstay-fines/"
+        "org": "Department of Immigration, Lao PDR - Online form (LDIF) notice",
+        "url": "https://immigration.gov.la/en/news"
+      },
+      {
+        "org": "UK Foreign, Commonwealth & Development Office - Laos entry requirements",
+        "url": "https://www.gov.uk/foreign-travel-advice/laos/entry-requirements"
+      },
+      {
+        "org": "Government of Canada - Travel Advice for Laos",
+        "url": "https://travel.gc.ca/destinations/laos"
+      },
+      {
+        "org": "Australian Government - Smartraveller: Laos",
+        "url": "https://www.smartraveller.gov.au/destinations/asia/laos"
+      },
+      {
+        "org": "U.S. Department of Commerce - Laos business travel",
+        "url": "https://www.trade.gov/country-commercial-guides/laos-business-travel"
       }
     ],
     "confidence": "medium"

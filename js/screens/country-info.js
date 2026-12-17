@@ -193,11 +193,11 @@ const LONG_STAY = {
   la: {
     note: 'Laos has no digital-nomad or retirement visa; long stays are built from tourist extensions or a sponsored business visa.',
     options: [
-      { name: 'Tourist visa + extensions', who: 'Most long-stayers', duration: 'Tourist e-Visa or visa on arrival, extendable at immigration (about USD 2/day), then a border run', note: 'For anything longer you generally need a business (NI-B) visa arranged by a local sponsor or employer.' },
+      { name: 'Tourist visa + extensions', who: 'Most long-stayers', duration: 'Tourist e-Visa or visa on arrival, extendable twice at immigration, 60 more days in total (20,000 kip a day plus 40,000 kip), then a border run', note: 'For anything longer you generally need a business (NI-B) visa arranged by a local sponsor or employer.' },
     ],
     nomad: 'Vientiane and Luang Prabang have some cafés and limited coworking, but internet and the nomad scene are smaller than in Thailand or Vietnam. Confirm current rules with immigration.',
     official: { name: 'Laos eVisa (official)', url: 'https://laoevisa.gov.la/' },
-    sources: [ { org: 'Laos eVisa (official)', url: 'https://laoevisa.gov.la/' } ],
+    sources: [ { org: 'Laos eVisa (official)', url: 'https://laoevisa.gov.la/' }, { org: 'Lao Department of Immigration: visa extension', url: 'https://immigration.gov.la/en/services/1' } ],
     asOf: '2026-07',
   },
 };
@@ -206,7 +206,7 @@ const LONG_STAY = {
 // line; stale -> a prominent warning + a live link to the authoritative official source.
 // This is the honest, server-free "self-update": the app can't rewrite the rules, but it
 // re-checks their age every open and pushes you to the official portal the moment they age.
-function freshnessNotice(dateStr, officialUrl, officialName, staleDays = 150) {
+function freshnessNotice(dateStr, officialUrl, officialName, staleDays = 90) {
   const age = dataAgeDays(dateStr);
   if (age == null) return null;
   if (age <= staleDays) {

@@ -43,7 +43,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.726.0';
+const CACHE_VERSION = 'mk-v0.727.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -513,7 +513,7 @@ const MANIFEST = {
   'js/data/bus.pq.js': 'ed53ab5d',
   'js/data/bus.th.js': '980c275d',
   'js/data/bus.vi.js': '5d5283cf',
-  'js/data/checklist.js': '0a783f76',
+  'js/data/checklist.js': '9907e03e',
   'js/data/closed-crossings.js': '30233891',
   'js/data/diet.js': '832527d8',
   'js/data/drivetimes.js': 'b543e68d',
@@ -546,8 +546,8 @@ const MANIFEST = {
   'js/data/gazetteer.th.js': 'ebd2e63d',
   'js/data/gazetteer.vi.js': '659445ce',
   'js/data/geo.js': '2d39fc13',
-  'js/data/guide.kh.js': '2cff2d54',
-  'js/data/guide.la.js': '0b492eea',
+  'js/data/guide.kh.js': '3b835c46',
+  'js/data/guide.la.js': '7c19addb',
   'js/data/guide.th.js': '1cdc43fe',
   'js/data/guide.vi.js': '17ceae8e',
   'js/data/history.cities.kh.js': 'da378a20',
@@ -561,8 +561,8 @@ const MANIFEST = {
   'js/data/hospitals.la.js': 'dd68732d',
   'js/data/hospitals.th.js': 'be16af8e',
   'js/data/hospitals.vi.js': '6bc2db75',
-  'js/data/info.kh.js': '2de3ade0',
-  'js/data/info.la.js': '6763639b',
+  'js/data/info.kh.js': '3e5e0608',
+  'js/data/info.la.js': 'b7b08ac0',
   'js/data/info.th.js': '113ba282',
   'js/data/info.vi.js': '7648a39b',
   'js/data/island-care.js': '1535d890',
@@ -718,7 +718,7 @@ const MANIFEST = {
   'js/data/ui-strings.vi.js': '819f2379',
   'js/data/ui-strings.zh-CN.js': '46eb9fd7',
   'js/data/ui-strings.zh-TW.js': '3c1d798b',
-  'js/data/visa.js': '46e1b8ec',
+  'js/data/visa.js': 'caf34b1b',
   'js/data/walk-index.js': '20f36085',
   'js/data/walk.bangkok.js': '675378c1',
   'js/data/world-names.js': 'bc00dfd7',
@@ -745,7 +745,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '46f15bac',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '5feb7629',
+  'js/main.js': '8598deab',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
@@ -789,7 +789,7 @@ const MANIFEST = {
   'js/screens/calendar.js': 'ac3cb863',
   'js/screens/circle.js': '5f936c15',
   'js/screens/contributions.js': 'f86462b4',
-  'js/screens/country-info.js': '8ccfa871',
+  'js/screens/country-info.js': 'f7e8b34f',
   'js/screens/currency-screen.js': 'dd142f21',
   'js/screens/danger.js': '933381a0',
   'js/screens/emergency-outside.js': 'babcbea1',
