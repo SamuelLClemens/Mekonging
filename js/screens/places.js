@@ -115,11 +115,11 @@ export function placesScreen(arg) {
   const scopeCity = scopeSlug
     ? (allPlaces({ country: getActiveCountry() }).map((p) => p.city).find((c) => citySlug(c) === scopeSlug) || titleCase(scopeSlug.replace(/-/g, ' ')))
     : '';
-  wrap.append(topbar(scopeCity ? `Places in ${scopeCity}` : 'Places for you'), viewSwitch('near'));
-  wrap.append(countryChips((id) => go(`#places-${id}`)));
-  wrap.append(screenHint('Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.', 'About this screen'));
-  // Who these results are being ranked and tagged for (one line, also the edit control).
-  wrap.append(travellingAsLine());
+  // The main thing first (MK-A2): search, the map and the first places fill the first screen of a
+  // phone. Every other control is built below in its own section, and the order of the whole
+  // screen is set once, in the one wrap.append() just before renderList().
+  const cityCards = [];
+  const hint = screenHint('Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.', 'About this screen');
   // Places anchors on where the traveller actually is, and never offers a "browse all of the
   // country" mode any more — that whole-country, grouped-by-category browsing now lives on
   // Explore. An explicit city scope (tapped from Explore, or a "Places in X" link) always wins
@@ -132,11 +132,10 @@ export function placesScreen(arg) {
     // follow this city (not the capital) until GPS or another city overrides it.
     cSpot = spotForCity(getActiveCountry(), scopeCity);
     if (cSpot) setFocusSpot(cSpot);
-    // Reference material, not results — collapsed by default so the map above stays the
-    // focus; rank-collapse-never-remove: both stay one tap away, just no longer in the way.
+    // Reference material, not results: collapsed, and below the list.
     const ac = cityAboutCard(getActiveCountry(), scopeSlug);
-    if (ac) wrap.append(collapsibleCard(ac, null, false));
-    wrap.append(h('details', { class: 'filters-collapse' }, [
+    if (ac) cityCards.push(collapsibleCard(ac, null, false));
+    cityCards.push(h('details', { class: 'filters-collapse' }, [
       h('summary', {}, '🕒 Right now'),
       cityEssentials(getActiveCountry(), scopeCity, scopeSlug),
     ]));
@@ -160,31 +159,17 @@ export function placesScreen(arg) {
     anchorLabel = scopeCity || at.city;
   }
 
-  if (heldNote) wrap.append(heldNote);
-
-  // The living map sits at the very top of the section (below any city context) and is the
-  // one thing on this whole screen that never collapses — Places is a map-first browse, so it
-  // stays always visible and draws bigger (see .places-map-section .places-map in style.css).
-  // Its mode bar and category-layer chips populate below. Both the map and the list are
-  // FILLED by renderList() once the filtered results and their shared numbering are known, so a
-  // list row and its map pin always carry the same number. Placeholders are appended now to
-  // lock DOM order.
-  const mapSection = h('div', { class: 'places-map-section' });
+  // The living map never collapses. Both the map and the list are FILLED by renderList() once the
+  // filtered results and their shared numbering are known, so a list row and its map pin always
+  // carry the same number.
+  const mapSection = h('div', { class: 'places-map-section is-near' });
   const modeBar = h('div', { class: 'places-mode-bar' });
-  const layerChipsRow = h('div', { class: 'layer-chips' });   // holds the one category-picker fold
   const mapWrap = h('div', {});
   const cap = h('p', { class: 'muted', style: 'margin: var(--sp-0h) var(--sp-0h) var(--sp-2)' }, '');
-  // Map FIRST, then the things that describe it. The category chips used to sit above the
-  // map and the colour key at the very bottom of the screen, several thousand pixels away
-  // from the colours it explains — so the traveller met 122px of chips before seeing any map
-  // at all, and had to leave the map entirely to find out what its pin colours meant. Both
-  // now read as what they are: a legend, below the thing they are a legend for.
-  const keyBox = h('div', { class: 'places-map-key' });
-  mapSection.append(
-    h('div', { class: 'places-map-head' }, '🗺 Map'),
-    modeBar, mapWrap, cap, layerChipsRow, keyBox,
-  );
-  wrap.append(mapSection);
+  // One line under the map for what a tool further down is doing right now (measuring, walking).
+  const mapNote = h('p', { class: 'map-hint', role: 'status', style: 'margin: var(--sp-2) 0 0' }, '');
+  // The stay, area, walking and measuring cards sit below the list but act on the map.
+  const toMap = () => mapSection.scrollIntoView({ block: 'start' });
 
   // Declared here (rather than down by the map-boot code, where it used to live) because
   // the My-accommodation/Saved-areas cards immediately below read it synchronously at
@@ -230,11 +215,12 @@ export function placesScreen(arg) {
         stayBannerP,
         h('div', { style: 'display:flex;flex-wrap:wrap;gap: var(--sp-2);margin-top: var(--sp-1h)' }, [
           h('button', { class: 'btn', onclick: () => {
+            toMap();
             if (placesCtrl && stayFixP) { placesCtrl.setWayback(stayFixP, stay.coords); placesCtrl.frameBoth(stayFixP, stay.coords); }
             else if (placesCtrl) { placesCtrl.goToStay(stay.coords); }
           } }, '🧭 Show the way back'),
           h('a', { class: 'btn ghost', href: `https://www.google.com/maps/dir/?api=1&destination=${stay.coords.lat},${stay.coords.lng}`, target: '_blank', rel: 'noopener' }, 'Open in Maps ↗'),
-          h('button', { class: 'btn ghost', onclick: () => { if (placesCtrl) placesCtrl.goToStay(stay.coords); } }, 'Show on map'),
+          h('button', { class: 'btn ghost', onclick: () => { toMap(); if (placesCtrl) placesCtrl.goToStay(stay.coords); } }, 'Show on map'),
           h('button', { class: 'btn ghost', onclick: setStayHereP }, 'Move to here'),
           h('button', { class: 'btn ghost', onclick: () => { confirmAction({ title: 'Clear your saved stay?', confirmLabel: 'Clear', danger: true }).then((ok) => { if (ok) { clearMyStay(); if (placesCtrl) { placesCtrl.setMyStay(null); placesCtrl.setWayback(null, null); } renderStayCard(); } }); } }, 'Clear'),
         ]),
@@ -248,63 +234,50 @@ export function placesScreen(arg) {
     }
   }
   renderStayCard();
-  wrap.append(foldedCard('🏠 My accommodation', stayCard, 'placesStayOpen', false));
+  const stayFold = foldedCard('🏠 My accommodation', stayCard, 'placesStayOpen', false);
 
-  const areasUI = buildOfflineAreasCard(() => placesCtrl, { title: '🗂️ Saved offline areas', key: 'placesAreasOpen' });
-  wrap.append(areasUI.card);
+  const areasUI = buildOfflineAreasCard(() => placesCtrl, { title: '🗂️ Saved offline areas', key: 'placesAreasOpen', onShow: toMap });
 
-  // ---- Map search: always visible, never buried ----------------------------------
-  // Reported bug: the map used to only ever show wherever GPS/last-focused-city resolved
-  // to (see the focusSpot() fix, main.js), with no way to look anywhere else short of
-  // leaving Places for Explore. This search is the fix for that half of the report — it is
-  // global (placesCtrl.search() indexes CITY_COORDS + allPlaces() + POOLS + pins across all
-  // four countries, not just the active one, see map.js searchIndex) — so it used to sit
-  // hidden inside the collapsed "More map tools" card below, where nobody browsing near
-  // themselves would ever find it. Promoted here, directly under the map, so "see any place
-  // in any country" is one always-visible search box away rather than a buried toggle.
-  const mapSearchResultsP = h('div', { class: 'map-search-results' });
+  // ---- One search box (MK-A2) ----------------------------------------------------
+  // It filters the list, and from two letters it also offers matches from all four countries
+  // (placesCtrl.search() indexes CITY_COORDS + allPlaces() + POOLS + pins, see map.js), which
+  // move the map. With no map (none mapped here, or still loading) it only filters the list.
+  const searchResults = h('div', { class: 'map-search-results' });
   const MAP_SEARCH_ICON = { City: '🏙️', Place: '📍', Pool: '🏊', Pin: '📌' };
-  function runMapSearchP() {
-    mapSearchResultsP.textContent = '';
-    const q = mapSearchInputP.value.trim();
+  function setSearch(term) {
+    searchTerm = term;
+    if (searchBox.value !== term) searchBox.value = term;
+    searchResults.textContent = '';
+    renderList();
+    const q = term.trim();
     if (!placesCtrl || q.length < 2) return;
-    const matches = placesCtrl.search(q);
-    if (!matches.length) { mapSearchResultsP.append(h('p', { class: 'muted', style: 'padding: var(--sp-1h) var(--sp-1);font-size:13px' }, 'No matches in the offline data.')); return; }
-    matches.forEach((m) => mapSearchResultsP.append(
+    placesCtrl.search(q).forEach((m) => searchResults.append(
       h('button', { class: 'btn ghost block btn-spaced', style: 'justify-content:flex-start', onclick: () => {
+        setSearch('');   // before flyTo: redrawing the list frames its own pins first
         placesCtrl.flyTo(m.lng, m.lat, m.z);
-        mapSearchResultsP.textContent = ''; mapSearchInputP.value = '';
       } }, `${MAP_SEARCH_ICON[m.type] || '•'}  ${m.name}  ·  ${m.type}`)));
   }
-  const mapSearchInputP = h('input', { type: 'search', class: 'map-search', placeholder: 'Search any city or place, in any country…', 'aria-label': 'Search the map', autocomplete: 'off', oninput: runMapSearchP });
-  // Appended into mapSection (not toolsCard) — lands right after the map/caption, still
-  // above every collapsed card, so it never depends on placesCtrl having resolved yet to be
-  // visible (runMapSearchP itself already no-ops safely until it has).
-  mapSection.append(h('div', { class: 'map-search-wrap', style: 'margin: var(--sp-2) 0 var(--sp-0h)' }, [mapSearchInputP, mapSearchResultsP]));
 
   // ---- More map tools: measure, borders -------------------------------------------
   // Task #196 Phase 2 slice 2: the same tools #map's standalone screen has always offered
   // are now available on every controller (map.js's shared-scope hoist, Phase 2 slice 1) —
   // this builds the Places-side UI for them, reusing #map's own copy and behaviour verbatim
-  // so the two screens read as one feature, not two implementations. Search used to live
-  // here too; it is now always-visible above (see comment there) — only the two tools a
-  // traveller reaches for far less often stay tucked behind this collapsed card.
+  // so the two screens read as one feature, not two implementations.
   let measuringP = false;
-  const measureOutP = h('p', { class: 'map-hint', style: 'margin: var(--sp-2) 0 0;display:none' }, '');
   function fmtKmP(km) { return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(km < 10 ? 2 : 1)} km`; }
   function toggleMeasureP() {
     if (!placesCtrl) return;
     measuringP = !measuringP;
     if (measuringP) {
       measureBtnP.textContent = '📏 Measuring — tap the map'; measureBtnP.classList.add('toggle-on');
-      measureOutP.style.display = ''; measureOutP.textContent = 'Tap two or more points on the map to measure the distance.';
+      toMap(); mapNote.textContent = 'Tap two or more points on the map to measure the distance.';
       placesCtrl.toggleMeasure(true, (km, n) => {
-        measureOutP.textContent = n < 2 ? 'Tap another point to measure…'
+        mapNote.textContent = n < 2 ? 'Tap another point to measure…'
           : `Distance: ${fmtKmP(km)} over ${n} points. Tap to extend, or tap “Measure” again to finish.`;
       });
     } else {
       measureBtnP.textContent = '📏 Measure'; measureBtnP.classList.remove('toggle-on');
-      measureOutP.style.display = 'none';
+      mapNote.textContent = '';
       placesCtrl.toggleMeasure(false);
     }
   }
@@ -315,8 +288,8 @@ export function placesScreen(arg) {
   const mapLayersPrefsP = store.profile.prefs.mapLayers || (store.profile.prefs.mapLayers = { borders: true });
   // Map layers are press-toggle chips, not checkboxes: the same visual language as the weather
   // widget's metric segments, but MULTI-select — every layer is independent, so any combination
-  // can be on at once. They also sit directly under the map rather than inside the collapsed
-  // tools fold below, because toggling a layer is the most frequent thing a traveller does with
+  // can be on at once. They sit directly under the map, in one row, rather than inside the
+  // tools fold, because toggling a layer is the most frequent thing a traveller does with
   // this map, and it should not cost a scroll plus opening a disclosure to reach.
   //
   // Borders defaults ON. Hospitals, ATMs and bus stops are opt-IN: each is a dense new layer
@@ -360,14 +333,7 @@ export function placesScreen(arg) {
     }, layer.label);
     return chip;
   });
-  // `mk-layer-toggles`, not `layer-chips`: this screen already uses that class for the category
-  // picker fold a few lines above, and reusing it leaked this row's tighter spacing onto it.
   const layerChipsRowP = h('div', { class: 'chips mk-layer-toggles', role: 'group', 'aria-label': 'Map layers' }, layerChipsP);
-  // Directly ABOVE the map rather than below it. On a phone the map is 320px tall, so anything
-  // placed under it starts off-screen — which defeated the point of promoting these out of the
-  // collapsed tools fold in the first place.
-  mapWrap.before(layerChipsRowP);
-
   // Keep-screen-awake while navigating on foot (Screen Wake Lock API) — the one #map
   // feature task #196's own functional-parity check found genuinely missing here, ported
   // verbatim from mapScreen()'s own implementation. The OS releases the lock when the app
@@ -398,8 +364,9 @@ export function placesScreen(arg) {
   // Offline walking directions, the same card js/screens/map.js shows (js/walk-ui.js). It used
   // to exist only on the standalone #map screen — the map a traveller almost never opens — so
   // from Places, which is the map they actually use, the feature read as missing entirely.
-  const walkP = buildWalkCard(() => placesCtrl);
-  wrap.append(walkP.card);
+  const walkP = buildWalkCard(() => placesCtrl, {
+    onPick: toMap, onStatus: (text) => { mapNote.textContent = text; },
+  });
 
   // Only the two genuinely occasional tools stay behind the fold now that the layers are
   // always visible above: measuring a distance and pinning the screen awake.
@@ -408,9 +375,8 @@ export function placesScreen(arg) {
       measureBtnP,
       wakeBtnP,
     ]),
-    measureOutP,
   ]);
-  wrap.append(foldedCard('🛠 More map tools', toolsCard, 'placesToolsOpen', false));
+  const toolsFold = foldedCard('🛠 More map tools', toolsCard, 'placesToolsOpen', false);
 
   // interest filters (seeded from saved prefs the first time)
   const prefs = store.profile.prefs;
@@ -542,8 +508,12 @@ export function placesScreen(arg) {
       layerList.append(row);
     });
   }
-  layerChipsRow.append(layerDet);
   buildLayerChips();
+  // The key to the pin colours, under the list of kinds that already shows each kind's colour.
+  layerDet.append(h('details', { class: 'filters-collapse' }, [
+    h('summary', {}, '🎨 Colour key'),
+    colorKeyCard(),
+  ]));
 
   // Mode bar: a plain STATUS label (where "near" is centred) on the left, and up to two
   // actions on the right. "Choose location" is unconditional — direct request: the map/list
@@ -583,7 +553,7 @@ export function placesScreen(arg) {
     + (selKids ? 1 : 0) + (selStepFree ? 1 : 0)
     + (selStayType !== 'any' ? 1 : 0) + (selStayDur !== 'any' ? 1 : 0);
   const filterLabel = () => (countFilters() ? `⚙ Filters · ${countFilters()} on` : '⚙ Filters');
-  const filterBtn = h('button', { class: 'btn ghost block btn-spaced' }, filterLabel());
+  const filterBtn = h('button', { class: 'btn ghost' }, filterLabel());
   filterBtn.onclick = () => {
     const backdrop = h('div', { class: 'sheet-backdrop' });
     const sheet = h('div', { class: 'sheet filter-sheet', role: 'dialog', 'aria-label': 'Filters' });
@@ -607,7 +577,7 @@ export function placesScreen(arg) {
   function renderActivePills() {
     pillsRow.innerHTML = '';
     const pill = (label, onClear) => h('button', { class: 'chip', 'aria-pressed': 'true', onclick: onClear }, [label, ' ✕']);
-    if (searchTerm.trim()) pillsRow.append(pill(`🔎 “${searchTerm.trim()}”`, () => { searchTerm = ''; searchBox.value = ''; renderList(); }));
+    if (searchTerm.trim()) pillsRow.append(pill(`🔎 “${searchTerm.trim()}”`, () => setSearch('')));
     selLayers.forEach((key) => {
       const b = PLACE_BUCKETS.find((x) => x[0] === key);
       if (b) pillsRow.append(pill(b[1].replace(/^\S+\s/, ''), () => layerList.querySelector(`[data-layer="${key}"] input`)?.click()));
@@ -632,16 +602,11 @@ export function placesScreen(arg) {
     }
     pillsRow.style.display = pillsRow.children.length ? '' : 'none';
   }
-  // Scoped to whatever's already on screen (country, or city once drilled down) via the same
-  // computeResults() every other control feeds — a momentary act, so never persisted.
   const searchBox = h('input', {
-    type: 'search', class: 'search', 'aria-label': 'Search places',
-    placeholder: `🔎 Search places${scopeCity ? ` in ${scopeCity}` : ''}…`,
-    oninput: (e) => { searchTerm = e.target.value; renderList(); },
+    type: 'search', class: 'search', 'aria-label': 'Search places', autocomplete: 'off',
+    placeholder: 'Search any city or place, in any country…',
+    oninput: (e) => setSearch(e.target.value),
   });
-  wrap.append(searchBox);
-  wrap.append(pillsRow);
-  wrap.append(filterBtn);
 
   // "When to go" — closed by default, because the sort already does its job with no tap: this
   // is for a traveller who wants a DIFFERENT month, or wants poor months hidden outright. Same
@@ -650,17 +615,18 @@ export function placesScreen(arg) {
   // again resets it. Deliberately never calls the app-level render() — this screen's map is
   // expensive to rebuild (see renderList's own note below), so every control here, like every
   // filter chip above, only ever calls renderList() and patches its own small bit of DOM.
+  let whenFold;
   {
     const nowM = new Date().getMonth() + 1;
     const monthShort = (n) => new Date(2020, n - 1, 1).toLocaleDateString(dateLocale(), { month: 'short' });
     const monthName = (n) => new Date(2020, n - 1, 1).toLocaleDateString(dateLocale(), { month: 'long' });
     const summaryLabel = () => `🗓 ${monthName(placesMonth || nowM)} · best places first${hidePoorMonths ? ' · poor months hidden' : ''}`;
-    const whenSummary = h('summary', {}, summaryLabel());
+    const whenLabel = h('span', {}, summaryLabel());
     const strip = h('div', { class: 'chips month-strip', role: 'group', 'aria-label': 'Choose a month' });
     const repaint = () => {
       const pm = placesMonth || nowM;
       [...strip.children].forEach((c, idx) => c.setAttribute('aria-pressed', String(idx + 1 === pm)));
-      whenSummary.textContent = summaryLabel();
+      whenLabel.textContent = summaryLabel();
     };
     for (let i = 1; i <= 12; i++) {
       strip.append(h('button', {
@@ -673,7 +639,7 @@ export function placesScreen(arg) {
       onclick: (e) => {
         hidePoorMonths = !hidePoorMonths;
         e.currentTarget.setAttribute('aria-pressed', String(hidePoorMonths));
-        whenSummary.textContent = summaryLabel();
+        whenLabel.textContent = summaryLabel();
         renderList();
       },
     }, '🙈 Hide poor months');
@@ -681,15 +647,14 @@ export function placesScreen(arg) {
       class: 'chip ghost',
       onclick: () => { placesMonth = 0; repaint(); renderList(); },
     }, '↺ This month');
-    wrap.append(h('details', { class: 'filters-collapse' }, [
-      whenSummary,
+    whenFold = h('details', { class: 'filters-collapse' }, [
+      h('summary', {}, whenLabel),
       strip,
       h('div', { class: 'chips', style: 'margin-top: var(--sp-1h)' }, [hideChip, resetBtn]),
-    ]));
+    ]);
   }
 
   const listEl = h('div', {});
-  wrap.append(listEl);
 
   // Everything below here is reference material, not results — rank/collapse/never-remove:
   // still one tap away, just no longer standing between the traveller and a real place.
@@ -697,7 +662,7 @@ export function placesScreen(arg) {
 
   // Your own places live alongside the curated ones: add a location, then rate, review and
   // photograph it from its page. Kept on-device; a collapsible list keeps the screen tidy.
-  wrap.append(h('button', { class: 'btn ghost block btn-spaced', onclick: () => go('#addpin') }, '➕ Add a place of your own'));
+  const ownPlaces = [h('button', { class: 'btn ghost block btn-spaced', onclick: () => go('#addpin') }, '➕ Add a place of your own')];
   if ((store.pins || []).length) {
     const yp = h('details', { class: 'filters-collapse' }, [h('summary', {}, `📌 Your places · ${store.pins.length}`)]);
     store.pins.forEach((pin) => {
@@ -707,15 +672,8 @@ export function placesScreen(arg) {
       yp.append(h('button', { class: 'btn ghost block btn-spaced', style: 'justify-content:flex-start', onclick: () => go(`#place-${pin.id}`) },
         `📌 ${pin.name} — ${meta}`));
     });
-    wrap.append(yp);
+    ownPlaces.push(yp);
   }
-  // Appended into the map section declared above rather than to the screen, so it sits
-  // directly under the map and its category chips.
-  keyBox.append(h('details', { class: 'filters-collapse' }, [
-    h('summary', {}, '🎨 Colour key'),
-    colorKeyCard(),
-  ]));
-
   let currentResults = [];
   // Places is map-first now — the map is the only section that never collapses. The distance
   // tiers below it default to open for "Nearby" (the immediately actionable one — an easy walk
@@ -735,7 +693,6 @@ export function placesScreen(arg) {
   const compareCap = 3;
   const compareCtl = { has: (id) => compareSet.has(id), toggle: (id) => toggleCompare(id) };
   const compareTray = h('div', { class: 'compare-tray' });
-  wrap.append(compareTray);
   function compareLabel(p) { return p.name.length > 20 ? `${p.name.slice(0, 19)}…` : p.name; }
   function renderCompareTray() {
     compareTray.innerHTML = '';
@@ -972,6 +929,23 @@ export function placesScreen(arg) {
     }
   }
 
+  // The one place that sets the order of this screen.
+  const countryRow = countryChips((id) => go(`#places-${id}`));
+  countryRow.classList.add('is-strip');
+  mapSection.append(modeBar, mapWrap, mapNote, layerChipsRowP);
+  wrap.append(...[
+    topbar(scopeCity ? `Places in ${scopeCity}` : 'Places for you'),
+    h('div', { class: 'places-head' }, [viewSwitch('near'), hint]),
+    countryRow, heldNote,
+    h('div', { class: 'places-search-row' }, [searchBox, filterBtn]),
+    searchResults, pillsRow,
+    mapSection,
+    h('div', { class: 'places-tune' }, [layerDet, whenFold]),
+    listEl, cap, ...ownPlaces,
+    travellingAsLine(),   // who these results are ranked for, and the way to change it
+    ...cityCards, stayFold, areasUI.card, walkP.card, toolsFold,
+    compareTray,
+  ].filter(Boolean));
   renderList();
   mount(wrap, '#places');
 

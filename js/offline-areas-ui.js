@@ -141,7 +141,7 @@ export function buildOfflineAreasCard(getCtrl, opts = {}) {
       areasCard.append(h('div', { class: 'row-between price-item' }, [
         h('div', {}, [h('strong', {}, a.name), h('div', { class: 'muted', style: 'font-size:12px' }, `${a.count || 0} tiles · ~${mb} MB · saved ${a.savedAt}`)]),
         h('div', { class: 'cats' }, [
-          h('button', { class: 'chip', title: 'Show on map', 'aria-label': `Show ${a.name} on map`, onclick: () => { const ctrl = getCtrl(); if (ctrl && a.center) ctrl.flyTo(a.center.lng, a.center.lat, a.z || 12); } }, '◎'),
+          h('button', { class: 'chip', title: 'Show on map', 'aria-label': `Show ${a.name} on map`, onclick: () => { if (opts.onShow) opts.onShow(); const ctrl = getCtrl(); if (ctrl && a.center) ctrl.flyTo(a.center.lng, a.center.lat, a.z || 12); } }, '◎'),
           h('button', { class: 'chip', 'aria-label': `Delete ${a.name}`, onclick: () => { confirmAction({ title: `Delete offline maps for ${a.name}?`, body: `This deletes ~${mb} MB of downloaded map tiles. You will need a connection to view this area offline again.`, confirmLabel: 'Delete', danger: true }).then((ok) => { if (ok) deleteArea(a); }); } }, '✕'),
         ]),
       ]));

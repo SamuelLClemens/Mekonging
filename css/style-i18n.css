@@ -344,10 +344,6 @@ body.jr-map-is-full .tabbar { display: none; }
 .lg-note { font-size: var(--fs-xs); margin-top: 2px; }
 .lg-sources { margin: var(--sp-1) 0 0; }
 
-/* The colour key, directly under the map's category chips rather than at the foot of the
-   screen. Same collapsed treatment as the filter blocks it used to sit among. */
-.places-map-key { margin-top: var(--sp-2); }
-
 /* The You hub's quick-access group now carries a real heading so it can fold like every other
    section on that screen. Sized as a section label rather than a card title — it names a strip
    of chips, not a body of content. */

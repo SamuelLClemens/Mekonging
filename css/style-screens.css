@@ -350,12 +350,8 @@ html[data-theme="dark"] .mk-city.label { color: #fff; text-shadow: 0 0 3px #000,
 [data-theme="dark"] .mk-style-toggle button + button { border-left-color: rgba(255,255,255,0.15); }
 [data-theme="dark"] .mk-style-toggle button[aria-pressed="true"] { background: var(--teal); }
 
-/* The living map at the top of Places — the one section on the whole screen that is never
-   collapsible, drawn big since it is the focus. Its layer chips and the mode/back control sit
-   right below it. */
-.places-map-section { margin: 4px 0 8px; }
-.places-map-section > .places-map-head { display: flex; align-items: center;
-  padding: var(--sp-2) 0; margin: 0; font-weight: 800; color: var(--ink); }
+/* The living map of Places and #map: the one section that is never collapsible. */
+.places-map-section { margin: 4px 0 8px; scroll-margin-top: 92px; }
 .places-map-section .places-map { height: 320px; border-radius: 16px; overflow: hidden; position: relative; }
 @media (min-width: 700px) { .places-map-section .places-map { height: 420px; } }
 .layer-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
@@ -365,6 +361,31 @@ html[data-theme="dark"] .mk-city.label { color: #fff; text-shadow: 0 0 3px #000,
 .layer-chip .layer-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .places-mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 4px; }
 .places-mode-bar .mode-state { color: var(--ink-soft); font-size: var(--fs-sm); font-weight: 700; }
+
+/* The main thing first (MK-A2). On a phone the search box, the map and the first places share the
+   first screen: each group of chips above the list keeps to one line and scrolls sideways (the cut
+   chip at the edge says there is more), and the map is shorter. From 700 px there is room to wrap. */
+.places-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
+.places-head > .chips { margin: var(--sp-2) 0; }
+.places-head > .screen-hint { margin: 0; }
+.places-head > .screen-hint[open] { flex-basis: 100%; margin-bottom: var(--sp-2); }
+.places-search-row { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-2) 0; }
+.places-search-row > .search { flex: 1 1 0; min-width: 0; margin: 0; }
+.places-search-row > .btn { flex: none; }
+.places-tune { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-1) var(--sp-2); margin: var(--sp-1) 0 var(--sp-2); }
+.places-tune > details { flex: 1 1 0; min-width: 0; margin: 0; }
+.places-tune > details[open] { flex-basis: 100%; }
+.places-tune > details:not([open]) > summary > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-hint:empty { display: none; }
+@media (max-width: 699px) {
+  .places-map-section.is-near .places-map { height: 220px; }
+  .country-row.is-strip, .places-map-section .places-mode-bar, .places-map-section .mk-layer-toggles {
+    flex-wrap: nowrap; overflow-x: auto; padding: 3px; margin: 0 -3px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .country-row.is-strip::-webkit-scrollbar, .places-map-section .places-mode-bar::-webkit-scrollbar,
+  .places-map-section .mk-layer-toggles::-webkit-scrollbar { display: none; }
+  .country-row.is-strip > *, .places-map-section .places-mode-bar > *, .places-map-section .mk-layer-toggles > * { flex: none; }
+}
 
 .list-note { display: flex; gap: var(--sp-2); padding: var(--sp-2) 0; }
 .list-note::before { content: "✷"; color: var(--orange); }

@@ -145,27 +145,28 @@ export function mapScreen() {
       wakeBtn,
       h('button', { class: 'btn ghost', onclick: () => { if (mapCtrl) mapCtrl.triggerLocate(); } }, '📍 Locate me'),
     ]),
-    measureOut,
     // Ferry popups read this setting each time one opens, so nothing needs redrawing.
     h('div', { style: 'margin-top: var(--sp-2)' }, pricesInPicker()),
   ]);
-  // Layers first and always visible; the occasional tools stay behind the fold.
-  wrap.append(h('div', { class: 'chips mk-layer-toggles', role: 'group', 'aria-label': 'Map layers' }, layerChips));
-  wrap.append(foldedCard('🛠 Map & tools', toolsCard, 'mapToolsOpen', true));
-
   // ---- Offline walking directions ---------------------------------------------------
   // Routed on-device from a pedestrian graph (js/walk-route.js). The card itself now lives in
   // js/walk-ui.js because Places' map offers the identical control — see that module's note.
-  const walk = buildWalkCard(() => mapCtrl);
-  wrap.append(walk.card);
+  const walk = buildWalkCard(() => mapCtrl, { onPick: () => toMap() });
+
+  // The main thing first (MK-A2): search, then the map itself, then what changes the map. The
+  // measured distance sits right under the canvas, so it is in view while the traveller taps.
   wrap.append(h('div', { class: 'map-search-wrap', style: 'margin: var(--sp-2) 0 var(--sp-0h)' }, [searchInput, searchResults]));
 
   const mapSection = h('div', { class: 'places-map-section' });
+  const toMap = () => mapSection.scrollIntoView({ block: 'nearest' });
   const canvas = h('div', { class: 'places-map' });
-  mapSection.append(canvas);
+  mapSection.append(canvas, measureOut);
   wrap.append(mapSection);
+  wrap.append(h('div', { class: 'chips mk-layer-toggles', role: 'group', 'aria-label': 'Map layers' }, layerChips));
+  wrap.append(foldedCard('🛠 Map & tools', toolsCard, 'mapToolsOpen', true));
+  wrap.append(walk.card);
 
-  const areasUI = buildOfflineAreasCard(() => mapCtrl, { title: '🗂️ Saved offline areas', key: 'mapAreasOpen' });
+  const areasUI = buildOfflineAreasCard(() => mapCtrl, { title: '🗂️ Saved offline areas', key: 'mapAreasOpen', onShow: () => toMap() });
   wrap.append(areasUI.card);
 
   mount(wrap, '#map');
