@@ -191,7 +191,7 @@ export const VISA = {
         "type": "visa-free",
         "who": "Ordinary passports of Brunei, Indonesia, Laos, Malaysia, Maldives, Myanmar, Philippines, Seychelles, Singapore, Thailand and Vietnam",
         "duration": "30 days for Indonesia, Laos, Malaysia, Maldives, Philippines, Singapore and Vietnam; 15 for Seychelles; 14 for Brunei and Myanmar; 60 for Thailand (press reports give Thai citizens a shorter stay: confirm). From the Cambodian foreign ministry's list of 20 October 2026.",
-        "fee": "None",
+        "fee": "Free",
         "howApply": "No visa needed; passport valid 6 months. The visa-free trial for Chinese citizens ended on 15 October 2026; check for a renewal. File the e-Arrival card if you fly in."
       },
       {
