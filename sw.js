@@ -486,7 +486,7 @@ const MANIFEST = {
   'css/style-base.css': '7449f4cf',
   'css/style-i18n.css': '571880f7',
   'css/style-late.css': '1240ccb6',
-  'css/style-polish.css': '2c14a30d',
+  'css/style-polish.css': '30cad375',
   'css/style-screens.css': '15cade18',
   'css/themes.css': 'fe6bf1d9',
   'icons/apple-touch-icon.png': '406984b1',
