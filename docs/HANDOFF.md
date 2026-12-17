@@ -1,3 +1,12 @@
+# Handoff: 2026-12-17 (MK-A2, `mk-v0.725.0`)
+
+## MK-A2 (2026-12-17)
+- Layout jump: `.card` has `content-visibility: auto` with a guessed height (124 px with padding), so a card a screen opens with was laid out twice and pushed the rest down. The first eight cards of a screen and the cards in a `home-group-d` section are now `visible` (`css/style-screens.css`). At 375 px: `#home` 0.297 to 0 in three runs, `#me` 0.106 to 0, `#journey` 0.092 to 0. A new screen that opens with a card inside another wrapper needs the same line.
+- `#places`: one search box (it filters the list and, from two letters, offers matches in all four countries that move the map), then the map, then the list; stay, saved areas, walking and measuring cards sit below the list. The whole order is one `wrap.append()` before `renderList()` in `js/screens/places.js`. First row 1,881 to 711 px, bottom bar at 746. `#map`: map at 186 px (was 852).
+- `mount()` sets `document.title` per screen; Home is "Mekonging". An address the router does not know shows "Page not found" (`notFoundScreen()`, `js/main.js`); the skip link has a click handler, because `#app` would be such an address.
+- Open: only the top of the first place row clears the bottom bar. The two page-not-found sentences are machine-made in 29 languages (58 register entries).
+- Next: MK-A3 waits for MK-P3D PR 9.
+
 # Handoff: 2026-12-17 (MK-A1, `mk-v0.724.0`)
 
 ## MK-A1 (2026-12-17)
