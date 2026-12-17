@@ -1,4 +1,4 @@
-# Handoff: 2026-12-17 (MK-D1 and MK-A2b, `mk-v0.726.0`)
+# Handoff: 2026-12-17 (MK-D1 and MK-A2b, `mk-v0.726.0`, PR 256, merge `db1dc47`)
 
 ## MK-D1 and MK-A2b (2026-12-17)
 - `savedNote()` and `newLevel()` in `js/screens/journal.js`. The line sits outside `#app`, so `mount()` never translates it: every string goes through `tUi()`. Its live region goes in empty and is filled after 350 ms, behind the heading that `mount()` announces at 60 ms.
