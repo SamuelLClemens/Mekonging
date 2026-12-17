@@ -2,6 +2,7 @@
 import { dateLocale } from '../i18n.js';
 import { h } from '../util.js';
 import { screenHint } from '../ui-widgets.js';
+import { sourcesNote } from '../render-utils.js';
 import { COUNTRIES } from '../data/regions.js';
 import { getVisa, CROSSINGS } from '../lazy-data.js';
 import { factFooter } from '../fact-fresh.js';
@@ -37,17 +38,19 @@ export function crossingsScreen() {
       const card = h('div', { class: 'card' }, [
         h('div', { class: 'row-between' }, [h('strong', {}, x.name), h('span', { class: 'cat-tag' }, x.type)]),
         x.status === 'closed' || x.status === 'restricted' || x.status === 'open'
-          ? h('div', { class: 'warn-note' }, [`${{ open: 'Open', restricted: 'Restricted', closed: 'Closed to travellers' }[x.status]} · as of ${x.statusChecked}. `,
+          ? h(x.status === 'open' ? 'p' : 'div', { class: x.status === 'open' ? 'muted' : 'warn-note', style: 'margin: var(--sp-1) 0' }, [`${{ open: 'Open', restricted: 'Restricted', closed: 'Closed to travellers' }[x.status]} · as of ${x.statusChecked}. `,
             h('a', { href: x.statusSource, target: '_blank', rel: 'noopener' }, 'Source ↗')])
           : h('p', { class: 'muted tiny', style: 'margin: var(--sp-1) 0' }, 'Status not confirmed. Check with immigration before you go.'),
         h('p', { class: 'muted', style: 'margin: var(--sp-1) 0' }, `${x.a.town} ↔ ${x.b.town}`),
         h('p', {}, [h('strong', {}, 'Hours: '), x.hours]),
+        x.hoursNote ? h('p', { class: 'muted tiny' }, x.hoursNote) : null,
         x.visa ? h('p', {}, [h('strong', {}, 'Visa: '), x.visa]) : null,
+        x.laoVisa ? h('p', {}, x.laoVisa) : null,
         x.notes ? h('p', { class: 'muted' }, x.notes) : null,
         x.scam ? h('div', { class: 'warn-note' }, `⚠ ${x.scam}`) : null,
         x.coords ? h('a', { class: 'btn ghost block btn-spaced', href: `https://www.google.com/maps/search/?api=1&query=${x.coords.lat},${x.coords.lng}`, target: '_blank', rel: 'noopener' }, 'Open in Maps') : null,
       ]);
-      if (x.sources && x.sources.length) card.append(h('p', { class: 'muted', style: 'font-size:12px;margin-top: var(--sp-1h)' }, `Source: ${x.sources.map((s) => s.org).join(', ')} · verified ${x.verified}`));
+      if (x.sources && x.sources.length) card.append(sourcesNote(x.sources, x.verified));
       wrap.append(card);
     });
   });

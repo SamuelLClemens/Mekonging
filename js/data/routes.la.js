@@ -1112,7 +1112,7 @@ export const ROUTES_LA = [
     "crossBorder": true,
     "border": "Nam Phao (Laos) - Cau Treo (Vietnam)",
     "visa": {
-      "note": "Entering Vietnam, arrange a Vietnam eVisa online before travelling (Cau Treo does not reliably offer visa on arrival); some nationalities are visa-exempt for short stays. Returning to Laos at Nam Phao, visa on arrival is available. Expect a small (about USD 1) fee on each side."
+      "note": "Entering Vietnam, arrange a Vietnam eVisa online before travelling (Cau Treo does not reliably offer visa on arrival); some nationalities are visa-exempt for short stays. Returning to Laos at Nam Phao, there is no visa on arrival and the Lao eVisa is not accepted: get a Lao visa from an embassy first, unless you enter visa-free. Expect a small (about USD 1) fee on each side."
     },
     "scamWarnings": [
       "At Nam Phao/Cau Treo, bus staff sometimes ask passengers for extra 'stamp' or 'weekend' fees beyond the genuine small charge; keep small USD notes and pay only what is posted.",
@@ -1170,10 +1170,10 @@ export const ROUTES_LA = [
     "crossBorder": true,
     "border": "Boten (Laos) - Mohan (China)",
     "visa": {
-      "note": "A valid Chinese visa is mandatory and MUST be obtained in advance - neither Boten nor Mohan railway ports offer visa on arrival. The through train pauses about 60 minutes at Boten/Mohan for immigration and customs; you stay on the same train afterward."
+      "note": "Citizens of 49 countries can enter China without a visa for 30 days until 31 December 2028 (estimated for Mohan: the official notice names no ports). Everyone else MUST have a Chinese visa in advance. Entering Laos by train, the Boten railway station accepts the Lao eVisa but gives no visa on arrival. The through train pauses about 60 minutes at Boten/Mohan for immigration and customs; you stay on the same train afterward."
     },
     "scamWarnings": [
-      "Do not travel expecting any visa facility at Boten or Mohan - travellers without a pre-issued Chinese visa are refused entry and lose the fare.",
+      "Do not expect to buy a Chinese visa at Boten or Mohan. Check first whether your nationality is visa-free; if it is not, travellers without a visa issued in advance are refused entry and lose the fare.",
       "Around Boten, unofficial 'agents' offer to arrange tickets or transfers for inflated fees; book trains only through the official 12306 and LCR apps or a reputable agency."
     ],
     "options": [

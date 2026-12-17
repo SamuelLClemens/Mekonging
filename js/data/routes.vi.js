@@ -1312,7 +1312,7 @@ export const ROUTES_VI = [
     "crossBorder": true,
     "border": "Cau Treo (Vietnam) - Nam Phao (Laos)",
     "visa": {
-      "note": "Many nationalities get a Lao visa-on-arrival at the Cau Treo/Nam Phao gate (around USD 30-42 depending on nationality, USD cash plus a passport photo); some are visa-exempt, and a Lao e-visa is available for this crossing. The bus reaches the border in the small hours and waits until it opens, so confirm visa eligibility before boarding."
+      "note": "The Lao post at Nam Phao gives no visa on arrival and does not accept the Lao e-visa. Get a Lao visa from an embassy before you travel, unless you enter visa-free. The bus reaches the border in the small hours and waits until it opens, so confirm visa eligibility before boarding."
     },
     "scamWarnings": [
       "Lao border officials at Cau Treo/Nam Phao are known for small 'overtime' or stamp surcharges (often a dollar or two each way); have exact small notes ready.",
@@ -1370,7 +1370,7 @@ export const ROUTES_VI = [
     "crossBorder": true,
     "border": "Lao Bao (Vietnam) - Dansavanh (Laos)",
     "visa": {
-      "note": "Lao visa-on-arrival is available at the Dansavanh checkpoint for most nationalities (around USD 30-42, USD cash plus a passport photo); a Lao e-visa also covers this gate. Some nationalities are visa-exempt. Sort the Lao visa at the border or online before travel; Vietnam exit is straightforward at Lao Bao."
+      "note": "Lao visa-on-arrival is available at the Dansavanh checkpoint for most nationalities (around USD 30-42, USD cash plus a passport photo); the Lao e-visa does not work at this gate. Some nationalities are visa-exempt. Vietnam exit is straightforward at Lao Bao."
     },
     "scamWarnings": [
       "Expect small unofficial 'stamping' or 'overtime' fees at the Lao Bao/Dansavanh gate; keep change in small US-dollar or kip notes.",
