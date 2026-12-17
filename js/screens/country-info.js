@@ -93,7 +93,7 @@ function accessScreen(cc) {
   const c = getCountry(cc);
   const wrap = h('div', { class: 'screen' });
   wrap.append(topbar('Accessibility', c ? `#country-${cc}` : '#home'));
-  wrap.append(countryContextLine(cc));
+  wrap.append(countryContextLine(cc) || '');   // an unknown code has no line, and append(null) prints the word (MK-A2b)
   if (!a) { wrap.append(h('p', { class: 'empty' }, 'Accessibility guidance for this country is on the way.')); mount(wrap, 'home'); return; }
   wrap.append(h('p', { class: 'muted' }, `How ${c ? c.name : 'this country'} works for travellers with disabilities — honestly. ${a.overview}`));
   const needs = store.profile.prefs.access || [];
@@ -126,7 +126,7 @@ function babyScreen(cc) {
   const c = getCountry(cc);
   const wrap = h('div', { class: 'screen' });
   wrap.append(topbar('With a baby', c ? `#country-${cc}` : '#home'));
-  wrap.append(countryContextLine(cc));
+  wrap.append(countryContextLine(cc) || '');
   wrap.append(h('p', { class: 'muted' }, `Where to find nappies, formula and baby basics in ${c ? c.name : 'this country'} — cheapest first — plus family tips. Guidance; verify locally.`));
   const dc = h('div', { class: 'card' }, [h('h2', {}, '🧷 Where to buy nappies (diapers)')]);
   dc.append(h('p', {}, DIAPER_WHERE[cc] || 'Look for the largest supermarket or pharmacy in town and buy larger packs for the best price per nappy.'));
@@ -225,7 +225,7 @@ function visaScreen(cc) {
   const c = getCountry(cc);
   const wrap = h('div', { class: 'screen' });
   wrap.append(topbar('Entry & visa', c ? `#country-${cc}` : '#home'));
-  wrap.append(countryContextLine(cc));
+  wrap.append(countryContextLine(cc) || '');
   if (!v) { wrap.append(h('p', { class: 'empty' }, 'Entry guidance for this country is on the way.')); mount(wrap, 'home'); return; }
   wrap.append(h('div', { class: 'banner' }, 'Visa rules depend on your nationality and change often. Treat this as orientation, then confirm on the official site for your passport before you travel.'));
   const fresh = freshnessNotice(v.asOf, v.officialEvisa && v.officialEvisa.url, v.officialEvisa && v.officialEvisa.name);
@@ -285,7 +285,7 @@ function scamsScreen(cc) {
   const c = getCountry(getActiveCountry());
   const wrap = h('div', { class: 'screen' });
   wrap.append(topbar('Common scams', c ? `#country-${getActiveCountry()}` : '#home'));
-  wrap.append(countryContextLine(getActiveCountry()));
+  wrap.append(countryContextLine(getActiveCountry()) || '');
   if (!c) { wrap.append(h('p', { class: 'empty' }, 'Pick a country first.')); mount(wrap, '#home'); return; }
 
   wrap.append(screenHint(`The scams travellers report most in ${c.name}. Almost all are about money, not danger — recognise the setup, agree prices first, and a calm “no, thank you” ends most of them.`));

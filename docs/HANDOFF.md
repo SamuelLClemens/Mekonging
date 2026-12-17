@@ -1,3 +1,14 @@
+# Handoff: 2026-12-17 (MK-D1 and MK-A2b, `mk-v0.726.0`)
+
+## MK-D1 and MK-A2b (2026-12-17)
+- `savedNote()` and `newLevel()` in `js/screens/journal.js`. The line sits outside `#app`, so `mount()` never translates it: every string goes through `tUi()`. Its live region goes in empty and is filled after 350 ms, behind the heading that `mount()` announces at 60 ms.
+- `store.profile.prefs.levelSaid` is the highest level already named. Undefined means a traveller from before this release: it starts from the level held just before the save, so no old level is announced.
+- Both still settings hold: `prefers-reduced-motion` and the app's own `html[data-reduced-motion="on"]`.
+- French "Explorer" (level 2) is `null` in the table on purpose: the French word for the Explore tab is "Explorer", and a second translation pass over the tab would turn it into the level title.
+- `countryContextLine()` answers null for an unknown code, and `append(null)` prints the word "null": write `|| ''` at a new call.
+- Open: `flushSave()` is silent when the phone's storage is full (older). 12 new keys are machine-made in 29 languages (347 register entries).
+- Next: MK-D2, then MK-T17 (`docs/PLAN.md`, "Round two").
+
 # Handoff: 2026-12-17 (MK-A2, `mk-v0.725.0`)
 
 ## MK-A2 (2026-12-17)

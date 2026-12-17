@@ -1073,6 +1073,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'لا تزال اللوحة على هذا الهاتف تعمل.',
     'Page not found': 'الصفحة غير موجودة',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'هذا العنوان غير موجود في Mekonging. كل ما حفظته آمن على هذا الجهاز.',
+    'Saved to your journal': 'تم الحفظ في مذكرات رحلتك',
+    'Saved, but a photo or the recording could not be stored.': 'تم الحفظ، لكن تعذّر تخزين صورة أو التسجيل الصوتي.',
+    'New level: {0}': 'مستوى جديد: {0}', 'Explorer': 'مستكشف', 'Pathfinder': 'باحث عن الدروب',
+    'Trailblazer': 'ممهّد الدروب', 'Navigator': 'ملّاح', 'Globetrotter': 'جوّال العالم', 'Voyager': 'رحّالة',
+    'Pioneer': 'رائد', 'Legend': 'أسطورة', 'Mekong Master': 'خبير الميكونغ',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

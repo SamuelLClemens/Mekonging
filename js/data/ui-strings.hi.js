@@ -1102,6 +1102,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'इस फ़ोन का बोर्ड अब भी काम करता है।',
     'Page not found': 'पृष्ठ नहीं मिला',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'यह पता Mekonging में मौजूद नहीं है। आपका सहेजा हुआ सब कुछ इस डिवाइस पर सुरक्षित है।',
+    'Saved to your journal': 'आपकी डायरी में सहेजा गया',
+    'Saved, but a photo or the recording could not be stored.': 'सहेजा गया, लेकिन कोई फ़ोटो या रिकॉर्डिंग नहीं रखी जा सकी।',
+    'New level: {0}': 'नया स्तर: {0}', 'Explorer': 'खोजी', 'Pathfinder': 'राह खोजने वाला',
+    'Trailblazer': 'राह बनाने वाला', 'Navigator': 'नाविक', 'Globetrotter': 'विश्व यात्री', 'Voyager': 'दूर का यात्री',
+    'Pioneer': 'अग्रदूत', 'Legend': 'दिग्गज', 'Mekong Master': 'मेकांग उस्ताद',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

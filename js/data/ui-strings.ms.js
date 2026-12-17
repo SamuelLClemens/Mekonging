@@ -1131,6 +1131,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'Papan pada telefon ini masih berfungsi.',
     'Page not found': 'Halaman tidak ditemui',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Alamat ini tidak wujud dalam Mekonging. Semua yang anda simpan selamat pada peranti ini.',
+    'Saved to your journal': 'Disimpan dalam jurnal anda',
+    'Saved, but a photo or the recording could not be stored.': 'Disimpan, tetapi satu foto atau rakaman tidak dapat disimpan.',
+    'New level: {0}': 'Tahap baharu: {0}', 'Explorer': 'Penjelajah', 'Pathfinder': 'Pencari laluan',
+    'Trailblazer': 'Perintis jalan', 'Navigator': 'Jurupandu', 'Globetrotter': 'Pengembara dunia',
+    'Voyager': 'Pengembara jauh', 'Pioneer': 'Perintis', 'Legend': 'Legenda', 'Mekong Master': 'Pakar Mekong',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

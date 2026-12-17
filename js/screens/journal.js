@@ -27,6 +27,7 @@ import {
   store, journalEntries, addJournalEntry, updateJournalEntry, deleteJournalEntry,
   getAlbum, addAlbumPhoto, deleteAlbumPhoto, updateAlbumPhoto, getPin, getLastFix, save,
 } from '../state.js';
+import { contributionPoints, levelInfo } from '../gamify.js';
 import { getActiveCountry, setLiveCleanup, getLiveCleanup } from '../app-state.js';
 import { h } from '../util.js';
 import { fmtTemp } from '../render-utils.js';
@@ -517,14 +518,18 @@ function journalFormScreen(editId) {
     ])),
   ]);
   wrap.append(card);
+  let saving = false;   // storing photos takes a moment: a second tap must not make a second entry
   wrap.append(h('button', { class: 'btn block', onclick: async () => {
+    if (saving) return;
     if (!title.value.trim() && !text.value.trim() && !st.audio) { notice('Write something, or record a voice note, first.'); return; }
+    saving = true;
+    let mediaLost = false;
     const origKeys = entryPhotoKeys(existing);
     const finalKeys = [];
     let n = 0;
     for (const p of st.photos) {
       if (p.key) { finalKeys.push(p.key); continue; }
-      if (p.file) { const nk = `jrphoto-${Date.now()}-${n++}-${Math.floor(Math.random() * 1e6)}`; try { await putBlob(nk, p.file); finalKeys.push(nk); } catch { /* skip this one */ } }
+      if (p.file) { const nk = `jrphoto-${Date.now()}-${n++}-${Math.floor(Math.random() * 1e6)}`; try { await putBlob(nk, p.file); finalKeys.push(nk); } catch { mediaLost = true; } }
     }
     origKeys.filter((k) => !finalKeys.includes(k)).forEach((k) => delBlob(k)); // free removed blobs
     // Persist the voice recording: a new blob gets a fresh key; an unchanged one is kept; a
@@ -532,12 +537,18 @@ function journalFormScreen(editId) {
     let audioKey = existing ? (existing.audioKey || null) : null;
     if (st.audio && st.audio.blob) {
       const ak = `jraudio-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
-      try { await putBlob(ak, st.audio.blob); audioKey = ak; } catch { audioKey = existing ? (existing.audioKey || null) : null; }
+      try { await putBlob(ak, st.audio.blob); audioKey = ak; } catch { mediaLost = true; audioKey = existing ? (existing.audioKey || null) : null; }
     } else if (st.audio && st.audio.key) { audioKey = st.audio.key; } else { audioKey = null; }
     if (existing && existing.audioKey && existing.audioKey !== audioKey) delBlob(existing.audioKey);
     const fields = { title: title.value.trim() || 'Untitled', text: text.value, place: place.value.trim(), coords: st.coords, photoKeys: finalKeys, weather: weather.value.trim(), audioKey };
     if (editing) { updateJournalEntry(editId, fields); go(`#journal-entry-${editId}`); }
-    else { addJournalEntry(fields); go('#journal-open'); }
+    else {
+      const before = levelInfo(contributionPoints(store)).level;
+      addJournalEntry(fields);
+      const level = newLevel(before);
+      go('#journal-open');
+      savedNote(level, mediaLost);
+    }
   } }, editing ? 'Save changes' : 'Save to journal'));
   // Editable thumbnails hold live object URLs (they must survive re-renders while picking), so
   // revoke them when the editor screen is torn down rather than on img-load. render() runs this
@@ -549,6 +560,42 @@ function journalFormScreen(editId) {
     try { if (sr) sr.stop(); } catch { /* noop */ }
   });
   mount(wrap, '#home');
+}
+
+// ---- THE MOMENT AFTER SAVING (MK-D1) -----------------------------------------
+// The level to name after this save, or null. `prefs.levelSaid` is the highest level already named, so a reload, or an
+// entry deleted and written again, never repeats one. A traveller from before this existed starts from the level they
+// hold now: nothing old is announced as new.
+function newLevel(before) {
+  const prefs = store.profile.prefs;
+  const said = Number.isFinite(prefs.levelSaid) ? prefs.levelSaid : before;
+  const now = levelInfo(contributionPoints(store));
+  prefs.levelSaid = Math.max(said, now.level);
+  save();
+  return now.level > said ? now : null;
+}
+
+// One line above the tab bar, gone by itself. It sits outside #app, so mount() does not translate it: every string goes
+// through tUi() here. The live region goes in empty and is filled once the new screen has announced its heading
+// (mount(), 60 ms), or a screen reader drops one of the two.
+let savedNoteTimer = null;
+function savedNote(level, mediaLost) {
+  document.querySelectorAll('.snack-toast').forEach((n) => n.remove());
+  clearTimeout(savedNoteTimer);
+  const words = h('span', { class: 'grow', role: 'status' });
+  const note = h('div', { class: 'snack-toast saved-note' }, [
+    words,
+    h('button', { class: 'update-toast-x', 'aria-label': tUi('Dismiss'), onclick: () => note.remove() }, '✕'),
+  ]);
+  document.body.append(note);
+  savedNoteTimer = setTimeout(() => {
+    words.append(h('span', {}, tUi(mediaLost ? 'Saved, but a photo or the recording could not be stored.' : 'Saved to your journal')));
+    if (level) {
+      words.append(' · ', h('b', {}, tUi(`New level: ${level.title}`)), ' ', h('span', { class: 'saved-note-level', 'aria-hidden': 'true' }, level.emoji));
+    }
+    note.classList.add('is-in');
+    savedNoteTimer = setTimeout(() => note.remove(), mediaLost || level ? 8000 : 5000);
+  }, 350);
 }
 
 // ---- THE JOURNEY MAP --------------------------------------------------------

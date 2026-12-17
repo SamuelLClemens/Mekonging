@@ -1154,6 +1154,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'Gumagana pa rin ang board sa teleponong ito.',
     'Page not found': 'Hindi nahanap ang page',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Wala ang address na ito sa Mekonging. Ligtas sa device na ito ang lahat ng na-save mo.',
+    'Saved to your journal': 'Na-save sa iyong talaarawan',
+    'Saved, but a photo or the recording could not be stored.': 'Na-save, pero hindi naitabi ang isang larawan o ang recording.',
+    'New level: {0}': 'Bagong level: {0}', 'Explorer': 'Manlalakbay', 'Pathfinder': 'Tagahanap ng landas',
+    'Trailblazer': 'Tagabukas ng landas', 'Navigator': 'Nabigador', 'Globetrotter': 'Libot-mundo',
+    'Voyager': 'Biyahero', 'Pioneer': 'Tagapanguna', 'Legend': 'Alamat', 'Mekong Master': 'Maestro ng Mekong',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',

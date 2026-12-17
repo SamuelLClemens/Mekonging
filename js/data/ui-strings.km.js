@@ -1111,6 +1111,12 @@ export const STRINGS = {
     'The board on this phone still works.': 'ក្តារព័ត៌មាននៅលើទូរស័ព្ទនេះនៅតែដំណើរការ។',
     'Page not found': 'រកមិនឃើញទំព័រ',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'អាសយដ្ឋាននេះមិនមាននៅក្នុង Mekonging ទេ។ អ្វីៗទាំងអស់ដែលអ្នកបានរក្សាទុកមានសុវត្ថិភាពនៅលើឧបករណ៍នេះ។',
+    'Saved to your journal': 'បានរក្សាទុកក្នុងកំណត់ហេតុរបស់អ្នក',
+    'Saved, but a photo or the recording could not be stored.': 'បានរក្សាទុក ប៉ុន្តែមិនអាចរក្សាទុករូបថត ឬសំឡេងថតបានទេ។',
+    'New level: {0}': 'កម្រិតថ្មី៖ {0}', 'Explorer': 'អ្នករុករក', 'Pathfinder': 'អ្នកស្វែងរកផ្លូវ',
+    'Trailblazer': 'អ្នកបើកផ្លូវ', 'Navigator': 'អ្នកនាំផ្លូវ', 'Globetrotter': 'អ្នកធ្វើដំណើរជុំវិញពិភពលោក',
+    'Voyager': 'អ្នកធ្វើដំណើរឆ្ងាយ', 'Pioneer': 'អ្នកត្រួសត្រាយ', 'Legend': 'រឿងព្រេង',
+    'Mekong Master': 'ម្ចាស់ជំនាញមេគង្គ',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
