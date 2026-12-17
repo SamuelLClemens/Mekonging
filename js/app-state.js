@@ -13,7 +13,9 @@
 // from nearly every screen to scope places/prices/routes/etc to that country.
 let activeCountry = null;
 export function getActiveCountry() { return activeCountry; }
-export function setActiveCountry(cc) { activeCountry = cc; }
+// A code that is none of the four (a mistyped address: #places-vn, Vietnam is 'vi') is refused: the router waits
+// for the active country's data, and for a country that does not exist it waited, and redrew, forever (MK-A2).
+export function setActiveCountry(cc) { if (['th', 'vi', 'kh', 'la'].includes(cc)) activeCountry = cc; }
 
 // ---- Live-screen teardown ----------------------------------------------------
 // The router's per-screen cleanup protocol for anything a screen leaves running after the

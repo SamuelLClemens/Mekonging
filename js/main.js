@@ -609,7 +609,7 @@ export function render() {
       case 'dictionary': return screenMod('phrasebook').dictionaryScreen();
       case 'signtranslate': return screenMod('signtranslate').signTranslateScreen(arg);
       case 'facetalk': return screenMod('facetalk').faceTalkScreen(arg);
-      case 'places': return screenMod('places').placesScreen(arg);
+      case 'places': return !arg || ALL_CC.includes(arg.split('-')[0]) ? screenMod('places').placesScreen(arg) : notFoundScreen();
       case 'place': return screenMod('places').placeScreen(arg);
       case 'prices': return screenMod('prices').pricesScreen(arg);
       case 'transport': return screenMod('transport').transportScreen(arg);
