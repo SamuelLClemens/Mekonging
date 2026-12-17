@@ -1,3 +1,8 @@
+# Handoff: 2026-12-17 (MK-AUDIT-1217, audit only, docs only, no release)
+
+## MK-AUDIT-1217 (2026-12-17, no version bump)
+Three audits and one score sheet in `docs/AUDIT-2026-12-17.md`: overall 4.6 (design 4.3, UX 4.0, code 5.5), pictures in `docs/audit-shots/2026-12-17/`. Next: MK-A1 in `docs/PLAN.md`, section MK-AUDIT-1217, then MK-A2; MK-A3 waits for MK-P3D PR 9. Open: the Market database is down since 2026-12-16 evening (owner restores it in the Supabase dashboard); the visa contradiction is live until MK-A1 ships. Not measured: speed today, seconds per task, a real phone. The drivers are in `~/Library/Caches/mk-audit-1217/`.
+
 # Handoff: 2026-12-16 (MK-P3D PR 3 and PR 4)
 
 ## MK-P3D PR 3 and PR 4 (2026-12-16)
