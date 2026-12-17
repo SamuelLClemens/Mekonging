@@ -1125,6 +1125,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Wspólny targ jest na razie wstrzymany.',
     'Could not reach the shared market.': 'Nie udało się połączyć ze wspólnym targiem.',
     'The board on this phone still works.': 'Tablica na tym telefonie nadal działa.',
+    'Page not found': 'Nie znaleziono strony',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Ten adres nie istnieje w Mekonging. Wszystko, co masz zapisane, jest bezpieczne na tym urządzeniu.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -1104,6 +1104,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Chợ dùng chung hiện đang tạm dừng.',
     'Could not reach the shared market.': 'Không thể kết nối tới chợ dùng chung.',
     'The board on this phone still works.': 'Bảng tin trên điện thoại này vẫn dùng được.',
+    'Page not found': 'Không tìm thấy trang',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Địa chỉ này không có trong Mekonging. Mọi thứ bạn đã lưu vẫn an toàn trên thiết bị này.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

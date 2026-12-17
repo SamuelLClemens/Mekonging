@@ -1109,6 +1109,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Sdílený trh je prozatím pozastavený.',
     'Could not reach the shared market.': 'Sdílený trh se nepodařilo načíst.',
     'The board on this phone still works.': 'Nástěnka v tomto telefonu stále funguje.',
+    'Page not found': 'Stránka nenalezena',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Tato adresa v Mekonging neexistuje. Vše, co jste si uložili, je v tomto zařízení v bezpečí.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

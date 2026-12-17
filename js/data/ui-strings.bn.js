@@ -1100,6 +1100,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'শেয়ার করা বাজার আপাতত বন্ধ আছে।',
     'Could not reach the shared market.': 'শেয়ার করা বাজারে পৌঁছানো যায়নি।',
     'The board on this phone still works.': 'এই ফোনের বোর্ড এখনো কাজ করে।',
+    'Page not found': 'পৃষ্ঠাটি পাওয়া যায়নি',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Mekonging-এ এই ঠিকানাটি নেই। আপনার সংরক্ষিত সবকিছু এই ডিভাইসে নিরাপদ আছে।',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

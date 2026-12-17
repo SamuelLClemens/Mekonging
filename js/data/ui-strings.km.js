@@ -1109,6 +1109,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'ផ្សារចែករំលែកត្រូវបានផ្អាកជាបណ្តោះអាសន្ន។',
     'Could not reach the shared market.': 'មិនអាចភ្ជាប់ទៅផ្សារចែករំលែកបានទេ។',
     'The board on this phone still works.': 'ក្តារព័ត៌មាននៅលើទូរស័ព្ទនេះនៅតែដំណើរការ។',
+    'Page not found': 'រកមិនឃើញទំព័រ',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'អាសយដ្ឋាននេះមិនមាននៅក្នុង Mekonging ទេ។ អ្វីៗទាំងអស់ដែលអ្នកបានរក្សាទុកមានសុវត្ថិភាពនៅលើឧបករណ៍នេះ។',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

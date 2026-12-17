@@ -941,7 +941,8 @@ export const STRINGS = {
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     'The shared market is paused for now.': '공유 마켓은 현재 일시 중지되었습니다.',
     'Could not reach the shared market.': '공유 마켓에 연결할 수 없습니다.',
-    'The board on this phone still works.': '이 휴대폰의 게시판은 계속 쓸 수 있습니다.',
+    'The board on this phone still works.': '이 휴대폰의 게시판은 계속 쓸 수 있습니다.', 'Page not found': '페이지를 찾을 수 없음',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': '이 주소는 Mekonging에 없습니다. 저장한 모든 내용은 이 기기에 안전하게 있습니다.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

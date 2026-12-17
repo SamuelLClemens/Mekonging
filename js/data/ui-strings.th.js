@@ -1088,6 +1088,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'ตลาดร่วมหยุดให้บริการชั่วคราว',
     'Could not reach the shared market.': 'ไม่สามารถเข้าถึงตลาดร่วมได้',
     'The board on this phone still works.': 'กระดานในโทรศัพท์เครื่องนี้ยังใช้งานได้',
+    'Page not found': 'ไม่พบหน้านี้',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'ไม่มีที่อยู่นี้ใน Mekonging ทุกอย่างที่คุณบันทึกไว้ยังปลอดภัยในอุปกรณ์นี้',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

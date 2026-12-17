@@ -1084,7 +1084,8 @@ export const STRINGS = {
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     'The shared market is paused for now.': 'مشترکہ مارکیٹ فی الحال رکی ہوئی ہے۔',
     'Could not reach the shared market.': 'مشترکہ مارکیٹ تک رسائی نہیں ہو سکی۔',
-    'The board on this phone still works.': 'اس فون پر بورڈ اب بھی کام کرتا ہے۔',
+    'The board on this phone still works.': 'اس فون پر بورڈ اب بھی کام کرتا ہے۔', 'Page not found': 'صفحہ نہیں ملا',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'یہ پتہ Mekonging میں موجود نہیں ہے۔ آپ نے جو کچھ محفوظ کیا ہے وہ اس آلے پر محفوظ ہے۔',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

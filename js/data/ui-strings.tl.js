@@ -1152,6 +1152,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Naka-pause muna ang shared market.',
     'Could not reach the shared market.': 'Hindi maabot ang shared market.',
     'The board on this phone still works.': 'Gumagana pa rin ang board sa teleponong ito.',
+    'Page not found': 'Hindi nahanap ang page',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Wala ang address na ito sa Mekonging. Ligtas sa device na ito ang lahat ng na-save mo.',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',
