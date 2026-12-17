@@ -380,12 +380,12 @@ html[data-theme="dark"] .mk-city.label { color: #fff; text-shadow: 0 0 3px #000,
 .map-hint:empty { display: none; }
 @media (max-width: 699px) {
   .places-map-section.is-near .places-map { height: 220px; }
-  .country-row.is-strip, .places-map-section .places-mode-bar, .places-map-section .mk-layer-toggles {
+  .country-row.scroll-x, .places-map-section .places-mode-bar, .places-map-section .mk-layer-toggles {
     flex-wrap: nowrap; overflow-x: auto; padding: 3px; margin: 0 -3px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
-  .country-row.is-strip::-webkit-scrollbar, .places-map-section .places-mode-bar::-webkit-scrollbar,
+  .country-row.scroll-x::-webkit-scrollbar, .places-map-section .places-mode-bar::-webkit-scrollbar,
   .places-map-section .mk-layer-toggles::-webkit-scrollbar { display: none; }
-  .country-row.is-strip > *, .places-map-section .places-mode-bar > *, .places-map-section .mk-layer-toggles > * { flex: none; }
+  .country-row.scroll-x > *, .places-map-section .places-mode-bar > *, .places-map-section .mk-layer-toggles > * { flex: none; }
 }
 
 .list-note { display: flex; gap: var(--sp-2); padding: var(--sp-2) 0; }

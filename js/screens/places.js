@@ -163,7 +163,7 @@ export function placesScreen(arg) {
   // filtered results and their shared numbering are known, so a list row and its map pin always
   // carry the same number.
   const mapSection = h('div', { class: 'places-map-section is-near' });
-  const modeBar = h('div', { class: 'places-mode-bar' });
+  const modeBar = h('div', { class: 'places-mode-bar scroll-x' });
   const mapWrap = h('div', {});
   const cap = h('p', { class: 'muted', style: 'margin: var(--sp-0h) var(--sp-0h) var(--sp-2)' }, '');
   // One line under the map for what a tool further down is doing right now (measuring, walking).
@@ -931,7 +931,7 @@ export function placesScreen(arg) {
 
   // The one place that sets the order of this screen.
   const countryRow = countryChips((id) => go(`#places-${id}`));
-  countryRow.classList.add('is-strip');
+  countryRow.classList.add('scroll-x');   // the smoke and RTL passes know a sideways row by this class
   mapSection.append(modeBar, mapWrap, mapNote, layerChipsRowP);
   wrap.append(...[
     topbar(scopeCity ? `Places in ${scopeCity}` : 'Places for you'),
@@ -948,6 +948,14 @@ export function placesScreen(arg) {
   ].filter(Boolean));
   renderList();
   mount(wrap, '#places');
+  // The row opens with the chosen country in view (Laos is the last chip, past the edge of a phone).
+  requestAnimationFrame(() => {
+    const on = countryRow.querySelector('[aria-pressed="true"]');
+    if (!on || !countryRow.isConnected) return;
+    const a = on.getBoundingClientRect(), b = countryRow.getBoundingClientRect();
+    if (a.right > b.right) countryRow.scrollLeft += a.right - b.right + 8;
+    else if (a.left < b.left) countryRow.scrollLeft -= b.left - a.left + 8;
+  });
 
   // Boot the embedded MapLibre map into the always-present map section, numbered + coloured to
   // match the list. setPlaces() (called by renderList on any filter/layer change) redraws the
