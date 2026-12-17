@@ -939,6 +939,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': '{0} 선택이 종료되었습니다. {1}을(를) 표시합니다.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': '맞지 않거나 GPS를 사용할 수 없나요? 대신 장소를 선택하세요. 앱을 닫거나 ‘내 위치 사용’을 탭할 때까지 유지됩니다:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': '공유 마켓은 현재 일시 중지되었습니다.',
+    'Could not reach the shared market.': '공유 마켓에 연결할 수 없습니다.',
+    'The board on this phone still works.': '이 휴대폰의 게시판은 계속 쓸 수 있습니다.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

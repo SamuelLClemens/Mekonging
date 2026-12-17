@@ -895,6 +895,8 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': '你選擇的{0}已結束。正在顯示{1}。',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': '不對，或沒有 GPS？請改為選擇地點。在你關閉 App 或點一下「使用我的位置」前一直有效：',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': '共享市場目前暫停服務。', 'Could not reach the shared market.': '無法連接共享市場。',
+    'The board on this phone still works.': '此手機上的公告欄仍可使用。',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

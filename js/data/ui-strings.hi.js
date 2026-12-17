@@ -1097,6 +1097,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': '{0} का आपका चयन समाप्त हो गया। {1} दिखाया जा रहा है।',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'सही नहीं है, या GPS उपलब्ध नहीं है? इसके बजाय कोई जगह चुनें। यह ऐप बंद करने या “मेरा स्थान उपयोग करें” पर टैप करने तक बना रहेगा:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'साझा बाज़ार फ़िलहाल रुका हुआ है।',
+    'Could not reach the shared market.': 'साझा बाज़ार तक पहुँचा नहीं जा सका।',
+    'The board on this phone still works.': 'इस फ़ोन का बोर्ड अब भी काम करता है।',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -14,6 +14,7 @@ import { netMode, setNetMode, online } from '../ui-widgets.js';
 import { go, mount, topbar, render, shareButton } from '../main.js';
 import { marketSession } from '../market-api.js';
 import { getListing, reportListing, listingErrorText, isListingId, REPORT_REASONS } from '../market-listings.js';
+import { isOutage, outageText, failureText, BOARD_STILL_WORKS } from '../market-status.js';
 import { artKey, artNode } from '../market-art.js';
 import {
   ensureMarketStyles, marketStylesReady, KIND_META, REPORT_LABEL, cityName, cityCountry, countryName, placeText,
@@ -84,7 +85,7 @@ function reportSheet(l) {
         if (done) done.focus();
       }, (e2) => {
         if (e2 && e2.code === 'signed_out') { s.close(); signInSheet('report', `#market-l-${l.id}`); return; }
-        err.textContent = listingErrorText(e2);
+        err.textContent = failureText(e2, listingErrorText, online());
         send.disabled = false;
         send.textContent = 'Send report';
       });
@@ -189,8 +190,9 @@ async function paint(body, id) {
       body.replaceChildren(gateCard('Closed beta', 'The shared market is open to invited testers for now. It opens to everyone later.', kids));
       return;
     }
-    if (e && (e.code === 'offline' || e.code === 'network')) {
-      body.replaceChildren(gateCard('The shared market needs internet.', listingErrorText(e), [
+    if (e && (e.code === 'offline' || isOutage(e))) {
+      const phoneOffline = e.code === 'offline' || !online();
+      body.replaceChildren(gateCard(phoneOffline ? 'The shared market needs internet.' : outageText(), phoneOffline ? 'No connection right now.' : BOARD_STILL_WORKS, [
         h('button', { class: 'btn block', type: 'button', onclick: () => render() }, 'Try again'), backToMarket()]));
       return;
     }

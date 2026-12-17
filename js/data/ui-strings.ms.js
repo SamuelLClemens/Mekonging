@@ -1126,6 +1126,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': 'Pilihan anda, {0}, telah tamat. Memaparkan {1}.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'Tidak betul, atau GPS tidak tersedia? Pilih tempat sebaliknya. Kekal sehingga anda menutup apl atau mengetik Guna lokasi saya:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'Pasar kongsi dijeda buat masa ini.',
+    'Could not reach the shared market.': 'Tidak dapat mencapai pasar kongsi.',
+    'The board on this phone still works.': 'Papan pada telefon ini masih berfungsi.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -933,6 +933,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': '{0}の選択は終了しました。{1}を表示しています。',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': '正しくない、またはGPSが使えない場合は、代わりに場所を選んでください。アプリを閉じるか「現在地を使う」をタップするまで有効です:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': '共有マーケットは現在休止中です。',
+    'Could not reach the shared market.': '共有マーケットに接続できませんでした。',
+    'The board on this phone still works.': 'このスマホ内の掲示板は引き続き使えます。',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

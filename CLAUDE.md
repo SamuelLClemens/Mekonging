@@ -62,7 +62,7 @@ relevant section of the docs below, not the whole repo.
 
 ## Guards (run before every commit; CI runs the same list)
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens css-order font-sizes icons emergency-world keepalive uptime freshness border-status share-tags storage-keys em-dash copy-rules file-sizes innerhtml; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens css-order font-sizes icons emergency-world keepalive uptime freshness border-status visa-days share-tags storage-keys em-dash copy-rules file-sizes innerhtml; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -137,6 +137,7 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 - Camera screens run end to end in headless Chrome: `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream
   --use-file-for-fake-video-capture=<x>.mjpeg` plays a single JPEG as the camera. Attach to workers too
   (`Target.setAutoAttach`, flatten): a blob worker's requests and CSP errors never reach the page session (M3a). Geolocation: after `Browser.grantPermissions` and `Emulation.setGeolocationOverride`, `getCurrentPosition` answers only with `maximumAge > 0`; a request with `maximumAge: 0`, as `refreshLocation()` sends, times out after its 10 s, so the driver wraps it (F6).
+- Visa-free days and country counts live in the `exemption` field of `js/data/visa.js`; every other text must agree (`check-visa-days`). `MARKET_PAUSED` in `js/market-status.js` is set by hand: turn it off in the release after the Market backend returns (MK-1).
 - Market screens: `?market=fixture` on 127.0.0.1 answers from `js/market-fixture.js`; Turnstile (test key locally) sits in a
   closed shadow root, so read its token from `input[name=cf-turnstile-response]`.
 - `html` and `body` set `overflow-x: hidden`, so `scrollWidth - clientWidth` is always 0. Measure overflow from box edges, not from scroll width. `route-sweep.js` ignores a control inside a `display: none` ancestor when it looks for zero-size ones (the Weather forecast's closed day panels read 170 until Q2).
