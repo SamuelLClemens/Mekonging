@@ -546,7 +546,7 @@ const MANIFEST = {
   'js/data/gazetteer.th.js': 'ebd2e63d',
   'js/data/gazetteer.vi.js': '659445ce',
   'js/data/geo.js': '2d39fc13',
-  'js/data/guide.kh.js': '3b835c46',
+  'js/data/guide.kh.js': '7b632f1d',
   'js/data/guide.la.js': '7c19addb',
   'js/data/guide.th.js': '1cdc43fe',
   'js/data/guide.vi.js': '17ceae8e',

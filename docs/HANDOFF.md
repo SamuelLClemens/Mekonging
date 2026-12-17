@@ -1,3 +1,12 @@
+# Handoff: 2026-12-17 (MK-T17a, `mk-v0.727.0`)
+
+## MK-T17a (2026-12-17)
+- Cambodia and Laos visa records (`js/data/visa.js`), with the copies in the guides, info pages, checklist and the Laos long-stay note, corrected from official pages read on 2026-12-17. Evidence, one row per fact with its verdict: `docs/SOURCES-VISA-2026-12-17.md`.
+- Wrong until this release: "since 2026 all arrivals must file the LDIF" (it is four entry points, since 1 September 2025), Laos e-visa price (US$50, not 35 to 52) and ports (9; not Friendship Bridge III), Myanmar (14 days in both countries), Thai citizens in Cambodia (60 days on the ministry's list, press reports differ), the Laos extension price.
+- A fact with fewer than 3 agreeing sources says "estimated" or names its one source in the text. The age warning on the visa screen now starts at 90 days, as in `scripts/volatile-facts.json` (was 150).
+- `www.evisa.gov.kh` shows a robot test and `travel.state.gov` refuses automated readers: leave both alone. The ministry's exemption list is an image: read it in the browser at full size.
+- Next: MK-T17b (border crossings, oldest check 2026-06), then T17c and T17d. MK-D2 waits ("Trust first", owner, 2026-12-17); branch `claude/mk-d2-one-main-button` is kept.
+
 # Handoff: 2026-12-17 (MK-D1 and MK-A2b, `mk-v0.726.0`, PR 256, merge `db1dc47`)
 
 ## MK-D1 and MK-A2b (2026-12-17)

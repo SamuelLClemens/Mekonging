@@ -38,15 +38,15 @@ export const GUIDE_KH = {
 
   laws: [
     {
-      title: "Cambodia e-Arrival card (CeA): mandatory by air",
+      title: "Cambodia e-Arrival card (CeA), mandatory by air",
       body: "All travellers arriving by air at Phnom Penh (Techo), Siem Reap Angkor and Sihanoukville international airports must complete the free Cambodia e-Arrival card before boarding. It combines the old paper immigration, health and customs declarations into one online submission at the only official portal, arrival.gov.kh, and may be filed within 7 days before arrival. Keep the confirmation QR code on your phone or printed. The card is genuinely free, so ignore look-alike third-party sites that charge a fee. Land border crossings currently still use paper forms."
     },
     {
-      title: "E-visa: single entry, 30 days, about US$30",
+      title: "E-visa, single entry, 30 days, about US$30",
       body: "Most nationalities can buy a single-entry tourist e-visa online for a stay of up to 30 days. Estimated: US$30 for the tourist (type T) e-visa and US$35 for the ordinary/business (type E) visa, issued in about three working days; UK advice says to apply at least four days before you travel. Apply only at the official government site, evisa.gov.kh, which is the sole authorised portal; many commercial sites charge inflated fees. Your passport must be valid for at least six months with a blank page, and you should hold an onward or return ticket."
     },
     {
-      title: "Visa on arrival: bring clean US dollars",
+      title: "Visa on arrival, bring clean US dollars",
       body: "A 30-day tourist visa on arrival (estimated at US$30, with the business visa at US$35) is available at the main international airports and major land borders. You must pay in clean, undamaged US dollar bills, present a passport valid for at least six months with a blank page, and carry a passport photo (UK advice says you need one, Canadian advice says you do not). At some land crossings touts and officials may attempt to overcharge or demand extra 'fees'; pay only the official amount and request a receipt where possible."
     },
     {
