@@ -1048,6 +1048,11 @@ export const STRINGS = {
     'Could not reach the shared market.': 'לא ניתן להגיע לשוק המשותף.',
     'The board on this phone still works.': 'הלוח בטלפון זה עדיין פועל.', 'Page not found': 'הדף לא נמצא',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'הכתובת הזו לא קיימת ב-Mekonging. כל מה ששמרת בטוח במכשיר הזה.',
+    'Saved to your journal': 'נשמר ביומן שלכם',
+    'Saved, but a photo or the recording could not be stored.': 'נשמר, אבל לא היה אפשר לשמור תמונה או את ההקלטה.',
+    'New level: {0}': 'רמה חדשה: {0}', 'Explorer': 'חוקר ארצות', 'Pathfinder': 'מוצא דרכים',
+    'Trailblazer': 'פורץ דרך', 'Navigator': 'נווט', 'Globetrotter': 'מטייל עולמי', 'Voyager': 'נוסע למרחקים',
+    'Pioneer': 'חלוץ', 'Legend': 'אגדה', 'Mekong Master': 'מאסטר המקונג',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

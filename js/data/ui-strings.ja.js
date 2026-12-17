@@ -937,6 +937,11 @@ export const STRINGS = {
     'Could not reach the shared market.': '共有マーケットに接続できませんでした。',
     'The board on this phone still works.': 'このスマホ内の掲示板は引き続き使えます。', 'Page not found': 'ページが見つかりません',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'このアドレスはMekongingにありません。保存した内容はすべてこの端末に安全に残っています。',
+    'Saved to your journal': '日記に保存しました',
+    'Saved, but a photo or the recording could not be stored.': '保存しましたが、写真または録音を保存できませんでした。',
+    'New level: {0}': '新しいレベル：{0}', 'Explorer': '探検家', 'Pathfinder': '道を探す人', 'Trailblazer': '道を切り開く人',
+    'Navigator': '航海士', 'Globetrotter': '世界を巡る旅人', 'Voyager': '遠くへ行く旅人', 'Pioneer': '開拓者', 'Legend': '伝説',
+    'Mekong Master': 'メコンの達人',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

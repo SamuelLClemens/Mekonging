@@ -1086,6 +1086,11 @@ export const STRINGS = {
     'Could not reach the shared market.': 'مشترکہ مارکیٹ تک رسائی نہیں ہو سکی۔',
     'The board on this phone still works.': 'اس فون پر بورڈ اب بھی کام کرتا ہے۔', 'Page not found': 'صفحہ نہیں ملا',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'یہ پتہ Mekonging میں موجود نہیں ہے۔ آپ نے جو کچھ محفوظ کیا ہے وہ اس آلے پر محفوظ ہے۔',
+    'Saved to your journal': 'آپ کے سفرنامہ میں محفوظ ہو گیا',
+    'Saved, but a photo or the recording could not be stored.': 'محفوظ ہو گیا، لیکن کوئی تصویر یا ریکارڈنگ محفوظ نہیں ہو سکی۔',
+    'New level: {0}': 'نیا درجہ: {0}', 'Explorer': 'کھوجی', 'Pathfinder': 'راہ تلاش کرنے والا',
+    'Trailblazer': 'راہ بنانے والا', 'Navigator': 'جہاز راں', 'Globetrotter': 'عالمی سیاح', 'Voyager': 'دور کا مسافر',
+    'Pioneer': 'پیش رو', 'Legend': 'لیجنڈ', 'Mekong Master': 'میکونگ کا ماہر',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

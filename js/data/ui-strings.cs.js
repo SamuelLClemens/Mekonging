@@ -1111,6 +1111,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'Nástěnka v tomto telefonu stále funguje.',
     'Page not found': 'Stránka nenalezena',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Tato adresa v Mekonging neexistuje. Vše, co jste si uložili, je v tomto zařízení v bezpečí.',
+    'Saved to your journal': 'Uloženo do vašeho deníku',
+    'Saved, but a photo or the recording could not be stored.': 'Uloženo, ale fotku nebo nahrávku se nepodařilo uchovat.',
+    'New level: {0}': 'Nová úroveň: {0}', 'Explorer': 'Objevitel', 'Pathfinder': 'Stopař',
+    'Trailblazer': 'Průkopník cest', 'Navigator': 'Navigátor', 'Globetrotter': 'Světoběžník', 'Voyager': 'Cestovatel',
+    'Pioneer': 'Průkopník', 'Legend': 'Legenda', 'Mekong Master': 'Mistr Mekongu',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

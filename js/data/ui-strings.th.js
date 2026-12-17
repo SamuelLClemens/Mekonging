@@ -1090,6 +1090,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'กระดานในโทรศัพท์เครื่องนี้ยังใช้งานได้',
     'Page not found': 'ไม่พบหน้านี้',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'ไม่มีที่อยู่นี้ใน Mekonging ทุกอย่างที่คุณบันทึกไว้ยังปลอดภัยในอุปกรณ์นี้',
+    'Saved to your journal': 'บันทึกลงในสมุดบันทึกแล้ว',
+    'Saved, but a photo or the recording could not be stored.': 'บันทึกแล้ว แต่เก็บรูปภาพหรือเสียงบันทึกไม่ได้',
+    'New level: {0}': 'ระดับใหม่: {0}', 'Explorer': 'นักสำรวจ', 'Pathfinder': 'ผู้ค้นหาเส้นทาง',
+    'Trailblazer': 'ผู้บุกเบิกเส้นทาง', 'Navigator': 'นักนำทาง', 'Globetrotter': 'นักเดินทางรอบโลก',
+    'Voyager': 'นักเดินทางไกล', 'Pioneer': 'ผู้บุกเบิก', 'Legend': 'ตำนาน', 'Mekong Master': 'ปรมาจารย์แห่งแม่น้ำโขง',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

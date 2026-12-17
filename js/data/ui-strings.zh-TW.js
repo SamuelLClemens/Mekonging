@@ -898,6 +898,10 @@ export const STRINGS = {
     'The shared market is paused for now.': '共享市場目前暫停服務。', 'Could not reach the shared market.': '無法連接共享市場。',
     'The board on this phone still works.': '此手機上的公告欄仍可使用。', 'Page not found': '找不到頁面',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Mekonging 中沒有這個網址。您儲存的所有內容都安全地保留在這台裝置上。',
+    'Saved to your journal': '已儲存到你的旅行日誌',
+    'Saved, but a photo or the recording could not be stored.': '已儲存，但有照片或錄音未能存放。', 'New level: {0}': '新等級：{0}',
+    'Explorer': '探索者', 'Pathfinder': '尋路者', 'Trailblazer': '開路者', 'Navigator': '領航者', 'Globetrotter': '環球旅行者',
+    'Voyager': '遠行者', 'Pioneer': '先鋒', 'Legend': '傳奇', 'Mekong Master': '湄公河大師',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

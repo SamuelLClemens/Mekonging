@@ -943,6 +943,11 @@ export const STRINGS = {
     'Could not reach the shared market.': '공유 마켓에 연결할 수 없습니다.',
     'The board on this phone still works.': '이 휴대폰의 게시판은 계속 쓸 수 있습니다.', 'Page not found': '페이지를 찾을 수 없음',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': '이 주소는 Mekonging에 없습니다. 저장한 모든 내용은 이 기기에 안전하게 있습니다.',
+    'Saved to your journal': '일지에 저장했습니다',
+    'Saved, but a photo or the recording could not be stored.': '저장했지만 사진이나 녹음을 보관하지 못했습니다.',
+    'New level: {0}': '새 레벨: {0}', 'Explorer': '탐험가', 'Pathfinder': '길잡이', 'Trailblazer': '길을 여는 사람',
+    'Navigator': '항해사', 'Globetrotter': '세계 여행자', 'Voyager': '먼 길의 여행자', 'Pioneer': '개척자', 'Legend': '전설',
+    'Mekong Master': '메콩 마스터',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

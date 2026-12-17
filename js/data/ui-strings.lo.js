@@ -1085,6 +1085,11 @@ export const STRINGS = {
     'Could not reach the shared market.': 'ບໍ່ສາມາດເຂົ້າເຖິງຕະຫຼາດຮ່ວມໄດ້.',
     'The board on this phone still works.': 'ກະດານໃນໂທລະສັບເຄື່ອງນີ້ຍັງໃຊ້ໄດ້.', 'Page not found': 'ບໍ່ພົບໜ້ານີ້',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'ທີ່ຢູ່ນີ້ບໍ່ມີໃນ Mekonging. ທຸກຢ່າງທີ່ທ່ານບັນທຶກໄວ້ປອດໄພຢູ່ໃນອຸປະກອນນີ້.',
+    'Saved to your journal': 'ບັນທຶກລົງໃນປຶ້ມບັນທຶກຂອງທ່ານແລ້ວ',
+    'Saved, but a photo or the recording could not be stored.': 'ບັນທຶກແລ້ວ ແຕ່ເກັບຮູບ ຫຼື ສຽງບັນທຶກບໍ່ໄດ້.',
+    'New level: {0}': 'ລະດັບໃໝ່: {0}', 'Explorer': 'ນັກສຳຫຼວດ', 'Pathfinder': 'ຜູ້ຊອກຫາເສັ້ນທາງ',
+    'Trailblazer': 'ຜູ້ເປີດທາງ', 'Navigator': 'ຜູ້ນຳທາງ', 'Globetrotter': 'ນັກເດີນທາງຮອບໂລກ',
+    'Voyager': 'ນັກເດີນທາງໄກ', 'Pioneer': 'ຜູ້ບຸກເບີກ', 'Legend': 'ຕຳນານ', 'Mekong Master': 'ປະມາຈານແມ່ນ້ຳຂອງ',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

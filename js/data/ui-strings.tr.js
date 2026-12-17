@@ -1118,6 +1118,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'Bu telefondaki pano yine de çalışır.',
     'Page not found': 'Sayfa bulunamadı',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Bu adres Mekonging’de yok. Kaydettiğiniz her şey bu cihazda güvende.',
+    'Saved to your journal': 'Günlüğüne kaydedildi',
+    'Saved, but a photo or the recording could not be stored.': 'Kaydedildi, ancak bir fotoğraf veya ses kaydı saklanamadı.',
+    'New level: {0}': 'Yeni seviye: {0}', 'Explorer': 'Kâşif', 'Pathfinder': 'Yol bulucu', 'Trailblazer': 'Yol açan',
+    'Navigator': 'Seyrüseferci', 'Globetrotter': 'Dünya gezgini', 'Voyager': 'Uzun yol yolcusu', 'Pioneer': 'Öncü',
+    'Legend': 'Efsane', 'Mekong Master': 'Mekong Ustası',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

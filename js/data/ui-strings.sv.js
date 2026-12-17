@@ -1103,6 +1103,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'Tavlan på den här telefonen fungerar fortfarande.',
     'Page not found': 'Sidan hittades inte',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Den här adressen finns inte i Mekonging. Allt du har sparat finns tryggt kvar på den här enheten.',
+    'Saved to your journal': 'Sparat i din dagbok',
+    'Saved, but a photo or the recording could not be stored.': 'Sparat, men ett foto eller inspelningen kunde inte lagras.',
+    'New level: {0}': 'Ny nivå: {0}', 'Explorer': 'Upptäckare', 'Pathfinder': 'Stigfinnare',
+    'Trailblazer': 'Vägröjare', 'Navigator': 'Navigatör', 'Globetrotter': 'Globetrotter', 'Voyager': 'Resenär',
+    'Pioneer': 'Pionjär', 'Legend': 'Legend', 'Mekong Master': 'Mekongmästare',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

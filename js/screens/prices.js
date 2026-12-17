@@ -15,7 +15,7 @@ export function pricesScreen(countryId) {
   // reads "Money & prices" — "Money & prices" measured 3 lines here (task #176's regression
   // threshold), and the converter card immediately below already makes the currency half obvious.
   wrap.append(topbar('Fair prices', getCountry(getActiveCountry()) ? `#country-${getActiveCountry()}` : '#home'));
-  wrap.append(countryContextLine(getActiveCountry()));
+  wrap.append(countryContextLine(getActiveCountry()) || '');   // an unknown code has no line, and append(null) prints the word (MK-A2b)
   wrap.append(countryChips((id) => go(`#prices-${id}`)));
 
   const country = getCountry(getActiveCountry());

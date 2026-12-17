@@ -1121,6 +1121,11 @@ export const STRINGS = {
     'The board on this phone still works.': 'Дошка на цьому телефоні все одно працює.',
     'Page not found': 'Сторінку не знайдено',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Такої адреси немає в Mekonging. Усе, що ви зберегли, у безпеці на цьому пристрої.',
+    'Saved to your journal': 'Збережено у щоденнику',
+    'Saved, but a photo or the recording could not be stored.': 'Збережено, але фото або запис зберегти не вдалося.',
+    'New level: {0}': 'Новий рівень: {0}', 'Explorer': 'Дослідник', 'Pathfinder': 'Слідопит',
+    'Trailblazer': 'Першопроходець', 'Navigator': 'Штурман', 'Globetrotter': 'Підкорювач світу',
+    'Voyager': 'Мандрівник', 'Pioneer': 'Піонер', 'Legend': 'Легенда', 'Mekong Master': 'Майстер Меконгу',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

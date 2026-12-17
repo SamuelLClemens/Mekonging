@@ -1143,6 +1143,12 @@ export const STRINGS = {
     'The board on this phone still works.': 'Le tableau de ce téléphone fonctionne toujours.',
     'Page not found': 'Page introuvable',
     'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Cette adresse n’existe pas dans Mekonging. Tout ce que vous avez enregistré est en sécurité sur cet appareil.',
+    'Saved to your journal': 'Enregistré dans votre journal',
+    'Saved, but a photo or the recording could not be stored.': 'Enregistré, mais une photo ou l’enregistrement audio n’a pas pu être conservé.',
+    'New level: {0}': 'Nouveau niveau : {0}', 'Explorer': null, 'Pathfinder': 'Éclaireur',
+    'Trailblazer': 'Défricheur', 'Navigator': 'Navigateur', 'Globetrotter': 'Globe-trotteur',
+    'Voyager': 'Voyageur au long cours', 'Pioneer': 'Pionnier', 'Legend': 'Légende',
+    'Mekong Master': 'Maître du Mékong',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

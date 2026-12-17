@@ -386,6 +386,15 @@ html[data-theme="dark"] .cal-cell.cal-sel, html[data-theme="dark"] .cal-cell.cal
   border-radius: var(--r-pill); box-shadow: var(--shadow); font-size: var(--fs-sm);
 }
 .snack-toast .grow { flex: 1; min-width: 0; }
+/* The line after a journal entry is saved (MK-D1). In the page but unseen until its words are in, so it never shows empty. */
+/* `left: 50%` would squeeze it to half the screen: max-content lets it use the width the max-width allows. */
+.saved-note { opacity: 0; width: max-content; padding-inline: 20px 12px; }
+.saved-note.is-in { opacity: 1; }
+.saved-note-level { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="on"]) .saved-note.is-in .saved-note-level { animation: savedLevel 700ms var(--ease) both; }
+}
+@keyframes savedLevel { from { transform: scale(0.4) rotate(-18deg); } 60% { transform: scale(1.35) rotate(8deg); } to { transform: none; } }
 .update-toast-btn { min-height: 40px; padding: 0 16px; border: none; border-radius: var(--r-pill);
   background: var(--grad-sun); color: var(--on-fill); font: inherit; font-weight: 700; cursor: pointer; }
 .update-toast-x { min-height: 40px; min-width: 40px; border: none; background: none; color: var(--ink-soft);
