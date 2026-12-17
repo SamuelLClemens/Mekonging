@@ -220,7 +220,7 @@ export const VISA = {
       "name": "eVisa Kingdom of Cambodia - Ministry of Foreign Affairs and International Cooperation",
       "url": "https://www.evisa.gov.kh/"
     },
-    "landBorderNotes": "Visa on arrival is available at major land crossings; bring exact USD cash and a passport photo. The official e-visa list names four land posts: Poipet and Cham Yeam (Thailand), Bavet (Vietnam) and Trapeang Kreal (Laos). The Thailand-Cambodia crossings are closed at present (see Border crossings); fly in instead.",
+    "landBorderNotes": "Visa on arrival is available at major land crossings; bring exact USD cash and a passport photo. Estimated: the e-visa works at four land posts, Poipet and Cham Yeam (Thailand), Bavet (Vietnam) and Trapeang Kreal (Laos); check the list at evisa.gov.kh before you go. The Thailand-Cambodia crossings are closed at present (see Border crossings); fly in instead.",
     "overstay": "You pay a fine for every day, on departure. Estimated: USD 10 per day; no official source confirms the amount. UK advice says the fine has no upper limit, that you may be detained and deported, and that after 30 days you must leave the country as well as pay.",
     "scams": [
       "Poipet visa overcharge: officials/touts demand payment in Thai baht (~1,200-1,500 THB) or add a fake '100 baht stamp fee' versus the official $30.",
@@ -252,10 +252,6 @@ export const VISA = {
       {
         "org": "Australian Government - Smartraveller: Cambodia",
         "url": "https://www.smartraveller.gov.au/destinations/asia/cambodia"
-      },
-      {
-        "org": "Cambodia eVisa - Ports of entry list",
-        "url": "https://www.evisa.gov.kh/information/port_entry/3"
       }
     ],
     "confidence": "medium"

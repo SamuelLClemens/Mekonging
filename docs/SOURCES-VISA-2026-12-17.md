@@ -43,6 +43,7 @@ official place to apply) and `travel.state.gov` (refuses automated readers).
 | US$30 for e-visa and visa on arrival | travel sites and airlines (search); no readable official page | Estimated |
 | Overstay US$10 a day | travel sites only. UK: no limit to the fine, over 30 days means leaving and paying | Estimated |
 | Nationalities needing a visa in advance | travel sites only, and they differ (Saudi Arabia, Syria, Kosovo) | Estimated |
+| e-visa accepted at 4 land posts (Poipet, Cham Yeam, Bavet, Trapeang Kreal) | travel sites only; the official list could not be opened, so it is no longer cited | Estimated |
 | Issue in about 3 working days, entry within 3 months | travel sites only. UK: apply at least 4 days ahead | Estimated |
 
 ## Laos

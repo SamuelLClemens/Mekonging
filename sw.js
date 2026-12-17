@@ -718,7 +718,7 @@ const MANIFEST = {
   'js/data/ui-strings.vi.js': '819f2379',
   'js/data/ui-strings.zh-CN.js': '46eb9fd7',
   'js/data/ui-strings.zh-TW.js': '3c1d798b',
-  'js/data/visa.js': 'dfb14ef1',
+  'js/data/visa.js': '74078b13',
   'js/data/walk-index.js': '20f36085',
   'js/data/walk.bangkok.js': '675378c1',
   'js/data/world-names.js': 'bc00dfd7',
