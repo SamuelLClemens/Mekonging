@@ -644,7 +644,9 @@ export function mount(node, showTabbar) {
     app.focus({ preventScroll: true });
     const heading = node.querySelector('.topbar h1, h1, h2');
     const live = document.getElementById('route-announce');
-    if (live && heading) { const t = (heading.textContent || '').trim(); live.textContent = ''; setTimeout(() => { live.textContent = t; }, 60); }
+    const t = ((heading && heading.textContent) || '').trim();
+    document.title = t ? `${t} · Mekonging` : 'Mekonging';   // MK-A2: each screen names its own tab and history entry
+    if (live && heading) { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 60); }
   } catch { /* focus/announce is best-effort — never block a render */ }
 }
 

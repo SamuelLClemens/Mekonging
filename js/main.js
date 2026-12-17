@@ -43,9 +43,9 @@ import { loadCountry, isCountryLoaded, countryLoadFailed } from './data/regions.
 import { DATA_MODULES, loadData, isDataLoaded } from './lazy-data.js';
 import {
   _dataFailed, _screenFailed, applyTheme, go, isLinkError, loadDataMod, loadNature, loadScreenMod, recordError,
-  reloadIntoNewVersion, resetAndReload, screenMod, showMovedToast, versionSkew,
+  reloadIntoNewVersion, resetAndReload, screenMod, versionSkew,
 } from './main-core.js';
-import { applyTab, mount, prefetchForecasts } from './main-shell.js';
+import { applyTab, mount, prefetchForecasts, topbar } from './main-shell.js';
 import { focusSpot } from './main-focus.js';
 import { _regionSetFailed, everythingScreen, hubScreen, isRegionSetLoaded, loadRegionSet } from './main-hubs.js';
 import { natureScreen } from './main-things.js';
@@ -345,7 +345,7 @@ const ROUTE_DATA = {
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.724.0';
+export const APP_VERSION = 'mk-v0.725.0';
 
 // In-app back stack so "‹ Back" returns to the screen you actually came FROM, not a
 // hardcoded parent (fixes "I opened this from Search and Back sent me somewhere I never
@@ -393,6 +393,16 @@ export function goBack(fallback) {
 }
 
 // ---- router -----------------------------------------------------------------
+// An address this version does not have: say so and offer two ways on. Nothing saved is touched.
+function notFoundScreen() {
+  mount(h('div', { class: 'screen' }, [
+    topbar('Page not found', '#home'),
+    h('p', { class: 'muted' }, 'This address does not exist in Mekonging. Everything you have saved is safe on this device.'),
+    h('button', { class: 'btn block', onclick: () => go('#home') }, 'Go to Home'),
+    h('button', { class: 'btn ghost block btn-spaced', onclick: () => go('#search') }, 'Search everything'),
+  ]), '#home');
+}
+
 export function render() {
   // A route from before the Market tab (#exchange, #swap, #market-gear) is rewritten in place, so
   // everything below, and the Back stack, sees the Market route. See js/market-routes.js.
@@ -685,8 +695,7 @@ export function render() {
       case 'export': return screenMod('export').exportScreen();
       default:
         recordError('route', new Error(`unknown route ${location.hash}`));
-        showMovedToast();
-        return homeScreen();
+        return notFoundScreen();   // MK-A2: it used to be Home with a 4-second toast
     }
   } catch (err) {
     // This used to print the raw exception message as the entire explanation, which is how a
@@ -698,6 +707,7 @@ export function render() {
     // help — go somewhere that works, or clear a bad cached build — and keep the technical
     // detail one tap away for the person who reports it.
     recordError('screen', err);
+    document.title = 'This screen could not open · Mekonging';   // this path does not go through mount()
     const app = document.getElementById('app');
     app.innerHTML = '';
     const detail = h('details', { class: 'err-detail' }, [
@@ -787,6 +797,11 @@ bootMark('mk-eval-done');
 // record a screen that has not been built yet — and would do it only on the launches where the
 // figure is most interesting, a non-English one on a slow connection.
 // The Market's sign-in link (?signin=<token_hash>) leaves the address before the router runs.
+// "Skip to content" moves the focus and leaves the address alone: #app is an element, not a route.
+document.querySelector('.skip-link')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('app').focus();
+});
 if (takeSigninLink()) lastHash = location.hash;
 const firstRender = () => { render(); bootMark('mk-first-render'); };
 if (uiStringsReady()) firstRender();
