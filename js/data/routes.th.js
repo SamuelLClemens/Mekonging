@@ -864,7 +864,7 @@ export const ROUTES_TH = [
     "crossBorder": true,
     "border": "Thai-Lao Friendship Bridge 1 (Nong Khai, Thailand - Thanaleng/Vientiane, Laos)",
     "visa": {
-      "note": "Laos visa on arrival or a pre-arranged Lao eVisa both work at this crossing for most nationalities — but only if you cross by road (bus, van or car). The eVisa does not work for the shuttle TRAIN across the bridge: several independent reports agree the train-side immigration desk cannot process it, so train travellers need a visa on arrival instead. Thailand entry is visa-exempt for most Western nationalities for a short stay."
+      "note": "Laos visa on arrival and the Lao eVisa both work at this crossing by road (bus, van or car). By train, Lao immigration is at Khamsavath station in Vientiane, where the official list also accepts both. Older reports say the train desk could not process the eVisa, so carry cash and a passport photo for a visa on arrival. Thailand entry is visa-exempt for most Western nationalities for a short stay."
     },
     "options": [
       {

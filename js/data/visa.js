@@ -292,7 +292,7 @@ export const VISA = {
       "name": "Lao Official Online Visa (Lao eVisa) - Department of Immigration, Lao PDR",
       "url": "https://laoevisa.gov.la/"
     },
-    "landBorderNotes": "The e-visa works at 9 entry points only: Vientiane, Luang Prabang and Pakse airports; Friendship Bridges I, II and IV; the Boten road crossing; Boten and Khamsavath railway stations. Anywhere else you must buy a visa on arrival, and the e-visa fee is lost. The online form (LDIF) covers the three airports and Friendship Bridge I since 1 September 2025: file it within 3 days before you arrive and again before you leave. Australian and Canadian advice says a paper form is still accepted.",
+    "landBorderNotes": "The e-visa works at 9 entry points only: Vientiane, Luang Prabang and Pakse airports; Friendship Bridges I, II and IV; the Boten road crossing; Boten and Khamsavath railway stations. Anywhere else the e-visa does not work and its fee is lost: some crossings sell a visa on arrival, others give no visa at all, so check yours under Borders. The online form (LDIF) covers the three airports and Friendship Bridge I since 1 September 2025: file it within 3 days before you arrive and again before you leave. Australian and Canadian advice says a paper form is still accepted.",
     "overstay": "You pay a fine for every day, and you risk arrest. Estimated: USD 10 per day; no official source confirms the amount. UK advice warns of a fine worth USD 2,000, deportation and a ban if a visa is not extended within 90 days. Make sure your passport is stamped when you enter.",
     "scams": [
       "Fake e-visa websites mimicking the official portal that overcharge (reports up to ~USD 135 vs the official ~USD 50); apply only via laoevisa.gov.la",

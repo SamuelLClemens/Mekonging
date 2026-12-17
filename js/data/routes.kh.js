@@ -1116,7 +1116,7 @@ export const ROUTES_KH = [
     "crossBorder": true,
     "border": "Trapeang Kriel-Nong Nok Khiene (Dom Kralor)",
     "visa": {
-      "note": "Laos issues a visa-on-arrival at the Trapeang Kriel-Nong Nok Khiene land border (around USD 30-42 depending on nationality) and also offers an eVisa; carry USD cash and a passport photo. Officials on both sides routinely collect small unofficial 'stamp', 'overtime' or 'health' fees of USD 1-3 that are not official. Exiting Cambodia is free."
+      "note": "Laos issues a visa-on-arrival at the Trapeang Kriel-Nong Nok Khiene land border (around USD 30-42 depending on nationality); the Lao eVisa does not work here. Carry USD cash and a passport photo. Officials on both sides routinely collect small unofficial 'stamp', 'overtime' or 'health' fees of USD 1-3 that are not official. Exiting Cambodia is free."
     },
     "scamWarnings": [
       "At Trapeang Kriel-Nong Nok Khiene, Lao and Cambodian officials commonly demand small 'processing', 'stamp' or 'overtime' fees beyond the official visa cost; these are unofficial. Have small USD bills ready and accept a modest overcharge is normal here, but you can politely query large requests.",
@@ -1174,7 +1174,7 @@ export const ROUTES_KH = [
     "crossBorder": true,
     "border": "Trapeang Kriel-Nong Nok Khiene (Dom Kralor)",
     "visa": {
-      "note": "Laos visa-on-arrival is available at Nong Nok Khiene (around USD 30-42 by nationality) plus an eVisa option; bring USD cash and a passport photo. Small unofficial border fees (USD 1-3) are routinely collected on both sides. The 4000 Islands (Don Det / Don Khon) are reached by a short ferry from Nakasang after the border."
+      "note": "Laos visa-on-arrival is available at Nong Nok Khiene (around USD 30-42 by nationality); the Lao eVisa does not work here. Bring USD cash and a passport photo. Small unofficial border fees (USD 1-3) are routinely collected on both sides. The 4000 Islands (Don Det / Don Khon) are reached by a short ferry from Nakasang after the border."
     },
     "scamWarnings": [
       "Expect unofficial 'stamp' and 'overtime' surcharges of a dollar or two on each side at Trapeang Kriel-Nong Nok Khiene; keep small USD notes ready and do not hand over more than asked.",
