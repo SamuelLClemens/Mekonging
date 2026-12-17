@@ -1113,6 +1113,9 @@ export const STRINGS = {
     '📍 Your location is old. Tap to update.': '📍 Konumunuz eski. Güncellemek için dokunun.',
     '📍 Your location is {0} old ({1}). Tap to update.': '📍 Konumunuz {0} önce alındı ({1}). Güncellemek için dokunun.',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'Ortak pazar şimdilik duraklatıldı.',
+    'Could not reach the shared market.': 'Ortak pazara ulaşılamadı.',
+    'The board on this phone still works.': 'Bu telefondaki pano yine de çalışır.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

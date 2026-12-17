@@ -1044,6 +1044,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': 'הבחירה שלכם ({0}) הסתיימה. מוצג: {1}.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'לא נכון, או שה-GPS לא זמין? בחרו מקום במקום זאת. הבחירה תישאר עד שתסגרו את האפליקציה או תלחצו על השתמש במיקום שלי:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'השוק המשותף מושהה בינתיים.',
+    'Could not reach the shared market.': 'לא ניתן להגיע לשוק המשותף.',
+    'The board on this phone still works.': 'הלוח בטלפון זה עדיין פועל.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

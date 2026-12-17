@@ -39,8 +39,8 @@ export const GUIDE_TH = {
       body: "Every foreign national arriving by air, land or sea must file the free online Thailand Digital Arrival Card before entry; it replaced the old paper TM6 form. Submit it only at the official portal tdac.immigration.go.th within 72 hours (3 days) before arrival — the system rejects earlier submissions, and you must file a new one for each entry, even on a short trip. Keep the confirmation QR code (printed or on your phone) to show on arrival. The card is genuinely free, so ignore third-party sites that charge a fee."
     },
     {
-      title: "Visa exemption — change from 60 to about 30 days in 2026",
-      body: "In May 2026 the Thai Cabinet approved cutting the visa-free stay for most exempt nationalities (including the United Kingdom, United States, Australia, Canada, Japan, and most of the EU) from 60 days back to around 30 days; the change takes effect 15 days after publication in the Royal Gazette. A few nationalities receive shorter or longer periods under separate arrangements. Confirm your exact allowance with the Royal Thai Embassy before you travel, do not overstay (overstays incur a daily fine of 500 THB up to 20,000 THB, plus possible detention and blacklisting), and be ready to show onward travel and, if asked, proof of sufficient funds."
+      title: "Visa exemption: 30 days since September 2026",
+      body: "Since 15 September 2026 the visa-free stay is 30 days for 60 countries and territories, including the United Kingdom, United States, Australia, Canada, Japan and the EU. Mauritius and Seychelles get 15 days, and a few nationalities have shorter or longer periods under separate agreements. Confirm your exact allowance with the Royal Thai Embassy before you travel, do not overstay (overstays incur a daily fine of 500 THB up to 20,000 THB, plus possible detention and blacklisting), and be ready to show onward travel and, if asked, proof of sufficient funds."
     },
     {
       title: "E-cigarettes and vaping — completely illegal",

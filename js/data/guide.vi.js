@@ -27,7 +27,7 @@ export const GUIDE_VI = {
     },
     {
       title: "Visa exemption (45 days)",
-      body: "Citizens of 13 countries, including the United Kingdom, France, Germany, Italy, Spain, Japan, South Korea, Russia, and the Nordic states, may enter visa-free for up to 45 days regardless of passport type or purpose. Other nationalities have shorter or no exemptions and should obtain an e-visa. Overstaying any permitted period results in fines and possible deportation, so confirm your exact allowance before arrival."
+      body: "Citizens of 24 countries, including the United Kingdom, France, Germany, Italy, Spain, the Netherlands, Poland, Switzerland, Japan, South Korea, Russia, Denmark, Sweden, Norway and Finland, may enter visa-free for up to 45 days. Other nationalities have shorter or no exemptions and should obtain an e-visa. Overstaying any permitted period results in fines and possible deportation, so confirm your exact allowance before arrival."
     },
     {
       title: "Drugs — extremely severe penalties",

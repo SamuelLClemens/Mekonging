@@ -1120,6 +1120,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': 'Je keuze voor {0} is beëindigd. {1} wordt getoond.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'Klopt dit niet, of is er geen GPS? Kies in plaats daarvan een plaats. Dit blijft gelden tot je de app sluit of op Mijn locatie gebruiken tikt:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'De gedeelde markt is voorlopig gepauzeerd.',
+    'Could not reach the shared market.': 'De gedeelde markt is niet bereikbaar.',
+    'The board on this phone still works.': 'Het bord op deze telefoon werkt nog.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

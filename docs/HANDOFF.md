@@ -1,3 +1,11 @@
+# Handoff: 2026-12-17 (MK-A1, `mk-v0.724.0`)
+
+## MK-A1 (2026-12-17)
+- Visa facts: `js/data/visa.js` holds an `exemption` field (Thailand 30 days, 60 countries; Vietnam 45 days, 24 countries). Corrected: Thailand info, guide and checklist, two Cambodia routes, the Vietnam guide, and Belarus moved to its own line (30 days a visit, 90 in a calendar year). New guard `scripts/check-visa-days.py` (self-test in CI); it finds all six old texts when run on the previous release.
+- Market: with the phone online and the backend not answering, the home, listing and account screens say "The shared market is paused for now." (`js/market-status.js`, 29 languages). A phone that is offline still reads "No connection right now".
+- Open, with MK-1: turn `MARKET_PAUSED` off in the release after the backend returns. The three new sentences are machine-made in all 29 languages (87 register entries).
+- Next: MK-A2. MK-A3 waits for MK-P3D PR 9.
+
 # Handoff: 2026-12-17 (MK-AUDIT-1217, audit only, docs only, no release)
 
 ## MK-AUDIT-1217 (2026-12-17, no version bump)

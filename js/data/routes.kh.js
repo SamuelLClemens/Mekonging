@@ -941,7 +941,7 @@ export const ROUTES_KH = [
     "border": "Poipet-Aranyaprathet (CLOSED in 2026)",
     "crossing": "x-th-kh-poipet",
     "visa": {
-      "note": "Thailand grants visa-exempt entry to many Western passports (30-60 days) and offers an eVisa/visa-on-arrival for others. HOWEVER the Poipet-Aranyaprathet land crossing is closed for tourist travel in 2026 due to the Thailand-Cambodia border conflict, so the overland bus is not operating. Arrival is by air; standard Thai entry rules apply at Bangkok airports."
+      "note": "Thailand grants visa-exempt entry to many Western passports (30 days since 15 September 2026); most others need an eVisa. HOWEVER the Poipet-Aranyaprathet land crossing is closed for tourist travel in 2026 due to the Thailand-Cambodia border conflict, so the overland bus is not operating. Arrival is by air; standard Thai entry rules apply at Bangkok airports."
     },
     "scamWarnings": [
       "Even before the closure, Poipet was notorious for fake visa offices and inflated e-Arrival or 'border fee' charges; the Thai eVisa or visa-exemption is free or fixed-price and should only be arranged through official channels.",
@@ -1058,7 +1058,7 @@ export const ROUTES_KH = [
     "border": "Poipet-Aranyaprathet (CLOSED in 2026)",
     "crossing": "x-th-kh-poipet",
     "visa": {
-      "note": "Thailand offers visa exemption (30-60 days) to many Western passports and an eVisa for others, with standard rules at Bangkok airports. The land borders with Cambodia, including Poipet-Aranyaprathet, are closed to tourist crossings in 2026 because of the border conflict, so direct buses are suspended and entry is by air."
+      "note": "Thailand offers visa exemption (30 days since 15 September 2026) to many Western passports and an eVisa for others, with standard rules at Bangkok airports. The land borders with Cambodia, including Poipet-Aranyaprathet, are closed to tourist crossings in 2026 because of the border conflict, so direct buses are suspended and entry is by air."
     },
     "scamWarnings": [
       "Ignore agents who claim to sell a working overland Phnom Penh-Bangkok bus in 2026; the border is closed and such tickets risk leaving you stranded at the frontier.",

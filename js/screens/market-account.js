@@ -21,6 +21,7 @@ import {
   marketSession, requestCode, verifyCode, verifyLink, marketMe, marketJoin, signOut, deleteAccount,
   marketErrorText, currentSignInPlace, fixtureMode,
 } from '../market-api.js';
+import { failureText } from '../market-status.js';
 import { spendSigninLink } from '../market-link.js';
 
 const RESEND_WAIT_MS = 60 * 1000;   // Supabase sends one code per address a minute (§5)
@@ -31,6 +32,9 @@ let pendingJoin = null;   // { name, avatar }
 let sentTo = '';
 let sentAt = 0;
 let linkFlight = null;    // the sign-in link's exchange while it runs (see paint)
+
+// A failed call in words: the true cause when the market itself is not answering (MK-A1).
+const errText = (e) => failureText(e, marketErrorText, online());
 
 // ---- small parts --------------------------------------------------------------------------------
 const personal = (text) => h('span', { class: 'mka-personal', 'data-no-i18n': '', 'data-no-mt': '' }, text);
@@ -174,7 +178,7 @@ function signedOutCard() {
 }
 
 function retryCard(err, retry) {
-  return card([errLine(marketErrorText(err)), h('button', { class: 'btn block', type: 'button', onclick: retry }, 'Try again'), backToBoard()]);
+  return card([errLine(errText(err)), h('button', { class: 'btn block', type: 'button', onclick: retry }, 'Try again'), backToBoard()]);
 }
 
 // ---- signed out: email, name, consent, robot check ------------------------------------------------
@@ -209,7 +213,7 @@ function signInForm(body, message) {
         pendingJoin = { name: nm, avatar: cardAvatar() };
         show(body, codeForm(body));
       }, (e2) => {
-        err.textContent = marketErrorText(e2);
+        err.textContent = errText(e2);
         submit.disabled = false;
         submit.textContent = 'Email me a code';
         captcha.ctl.reset();   // a Turnstile token works once
@@ -256,7 +260,7 @@ function codeForm(body, message) {
       submit.disabled = true;
       submit.textContent = 'Signing in…';
       verifyCode(sentTo, digits).then(() => afterSignIn(body), (e2) => {
-        err.textContent = marketErrorText(e2);
+        err.textContent = errText(e2);
         submit.disabled = false;
         submit.textContent = 'Sign in';
       });
@@ -293,8 +297,8 @@ async function afterSignIn(body) {
     }
   } catch (e) {
     if (!body.isConnected) return;
-    if (e.code === 'signed_out') { show(body, signInForm(body, marketErrorText(e))); return; }
-    if (me && !me.profile) { show(body, joinForm(body, marketErrorText(e))); return; }
+    if (e.code === 'signed_out') { show(body, signInForm(body, errText(e))); return; }
+    if (me && !me.profile) { show(body, joinForm(body, errText(e))); return; }
     show(body, retryCard(e, () => afterSignIn(body)));
     return;
   }
@@ -376,7 +380,7 @@ function accountCard(body, me) {
           : 'Your Market account is deleted. The double-check could not reach the server.'),
         backToBoard(),
       ])), (e) => {
-        err.textContent = marketErrorText(e);
+        err.textContent = errText(e);
         del.disabled = false;
         del.textContent = 'Delete my account';
       });
@@ -417,7 +421,7 @@ async function paint(body, arg) {
     show(body, busy('Signing you in…'));
     try { await flight; } catch (e) {
       if (linkFlight === flight) linkFlight = null;
-      if (body.isConnected) show(body, signInForm(body, marketErrorText(e)));
+      if (body.isConnected) show(body, signInForm(body, errText(e)));
       return;
     }
     if (linkFlight === flight) linkFlight = null;

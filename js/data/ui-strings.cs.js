@@ -1106,6 +1106,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': 'Váš výběr místa {0} skončil. Zobrazuji {1}.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'Není to správně, nebo není dostupné GPS? Vyberte místo ručně. Platí, dokud aplikaci nezavřete nebo neklepnete na Použít mou polohu:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'Sdílený trh je prozatím pozastavený.',
+    'Could not reach the shared market.': 'Sdílený trh se nepodařilo načíst.',
+    'The board on this phone still works.': 'Nástěnka v tomto telefonu stále funguje.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

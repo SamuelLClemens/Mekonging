@@ -1081,6 +1081,9 @@ export const STRINGS = {
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'ບໍ່ຖືກຕ້ອງ ຫຼື ໃຊ້ GPS ບໍ່ໄດ້ບໍ? ເລືອກບ່ອນອື່ນແທນ. ຈະຄົງໄວ້ຈົນກວ່າທ່ານຈະປິດແອັບ ຫຼື ແຕະ ໃຊ້ຕຳແໜ່ງຂອງຂ້ອຍ:',
     'In {0}:': null, '{0} guide': null,
     'You have unsaved text. Tap Refresh again to reload.': 'ທ່ານມີຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ບັນທຶກ. ແຕະ ໂຫຼດຄືນ ອີກຄັ້ງເພື່ອໂຫຼດໃໝ່.',
+    'The shared market is paused for now.': 'ຕະຫຼາດຮ່ວມຢຸດໃຫ້ບໍລິການຊົ່ວຄາວ.',
+    'Could not reach the shared market.': 'ບໍ່ສາມາດເຂົ້າເຖິງຕະຫຼາດຮ່ວມໄດ້.',
+    'The board on this phone still works.': 'ກະດານໃນໂທລະສັບເຄື່ອງນີ້ຍັງໃຊ້ໄດ້.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

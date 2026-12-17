@@ -1116,6 +1116,9 @@ export const STRINGS = {
     '📍 Your location is old. Tap to update.': '📍 Ваше місцезнаходження застаріло. Торкніться, щоб оновити.',
     '📍 Your location is {0} old ({1}). Tap to update.': '📍 Вашому місцезнаходженню вже {0} ({1}). Торкніться, щоб оновити.',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'Спільний ринок поки що призупинено.',
+    'Could not reach the shared market.': 'Не вдалося відкрити спільний ринок.',
+    'The board on this phone still works.': 'Дошка на цьому телефоні все одно працює.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

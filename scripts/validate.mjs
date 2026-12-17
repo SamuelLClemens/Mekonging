@@ -21,6 +21,7 @@ import {
   searchBody, insertBody, listingErrorCode, listingErrorText, isListingId, newListingId, KINDS, ITEM_CATEGORIES, CURRENCIES,
   LISTING_COLUMNS, MAX_PAGE_SIZE,
 } from '../js/market-listings.js';
+import { isOutage, outageText, failureText, BOARD_STILL_WORKS } from '../js/market-status.js';
 import { ART_KEYS, artKey, artSVG, artBytes } from '../js/market-art.js';
 import {
   DIET_OPTIONS, DIET_EVALUABLE_BELIEFS, VERDICT_INERT_DIET, PHRASE_PENDING_ALLERGENS,
@@ -510,6 +511,13 @@ for (const code of ['market_closed', 'not_member', 'cash_closed', 'account_too_n
 }
 ok(listingErrorText({ code: 'text_rejected' }) === 'This breaks the market rules.' && listingErrorText({ code: 'contact_details' }) === 'Keep contact details for messages.', 'market listings: the two section 8 sentences are exact');
 ok(!/[a-z]_[a-z]/.test(listingErrorText({ code: 'rate_limited:post' })) && !/server|exception|postgres/i.test(Object.values({ a: listingErrorText({ code: 'failed' }) }).join()), 'market listings: copy never shows a code or a server word');
+
+// An outage is not a lost connection (js/market-status.js, MK-A1).
+ok(isOutage({ code: 'network' }, false) && isOutage({ code: 'server' }, true) && !isOutage({ code: 'server' }, false)
+  && !isOutage({ code: 'offline' }, true) && !isOutage({ code: 'market_closed' }, true) && !isOutage(null, true), 'market status: only an unreachable market counts as an outage');
+ok([true, false].every((p) => !/connection|internet|server|\d/i.test(outageText(p) + BOARD_STILL_WORKS)) && outageText(true) !== outageText(false), 'market status: the outage copy blames no connection and promises no date');
+ok(failureText({ code: 'network' }, listingErrorText, true) !== listingErrorText({ code: 'network' }) && failureText({ code: 'network' }, listingErrorText, false) === listingErrorText({ code: 'offline' })
+  && failureText({ code: 'gone' }, listingErrorText, true) === listingErrorText({ code: 'gone' }), 'market status: failureText keeps every other message');
 
 // The Market's artwork (js/market-art.js, slice M4b-1): one drawing per kind and per item
 // category, every colour a class that css/market.css maps to a theme token, nothing fetched.

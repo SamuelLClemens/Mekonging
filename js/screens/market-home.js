@@ -27,6 +27,7 @@ import { go, mount, topbar, render } from '../main.js';
 import { marketSession, marketMe } from '../market-api.js';
 import { RECENT_KEY } from '../market-config.js';
 import { searchListings, listingErrorText, ITEM_CATEGORIES, CURRENCIES } from '../market-listings.js';
+import { isOutage, outageText, failureText, BOARD_STILL_WORKS } from '../market-status.js';
 import { artNode } from '../market-art.js';
 import { boardSection } from './exchange.js';
 import {
@@ -253,6 +254,8 @@ const dataOffCard = () => gateCard('mxh-dataoff', 'Shared market',
   'Turn data back on', () => { setNetMode('online'); render(); });
 const offlineCard = () => gateCard('mxh-offline', 'The shared market needs internet.',
   'No connection right now. The board on this phone still works.', 'Try again', () => render());
+// The phone is online and the shared market is not answering: say that, not "No connection" (MK-A1).
+const outageCard = () => gateCard('mxh-outage', outageText(), BOARD_STILL_WORKS, 'Try again', () => render());
 const errorCard = (err, retry) => gateCard('mxh-error', 'Shared market', listingErrorText(err), 'Try again', retry);
 
 // The board on this phone, folded. Open by default whenever the shared market cannot be browsed.
@@ -498,7 +501,7 @@ function browse(body) {
           if (!btn.isConnected || cache !== c) return;
           c.rows = c.rows.concat(r.rows); c.total = r.total || c.total; c.at = Date.now();
           paintRows(c);
-        }, (e) => { if (btn.isConnected) { btn.disabled = false; btn.textContent = listingErrorText(e); } });
+        }, (e) => { if (btn.isConnected) { btn.disabled = false; btn.textContent = failureText(e, listingErrorText, online()); } });
       } }, 'Show more');
       more.append(btn);
     }
@@ -521,7 +524,10 @@ function browse(body) {
     }, (e) => {
       if (!grid.isConnected || keyOf(optsOf(view)) !== key) return;
       if (e && e.code === 'market_closed') { gate = 'closed'; cache = null; closedPreview(body); return; }
-      if (e && (e.code === 'offline' || e.code === 'network')) { body.replaceChildren(offlineCard(), boardFold(true, view.kind)); return; }
+      if (e && (e.code === 'offline' || isOutage(e))) {
+        body.replaceChildren(e.code === 'offline' || !online() ? offlineCard() : outageCard(), boardFold(true, view.kind));
+        return;
+      }
       grid.replaceChildren();
       head.replaceChildren();
       more.replaceChildren(errorCard(e, () => update()));

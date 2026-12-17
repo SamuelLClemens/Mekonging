@@ -18,7 +18,7 @@ export const INFO_TH = {
       'Coverage is excellent in cities and good on the main islands.',
     ]},
     { id: 'visa', title: 'Visa basics', body: [
-      'Many nationalities (including the US, UK, EU and Australia) get a visa exemption for tourism. As of mid-2026 this is 60 days at the border, but a Cabinet-approved cut to 30 days is pending and takes effect 15 days after publication in the Royal Gazette — check your current entitlement before you fly. Once in force, the 30-day stay is extendable once by 30 days (1,900 THB) at an immigration office.',
+      'Passport holders from 60 countries and territories (including the US, UK, EU, Canada, Australia and Japan) get a 30-day visa exemption for tourism since 15 September 2026. It can be extended once by up to 30 days (1,900 THB) at an immigration office, at their discretion. Visa-exempt entries by land are generally limited to two a calendar year.',
       'Always confirm your nationality’s current entitlement and any onward-ticket or funds requirement.',
       'Overstaying carries a daily fine — track your permitted-to date.',
     ], verifyAt: { org: 'Thai Immigration Bureau', url: 'https://www.immigration.go.th' } },

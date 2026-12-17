@@ -5,11 +5,9 @@
 //
 // ►► A FILE REACHES A RETURNING USER ONLY WHEN ITS HASH MOVES IN THE MANIFEST BELOW. ◄◄
 //
-// That sentence used to read "bumping CACHE_VERSION is the only way", and the mechanism has
-// changed underneath it — see THE SHELL CACHE OUTLIVES THE RELEASE further down — but the
-// hazard it was warning about has not: code is served cache-first, so anything the worker
-// believes it already has is never re-fetched and never revalidated. Get the bookkeeping wrong
-// and a fix sits on the host, reachable by URL, while every existing traveller is served the
+// Bumping CACHE_VERSION alone is no longer enough (see THE SHELL CACHE OUTLIVES THE RELEASE below).
+// Code is served cache-first, so anything the worker believes it already has is never re-fetched:
+// with the bookkeeping wrong, a fix sits on the host while every existing traveller is served the
 // previous copy with no error anywhere. That has happened here twice.
 //
 // Run both guards before every deploy — the first one runs the second — and confirm the live
@@ -45,7 +43,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.723.0';
+const CACHE_VERSION = 'mk-v0.724.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -455,6 +453,7 @@ const PRECACHE = [
   'js/market-art.js',
   'js/market-config.js',
   'js/market-listings.js',
+  'js/market-status.js',
   'js/offline-ready.js',
   'js/place-art.js',
   'js/place-card.js',
@@ -514,7 +513,7 @@ const MANIFEST = {
   'js/data/bus.pq.js': 'ed53ab5d',
   'js/data/bus.th.js': '980c275d',
   'js/data/bus.vi.js': '5d5283cf',
-  'js/data/checklist.js': '156d5cdb',
+  'js/data/checklist.js': '0a783f76',
   'js/data/closed-crossings.js': '30233891',
   'js/data/diet.js': '832527d8',
   'js/data/drivetimes.js': 'b543e68d',
@@ -549,8 +548,8 @@ const MANIFEST = {
   'js/data/geo.js': '2d39fc13',
   'js/data/guide.kh.js': '2cff2d54',
   'js/data/guide.la.js': '0b492eea',
-  'js/data/guide.th.js': '1658f4b0',
-  'js/data/guide.vi.js': '7791edb6',
+  'js/data/guide.th.js': '1cdc43fe',
+  'js/data/guide.vi.js': '17ceae8e',
   'js/data/history.cities.kh.js': 'da378a20',
   'js/data/history.cities.la.js': '79db723c',
   'js/data/history.cities.th.js': '148b2c5d',
@@ -564,7 +563,7 @@ const MANIFEST = {
   'js/data/hospitals.vi.js': '6bc2db75',
   'js/data/info.kh.js': '2de3ade0',
   'js/data/info.la.js': '6763639b',
-  'js/data/info.th.js': 'd9f490e3',
+  'js/data/info.th.js': '113ba282',
   'js/data/info.vi.js': '7648a39b',
   'js/data/island-care.js': '1535d890',
   'js/data/islands.geo.js': '87d3c91c',
@@ -615,7 +614,7 @@ const MANIFEST = {
   'js/data/regions.la.js': '67d7f4aa',
   'js/data/regions.th.js': 'e297d7e1',
   'js/data/regions.vi.js': '28be48aa',
-  'js/data/routes.kh.js': 'c7e059f4',
+  'js/data/routes.kh.js': 'e6c11c08',
   'js/data/routes.la.js': '061e7b7e',
   'js/data/routes.th.js': '19e3f6e8',
   'js/data/routes.vi.js': 'ab59fde0',
@@ -689,37 +688,37 @@ const MANIFEST = {
   'js/data/trails.th.js': '629ff4ff',
   'js/data/trails.vi.js': '12eb523a',
   'js/data/transit.js': '8b400be6',
-  'js/data/ui-strings.ar.js': '3998e44e',
-  'js/data/ui-strings.bn.js': '66e1b9d8',
-  'js/data/ui-strings.cs.js': '7b8afecf',
-  'js/data/ui-strings.de.js': 'b0376344',
-  'js/data/ui-strings.es.js': '50648202',
-  'js/data/ui-strings.fa.js': '1b96e626',
-  'js/data/ui-strings.fr.js': '7d54b0ef',
-  'js/data/ui-strings.he.js': '4edcd33a',
-  'js/data/ui-strings.hi.js': '42f1d4ac',
-  'js/data/ui-strings.id.js': '03b912cc',
-  'js/data/ui-strings.it.js': '2d28d748',
-  'js/data/ui-strings.ja.js': '287e7578',
+  'js/data/ui-strings.ar.js': '843a8cf5',
+  'js/data/ui-strings.bn.js': '55dbd2b4',
+  'js/data/ui-strings.cs.js': '3c2e127c',
+  'js/data/ui-strings.de.js': '26d34790',
+  'js/data/ui-strings.es.js': '5cc5b13d',
+  'js/data/ui-strings.fa.js': '6f4701b5',
+  'js/data/ui-strings.fr.js': 'd829d3fc',
+  'js/data/ui-strings.he.js': '54e06f98',
+  'js/data/ui-strings.hi.js': '3c33b9f8',
+  'js/data/ui-strings.id.js': 'bdc70b8b',
+  'js/data/ui-strings.it.js': '82ba4404',
+  'js/data/ui-strings.ja.js': '61834c38',
   'js/data/ui-strings.js': 'b7b8397a',
-  'js/data/ui-strings.km.js': '48e1ee72',
-  'js/data/ui-strings.ko.js': '056fe31e',
-  'js/data/ui-strings.lo.js': '186ef119',
-  'js/data/ui-strings.ms.js': '383f4e1a',
-  'js/data/ui-strings.nl.js': 'd34b75a5',
-  'js/data/ui-strings.pl.js': 'c4ccc4b2',
-  'js/data/ui-strings.pt.js': '6313985c',
-  'js/data/ui-strings.ru.js': '37e1909f',
-  'js/data/ui-strings.sv.js': '735df222',
-  'js/data/ui-strings.th.js': '23b7acdb',
-  'js/data/ui-strings.tl.js': '09164fea',
-  'js/data/ui-strings.tr.js': '3c95ac85',
-  'js/data/ui-strings.uk.js': '2ca9b493',
-  'js/data/ui-strings.ur.js': 'bbeda5cb',
-  'js/data/ui-strings.vi.js': 'db364f97',
-  'js/data/ui-strings.zh-CN.js': '954c098b',
-  'js/data/ui-strings.zh-TW.js': 'f72579e6',
-  'js/data/visa.js': 'fc65b30e',
+  'js/data/ui-strings.km.js': '2c11f05f',
+  'js/data/ui-strings.ko.js': '512770ec',
+  'js/data/ui-strings.lo.js': '2c5b2b54',
+  'js/data/ui-strings.ms.js': '72430a6c',
+  'js/data/ui-strings.nl.js': 'e8aabe6c',
+  'js/data/ui-strings.pl.js': '2a0f0be9',
+  'js/data/ui-strings.pt.js': 'ebfefa14',
+  'js/data/ui-strings.ru.js': '63d0c213',
+  'js/data/ui-strings.sv.js': '18940cbb',
+  'js/data/ui-strings.th.js': 'fe9da3cb',
+  'js/data/ui-strings.tl.js': '2b793ae7',
+  'js/data/ui-strings.tr.js': '9df4a6f5',
+  'js/data/ui-strings.uk.js': '64d19e0a',
+  'js/data/ui-strings.ur.js': '8bde6c21',
+  'js/data/ui-strings.vi.js': '26d6b08e',
+  'js/data/ui-strings.zh-CN.js': '3f353e9a',
+  'js/data/ui-strings.zh-TW.js': '6d3a8aa7',
+  'js/data/visa.js': '46e1b8ec',
   'js/data/walk-index.js': '20f36085',
   'js/data/walk.bangkok.js': '675378c1',
   'js/data/world-names.js': 'bc00dfd7',
@@ -746,7 +745,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '0e0f4350',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '3097b1a4',
+  'js/main.js': '3358b9f7',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
@@ -760,6 +759,7 @@ const MANIFEST = {
   'js/market-link.js': '0d4268b0',
   'js/market-listings.js': '96f20551',
   'js/market-routes.js': '2b771207',
+  'js/market-status.js': 'cecb13a2',
   'js/nav-groups.js': 'a9ee3d79',
   'js/offline-areas-ui.js': '44186d0a',
   'js/offline-pack.js': '49abc622',
@@ -810,9 +810,9 @@ const MANIFEST = {
   'js/screens/journey-edit.js': 'bacaeaaf',
   'js/screens/language-map.js': '1a48b9d1',
   'js/screens/map.js': '69c5faff',
-  'js/screens/market-account.js': '7024bb25',
-  'js/screens/market-home.js': 'b261094f',
-  'js/screens/market-listing.js': 'e46103f1',
+  'js/screens/market-account.js': '6fcac518',
+  'js/screens/market-home.js': '662900e9',
+  'js/screens/market-listing.js': '8b9cc4f7',
   'js/screens/market-parts.js': 'af8dd274',
   'js/screens/medical.js': '6be47c5a',
   'js/screens/nearby.js': 'edfe911a',

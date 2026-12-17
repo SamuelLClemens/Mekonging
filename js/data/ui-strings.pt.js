@@ -1126,6 +1126,9 @@ export const STRINGS = {
     'Your pick of {0} ended. Showing {1}.': 'A sua escolha de {0} terminou. A mostrar {1}.',
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': 'Não está certo ou o GPS não está disponível? Escolha antes um local. Mantém-se até fechar a aplicação ou tocar em Usar a minha localização:',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
+    'The shared market is paused for now.': 'O mercado partilhado está em pausa por agora.',
+    'Could not reach the shared market.': 'Não foi possível aceder ao mercado partilhado.',
+    'The board on this phone still works.': 'O mural deste telemóvel continua a funcionar.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

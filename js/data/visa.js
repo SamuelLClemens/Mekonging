@@ -5,6 +5,7 @@
 // Card, Laos LDIF) and pending reforms were caught. Guidance only; confirm officially.
 export const VISA = {
   "th": {
+    "exemption": { "days": 30, "countries": 60 },
     "summary": "Entry rules depend on nationality. Since 15 September 2026 the visa exemption is 30 days for 60 countries and territories (Royal Gazette, 31 August 2026), down from 60. All arrivals must file the TDAC online; confirm on official site.",
     "options": [
       {
@@ -66,6 +67,14 @@ export const VISA = {
         "url": "https://th.usembassy.gov/common-scams-to-avoid/"
       },
       {
+        "org": "Tourism Authority of Thailand - New 30-Day and 15-Day Visa Exemption Rules",
+        "url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules/"
+      },
+      {
+        "org": "TTG Asia - Thailand Cuts Visa-Free Stay to 30 Days for 60 Countries",
+        "url": "https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/"
+      },
+      {
         "org": "Siam Legal - Thailand Approves End of 60-Day Visa-Free Stay",
         "url": "https://siam-legal.com/travel-to-thailand/thailand-approves-end-of-60-day-visa-free-stay/"
       },
@@ -77,14 +86,22 @@ export const VISA = {
     "confidence": "medium"
   },
   "vi": {
-    "summary": "Vietnam entry rules depend on nationality; confirm officially. Many use the 90-day e-visa (open to all nationalities); 25 countries (mostly European, plus Japan and South Korea) get 45 days visa-free, most ASEAN 30. Since 15 April 2026 a free Digital Arrival Card is mandatory at major airports.",
+    "exemption": { "days": 45, "countries": 24 },
+    "summary": "Vietnam entry rules depend on nationality; confirm officially. Many use the 90-day e-visa (open to all nationalities); 24 countries (mostly European, plus Japan and South Korea) get 45 days visa-free, most ASEAN 30. Since 15 April 2026 a free Digital Arrival Card is mandatory at major airports.",
     "options": [
       {
         "type": "visa-free",
-        "who": "25 countries: Germany, France, Italy, Spain, UK, Russia, Belarus, Denmark, Sweden, Norway, Finland, Japan, South Korea (to 14 March 2028); Belgium, Bulgaria, Croatia, Czechia, Hungary, Luxembourg, Netherlands, Poland, Romania, Slovakia, Slovenia, Switzerland (to 14 August 2028)",
+        "who": "24 countries: Germany, France, Italy, Spain, UK, Russia, Denmark, Sweden, Norway, Finland, Japan, South Korea (to 14 March 2028); Belgium, Bulgaria, Croatia, Czechia, Hungary, Luxembourg, Netherlands, Poland, Romania, Slovakia, Slovenia, Switzerland (to 14 August 2028)",
         "duration": "45 days",
         "fee": "Free",
         "howApply": "No application; enter via an international checkpoint (air, land or sea). Passport valid 6+ months. Digital Arrival Card required at enforced airports."
+      },
+      {
+        "type": "visa-free",
+        "who": "Belarus, ordinary passports (own agreement, since 30 January 2025)",
+        "duration": "30 days a visit, at most 90 days in a calendar year",
+        "fee": "Free",
+        "howApply": "No application; a stay longer than 30 days needs a visa obtained in advance."
       },
       {
         "type": "visa-free",
@@ -126,7 +143,7 @@ export const VISA = {
       "'Expedited/urgent processing' upsells promising same-day approval for large extra fees that are unnecessary for standard tourists.",
       "Agents or fixers at land borders demanding extra cash 'stamping' or 'facilitation' payments beyond the official fee."
     ],
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-17",
     "sources": [
       {
         "org": "Vietnam National Electronic Visa System (Immigration Department)",
@@ -143,6 +160,22 @@ export const VISA = {
       {
         "org": "Vietnam Tourism (official) - visa exemption for European countries",
         "url": "https://vietnam.travel/things-to-do/viet-nam-waives-visas-citizens-12-countries"
+      },
+      {
+        "org": "Viet Nam Government News - visas waived for citizens of 24 countries",
+        "url": "https://en.baochinhphu.vn/viet-nam-waives-visas-for-citizens-of-24-countries-from-mid-august-111250815144715035.htm"
+      },
+      {
+        "org": "Embassy of Belarus in Vietnam - visa-free agreement in force from 30 January 2025",
+        "url": "https://vietnam.mfa.gov.by/en/embassy/news/f5f4061212b78e80.html"
+      },
+      {
+        "org": "VietnamNet - Vietnam-Belarus visa-free travel agreement",
+        "url": "https://vietnamnet.vn/en/vietnam-belarus-visa-free-travel-agreement-takes-effect-january-30-2025-2365452.html"
+      },
+      {
+        "org": "Viet Nam News - Belarus visa waiver for ordinary passports",
+        "url": "https://vietnamnews.vn/politics-laws/1691089/belarus-first-country-to-waive-visa-requirements-for-vietnamese-citizens.html"
       },
       {
         "org": "Vietnam News - new overstay penalties (Decree 282)",
