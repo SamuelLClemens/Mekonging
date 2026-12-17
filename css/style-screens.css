@@ -1039,6 +1039,9 @@ html[data-theme="dark"] { --key-dot-ring: rgba(255, 255, 255, 0.45); }
 
 /* perf: skip rendering offscreen cards/rows in long lists */
 .card, .species-card, .phrase, .price-item { content-visibility: auto; contain-intrinsic-size: auto 90px; }
+/* MK-A2: not for the cards a screen opens with. Each was laid out once at the 90px guess, then at its real
+   height, and pushed everything below it down (Home layout shift 0.297, now under 0.1). */
+.screen > .card:nth-child(-n+8), .screen > .home-group-d .card { content-visibility: visible; }
 
 /* home quick actions (search + emergency) */
 .home-actions { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-3); }
