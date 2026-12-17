@@ -751,7 +751,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'ספרו לנו בתור מי אתם מטיילים – התוצאות יותאמו',
     'This month': 'החודש', 'Trip': 'טיול', 'Wat Phra That Doi Suthep': 'וואט פרה ת\'אט דוי סוטפ',
     'Wellness & spa': 'בריאות וספא',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'רשימת ההחלטה המהירה שלכם – הקרוב והמתאים ביותר קודם. הקישו על תג קטגוריה לסינון; המפה והרשימה נשארות מסונכרנות. רוצים לעיין באזור שלם? בשביל זה יש את "גלו".',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'רשימת ההחלטה המהירה שלכם – הקרוב והמתאים ביותר קודם. הקישו על תג קטגוריה לסינון; המפה והרשימה נשארות מסונכרנות. רוצים לעיין באזור שלם? בשביל זה יש את "גלו".',
     'beach': 'חוף', 'culture': 'תרבות', 'food': 'אוכל', 'guesthouse': 'בית הארחה', 'health': 'בריאות',
     'hike': 'טיול רגלי', 'history': 'היסטוריה', 'hostel': 'הוסטל', 'info': 'מידע', 'market': 'שוק', 'money': 'כסף',
     'nature': 'טבע', 'nightlife': 'חיי לילה', 'park': 'פארק', 'stay': 'לינה', 'streetfood': 'אוכל רחוב',
@@ -1046,7 +1046,8 @@ export const STRINGS = {
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     'The shared market is paused for now.': 'השוק המשותף מושהה בינתיים.',
     'Could not reach the shared market.': 'לא ניתן להגיע לשוק המשותף.',
-    'The board on this phone still works.': 'הלוח בטלפון זה עדיין פועל.',
+    'The board on this phone still works.': 'הלוח בטלפון זה עדיין פועל.', 'Page not found': 'הדף לא נמצא',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'הכתובת הזו לא קיימת ב-Mekonging. כל מה ששמרת בטוח במכשיר הזה.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

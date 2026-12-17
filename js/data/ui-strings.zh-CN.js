@@ -636,7 +636,7 @@ export const STRINGS = {
     'Showing': '显示', 'Showing everything': '显示全部',
     'Tell us who you’re travelling as — results adapt': '告诉我们您的出行身份，结果会相应调整', 'This month': '本月', 'Trip': '行程',
     'Wat Phra That Doi Suthep': '素贴山寺', 'Wellness & spa': '养生与水疗',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '您的“马上决定”候选清单，最近且最匹配的排在最前。点击类别标签可筛选；地图和列表保持同步。想浏览整个地区？那是“探索”的用途。',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '您的“马上决定”候选清单，最近且最匹配的排在最前。点击类别标签可筛选；地图和列表保持同步。想浏览整个地区？那是“探索”的用途。',
     'beach': '海滩', 'culture': '文化', 'food': '美食', 'guesthouse': '家庭旅馆', 'health': '健康', 'hike': '徒步', 'history': '历史',
     'info': '信息', 'market': '市集', 'money': '金钱', 'nature': '自然', 'nightlife': '夜生活', 'park': '公园', 'stay': '住宿',
     'streetfood': '街头小吃', 'viewpoint': '观景点', 'Set up "For you"': '设置“为您推荐”',
@@ -896,7 +896,8 @@ export const STRINGS = {
     'Not right, or GPS unavailable? Pick a place instead. It holds until you close the app or tap Use my location:': '不对，或者没有 GPS？请改为选择地点。在你关闭应用或点按“使用我的位置”前一直有效：',
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     'The shared market is paused for now.': '共享市场目前暂停服务。', 'Could not reach the shared market.': '无法连接共享市场。',
-    'The board on this phone still works.': '此手机上的公告栏仍可使用。',
+    'The board on this phone still works.': '此手机上的公告栏仍可使用。', 'Page not found': '找不到页面',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Mekonging 中没有这个地址。您保存的所有内容都安全地保留在此设备上。',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

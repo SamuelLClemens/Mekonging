@@ -781,7 +781,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'ہمیں بتائیں آپ کس حیثیت سے سفر کر رہے ہیں، نتائج اسی کے مطابق ہوں گے',
     'This month': 'اس مہینے', 'Trip': 'سفر', 'Wat Phra That Doi Suthep': 'وات پھرا تھات دوئی سوتھیپ',
     'Wellness & spa': 'صحت اور سپا',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'آپ کی فوری فیصلے کی مختصر فہرست، سب سے قریب اور سب سے موزوں پہلے۔ فلٹر کے لیے کسی زمرے پر ٹیپ کریں؛ نقشہ اور فہرست ساتھ ساتھ رہتے ہیں۔ پورا علاقہ دیکھنا ہے؟ اس کے لیے «دریافت» ہے۔',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'آپ کی فوری فیصلے کی مختصر فہرست، سب سے قریب اور سب سے موزوں پہلے۔ فلٹر کے لیے کسی زمرے پر ٹیپ کریں؛ نقشہ اور فہرست ساتھ ساتھ رہتے ہیں۔ پورا علاقہ دیکھنا ہے؟ اس کے لیے «دریافت» ہے۔',
     'beach': 'ساحل', 'culture': 'ثقافت', 'food': 'کھانا', 'guesthouse': 'گیسٹ ہاؤس', 'health': 'صحت',
     'hike': 'پیدل سفر', 'history': 'تاریخ', 'hostel': 'ہاسٹل', 'info': 'معلومات', 'market': 'بازار', 'money': 'رقم',
     'nature': 'قدرت', 'nightlife': 'رات کی زندگی', 'park': 'پارک', 'stay': 'قیام', 'streetfood': 'اسٹریٹ فوڈ',
@@ -1084,7 +1084,8 @@ export const STRINGS = {
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     'The shared market is paused for now.': 'مشترکہ مارکیٹ فی الحال رکی ہوئی ہے۔',
     'Could not reach the shared market.': 'مشترکہ مارکیٹ تک رسائی نہیں ہو سکی۔',
-    'The board on this phone still works.': 'اس فون پر بورڈ اب بھی کام کرتا ہے۔',
+    'The board on this phone still works.': 'اس فون پر بورڈ اب بھی کام کرتا ہے۔', 'Page not found': 'صفحہ نہیں ملا',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'یہ پتہ Mekonging میں موجود نہیں ہے۔ آپ نے جو کچھ محفوظ کیا ہے وہ اس آلے پر محفوظ ہے۔',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

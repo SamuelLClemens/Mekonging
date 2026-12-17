@@ -666,7 +666,7 @@ export const STRINGS = {
     'Showing': '表示中', 'Showing everything': 'すべて表示中',
     'Tell us who you’re travelling as — results adapt': '旅のスタイルを教えてください。結果がそれに合わせて変わります', 'This month': '今月',
     'Trip': '旅行', 'Wat Phra That Doi Suthep': 'ワット・プラタート・ドーイステープ', 'Wellness & spa': 'ウェルネスとスパ',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '今すぐ決めたいときの候補リストです。近くて相性のよい順に並びます。カテゴリのチップをタップして絞り込めます。地図とリストは連動します。地域全体を見たい場合は、そのための「探す」へ。',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '今すぐ決めたいときの候補リストです。近くて相性のよい順に並びます。カテゴリのチップをタップして絞り込めます。地図とリストは連動します。地域全体を見たい場合は、そのための「探す」へ。',
     'beach': 'ビーチ', 'culture': '文化', 'food': 'グルメ', 'guesthouse': 'ゲストハウス', 'health': '健康', 'hike': 'ハイキング',
     'history': '歴史', 'info': '情報', 'market': '市場', 'money': 'お金', 'nature': '自然', 'nightlife': 'ナイトライフ', 'park': '公園',
     'stay': '宿泊', 'streetfood': '屋台料理', 'viewpoint': '展望台', 'Set up "For you"': '「あなたへ」を設定',
@@ -935,7 +935,8 @@ export const STRINGS = {
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     'The shared market is paused for now.': '共有マーケットは現在休止中です。',
     'Could not reach the shared market.': '共有マーケットに接続できませんでした。',
-    'The board on this phone still works.': 'このスマホ内の掲示板は引き続き使えます。',
+    'The board on this phone still works.': 'このスマホ内の掲示板は引き続き使えます。', 'Page not found': 'ページが見つかりません',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'このアドレスはMekongingにありません。保存した内容はすべてこの端末に安全に残っています。',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -798,7 +798,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'আপনি কীভাবে ভ্রমণ করছেন জানান — ফলাফল মানিয়ে যায়',
     'This month': 'এই মাস', 'Trip': 'ভ্রমণ', 'Wat Phra That Doi Suthep': 'ওয়াট ফ্রা ঠাট দোই সুতেপ',
     'Wellness & spa': 'সুস্থতা ও স্পা',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'আপনার এখনই সিদ্ধান্ত নেওয়ার শর্টলিস্ট — সবচেয়ে কাছের ও সবচেয়ে মানানসই আগে। ফিল্টার করতে একটি বিভাগ চিপে ট্যাপ করুন; মানচিত্র ও তালিকা একসঙ্গে থাকে। পুরো অঞ্চল ঘুরে দেখতে চান? সেজন্যই অন্বেষণ।',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'আপনার এখনই সিদ্ধান্ত নেওয়ার শর্টলিস্ট: সবচেয়ে কাছের ও সবচেয়ে মানানসই আগে। ফিল্টার করতে একটি বিভাগ চিপে ট্যাপ করুন; মানচিত্র ও তালিকা একসঙ্গে থাকে। পুরো অঞ্চল ঘুরে দেখতে চান? সেজন্যই অন্বেষণ।',
     'beach': 'সৈকত', 'culture': 'সংস্কৃতি', 'food': 'খাবার', 'guesthouse': 'গেস্টহাউস', 'health': 'স্বাস্থ্য',
     'hike': 'হাইক', 'history': 'ইতিহাস', 'info': 'তথ্য', 'market': 'বাজার', 'money': 'টাকা', 'nature': 'প্রকৃতি',
     'nightlife': 'নাইটলাইফ', 'park': 'পার্ক', 'stay': 'থাকা', 'streetfood': 'রাস্তার খাবার',
@@ -1100,6 +1100,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'শেয়ার করা বাজার আপাতত বন্ধ আছে।',
     'Could not reach the shared market.': 'শেয়ার করা বাজারে পৌঁছানো যায়নি।',
     'The board on this phone still works.': 'এই ফোনের বোর্ড এখনো কাজ করে।',
+    'Page not found': 'পৃষ্ঠাটি পাওয়া যায়নি',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Mekonging-এ এই ঠিকানাটি নেই। আপনার সংরক্ষিত সবকিছু এই ডিভাইসে নিরাপদ আছে।',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

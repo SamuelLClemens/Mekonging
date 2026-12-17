@@ -667,7 +667,7 @@ export const STRINGS = {
     'Showing': '표시 중', 'Showing everything': '전체 표시 중',
     'Tell us who you’re travelling as — results adapt': '여행 형태를 알려 주세요. 결과가 그에 맞춰 바뀝니다', 'This month': '이번 달',
     'Trip': '여행', 'Wat Phra That Doi Suthep': '왓 프라탓 도이수텝', 'Wellness & spa': '웰니스와 스파',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '지금 바로 정할 수 있는 후보 목록입니다. 가깝고 잘 맞는 순서로 나옵니다. 분류 칩을 눌러 거르세요. 지도와 목록이 서로 연동됩니다. 지역 전체를 둘러보고 싶다면 그것이 "탐색"의 역할입니다.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': '지금 바로 정할 수 있는 후보 목록입니다. 가깝고 잘 맞는 순서로 나옵니다. 분류 칩을 눌러 거르세요. 지도와 목록이 서로 연동됩니다. 지역 전체를 둘러보고 싶다면 그것이 "탐색"의 역할입니다.',
     'beach': '해변', 'culture': '문화', 'food': '음식', 'guesthouse': '게스트하우스', 'health': '건강', 'hike': '하이킹',
     'history': '역사', 'info': '정보', 'market': '시장', 'money': '돈', 'nature': '자연', 'nightlife': '밤문화', 'park': '공원',
     'stay': '숙박', 'streetfood': '길거리 음식', 'viewpoint': '전망대', 'Set up "For you"': '"나를 위한" 설정',
@@ -941,7 +941,8 @@ export const STRINGS = {
     'In {0}:': null, '{0} guide': null, 'You have unsaved text. Tap Refresh again to reload.': null,
     'The shared market is paused for now.': '공유 마켓은 현재 일시 중지되었습니다.',
     'Could not reach the shared market.': '공유 마켓에 연결할 수 없습니다.',
-    'The board on this phone still works.': '이 휴대폰의 게시판은 계속 쓸 수 있습니다.',
+    'The board on this phone still works.': '이 휴대폰의 게시판은 계속 쓸 수 있습니다.', 'Page not found': '페이지를 찾을 수 없음',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': '이 주소는 Mekonging에 없습니다. 저장한 모든 내용은 이 기기에 안전하게 있습니다.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

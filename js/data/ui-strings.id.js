@@ -805,7 +805,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Beri tahu kami sebagai siapa Anda bepergian; hasil menyesuaikan',
     'This month': 'Bulan ini', 'Trip': 'Perjalanan', 'Wat Phra That Doi Suthep': 'Wat Phra That Doi Suthep (kuil)',
     'Wellness & spa': 'Kebugaran dan spa',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Daftar pilihan langsung Anda: terdekat dan paling cocok lebih dulu. Ketuk chip kategori untuk menyaring; peta dan daftar tetap sinkron. Ingin menelusuri seluruh wilayah? Itulah gunanya Jelajah.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Daftar pilihan langsung Anda: terdekat dan paling cocok lebih dulu. Ketuk chip kategori untuk menyaring; peta dan daftar tetap sinkron. Ingin menelusuri seluruh wilayah? Itulah gunanya Jelajah.',
     'beach': 'pantai', 'culture': 'budaya', 'food': 'makanan', 'guesthouse': 'rumah tamu', 'health': 'kesehatan',
     'hike': 'mendaki', 'history': 'sejarah', 'info': 'info', 'market': 'pasar', 'money': 'uang', 'nature': 'alam',
     'nightlife': 'hiburan malam', 'park': 'taman', 'stay': 'menginap', 'streetfood': 'jajanan kaki lima',
@@ -1128,6 +1128,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Pasar bersama dijeda untuk sementara.',
     'Could not reach the shared market.': 'Tidak dapat menjangkau pasar bersama.',
     'The board on this phone still works.': 'Papan di ponsel ini tetap berfungsi.',
+    'Page not found': 'Halaman tidak ditemukan',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Alamat ini tidak ada di Mekonging. Semua yang Anda simpan aman di perangkat ini.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

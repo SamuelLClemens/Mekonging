@@ -21,23 +21,27 @@ const fmtMins = (s) => (s < 60 ? 'under a minute' : `${Math.round(s / 60)} min`)
 //                    destination pick, so a normal tap keeps its existing meaning otherwise
 //   reset          — clear the drawn line and any shown route (used on screen teardown)
 export function buildWalkCard(getCtrl, opts = {}) {
-  const { key = 'mapWalkOpen', defaultOpen = false } = opts;
+  // onPick: the traveller is about to tap the map (bring it into view). onStatus: the same short
+  // lines the card shows, for a screen whose map is not beside the card.
+  const { key = 'mapWalkOpen', defaultOpen = false, onPick, onStatus } = opts;
 
   let picking = false;
   const out = h('div', { style: 'margin-top: var(--sp-2)' });
   const pickBtn = h('button', { class: 'btn ghost', onclick: () => setPicking(!picking) }, '🎯 Set destination');
   const clearBtn = h('button', { class: 'btn ghost', style: 'display:none', onclick: clearWalk }, '✕ Clear');
 
+  const say = (text) => { out.textContent = text; if (onStatus) onStatus(text); };
+
   function setPicking(on) {
     picking = on;
     pickBtn.textContent = on ? '🎯 Tap the map…' : '🎯 Set destination';
     pickBtn.classList.toggle('toggle-on', on);
-    if (on) out.textContent = 'Tap your destination on the map.';
+    if (on) { say('Tap your destination on the map.'); if (onPick) onPick(); }
   }
 
   function clearWalk() {
     setPicking(false);
-    out.textContent = '';
+    say('');
     clearBtn.style.display = 'none';
     const ctrl = getCtrl();
     if (ctrl) ctrl.setWalkRoute(null);
@@ -48,11 +52,11 @@ export function buildWalkCard(getCtrl, opts = {}) {
     const ctrl = getCtrl();
     if (!ctrl) return;
     const fix = store.profile.prefs.lastFix;
-    if (!fix) { out.textContent = 'Tap “Locate me” first — walking directions start from where you are.'; return; }
-    out.textContent = 'Working out the route…';
+    if (!fix) { say('Tap “Locate me” first. Walking directions start from where you are.'); return; }
+    say('Working out the route…');
     const mod = await import('./walk-route.js');
     const res = await mod.routeWalk({ lat: fix.lat, lng: fix.lng }, dest);
-    out.textContent = '';
+    say('');
 
     if (!res.ok) {
       const why = res.reason === 'destination-outside'
@@ -61,13 +65,15 @@ export function buildWalkCard(getCtrl, opts = {}) {
           ? 'No walking path connects those two points in the mapped network.'
           : `Walking directions are not available here yet. Covered so far: ${mod.WALK_AREAS.map((a) => a.label).join(', ')}.`;
       out.append(h('p', { class: 'muted', style: 'margin:0;font-size:13px' }, why));
+      if (onStatus) onStatus(why);
       return;
     }
 
     clearBtn.style.display = '';
     ctrl.setWalkRoute(res.coords);
-    out.append(h('p', { style: 'margin:0 0 var(--sp-1h);font-weight:700' },
-      `🚶 ${(res.metres / 1000).toFixed(res.metres < 1000 ? 2 : 1)} km · about ${fmtMins(res.seconds)}`));
+    const total = `🚶 ${(res.metres / 1000).toFixed(res.metres < 1000 ? 2 : 1)} km · about ${fmtMins(res.seconds)}`;
+    out.append(h('p', { style: 'margin:0 0 var(--sp-1h);font-weight:700' }, total));
+    if (onStatus) onStatus(total);
     // The snap distances are the walk to and from the mapped path network. Shown when they are
     // large enough to matter, because the route genuinely does not start at the door.
     if (res.snapStart > 60 || res.snapEnd > 60) {

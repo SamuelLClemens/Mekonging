@@ -795,7 +795,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'बताएँ आप किस रूप में यात्रा कर रहे हैं — परिणाम उसके अनुसार ढल जाते हैं',
     'This month': 'यह महीना', 'Trip': 'यात्रा', 'Wat Phra That Doi Suthep': 'वाट फ्रा थाट दोई सुथेप',
     'Wellness & spa': 'वेलनेस और स्पा',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'आपकी अभी-तय-करने वाली शॉर्टलिस्ट — सबसे नज़दीकी और सबसे उपयुक्त पहले। फ़िल्टर करने के लिए किसी श्रेणी चिप पर टैप करें; नक्शा और सूची साथ-साथ रहते हैं। पूरा क्षेत्र देखना चाहते हैं? उसके लिए खोजें है।',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'आपकी अभी-तय-करने वाली शॉर्टलिस्ट: सबसे नज़दीकी और सबसे उपयुक्त पहले। फ़िल्टर करने के लिए किसी श्रेणी चिप पर टैप करें; नक्शा और सूची साथ-साथ रहते हैं। पूरा क्षेत्र देखना चाहते हैं? उसके लिए खोजें है।',
     'beach': 'समुद्र तट', 'culture': 'संस्कृति', 'food': 'खाना', 'guesthouse': 'गेस्टहाउस', 'health': 'स्वास्थ्य',
     'hike': 'हाइक', 'history': 'इतिहास', 'info': 'जानकारी', 'market': 'बाज़ार', 'money': 'पैसा', 'nature': 'प्रकृति',
     'nightlife': 'नाइटलाइफ़', 'park': 'पार्क', 'stay': 'ठहरना', 'streetfood': 'स्ट्रीट फ़ूड',
@@ -1100,6 +1100,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'साझा बाज़ार फ़िलहाल रुका हुआ है।',
     'Could not reach the shared market.': 'साझा बाज़ार तक पहुँचा नहीं जा सका।',
     'The board on this phone still works.': 'इस फ़ोन का बोर्ड अब भी काम करता है।',
+    'Page not found': 'पृष्ठ नहीं मिला',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'यह पता Mekonging में मौजूद नहीं है। आपका सहेजा हुआ सब कुछ इस डिवाइस पर सुरक्षित है।',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

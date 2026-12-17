@@ -263,17 +263,6 @@ export function showUndoToast(message, undoFn) {
   undoToastTimer = setTimeout(close, 5000);
 }
 
-// F-20: an unknown or retired route lands on Home, and says so once instead of silently.
-export function showMovedToast() {
-  document.querySelectorAll('.snack-toast').forEach((n) => n.remove());
-  const toast = h('div', { class: 'snack-toast', role: 'status' }, [
-    h('span', { class: 'grow' }, 'That page moved'),
-    h('button', { class: 'update-toast-x', 'aria-label': 'Dismiss', onclick: () => toast.remove() }, '\u2715'),
-  ]);
-  document.body.append(toast);
-  setTimeout(() => toast.remove(), 4000);
-}
-
 // ---- NOTHING FAILS SILENTLY -------------------------------------------------
 // render() has always wrapped the screen switch in a try/catch, so an error thrown while
 // PAINTING a screen was caught and shown. Nothing covered anything else. An error thrown

@@ -799,7 +799,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Скажіть, хто подорожує, — результати підлаштуються',
     'This month': 'Цього місяця', 'Trip': 'Подорож', 'Wat Phra That Doi Suthep': 'Ват Пхра Тхат Дой Сутхеп',
     'Wellness & spa': 'Оздоровлення та спа',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Ваш короткий список для швидкого вибору — спершу найближчі та найкращі збіги. Натисніть плашку категорії, щоб відфільтрувати; карта й список залишаються синхронізованими. Хочете переглянути цілий регіон? Для цього призначена вкладка «Огляд».',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Ваш короткий список для швидкого вибору: спершу найближчі та найкращі збіги. Натисніть плашку категорії, щоб відфільтрувати; карта й список залишаються синхронізованими. Хочете переглянути цілий регіон? Для цього призначена вкладка «Огляд».',
     'beach': 'пляж', 'culture': 'культура', 'food': 'їжа', 'guesthouse': 'гестхаус', 'health': 'здоровʼя',
     'hike': 'похід', 'history': 'історія', 'info': 'інфо', 'market': 'ринок', 'money': 'гроші', 'nature': 'природа',
     'nightlife': 'нічне життя', 'park': 'парк', 'stay': 'житло', 'streetfood': 'вулична їжа',
@@ -1119,6 +1119,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Спільний ринок поки що призупинено.',
     'Could not reach the shared market.': 'Не вдалося відкрити спільний ринок.',
     'The board on this phone still works.': 'Дошка на цьому телефоні все одно працює.',
+    'Page not found': 'Сторінку не знайдено',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Такої адреси немає в Mekonging. Усе, що ви зберегли, у безпеці на цьому пристрої.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

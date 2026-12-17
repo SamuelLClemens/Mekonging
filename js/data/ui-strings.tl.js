@@ -826,7 +826,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Sabihin kung sino ang naglalakbay — iaangkop ang mga resulta',
     'This month': 'Ngayong buwan', 'Trip': 'Biyahe', 'Wat Phra That Doi Suthep': 'Wat Phra That Doi Suthep',
     'Wellness & spa': 'Kalusugan at spa',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Ang shortlist mo para sa desisyon ngayon — pinakamalapit at pinakabagay muna. I-tap ang chip ng kategorya para mag-filter; magkasabay ang mapa at listahan. Gusto bang mag-browse ng buong rehiyon? Para doon ang Tuklasin.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Ang shortlist mo para sa desisyon ngayon: pinakamalapit at pinakabagay muna. I-tap ang chip ng kategorya para mag-filter; magkasabay ang mapa at listahan. Gusto bang mag-browse ng buong rehiyon? Para doon ang Tuklasin.',
     'beach': 'dalampasigan', 'culture': 'kultura', 'food': 'pagkain', 'guesthouse': 'bahay-bisita',
     'health': 'kalusugan', 'hike': 'pag-hike', 'history': 'kasaysayan', 'info': 'impormasyon', 'market': 'palengke',
     'money': 'pera', 'nature': 'kalikasan', 'nightlife': 'buhay sa gabi', 'park': 'parke', 'stay': 'tuluyan',
@@ -1152,6 +1152,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Naka-pause muna ang shared market.',
     'Could not reach the shared market.': 'Hindi maabot ang shared market.',
     'The board on this phone still works.': 'Gumagana pa rin ang board sa teleponong ito.',
+    'Page not found': 'Hindi nahanap ang page',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Wala ang address na ito sa Mekonging. Ligtas sa device na ito ang lahat ng na-save mo.',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',

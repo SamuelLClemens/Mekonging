@@ -787,7 +787,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Berätta som vem du reser; resultaten anpassas',
     'This month': 'Den här månaden', 'Trip': 'Resa', 'Wat Phra That Doi Suthep': 'Wat Phra That Doi Suthep',
     'Wellness & spa': 'Wellness och spa',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Din kortlista för nu: närmast och bäst matchat först. Tryck på en kategorichip för att filtrera; karta och lista hålls synkade. Vill du bläddra i en hel region? Det är vad Utforska är till för.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Din kortlista för nu: närmast och bäst matchat först. Tryck på en kategorichip för att filtrera; karta och lista hålls synkade. Vill du bläddra i en hel region? Det är vad Utforska är till för.',
     'beach': 'strand', 'culture': 'kultur', 'food': 'mat', 'guesthouse': 'pensionat', 'health': 'hälsa',
     'hike': 'vandring', 'history': 'historia', 'info': 'info', 'market': 'marknad', 'money': 'pengar',
     'nature': 'natur', 'nightlife': 'nattliv', 'park': 'park', 'stay': 'boende', 'streetfood': 'gatumat',
@@ -1101,6 +1101,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Den delade marknaden är pausad tills vidare.',
     'Could not reach the shared market.': 'Det gick inte att nå den delade marknaden.',
     'The board on this phone still works.': 'Tavlan på den här telefonen fungerar fortfarande.',
+    'Page not found': 'Sidan hittades inte',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Den här adressen finns inte i Mekonging. Allt du har sparat finns tryggt kvar på den här enheten.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

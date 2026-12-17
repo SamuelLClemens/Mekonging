@@ -801,7 +801,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Bize nasıl bir gezgin olduğunuzu söyleyin — sonuçlar buna göre uyarlanır',
     'This month': 'Bu ay', 'Trip': 'Gezi', 'Wat Phra That Doi Suthep': 'Wat Phra That Doi Suthep',
     'Wellness & spa': 'Sağlıklı yaşam ve spa',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Hemen karar vermeniz için kısa listeniz — en yakın ve en uygun olanlar önce. Filtrelemek için bir kategori rozetine dokunun; harita ve liste birbiriyle uyumlu kalır. Bütün bir bölgeye göz atmak mı istiyorsunuz? Keşfet bunun için var.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Hemen karar vermeniz için kısa listeniz: en yakın ve en uygun olanlar önce. Filtrelemek için bir kategori rozetine dokunun; harita ve liste birbiriyle uyumlu kalır. Bütün bir bölgeye göz atmak mı istiyorsunuz? Keşfet bunun için var.',
     'beach': 'plaj', 'culture': 'kültür', 'food': 'yemek', 'guesthouse': 'pansiyon', 'health': 'sağlık',
     'hike': 'yürüyüş', 'history': 'tarih', 'info': 'bilgi', 'market': 'pazar', 'money': 'para', 'nature': 'doğa',
     'nightlife': 'gece hayatı', 'park': 'park', 'stay': 'konaklama', 'streetfood': 'sokak yemeği',
@@ -1116,6 +1116,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Ortak pazar şimdilik duraklatıldı.',
     'Could not reach the shared market.': 'Ortak pazara ulaşılamadı.',
     'The board on this phone still works.': 'Bu telefondaki pano yine de çalışır.',
+    'Page not found': 'Sayfa bulunamadı',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Bu adres Mekonging’de yok. Kaydettiğiniz her şey bu cihazda güvende.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

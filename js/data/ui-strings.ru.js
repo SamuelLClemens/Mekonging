@@ -804,7 +804,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Скажите, кто путешествует, — результаты подстроятся',
     'This month': 'В этом месяце', 'Trip': 'Поездка', 'Wat Phra That Doi Suthep': 'Ват Пхра Тхат Дой Сутхеп',
     'Wellness & spa': 'Велнес и спа',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Ваш шорт-лист для быстрого решения — сначала ближайшие и наиболее подходящие. Нажмите на категорию для фильтра; карта и список остаются синхронизированными. Хотите просмотреть целый регион? Для этого есть «Обзор».',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Ваш шорт-лист для быстрого решения: сначала ближайшие и наиболее подходящие. Нажмите на категорию для фильтра; карта и список остаются синхронизированными. Хотите просмотреть целый регион? Для этого есть «Обзор».',
     'beach': 'пляж', 'culture': 'культура', 'food': 'еда', 'guesthouse': 'гостевой дом', 'health': 'здоровье',
     'hike': 'поход', 'history': 'история', 'info': 'инфо', 'market': 'рынок', 'money': 'деньги', 'nature': 'природа',
     'nightlife': 'ночная жизнь', 'park': 'парк', 'stay': 'жильё', 'streetfood': 'уличная еда',
@@ -1123,6 +1123,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Общий рынок пока приостановлен.',
     'Could not reach the shared market.': 'Не удалось открыть общий рынок.',
     'The board on this phone still works.': 'Доска на этом телефоне по-прежнему работает.',
+    'Page not found': 'Страница не найдена',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Такого адреса нет в Mekonging. Всё, что вы сохранили, в безопасности на этом устройстве.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

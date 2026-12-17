@@ -644,7 +644,10 @@ export function mount(node, showTabbar) {
     app.focus({ preventScroll: true });
     const heading = node.querySelector('.topbar h1, h1, h2');
     const live = document.getElementById('route-announce');
-    if (live && heading) { const t = (heading.textContent || '').trim(); live.textContent = ''; setTimeout(() => { live.textContent = t; }, 60); }
+    const t = ((heading && heading.textContent) || '').trim();
+    // MK-A2: each screen names its own tab and history entry. Home's heading is the city and the date, so Home is just the app.
+    document.title = t && !/^#?(home)?$/.test(location.hash) ? `${t} · Mekonging` : 'Mekonging';
+    if (live && heading) { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 60); }
   } catch { /* focus/announce is best-effort — never block a render */ }
 }
 

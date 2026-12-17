@@ -778,7 +778,7 @@ export const STRINGS = {
     'Short stay': 'ພັກສັ້ນ', 'Showing': 'ກຳລັງສະແດງ', 'Showing everything': 'ກຳລັງສະແດງທຸກຢ່າງ',
     'Tell us who you’re travelling as — results adapt': 'ບອກພວກເຮົາວ່າທ່ານເດີນທາງໃນຖານະໃດ — ຜົນລັບຈະປັບຕາມ',
     'This month': 'ເດືອນນີ້', 'Trip': 'ທຣິບ', 'Wellness & spa': 'ສຸຂະພາບ ແລະ ສະປາ',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'ລາຍການຄັດໄວ້ສຳລັບຕັດສິນໃຈທັນທີ — ໃກ້ທີ່ສຸດ ແລະ ກົງໃຈທີ່ສຸດມາກ່ອນ. ແຕະໝວດໝູ່ເພື່ອກັ່ນຕອງ ແຜນທີ່ ແລະ ລາຍການຈະຊິງຄ໌ກັນ. ຢາກເບິ່ງທັງພາກພື້ນບໍ? ນັ້ນແມ່ນໜ້າທີ່ຂອງສຳຫຼວດ.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'ລາຍການຄັດໄວ້ສຳລັບຕັດສິນໃຈທັນທີ: ໃກ້ທີ່ສຸດ ແລະ ກົງໃຈທີ່ສຸດມາກ່ອນ. ແຕະໝວດໝູ່ເພື່ອກັ່ນຕອງ ແຜນທີ່ ແລະ ລາຍການຈະຊິງຄ໌ກັນ. ຢາກເບິ່ງທັງພາກພື້ນບໍ? ນັ້ນແມ່ນໜ້າທີ່ຂອງສຳຫຼວດ.',
     'culture': 'ວັດທະນະທຳ', 'food': 'ອາຫານ', 'guesthouse': 'ເຮືອນພັກ', 'health': 'ສຸຂະພາບ', 'hike': 'ເດີນປ່າ',
     'history': 'ປະຫວັດສາດ', 'info': 'ຂໍ້ມູນ', 'market': 'ຕະຫຼາດ', 'money': 'ເງິນ', 'nature': 'ທຳມະຊາດ',
     'nightlife': 'ຊີວິດກາງຄືນ', 'park': 'ສວນສາທາລະນະ', 'stay': 'ທີ່ພັກ', 'streetfood': 'ອາຫານຂ້າງທາງ',
@@ -1083,7 +1083,8 @@ export const STRINGS = {
     'You have unsaved text. Tap Refresh again to reload.': 'ທ່ານມີຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ບັນທຶກ. ແຕະ ໂຫຼດຄືນ ອີກຄັ້ງເພື່ອໂຫຼດໃໝ່.',
     'The shared market is paused for now.': 'ຕະຫຼາດຮ່ວມຢຸດໃຫ້ບໍລິການຊົ່ວຄາວ.',
     'Could not reach the shared market.': 'ບໍ່ສາມາດເຂົ້າເຖິງຕະຫຼາດຮ່ວມໄດ້.',
-    'The board on this phone still works.': 'ກະດານໃນໂທລະສັບເຄື່ອງນີ້ຍັງໃຊ້ໄດ້.',
+    'The board on this phone still works.': 'ກະດານໃນໂທລະສັບເຄື່ອງນີ້ຍັງໃຊ້ໄດ້.', 'Page not found': 'ບໍ່ພົບໜ້ານີ້',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'ທີ່ຢູ່ນີ້ບໍ່ມີໃນ Mekonging. ທຸກຢ່າງທີ່ທ່ານບັນທຶກໄວ້ປອດໄພຢູ່ໃນອຸປະກອນນີ້.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

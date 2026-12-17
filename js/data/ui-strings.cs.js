@@ -794,7 +794,7 @@ export const STRINGS = {
     'Tell us who you’re travelling as — results adapt': 'Řekněte nám, jako kdo cestujete; výsledky se přizpůsobí',
     'This month': 'Tento měsíc', 'Trip': 'Cesta', 'Wat Phra That Doi Suthep': 'Wat Phra That Doi Suthep (chrám)',
     'Wellness & spa': 'Wellness a lázně',
-    'Your decide-now shortlist — nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Váš užší výběr pro rozhodnutí hned: nejbližší a nejlépe odpovídající první. Klepnutím na kategorii filtrujte; mapa a seznam zůstávají synchronní. Chcete procházet celý region? K tomu je Objevovat.',
+    'Your decide-now shortlist: nearest and best-matched first. Tap a category chip to filter; map and list stay in sync. Want to browse a whole region? That is what Explore is for.': 'Váš užší výběr pro rozhodnutí hned: nejbližší a nejlépe odpovídající první. Klepnutím na kategorii filtrujte; mapa a seznam zůstávají synchronní. Chcete procházet celý region? K tomu je Objevovat.',
     'beach': 'pláž', 'culture': 'kultura', 'food': 'jídlo', 'guesthouse': 'penzion', 'health': 'zdraví',
     'hike': 'túra', 'history': 'historie', 'info': 'informace', 'market': 'trh', 'money': 'peníze',
     'nature': 'příroda', 'nightlife': 'noční život', 'park': 'park', 'stay': 'ubytování',
@@ -1109,6 +1109,8 @@ export const STRINGS = {
     'The shared market is paused for now.': 'Sdílený trh je prozatím pozastavený.',
     'Could not reach the shared market.': 'Sdílený trh se nepodařilo načíst.',
     'The board on this phone still works.': 'Nástěnka v tomto telefonu stále funguje.',
+    'Page not found': 'Stránka nenalezena',
+    'This address does not exist in Mekonging. Everything you have saved is safe on this device.': 'Tato adresa v Mekonging neexistuje. Vše, co jste si uložili, je v tomto zařízení v bezpečí.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
