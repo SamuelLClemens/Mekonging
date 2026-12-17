@@ -22,7 +22,7 @@ export const GUIDE_LA = {
   laws: [
     {
       title: "eVisa and visa on arrival",
-      body: "Most visitors need a tourist visa. You may apply online in advance through the official Lao eVisa portal (laoevisa.gov.la), which is single-entry and processed within about three working days, or obtain a visa on arrival at major airports and several land borders. Use only the official .gov.la site; many lookalike sites charge inflated fees. The eVisa is accepted only at designated entry points, so confirm your crossing is covered before you travel."
+      body: "Most visitors need a tourist visa. You may apply online in advance through the official Lao eVisa portal (laoevisa.gov.la), which is single-entry and processed within about three working days, or obtain a visa on arrival at major airports and several land borders. Use only the official .gov.la site; many lookalike sites charge inflated fees. The eVisa costs US$50 plus a bank charge and is accepted at 9 entry points only: Vientiane, Luang Prabang and Pakse airports, Friendship Bridges I, II and IV, the Boten road crossing, and Boten and Khamsavath railway stations."
     },
     {
       title: "Passport validity and blank pages",
@@ -30,11 +30,11 @@ export const GUIDE_LA = {
     },
     {
       title: "Length of stay, extensions and overstay fines",
-      body: "A tourist visa normally permits a 30-day stay from the date of arrival. Since 1 January 2025 you may extend twice in-country for up to 60 additional days, handled through the Department of Immigration in Vientiane. Overstaying is fined per day in cash (commonly around USD 10 per day), and you must hold a valid entry stamp and be within your authorised stay, or have an exit visa, to leave. Serious overstays can mean a large fine, deportation, and a re-entry ban."
+      body: "A tourist visa normally permits a 30-day stay from the date of arrival. Since 1 January 2025 you may extend twice in-country for up to 60 additional days, handled through the Department of Immigration. People who entered without a visa cannot extend, except in an emergency. Overstaying is fined per day (estimated at USD 10 per day; no official source confirms the amount), and you must hold a valid entry stamp and be within your authorised stay, or have an exit visa, to leave. Serious overstays can mean a large fine, deportation, and a re-entry ban."
     },
     {
       title: "Digital immigration form (LDIF)",
-      body: "Laos has introduced an online arrival/departure form, the Lao Digital Immigration Form, replacing the old paper card. Foreign nationals are expected to complete it digitally within roughly three days before arrival and again before departure. As rolled out it applies at the main international gateways (Vientiane, Luang Prabang and Pakse airports, and the Friendship Bridge from Nong Khai, Thailand); coverage is expanding, so register via the official immigration.gov.la website ahead of your trip."
+      body: "Since 1 September 2025 Laos has an online arrival and departure form, the Lao Digital Immigration Form. It covers four entry points: Vientiane, Luang Prabang and Pakse airports, and the Friendship Bridge from Nong Khai, Thailand. Complete it within three days before you arrive and again before you leave, at the official site, www.immigration.gov.la. Australian and Canadian advice says a paper form is still accepted; UK advice says the online form replaces it at these four."
     },
     {
       title: "Drugs — extremely severe penalties",
@@ -70,7 +70,8 @@ export const GUIDE_LA = {
     }
   ],
   sources: [
-    { org: "Department of Immigration, Lao PDR", url: "https://immigration.gov.la/en/visas" },
+    { org: "Department of Immigration, Lao PDR: visa extension", url: "https://immigration.gov.la/en/services/1" },
+    { org: "Department of Immigration, Lao PDR: online form (LDIF)", url: "https://immigration.gov.la/en/news" },
     { org: "Official Lao eVisa Portal (Ministry of Foreign Affairs)", url: "https://laoevisa.gov.la/faq" },
     { org: "U.S. Department of State — Laos Country Information", url: "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Laos.html" },
     { org: "UK Foreign, Commonwealth & Development Office — Laos travel advice", url: "https://www.gov.uk/foreign-travel-advice/laos/entry-requirements" },
