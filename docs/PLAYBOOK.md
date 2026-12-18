@@ -1,8 +1,13 @@
 # Playbook: Mekonging
 
-Loaded every session through `@docs/PLAYBOOK.md` in `CLAUDE.md`. Procedures only; facts and
-rules stay in `CLAUDE.md`, the last session in `docs/HANDOFF.md`.
-Keep under 80 lines. Change it in the same PR that changes the procedure.
+Loaded every session through `@docs/PLAYBOOK.md` in `CLAUDE.md`. It is this project's working
+tool: follow it, and add to it. Max 100 lines; move detail into a `docs/` file and link it.
+
+## How to use it
+- Start: it is already in context. Follow section 1, then the read map (section 2). Do not explore.
+- During: the same turn the owner states an idea, decision or rule, write it down (section 9).
+- A trap hit twice, or a command that took trial and error: one dated line in section 7.
+- End: `/handoff` lists what changed in this file. The owner has the final say on every decision.
 
 ## 1. Start of session
 1. Model and effort question first (global rule 2). No reads before the answer.
@@ -13,14 +18,20 @@ Keep under 80 lines. Change it in the same PR that changes the procedure.
 5. There is no `main`. The integration and production branch is `feat/scaffold-bangkok-slice`.
    Compare against `origin/feat/scaffold-bangkok-slice`, never the local name.
 
-## 2. Run it locally
+## 2. Read map (read only this, skip the rest)
+- Open items and feature backlog: `docs/PROGRAM.md`. Guards and why each exists: `scripts/README.md`.
+- Look: `DESIGN_SYSTEM.md`, `js/theme.js`, `css/style-base.css`. Navigation: `js/nav-groups.js`.
+- 375 px audit: `tools/audit-375/README.md`. Rollback: `docs/ROLLBACK.md`.
+- Skip: `MASTER_BUILD_PROMPT.md`, `OVERHAUL.md`, `UX_OVERHAUL_PROMPT.md`, `MEKONGING_REFACTOR_*`, `AUDIT_REPORT.md` (history). Never edit `Mekonging Xcode/`.
+
+## 3. Run it locally
 ```bash
 python3 scripts/serve.py 8742
 ```
 Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the PARENT folder's
 `.claude/launch.json`. No `node`, no bundler. Keep the project off Desktop, Documents, Downloads.
 
-## 3. Before any push (local, in this order)
+## 4. Before any push (local, in this order)
 1. Run the guard loop from `CLAUDE.md` "Guards" (every `scripts/check-*.py`, then
    `check-place-fields.py --assert`, `report-city-floor.py`, the two style-tile checks,
    `check-cache-version.py --base origin/feat/scaffold-bangkok-slice`, and the `jsc -m scripts/validate-jsc.mjs` line).
@@ -29,7 +40,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
 3. Real screen: headless Chrome over CDP with `--no-sandbox`, profile outside `/private/tmp`, drivers in `~/Library/Caches/`.
 4. A new guard goes in `scripts/README.md` AND `.github/workflows/guards.yml`.
 
-## 4. Release or deploy
+## 5. Release or deploy
 - Shipped `.js`, `.css`, `.html` or web manifest changed: bump `APP_VERSION` (`js/main.js`) and
   `CACHE_VERSION` (`sw.js`) together, then `python3 scripts/build-sw-manifest.py --write`.
   Scripts, `tools/` and `Mekonging Xcode/` changes do not bump. Never hand-edit the MANIFEST block.
@@ -38,22 +49,35 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
 - New lazy-data export goes in a NEW file. Use `refreshApp()`, never a bare `location.reload()`.
 - A data pass moves figures in `check-place-fields.py` (`expect`) and the `profileFit()` comment in `js/main-focus.js`.
 
-## 5. Push, PR, merge
+## 6. Push, PR, merge
 1. One open PR at a time unless asked to batch. Push finished, verified work and open the PR.
 2. PRs go into `feat/scaffold-bangkok-slice` as merge commits, not squashes. Never push that branch directly.
 3. A PR whose code needs Supabase SQL opens as a draft until the owner's SQL run passes.
 4. No AI-attribution lines in commits or PR bodies (a plugin hook bans them).
 
-## 6. Traps seen before
+## 7. Traps and lessons (dated, newest last)
+- Entries before 2026-12-18 are undated.
 - Browser pane is always `document.hidden`: layout reads 0, maps never paint.
 - Edit `sources` arrays only with `scripts/fetch-place-citations.py --install`.
 - `LANG=en_US.UTF-8 pbcopy`; write SQL for the owner in ASCII.
 - Overpass and some hosts fail from this machine: test an OSM lane on a dozen places first.
 - Rerun `fetch-place-photos.py` before reviewing: a failed lookup is not "no article".
 
-## 7. Needs the owner
+## 8. Needs the owner
 - Supabase SQL is run by the owner in the SQL editor (no Postgres here).
 - A session started from another session fails until the owner trusts this folder in Claude Desktop.
+- The owner decides everything. Legal, HR or contract points: Claude gives no advice, presents neutral options, and the decision is recorded with its date (section 9).
 
-## 8. End of session
-Run `/handoff`. Add any new lesson to section 6, not to a chat message.
+## 9. Keep list (never lose anything)
+- Backlog file: `docs/PROGRAM.md`. Every idea or feature the owner mentions is written there in the same
+  turn. An entry leaves only when it ships (note the PR) or the owner drops it in words.
+- Decisions (date, decision):
+  - 2026-12-18: every project has this playbook; the owner has the final say on every decision (global rules).
+  - 2026-10-19: no local Postgres; the owner runs Supabase SQL.
+  - No `main`: `feat/scaffold-bangkok-slice` is the integration and production branch, merged with merge commits.
+  - Pai is deferred until the owner says.
+- Open threads: none recorded yet.
+
+## 10. End of session
+Run `/handoff`. Put new lessons in section 7, new decisions in section 9, and name each change in
+the handoff under "Playbook changes".
