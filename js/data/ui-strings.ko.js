@@ -947,7 +947,7 @@ export const STRINGS = {
     'Saved, but a photo or the recording could not be stored.': '저장했지만 사진이나 녹음을 보관하지 못했습니다.',
     'New level: {0}': '새 레벨: {0}', 'Explorer': '탐험가', 'Pathfinder': '길잡이', 'Trailblazer': '길을 여는 사람',
     'Navigator': '항해사', 'Globetrotter': '세계 여행자', 'Voyager': '먼 길의 여행자', 'Pioneer': '개척자', 'Legend': '전설',
-    'Mekong Master': '메콩 마스터',
+    'Mekong Master': '메콩 마스터', 'Map tiles need a connection. The list below works offline.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

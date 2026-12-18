@@ -372,6 +372,10 @@ html[data-theme="dark"] .mk-city.label { color: #fff; text-shadow: 0 0 3px #000,
 .places-search-row { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-2) 0; }
 .places-search-row > .search { flex: 1 1 0; min-width: 0; margin: 0; }
 .places-search-row > .btn { flex: none; }
+.places-view-toggle { display: flex; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
+.places-view-toggle .chip { flex: 1 1 0; justify-content: center; min-height: 44px; }
+.places-map-section[hidden] { display: none; }
+.tile-note { margin: var(--sp-2) 0 0; }
 .places-tune { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-1) var(--sp-2); margin: var(--sp-1) 0 var(--sp-2); }
 .places-tune > details { flex: 1 1 0; min-width: 0; margin: 0; }
 .places-tune > details[open] { flex-basis: 100%; }

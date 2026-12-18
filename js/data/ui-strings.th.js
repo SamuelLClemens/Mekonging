@@ -1095,6 +1095,7 @@ export const STRINGS = {
     'New level: {0}': 'ระดับใหม่: {0}', 'Explorer': 'นักสำรวจ', 'Pathfinder': 'ผู้ค้นหาเส้นทาง',
     'Trailblazer': 'ผู้บุกเบิกเส้นทาง', 'Navigator': 'นักนำทาง', 'Globetrotter': 'นักเดินทางรอบโลก',
     'Voyager': 'นักเดินทางไกล', 'Pioneer': 'ผู้บุกเบิก', 'Legend': 'ตำนาน', 'Mekong Master': 'ปรมาจารย์แห่งแม่น้ำโขง',
+    'Map tiles need a connection. The list below works offline.': 'แผนที่ต้องใช้อินเทอร์เน็ต รายการด้านล่างใช้งานแบบออฟไลน์ได้',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

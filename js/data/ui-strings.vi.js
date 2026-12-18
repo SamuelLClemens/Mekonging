@@ -1112,6 +1112,7 @@ export const STRINGS = {
     'Trailblazer': 'Người mở đường', 'Navigator': 'Hoa tiêu', 'Globetrotter': 'Người đi khắp thế giới',
     'Voyager': 'Lữ khách đường xa', 'Pioneer': 'Người tiên phong', 'Legend': 'Huyền thoại',
     'Mekong Master': 'Bậc thầy Mê Kông',
+    'Map tiles need a connection. The list below works offline.': 'Bản đồ cần có kết nối mạng. Danh sách bên dưới vẫn dùng được khi ngoại tuyến.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

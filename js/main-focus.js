@@ -1172,7 +1172,7 @@ function planningStageBlock(cc) {
   const tc = tripCountdownCard(cc);   // null once X'd out past trip-start — see tripCountdownCard
   if (tc) wrap.append(tc);
   wrap.append(h('div', { class: 'home-actions', style: 'margin-top: var(--sp-3)' }, [
-    h('button', { class: 'btn', onclick: () => go('#plans') }, '🧭 Plan your trip'),
+    h('button', { class: 'btn ghost', onclick: () => go('#plans') }, '🧭 Trip plans'),
     // "Best for Sam", not "Tune 'For you'" (direct request). The old label named the control
     // and not the thing it produces; this one says whose recommendations these are, and it is
     // the same possessive convention the rest of the traveller's own screens now use.

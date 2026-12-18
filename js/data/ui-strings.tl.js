@@ -1159,6 +1159,7 @@ export const STRINGS = {
     'New level: {0}': 'Bagong level: {0}', 'Explorer': 'Manlalakbay', 'Pathfinder': 'Tagahanap ng landas',
     'Trailblazer': 'Tagabukas ng landas', 'Navigator': 'Nabigador', 'Globetrotter': 'Libot-mundo',
     'Voyager': 'Biyahero', 'Pioneer': 'Tagapanguna', 'Legend': 'Alamat', 'Mekong Master': 'Maestro ng Mekong',
+    'Map tiles need a connection. The list below works offline.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',
