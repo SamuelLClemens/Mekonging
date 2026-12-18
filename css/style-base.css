@@ -466,31 +466,21 @@ p { margin: 0 0 var(--sp-4); }
    colour instead keeps the same bright pill and reaches 9.17:1, and stays correct for every
    skin because --cream is whatever that skin's page colour is. (--back-bg / --back-ink, set in
    the dark block at the top of this file.) */
-/* W8 mobile pass: these buttons measure ~30x30 (topbar-ic) and ~34x37 (topbar-sos) on
-   screen — both under the 44x44 minimum touch target, and there is no room to grow that
-   visually without re-squeezing the h1 title column the 2-line clamp above just fixed
-   (the topbar already spends its whole width on up to 5 fixed controls, see that comment).
-   Fix: `position: relative` + an invisible ::before sized to 44x44 and centred on each
-   button extends the TAPPABLE area only, so the visible icon/pill stays exactly as small
-   as it already needs to be. */
-/* .back joins them. It was already only 32px tall — under the minimum before this release
-   touched it — and hiding the word "Back" below 420px takes it to 29px wide as well, so it
-   needs the same invisible box the icons have had. Nothing visible changes. */
-.topbar-ic, .topbar-sos, .topbar .back { position: relative; }
-.topbar-ic::before, .topbar-sos::before, .topbar .back::before {
-  content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px;
-  transform: translate(-50%, -50%);
-}
+/* Header controls are real 44 by 44 px boxes (no invisible extension: neighbouring extensions overlapped,
+   which left an effective 31 px width). The row spends its width on the controls, so on a screen with a
+   Back button the title takes its own row below them (style-i18n.css). */
+.topbar-ic, .topbar-sos, .topbar .back { position: relative; min-width: 44px; min-height: 44px; box-sizing: border-box; }
 .topbar-ic {
   border: none; background: transparent; cursor: pointer; color: var(--ink-soft);
-  line-height: 1; padding: var(--sp-1) var(--sp-1); border-radius: var(--r-pill); flex: none;
+  line-height: 1; padding: 0; border-radius: var(--r-pill); flex: none;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .topbar-ic svg { width: 22px; height: 22px; display: block; }
 .topbar-ic:hover { background: rgba(128, 128, 128, 0.14); color: var(--orange); }
 .topbar-sos {
   border: none; background: transparent; cursor: pointer; font-size: var(--fs-h2);
-  line-height: 1; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-pill); flex: none;
+  line-height: 1; padding: 0; border-radius: var(--r-pill); flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
 }
 .topbar-sos:hover { background: rgba(214, 51, 108, 0.16); }
 .topbar-net { font-size: 1.15rem; }

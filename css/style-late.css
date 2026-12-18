@@ -88,3 +88,18 @@ details.card:not(.foldcard) > summary { display: flex; align-items: center; min-
 
 .mk-style-toggle button { width: var(--hit, 44px); height: var(--hit, 44px); }
 .wx-mchip { min-height: var(--hit, 44px); }
+
+/* MK-D1: phone inputs and small controls.
+   Text-like inputs, selects and text areas never render below 16 px (iOS Safari zooms the page when a
+   focused field is smaller) and are at least 44 px tall. Checkboxes, radios and buttons are untouched. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+select, textarea { font-size: max(16px, var(--fs-base)); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+select { min-height: 44px; box-sizing: border-box; }
+/* The help icon at the top of a screen: the 44 px tap area extends the icon without moving the layout. */
+.screen-hint > summary { position: relative; }
+.screen-hint > summary::before { content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+/* A row of country chips that scrolls sideways fades at its right edge so the next chip reads as "more". */
+@media (max-width: 699px) {
+  .country-row.scroll-x { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+}
