@@ -43,7 +43,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.730.0';
+const CACHE_VERSION = 'mk-v0.731.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -485,7 +485,7 @@ const MANIFEST = {
   'css/refined.css': '312d4b51',
   'css/style-base.css': 'd38e701b',
   'css/style-i18n.css': '58031be0',
-  'css/style-late.css': '839c73ff',
+  'css/style-late.css': '4e5e557a',
   'css/style-polish.css': '30cad375',
   'css/style-screens.css': '46da2acf',
   'css/themes.css': 'fe6bf1d9',
@@ -493,7 +493,7 @@ const MANIFEST = {
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
   'icons/ui.svg': '8b29a252',
-  'index.html': 'd90d9851',
+  'index.html': '9bed0085',
   'js/app-state.js': '89d95c7d',
   'js/audio-control.js': '00073798',
   'js/audio-packs.js': 'b4bc59a7',
@@ -743,9 +743,9 @@ const MANIFEST = {
   'js/main-focus.js': 'b9fb8943',
   'js/main-hubs.js': 'ebd2c7ed',
   'js/main-location.js': 'fac02e54',
-  'js/main-shell.js': '46f15bac',
+  'js/main-shell.js': '74e3b97e',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': 'a0d9caee',
+  'js/main.js': '633e92ef',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',

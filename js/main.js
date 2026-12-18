@@ -345,7 +345,7 @@ const ROUTE_DATA = {
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.730.0';
+export const APP_VERSION = 'mk-v0.731.0';
 
 // In-app back stack so "‹ Back" returns to the screen you actually came FROM, not a
 // hardcoded parent (fixes "I opened this from Search and Back sent me somewhere I never
@@ -798,9 +798,15 @@ bootMark('mk-eval-done');
 // figure is most interesting, a non-English one on a slow connection.
 // The Market's sign-in link (?signin=<token_hash>) leaves the address before the router runs.
 // "Skip to content" moves the focus and leaves the address alone: #app is an element, not a route.
-document.querySelector('.skip-link')?.addEventListener('click', (e) => {
+document.querySelector('.skip-link:not(.skip-nav)')?.addEventListener('click', (e) => {
   e.preventDefault();
   document.getElementById('app').focus();
+});
+// MK-D3: "Skip to navigation" lands on the current tab (the rail on desktop, the bottom bar on a phone); the bar comes last in the page.
+document.querySelector('.skip-link.skip-nav')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const b = document.querySelector('.tabbar [aria-current="page"]') || document.querySelector('.tabbar button');
+  if (b) b.focus();
 });
 if (takeSigninLink()) lastHash = location.hash;
 const firstRender = () => { render(); bootMark('mk-first-render'); };

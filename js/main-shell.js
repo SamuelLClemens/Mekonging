@@ -403,7 +403,7 @@ export function applyTab() {
 }
 function tabbar() {
   const active = activeTabForHash();
-  return h('nav', { class: 'tabbar' }, TABS.map((t) =>
+  return h('nav', { class: 'tabbar', 'aria-label': 'Main' }, TABS.map((t) =>
     h('button', {
       id: `tab-${t.id}`,
       'aria-current': active === t.hash ? 'page' : null,
