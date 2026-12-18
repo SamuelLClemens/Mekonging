@@ -483,7 +483,7 @@ const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
   'css/refined.css': '312d4b51',
-  'css/style-base.css': '9cf68a27',
+  'css/style-base.css': 'd38e701b',
   'css/style-i18n.css': '58031be0',
   'css/style-late.css': '839c73ff',
   'css/style-polish.css': '30cad375',
