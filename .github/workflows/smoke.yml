@@ -46,6 +46,16 @@ jobs:
           python3 tools/smoke/smoke.py | tee smoke.log
           { echo '### Smoke test'; echo '```'; cat smoke.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      # MK-D1: tap targets of 44 px and fields of 16 px at 375 px (tools/smoke/taps.py), on the same routes.
+      - name: Check tap and input sizes
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python3 tools/smoke/taps.py | tee taps.log
+          { echo '### Tap and input sizes'; echo '```'; tail -25 taps.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Run the content validator without Node
         if: ${{ !cancelled() }}
         shell: bash

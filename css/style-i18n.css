@@ -17,9 +17,10 @@
    pixel; a single pixel of margin is not a margin, and any font fallback or longer
    translation would take it. Nothing leaves the row and no icon shrinks: the tap targets are
    the invisible 44x44 ::before boxes, which a gap change does not touch. */
-.topbar { gap: 5px; padding-inline: var(--sp-3); }
-.topbar-ic { padding-inline: 2px; }
-.topbar .back { display: inline-flex; align-items: baseline; gap: 3px; }
+.topbar { gap: 0; padding-inline: var(--sp-2); }
+.topbar-ic { padding-inline: 0; }
+.topbar .back { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.topbar h1 { padding-inline: var(--sp-1); }
 /* The last of the width the title was missing. At 375px the header spends 254 of its 319
    usable pixels on the back button and five fixed controls, leaving the screen NAME 65px —
    enough for about six uppercase characters per line, so "Getting around", "Border
@@ -31,6 +32,11 @@
    stays, the tap target is untouched, and the button keeps aria-label="Back". */
 @media (max-width: 420px) {
   .topbar .back-label { display: none; }
+  /* With six 44 px controls the title would keep about 55 px: on a screen with Back, the title wraps
+     onto its own full-width row under the controls. The controls sit in order, Back first. */
+  .topbar:has(.back) { flex-wrap: wrap; }
+  .topbar:has(.back) h1 { order: 5; flex: 1 0 100%; padding-bottom: var(--sp-1); }
+  .topbar:has(.back) .back { margin-right: auto; }
 }
 /* The second half of the same fix. With 102px the title still overflowed its two lines on
    "Border crossings", "Pre-trip checklist" and "⚠️ Common scams" — measured, not guessed.
