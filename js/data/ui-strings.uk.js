@@ -1126,6 +1126,7 @@ export const STRINGS = {
     'New level: {0}': 'Новий рівень: {0}', 'Explorer': 'Дослідник', 'Pathfinder': 'Слідопит',
     'Trailblazer': 'Першопроходець', 'Navigator': 'Штурман', 'Globetrotter': 'Підкорювач світу',
     'Voyager': 'Мандрівник', 'Pioneer': 'Піонер', 'Legend': 'Легенда', 'Mekong Master': 'Майстер Меконгу',
+    'Map tiles need a connection. The list below works offline.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

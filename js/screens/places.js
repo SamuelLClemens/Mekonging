@@ -932,13 +932,27 @@ export function placesScreen(arg) {
   // The one place that sets the order of this screen.
   const countryRow = countryChips((id) => go(`#places-${id}`));
   countryRow.classList.add('scroll-x');   // the smoke and RTL passes know a sideways row by this class
-  mapSection.append(modeBar, mapWrap, mapNote, layerChipsRowP);
+  // Map or list (MK-D2): one thumb-height switch right under the search. "List" gives the whole screen to the results (the map keeps
+  // its state while hidden); "Map" brings it back and tells MapLibre its box changed. A session choice, nothing is stored.
+  const tileNote = h('p', { class: 'map-hint tile-note', role: 'status', hidden: '' }, 'Map tiles need a connection. The list below works offline.');
+  const syncTileNote = () => { tileNote.hidden = typeof navigator === 'undefined' || navigator.onLine !== false; };
+  const onNet = () => { if (!tileNote.isConnected) { window.removeEventListener('online', onNet); window.removeEventListener('offline', onNet); return; } syncTileNote(); };
+  window.addEventListener('online', onNet); window.addEventListener('offline', onNet);
+  syncTileNote();
+  const viewBtn = (id, label) => h('button', { class: 'chip', type: 'button', 'aria-pressed': id === 'map' ? 'true' : 'false', 'data-v': id,
+    onclick: () => {
+      mapSection.hidden = id === 'list';
+      viewToggle.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c.dataset.v === id ? 'true' : 'false'));
+      if (id === 'map') requestAnimationFrame(() => { try { placesCtrl && placesCtrl.map.resize(); } catch { /* noop */ } });
+    } }, label);
+  const viewToggle = h('div', { class: 'chips places-view-toggle', role: 'group', 'aria-label': 'Places view' }, [viewBtn('map', 'Map'), viewBtn('list', 'List')]);
+  mapSection.append(modeBar, mapWrap, tileNote, mapNote, layerChipsRowP);
   wrap.append(...[
     topbar(scopeCity ? `Places in ${scopeCity}` : 'Places for you'),
     h('div', { class: 'places-head' }, [viewSwitch('near'), hint]),
     countryRow, heldNote,
     h('div', { class: 'places-search-row' }, [searchBox, filterBtn]),
-    searchResults, pillsRow,
+    searchResults, pillsRow, viewToggle,
     mapSection,
     h('div', { class: 'places-tune' }, [layerDet, whenFold]),
     listEl, cap, ...ownPlaces,

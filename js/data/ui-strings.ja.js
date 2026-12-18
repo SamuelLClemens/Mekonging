@@ -941,7 +941,7 @@ export const STRINGS = {
     'Saved, but a photo or the recording could not be stored.': '保存しましたが、写真または録音を保存できませんでした。',
     'New level: {0}': '新しいレベル：{0}', 'Explorer': '探検家', 'Pathfinder': '道を探す人', 'Trailblazer': '道を切り開く人',
     'Navigator': '航海士', 'Globetrotter': '世界を巡る旅人', 'Voyager': '遠くへ行く旅人', 'Pioneer': '開拓者', 'Legend': '伝説',
-    'Mekong Master': 'メコンの達人',
+    'Mekong Master': 'メコンの達人', 'Map tiles need a connection. The list below works offline.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

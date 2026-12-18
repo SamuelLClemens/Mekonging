@@ -12,7 +12,8 @@ import { store, save, getLastFix } from './state.js';
 import { h } from './util.js';
 import { geoPermission, refreshLocation, locationSheet, render } from './main.js';
 
-export function locationAsk() {
+// primary: false (a visitor still planning) makes the ask an outline button, so Home keeps one filled button; the card itself moves below the first content (home.js).
+export function locationAsk({ primary = true } = {}) {
   const prefs = store.profile.prefs;
   if (prefs.geoNudgeOff || getLastFix() || typeof navigator === 'undefined' || !navigator.geolocation) return null;
   const perm = geoPermission();
@@ -31,7 +32,7 @@ export function locationAsk() {
     ]);
   }
 
-  const ask = h('button', { class: 'btn block' }, '📍 Use my location');
+  const ask = h('button', { class: primary ? 'btn block' : 'btn ghost block' }, '📍 Use my location');
   ask.onclick = async () => {
     ask.textContent = 'Locating…'; ask.disabled = true;
     try { await refreshLocation(); } catch { /* refused or unavailable: the banner takes over */ }

@@ -902,6 +902,7 @@ export const STRINGS = {
     'Saved, but a photo or the recording could not be stored.': '已保存，但有照片或录音未能存储。', 'New level: {0}': '新等级：{0}',
     'Explorer': '探索者', 'Pathfinder': '寻路者', 'Trailblazer': '开路者', 'Navigator': '领航者', 'Globetrotter': '环球旅行者',
     'Voyager': '远行者', 'Pioneer': '先锋', 'Legend': '传奇', 'Mekong Master': '湄公河大师',
+    'Map tiles need a connection. The list below works offline.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

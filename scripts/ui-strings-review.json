@@ -56792,7 +56792,9 @@
   {"lang": "zh-TW", "key": "Voyager", "machine": true, "date": "2026-12-17", "group": "core"},
   {"lang": "zh-TW", "key": "Pioneer", "machine": true, "date": "2026-12-17", "group": "core"},
   {"lang": "zh-TW", "key": "Legend", "machine": true, "date": "2026-12-17", "group": "core"},
-  {"lang": "zh-TW", "key": "Mekong Master", "machine": true, "date": "2026-12-17", "group": "core"}
+  {"lang": "zh-TW", "key": "Mekong Master", "machine": true, "date": "2026-12-17", "group": "core"},
+  {"lang": "th", "key": "Map tiles need a connection. The list below works offline.", "machine": true, "date": "2026-12-18", "group": "places"},
+  {"lang": "vi", "key": "Map tiles need a connection. The list below works offline.", "machine": true, "date": "2026-12-18", "group": "places"}
  ],
  "backTranslation": [
   {"lang": "th", "key": "Insurer, policy 12345", "back": "Insurance company, policy 12345", "verdict": "same", "note": "", "date": "2026-10-28"},

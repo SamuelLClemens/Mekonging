@@ -158,9 +158,9 @@ export function homeScreen() {
   if (ended) wrap.append(ended);
   const holding = pickHoldNote({ focus });
   if (oldFix) { if (!holding) wrap.append(oldFix); freshen('home'); }
-  const ask = oldFix || holding ? null : locationAsk();
+  const ask = oldFix || holding ? null : locationAsk({ primary: onGround });
   if (holding) wrap.append(holding);
-  else if (ask) wrap.append(ask);
+  else if (ask && onGround) wrap.append(ask);   // a visitor still planning meets it after the first content (below)
   else if (!oldFix && onGround && focus.source !== 'gps') {
     wrap.append(h('button', { class: 'btn ghost block location-stale-hint', onclick: () => locationSheet() },
       focus.source === 'focus'
@@ -242,6 +242,9 @@ export function homeScreen() {
     else if (phase === 'post') wrap.append(homeFold('👋 Welcome back', stageBlock, 'homeStageOpen'));
     else wrap.append(stageBlock);
   }
+  // The location question for a visitor who is still planning comes here, after the trip card has given something, and as an
+  // outline button so the one filled button on Home is the trip's own.
+  if (ask && !onGround && !holding) wrap.append(ask);
 
   // On the first online visit, pull the relevant city's forecast once (respects offline &
   // consent, de-duplicated) so the outlook and the "right now" forecast line populate.
