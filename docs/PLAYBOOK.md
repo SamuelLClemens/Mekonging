@@ -62,6 +62,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
 - `LANG=en_US.UTF-8 pbcopy`; write SQL for the owner in ASCII.
 - Overpass and some hosts fail from this machine: test an OSM lane on a dozen places first.
 - Rerun `fetch-place-photos.py` before reviewing: a failed lookup is not "no article".
+- 2026-12-19: Slices list edge cases: offline and stale data, device time zone against the destination, unsaved typed input on update. Before launch run /security-review. Source: one video (tool radar, global rules section 11), ESTIMATED; vet any plugin before install and ask the owner first.
 
 ## 8. Needs the owner
 - Supabase SQL is run by the owner in the SQL editor (no Postgres here).

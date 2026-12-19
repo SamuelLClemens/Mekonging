@@ -48,3 +48,4 @@ Reader labels, not verified. Each line is a candidate: check it against the code
 - Cambodia fill: the rest of the open review items from the Cambodia session (thin Sihanoukville beach records, one-source Landmine Museum coordinates, drop the Wat Krom localName). The fill itself shipped in `mk-v0.714.0` (PR 236).
 - Laos fill toward 30 per city (slice MK-D-LA in `docs/PLAN.md`); Oudomxai not researched.
 - Cities under 30 places remain in all four countries (`python3 scripts/report-city-floor.py`).
+- Owner request, 2026-12-19: Slices list edge cases: offline and stale data, device time zone against the destination, unsaved typed input on update. Before launch run /security-review. Source: one video (tool radar, global rules section 11), ESTIMATED; vet any plugin before install and ask the owner first.
