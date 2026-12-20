@@ -1124,6 +1124,11 @@ export const STRINGS = {
     'Navigator': 'Seyrüseferci', 'Globetrotter': 'Dünya gezgini', 'Voyager': 'Uzun yol yolcusu', 'Pioneer': 'Öncü',
     'Legend': 'Efsane', 'Mekong Master': 'Mekong Ustası',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'DOĞRULANMADI, topluluk listesi (yalnızca bilgi amaçlı; mekâna veya hahamınıza danışın).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Bu koşer listesi DOĞRULANMAMIŞTIR, bir topluluk listesidir (yalnızca bilgi amaçlı; mekâna veya hahamınıza danışın).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'Yalnızca “koşer tarzı” olarak satılan hiçbir şey koşer sertifikalı değildir.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Üçüncü taraf puan anlık görüntüleri, gösterilen tarihte her siteden kopyalandı. Güncel puan için bir siteye dokunun.',
+    'Recording credit:': 'Kayıt kaynağı:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

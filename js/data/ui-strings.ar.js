@@ -1079,6 +1079,11 @@ export const STRINGS = {
     'Trailblazer': 'ممهّد الدروب', 'Navigator': 'ملّاح', 'Globetrotter': 'جوّال العالم', 'Voyager': 'رحّالة',
     'Pioneer': 'رائد', 'Legend': 'أسطورة', 'Mekong Master': 'خبير الميكونغ',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'غير موثّق: قائمة مجتمعية (للإعلام فقط؛ تحقّق من المكان أو من حاخامك).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'قائمة الطعام الكوشر هذه غير موثّقة، وهي قائمة مجتمعية (للإعلام فقط؛ تحقّق من المكان أو من حاخامك).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'أي طعام يُباع على أنه «على الطريقة الكوشر» فقط ليس معتمدًا كوشر.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'لقطات تقييم من جهات خارجية، منسوخة من كل موقع في التاريخ المعروض. اضغط على الموقع لرؤية التقييم المباشر.',
+    'Recording credit:': 'مصدر التسجيل:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

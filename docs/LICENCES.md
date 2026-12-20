@@ -30,6 +30,7 @@ this file counts it. It gives no legal view: whether a licence fits how Mekongin
 | CC0 | 1 |
 
 Sources: Wikimedia Commons, Openverse (Flickr and Wikimedia), Xeno-canto and iNaturalist; the recordist or photographer is credited per file.
+Owner decision 2026-12-20: the non-commercial clips stay. Each clip shows its recordist, licence and source on the species screen before it plays and while it plays.
 
 ## Rating snapshots (places data)
 
@@ -39,4 +40,4 @@ Sources: Wikimedia Commons, Openverse (Flickr and Wikimedia), Xeno-canto and iNa
 | Google | 16 |
 | Booking.com | 3 |
 
-Each row carries `asOf` (month checked); the app labels them as snapshots.
+Each row carries `asOf` (month checked) and a link to the site. Owner decision 2026-12-20: the snapshots stay; the app labels them as third-party snapshots with the date and the link.

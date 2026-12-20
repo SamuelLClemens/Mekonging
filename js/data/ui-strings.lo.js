@@ -1091,6 +1091,11 @@ export const STRINGS = {
     'Trailblazer': 'ຜູ້ເປີດທາງ', 'Navigator': 'ຜູ້ນຳທາງ', 'Globetrotter': 'ນັກເດີນທາງຮອບໂລກ',
     'Voyager': 'ນັກເດີນທາງໄກ', 'Pioneer': 'ຜູ້ບຸກເບີກ', 'Legend': 'ຕຳນານ', 'Mekong Master': 'ປະມາຈານແມ່ນ້ຳຂອງ',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'ຍັງບໍ່ໄດ້ກວດສອບ, ເປັນລາຍການຈາກຊຸມຊົນ (ເພື່ອຂໍ້ມູນເທົ່ານັ້ນ; ກະລຸນາຖາມທີ່ສະຖານທີ່ ຫຼື ຣັບບີຂອງທ່ານ).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'ລາຍການໂຄເຊີນີ້ຍັງບໍ່ໄດ້ກວດສອບ, ເປັນລາຍການຈາກຊຸມຊົນ (ເພື່ອຂໍ້ມູນເທົ່ານັ້ນ; ກະລຸນາຖາມທີ່ສະຖານທີ່ ຫຼື ຣັບບີຂອງທ່ານ).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'ສິ່ງທີ່ຂາຍພຽງແຕ່ເປັນ “ແບບໂຄເຊີ” ບໍ່ໄດ້ຮັບການຮັບຮອງວ່າເປັນໂຄເຊີ.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'ພາບສະແນບຊັອດຄະແນນຂອງບຸກຄົນທີສາມ, ສຳເນົາຈາກແຕ່ລະເວັບໄຊໃນວັນທີທີ່ສະແດງ. ແຕະເວັບໄຊເພື່ອເບິ່ງຄະແນນປັດຈຸບັນ.',
+    'Recording credit:': 'ເຄຣດິດການບັນທຶກສຽງ:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

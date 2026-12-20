@@ -33,7 +33,7 @@ export function helpScreen() {
     h('p', {}, 'Guidance is compiled from public, authoritative sources, and each screen also cites its own inline. The main sources across the app:'),
     h('ul', { class: 'sos-aid' }, [
       h('li', {}, [h('strong', {}, 'Health & first aid: '), 'World Health Organization and the IFRC / Red Cross; hospitals are facilities travellers commonly use. Some are reported to hold Joint Commission International (JCI) accreditation: that is not checked here, so confirm it in the JCI directory.']),
-      h('li', {}, [h('strong', {}, 'Kosher: '), 'Chabad of Thailand, Chabad of Cambodia and the Chabad center directory — only certified-kosher venues, never “kosher-style”.']),
+      h('li', {}, [h('strong', {}, 'Kosher: '), 'UNVERIFIED, a community list (informational; check with the place or your rabbi).']),
       h('li', {}, [h('strong', {}, 'Places, worship & maps: '), 'OpenStreetMap contributors and national tourism boards; satellite imagery from Esri / ArcGIS.']),
       h('li', {}, [h('strong', {}, 'Towns, villages & islands: '), 'the place search uses ', h('a', { href: 'https://www.geonames.org/', target: '_blank', rel: 'noopener' }, 'GeoNames'), ' (CC BY 4.0), stored on your phone.']),
       h('li', {}, [h('strong', {}, 'Weather: '), 'Open-Meteo (forecast, sea and air quality). Exchange rates: open.er-api.com. Live translation: Google Translate, with MyMemory as the fallback. Spoken phrases: Google Translate text to speech. Map tiles: Esri / ArcGIS. When online use is on, each of these sees your device network address and the text or location it needs to answer.']),

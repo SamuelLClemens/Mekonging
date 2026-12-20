@@ -1149,6 +1149,11 @@ export const STRINGS = {
     'Trailblazer': 'Défricheur', 'Navigator': 'Navigateur', 'Globetrotter': 'Globe-trotteur',
     'Voyager': 'Voyageur au long cours', 'Pioneer': 'Pionnier', 'Legend': 'Légende',
     'Mekong Master': 'Maître du Mékong', 'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'NON VÉRIFIÉE, une liste communautaire (à titre d’information ; renseignez-vous auprès de l’établissement ou de votre rabbin).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Cette liste casher est NON VÉRIFIÉE, une liste communautaire (à titre d’information ; renseignez-vous auprès de l’établissement ou de votre rabbin).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'Tout ce qui est vendu uniquement comme « style casher » n’est pas certifié casher.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Instantanés de notes de tiers, copiés de chaque site à la date indiquée. Touchez un site pour voir la note en direct.',
+    'Recording credit:': 'Crédit de l’enregistrement :',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

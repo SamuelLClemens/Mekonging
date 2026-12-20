@@ -1160,6 +1160,11 @@ export const STRINGS = {
     'Trailblazer': 'Tagabukas ng landas', 'Navigator': 'Nabigador', 'Globetrotter': 'Libot-mundo',
     'Voyager': 'Biyahero', 'Pioneer': 'Tagapanguna', 'Legend': 'Alamat', 'Mekong Master': 'Maestro ng Mekong',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'HINDI PA NAKUMPIRMA, isang listahan ng komunidad (para sa impormasyon lamang; magtanong sa lugar o sa inyong rabbi).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Hindi pa nakumpirma ang kosher na listahang ito, isang listahan ng komunidad (para sa impormasyon lamang; magtanong sa lugar o sa inyong rabbi).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'Anumang ibinebenta lang bilang “kosher-style” ay hindi sertipikadong kosher.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Mga snapshot ng marka mula sa ikatlong panig, kinopya mula sa bawat site sa petsang ipinapakita. I-tap ang site para sa live na marka.',
+    'Recording credit:': 'Kredito sa recording:',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',

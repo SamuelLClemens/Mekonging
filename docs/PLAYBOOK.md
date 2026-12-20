@@ -79,6 +79,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
   - 2026-10-19: no local Postgres; the owner runs Supabase SQL.
   - No `main`: `feat/scaffold-bangkok-slice` is the integration and production branch, merged with merge commits.
   - Pai is deferred until the owner says.
+  - 2026-12-20 (MK-W1, owner wording decisions): the kosher list is labelled UNVERIFIED, a community list, no vouching body named; the 47 non-commercial clips stay, each credited with licence and source on the species screen; the 103 rating snapshots stay, labelled third-party snapshots with date and link; "reported JCI-accredited" stays for all hospitals. Claude gives no legal advice.
 - Open threads: none recorded yet.
 
 ## 10. End of session
