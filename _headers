@@ -29,3 +29,31 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   ! Access-Control-Allow-Origin
+
+# Cache-Control (MK-D5, ready for the move, inert on GitHub Pages like the rest of this file).
+# Pages answers every file with max-age=0, must-revalidate. These rules keep that for everything that carries
+# code or the release (a long max-age on a file the worker revalidates with 'no-cache' would only add a mixed
+# old and new release in the browser's own cache: the hazard in sw.js) and give the big files that never carry
+# code a week, so a revisit or an offline-pack download takes them from the browser cache.
+# The two groups share no path: Pages joins the Cache-Control of every rule that matches a path into one
+# comma list, so a /* rule would be merged into these.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache
+/css/*
+  Cache-Control: no-cache
+/img/*
+  Cache-Control: public, max-age=604800
+/audio/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=604800
+/lib/*
+  Cache-Control: public, max-age=604800
