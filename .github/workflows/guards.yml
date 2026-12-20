@@ -24,6 +24,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # MK-D6: a newer push to the same pull request cancels the older run (Actions minutes). A push to the
+  # production branch is never cancelled, so every merge keeps its own full result.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   guards:
     runs-on: ubuntu-24.04
@@ -87,7 +93,7 @@ jobs:
             fi
           }
 
-          for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens css-order font-sizes tap-targets icons emergency-world keepalive uptime freshness border-status visa-days share-tags estimated sw-shell csp-hosts storage-keys em-dash copy-rules innerhtml file-sizes; do
+          for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens css-order font-sizes tap-targets icons emergency-world keepalive uptime freshness border-status visa-days share-tags estimated fact-labels teal-text licences units sw-shell csp-hosts storage-keys em-dash copy-rules innerhtml file-sizes; do
             guard python3 scripts/check-$g.py
           done
           guard python3 scripts/check-visa-days.py --self-test

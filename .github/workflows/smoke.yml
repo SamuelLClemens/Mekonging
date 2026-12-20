@@ -27,6 +27,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # MK-D6: a newer push to the same pull request cancels the older run (Actions minutes). A push to the
+  # production branch is never cancelled, so every merge keeps its own full result.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   smoke:
     runs-on: ubuntu-24.04

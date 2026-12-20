@@ -573,7 +573,7 @@ function whyNow(p, ctx) {
 
 // H3 — merged "Right now" card: the live weather/time-of-day moment, a compact filter (what
 // kind of place, and roughly what it costs), and the ranked picks list — one card, one fold,
-// where two used to double the standing cost of a single idea. See UX_OVERHAUL_PROMPT.md W1.
+// where two used to double the standing cost of a single idea. See docs/archive/UX_OVERHAUL_PROMPT.md W1.
 //
 // The filter defaults from the traveller's own travel profile (prefs.interests, prefs.budget)
 // but is local to this card, not written back to it: tweaking it here is a "show me something

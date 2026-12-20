@@ -10,6 +10,7 @@
 // The listing is held in memory for this page only (§2), and its text is rendered as text.
 
 import { h } from '../util.js';
+import { showError, clearError } from '../field-error.js';
 import { netMode, setNetMode, online } from '../ui-widgets.js';
 import { go, mount, topbar, render, shareButton } from '../main.js';
 import { marketSession } from '../market-api.js';
@@ -66,14 +67,14 @@ function reportSheet(l) {
   const note = h('textarea', { class: 'mxr-note', name: 'note', rows: '3', maxlength: '300', 'aria-label': 'Anything to add (optional)', placeholder: 'Anything to add (optional)' });
   const send = h('button', { class: 'btn', type: 'submit' }, 'Send report');
   const list = h('div', { class: 'mxr-reasons', role: 'radiogroup', 'aria-label': 'Reason' }, REPORT_REASONS.map((r) => {
-    const box = h('input', { type: 'radio', name: 'reason', value: r, onchange: () => { reason = r; err.textContent = ''; } });
+    const box = h('input', { type: 'radio', name: 'reason', value: r, onchange: () => { reason = r; clearError(err); } });
     return h('label', { class: 'mx-tick' }, [box, h('span', {}, REPORT_LABEL[r] || r)]);
   }));
   const form = h('form', {
     class: 'mxr-form', novalidate: '',
     onsubmit: (e) => {
       e.preventDefault();
-      if (!reason) { err.textContent = 'Pick a reason.'; return; }
+      if (!reason) { showError(err, 'Pick a reason.', list.querySelector('input')); return; }
       send.disabled = true;
       send.textContent = 'Sending…';
       reportListing(l.id, reason, note.value.trim()).then(() => {
@@ -85,7 +86,7 @@ function reportSheet(l) {
         if (done) done.focus();
       }, (e2) => {
         if (e2 && e2.code === 'signed_out') { s.close(); signInSheet('report', `#market-l-${l.id}`); return; }
-        err.textContent = failureText(e2, listingErrorText, online());
+        showError(err, failureText(e2, listingErrorText, online()));
         send.disabled = false;
         send.textContent = 'Send report';
       });

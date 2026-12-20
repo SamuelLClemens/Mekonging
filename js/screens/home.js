@@ -1,7 +1,7 @@
 // Home — "What now?" The present moment: adapts to trip phase (planning / arrived /
-// traveling / post), shows today rather than everything. See OVERHAUL.md section 3.
+// traveling / post), shows today rather than everything. See docs/archive/OVERHAUL.md section 3.
 //
-// Rebuilt per the Home interview (OVERHAUL.md section 11, 2026-08-06). Three status
+// Rebuilt per the Home interview (docs/archive/OVERHAUL.md section 11, 2026-08-06). Three status
 // surfaces were requested (a slim identity bar, a right-now situation line, a whole-trip
 // status row) and are kept from duplicating each other by giving each a distinct time
 // horizon — see the section's "Decisions" table. No placeholder chip ever renders: a status
@@ -19,7 +19,7 @@
 // here too; it now lives in the shared topbar() (main.js) instead, next to Saved/Settings/
 // Emergency, reachable from every screen rather than one tap into Home's own collapsible.
 //
-// This is also the Great Split's proof case (OVERHAUL.md section 9, F2): most of Home's own
+// This is also the Great Split's proof case (docs/archive/OVERHAUL.md section 9, F2): most of Home's own
 // helpers (phaseSwitchRow, homeStageBlock, ensureHomeWeather, topbar, cityAboutCard, etc.)
 // still live in main.js — exported from there and imported back here via a circular import,
 // safe because every one is only read inside a function body, never at module-evaluation

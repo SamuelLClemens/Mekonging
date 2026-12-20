@@ -1,7 +1,7 @@
 # Mekonging redesign prompt
 
 Status: written 2026-10-04 against `mk-v0.623.0` on `feat/scaffold-bangkok-slice`. Companion to
-`UX_OVERHAUL_PROMPT.md` (2026-08-13), which remains the record of the earlier information-architecture
+`docs/archive/UX_OVERHAUL_PROMPT.md` (2026-08-13), which remains the record of the earlier information-architecture
 work. This prompt covers the visual system, the app shell, the component kit, navigation, button
 placement and the layout of the main screens.
 
@@ -129,7 +129,7 @@ before relying on a number; the code changes daily.
   country map.
 - The editorial voice of place entries: the verdict line, "Watch out", "How you will know you are
   there", and local-currency prices with an approximate home-currency figure.
-- The five tabs and their order (`UX_OVERHAUL_PROMPT.md` W5a settled this; do not re-litigate).
+- The five tabs and their order (`docs/archive/UX_OVERHAUL_PROMPT.md` W5a settled this; do not re-litigate).
 - `js/nav-groups.js` as the single navigation manifest (nine groups), which every navigation surface
   renders.
 - Automatic section folding in `mount()`, `screenHint()`, `countryContextLine()`, the persisted back
@@ -231,7 +231,7 @@ your slice touches.
 6. **Glanceable in sunlight.** Strong ink on light surfaces; no pale grey text. Light is the design
    reference; dark is its equal peer.
 7. **Guidebook clarity.** Verdict, then facts, then story.
-8. **Rank, collapse, never remove** (inherited from `UX_OVERHAUL_PROMPT.md`). A destination may move,
+8. **Rank, collapse, never remove** (inherited from `docs/archive/UX_OVERHAUL_PROMPT.md`). A destination may move,
    fold or become a chip; it may not disappear.
 
 ### 5.2 Three candidate directions (GATE 1 chooses)
@@ -308,7 +308,7 @@ distinctive in the evening; the hardest to keep calm by day.
 
 ### 5.6 Navigation model
 
-- Five tabs, each owning one job (from `UX_OVERHAUL_PROMPT.md` W5b): Home (what now), Talk (say it),
+- Five tabs, each owning one job (from `docs/archive/UX_OVERHAUL_PROMPT.md` W5b): Home (what now), Talk (say it),
   You (your trip, your things, your settings), Places (what is around me), Explore (where next).
 - Nine group hubs from `js/nav-groups.js` for everything else; sitewide search for anything; Emergency
   one tap away on every screen.

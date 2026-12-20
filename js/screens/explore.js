@@ -97,7 +97,7 @@ export function nextChainTail(fromCity) {
   return { name, country: countryForCityName(name), from };
 }
 
-// Explore E1 (OVERHAUL.md section 11): Explore and the country hub were the same section
+// Explore E1 (docs/archive/OVERHAUL.md section 11): Explore and the country hub were the same section
 // split across two screens — the old bare #explore was a thin chooser (73 lines, no
 // photography, no curated content) while everything a traveller actually wants (hero photo,
 // signature sights, regions, cities, the full toolkit) lived one tap deeper, only reachable

@@ -233,7 +233,7 @@ export function homeBudgetFold(cc) {
   return homeFold('💰 Budget', quickSpendRow(cc), 'homeBudgetOpen');   // one-tap spend (high-value daily action)
 }
 
-// homeScreen() now lives in js/screens/home.js — the Great Split's proof case (OVERHAUL.md
+// homeScreen() now lives in js/screens/home.js - the Great Split's proof case (docs/archive/OVERHAUL.md
 // section 9, F2). Imported at the top of this file.
 
 // ---- "M" — the personal hub ("your space") ---------------------------------
@@ -569,7 +569,7 @@ export function everythingScreen() {
 
 // Explore tab: the geographic front door. A tap on a country opens that country's hub —
 // country-wide history, culture, guide and cities — and (from Wave 2) its regions map.
-// Explore E1/E2 (OVERHAUL.md section 11): a REAL signal, not just a stored default, that
+// Explore E1/E2 (docs/archive/OVERHAUL.md section 11): a REAL signal, not just a stored default, that
 // tells Explore which country to land on without asking. Home's inferPhase() established
 // the same convention (INFER_IN_REGION_KM) — deliberately stricter than getActiveCountry(),
 // which always holds a value (defaults to 'th' via detectCountryId()) and so would never
@@ -641,7 +641,7 @@ export function fitsYourTripSection(cc) {
 // the reason. Deliberately narrower than the 62-city weather tier: real, attributable crowd and
 // price sourcing (Wikivoyage, Bangkok Post, official Angkor Enterprise ticket-sales figures
 // reported by Cambodian outlets, Laos's own tourism-promotion site) exists for 4 countries and
-// 4 cities, not 62 — see MEKONGING_REFACTOR_TODO.md Priority 10.2 for the sourcing account. A
+// 4 cities, not 62 - see docs/archive/MEKONGING_REFACTOR_TODO.md Priority 10.2 for the sourcing account. A
 // city override wins over its country's general figure; a country with no distinct PRICE fact
 // (Laos) shows crowds alone rather than a forced or invented one — the same "no source, no
 // claim" rule the weather tiers already hold to. Each line carries its own sourcesNote() rather

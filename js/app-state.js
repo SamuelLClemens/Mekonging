@@ -1,5 +1,5 @@
 // Cross-cutting state read or written by nearly every screen in main.js, and by every
-// section module extracted out of it (js/screens/*.js — see OVERHAUL.md section 2). Lives
+// section module extracted out of it (js/screens/*.js - see docs/archive/OVERHAUL.md section 2). Lives
 // here, not in main.js, specifically so a screen module never has to import main.js to reach
 // it — that would create a circular-import web as each section leaves the file in turn.
 //

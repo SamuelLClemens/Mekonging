@@ -316,3 +316,7 @@ a.rc-top-row:hover, a.rc-top-row:focus-visible { border-color: var(--ink-soft); 
 .map-search:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 /* MK-P2: arrows that point along the reading direction flip in a right-to-left language. */
 html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .back > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+/* MK-D6: one baseline keyboard focus ring, 2 px in the page ink so it reads on light and dark skins. Zero-specificity
+   (:where) so a screen's own ring still wins; the three form-field rules below replace `outline: none` that left only a border change. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.search:focus-visible, .field input:focus-visible, .field select:focus-visible, .ta:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

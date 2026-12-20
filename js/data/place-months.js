@@ -1,6 +1,6 @@
 // Place-tier "when to go" — the finest of the app's three month tiers, layered on top of the
 // city tier (js/data/history.js) by `placeWhen()` in render-utils.js, which itself falls back
-// to the region tier (js/data/zones.js) where a caller has one. See MEKONGING_REFACTOR_TODO.md
+// to the region tier (js/data/zones.js) where a caller has one. See docs/archive/MEKONGING_REFACTOR_TODO.md
 // Priority 10.1 for why this tier exists and how it was scoped.
 //
 // Deliberately small and hand-picked, not derived in bulk: of the app's 808 place records,

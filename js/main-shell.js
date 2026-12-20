@@ -338,7 +338,7 @@ export function setBlobThumb(img, key) {
 // tapped into one of them from Explore saw Places light up as active instead. Re-triaged
 // under the user's own definitions: Places = what is around you right now, Explore = where
 // could I go / country-wide reference. No screen moved, no link changed — only which bottom
-// tab claims it. See UX_OVERHAUL_PROMPT.md W5b, task #194.
+// tab claims it. See docs/archive/UX_OVERHAUL_PROMPT.md W5b, task #194.
 const TAB_FOR_HEAD = {
   // Explore = the geographic drill-down: country → region → city, plus the country-wide
   // reading (history, culture, country guide) reached by tapping into a country, plus every

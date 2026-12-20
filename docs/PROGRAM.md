@@ -1,7 +1,7 @@
 # Program, open work, the style refinement and the feature backlog (session 0, 2026-10-25)
 
-Written by session 0 of `BEST_TOOL_PROMPT.md`, against `origin/feat/scaffold-bangkok-slice` at e98f4a7 (`mk-v0.649.0`).
-Between 1e98e6f (PR #133) and e98f4a7 only `BEST_TOOL_PROMPT.md` and `CLAUDE.md` changed, so the shipped files are the
+Written by session 0 of `docs/archive/BEST_TOOL_PROMPT.md`, against `origin/feat/scaffold-bangkok-slice` at e98f4a7 (`mk-v0.649.0`).
+Between 1e98e6f (PR #133) and e98f4a7 only `docs/archive/BEST_TOOL_PROMPT.md` and `CLAUDE.md` changed, so the shipped files are the
 ones #133 measured. Every slice that closes an item below updates this file in its own PR.
 F2 (2026-10-26, `mk-v0.650.0`) updated sections 2 to 4: decision 23 is done, `check-offline-boot` runs in CI, and 4.4 gained
 two defects found on the way (the automatic trail's far-off name, and the offline map outside the region).
@@ -496,7 +496,7 @@ fixes (Q3 to Q7).
 ## 6. The feature backlog (ranked, 15 slices)
 
 Score = value x confidence / cost, where value and confidence run from 1 to 5 and cost is in sessions. Every slice
-follows `BEST_TOOL_PROMPT.md` §8 (the definition of done). Every published fact carries a real, checked URL; the URLs
+follows `docs/archive/BEST_TOOL_PROMPT.md` §8 (the definition of done). Every published fact carries a real, checked URL; the URLs
 under "Sources" are where to start, and each slice confirms they load before it cites them. No slice adds a third-party
 host to the running app.
 

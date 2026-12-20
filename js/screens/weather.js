@@ -1,5 +1,5 @@
 // Weather screens: full forecast, and the Home/place-card watch-face widget (wxVizCard).
-// Extracted from main.js (module-split, see MASTER_BUILD_PROMPT.md) — the DATA/fetch layer
+// Extracted from main.js (module-split, see docs/archive/MASTER_BUILD_PROMPT.md) - the DATA/fetch layer
 // stays in js/weather.js; this is the RENDERING layer only. The selected city (weatherKey)
 // lives in js/weather-ui.js so that main.js's nearby-weather card and js/screens/places.js can
 // seed it via seedWeatherKey() without loading this screen; weatherSeededHash below stays

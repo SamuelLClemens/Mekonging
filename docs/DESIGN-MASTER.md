@@ -393,7 +393,7 @@ MK-PH (real-phone check: Home Screen update, safe areas, airplane mode).
 
 - `docs/AUDIT-2026-12-17.md` and `docs/DESIGN-LEADERS.md` (exist on `origin/feat/scaffold-bangkok-slice`
   per the shared plan; absent from this checkout). Figures from them are quoted second-hand and marked ESTIMATED.
-- `VISUAL_DIRECTION_PROMPT.md`, `REDESIGN_PROMPT.md`, `UX_OVERHAUL_PROMPT.md`, `OVERHAUL.md`, other root
+- `VISUAL_DIRECTION_PROMPT.md`, `REDESIGN_PROMPT.md`, `docs/archive/UX_OVERHAUL_PROMPT.md`, `docs/archive/OVERHAUL.md`, other root
   planning files, `docs/PROGRAM.md`, `docs/SUBSESSIONS.md`, `docs/IDEAS.md`, `docs/LAUNCH.md`,
   `docs/EXCHANGE.md`: present in this checkout, not read for this master. The shared plan says older
   redesign prompts need reconciling with `DESIGN_SYSTEM.md`; that reconciliation is NOT done here.
