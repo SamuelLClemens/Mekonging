@@ -1,6 +1,6 @@
 import { store, save, ensureDurability, getLastFix } from './state.js';
 import { getActiveCountry, teardownLiveScreen } from './app-state.js';
-// Home is the Great Split's proof case (OVERHAUL.md section 9, F2) — the first screen
+// Home is the Great Split's proof case (docs/archive/OVERHAUL.md section 9, F2) - the first screen
 // physically moved out of main.js. It reaches back in for shared helpers (a circular
 // import, safe because every one of them is only read inside a function body, never at
 // module-evaluation time — see js/data/regions.js's lazy-load fact 2 for the same reasoning).
@@ -345,7 +345,7 @@ const ROUTE_DATA = {
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.731.0';
+export const APP_VERSION = 'mk-v0.732.0';
 
 // In-app back stack so "‹ Back" returns to the screen you actually came FROM, not a
 // hardcoded parent (fixes "I opened this from Search and Back sent me somewhere I never

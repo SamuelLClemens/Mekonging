@@ -1,7 +1,7 @@
 // Shared, stateless render/format helpers used across nearly every screen in main.js
 // (home, places, weather, journal, day-suggestions, best-of, board...). Extracted from
 // main.js to shrink the file every future edit has to load — pure functions only, no
-// screen logic. See MASTER_BUILD_PROMPT.md / plan history for the extraction rationale.
+// screen logic. See docs/archive/MASTER_BUILD_PROMPT.md / plan history for the extraction rationale.
 
 import { h, fmtDistance, compass, bearing, mapsUrl, haversineKm } from './util.js';
 import { store, getLastFix } from './state.js';
@@ -724,7 +724,7 @@ export function personalScore(p) {
 // "When to go", resolved for one place — the finest tier that actually has data for it, in
 // order: PLACE_MONTHS (this record's own visiting-window sentence, rare), the CITY's bestTime
 // (js/data/history.js, covers 62 cities and 81% of all place records), then the REGION's
-// bestMonths (js/data/zones.js) if the caller supplies one — see MEKONGING_REFACTOR_TODO.md
+// bestMonths (js/data/zones.js) if the caller supplies one - see docs/archive/MEKONGING_REFACTOR_TODO.md
 // Priority 10.1 for why the tiers stop there rather than resolving the region internally.
 //
 // `zone` is OPTIONAL and deliberately not resolved in here: doing so needs point-in-polygon

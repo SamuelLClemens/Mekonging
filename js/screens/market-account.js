@@ -12,6 +12,7 @@
 // Personal values (email, display name) are marked data-no-i18n and data-no-mt, so the
 // interface translation never rewrites them and machine translation never sends them anywhere.
 
+import { showError, clearError } from '../field-error.js';
 import { h } from '../util.js';
 import { store } from '../state.js';
 import { confirmAction, netMode, setNetMode, online } from '../ui-widgets.js';
@@ -199,12 +200,12 @@ function signInForm(body, message) {
       e.preventDefault();
       const addr = email.value.trim();
       const nm = name.value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) { err.textContent = marketErrorText({ code: 'email_invalid' }); email.focus(); return; }
-      if (nm.length < 1 || nm.length > 40) { err.textContent = marketErrorText({ code: 'name_length' }); name.focus(); return; }
-      if (!adult.box.checked) { err.textContent = marketErrorText({ code: 'adult_required' }); return; }
-      if (!terms.box.checked) { err.textContent = 'Accept the closed-beta terms to join.'; return; }
-      if (!token) { err.textContent = marketErrorText({ code: 'captcha_missing' }); return; }
-      err.textContent = '';
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) { showError(err, marketErrorText({ code: 'email_invalid' }), email); email.focus(); return; }
+      if (nm.length < 1 || nm.length > 40) { showError(err, marketErrorText({ code: 'name_length' }), name); name.focus(); return; }
+      if (!adult.box.checked) { showError(err, marketErrorText({ code: 'adult_required' }), adult.box); return; }
+      if (!terms.box.checked) { showError(err, 'Accept the closed-beta terms to join.', terms.box); return; }
+      if (!token) { showError(err, marketErrorText({ code: 'captcha_missing' })); return; }
+      clearError(err);
       submit.disabled = true;
       submit.textContent = 'Sending…';
       requestCode(addr, token).then(() => {
@@ -213,7 +214,7 @@ function signInForm(body, message) {
         pendingJoin = { name: nm, avatar: cardAvatar() };
         show(body, codeForm(body));
       }, (e2) => {
-        err.textContent = errText(e2);
+        showError(err, errText(e2));
         submit.disabled = false;
         submit.textContent = 'Email me a code';
         captcha.ctl.reset();   // a Turnstile token works once
@@ -255,12 +256,12 @@ function codeForm(body, message) {
       e.preventDefault();
       const digits = code.value.replace(/\D/g, '');
       // Supabase's code length is set per project (6 to 10 digits); the email shows it.
-      if (digits.length < 6 || digits.length > 10) { err.textContent = marketErrorText({ code: 'code_wrong' }); code.focus(); return; }
-      err.textContent = '';
+      if (digits.length < 6 || digits.length > 10) { showError(err, marketErrorText({ code: 'code_wrong' }), code); code.focus(); return; }
+      clearError(err);
       submit.disabled = true;
       submit.textContent = 'Signing in…';
       verifyCode(sentTo, digits).then(() => afterSignIn(body), (e2) => {
-        err.textContent = errText(e2);
+        showError(err, errText(e2));
         submit.disabled = false;
         submit.textContent = 'Sign in';
       });
@@ -335,9 +336,9 @@ function joinForm(body, message) {
     onsubmit: (e) => {
       e.preventDefault();
       const nm = name.value.trim();
-      if (nm.length < 1 || nm.length > 40) { err.textContent = marketErrorText({ code: 'name_length' }); name.focus(); return; }
-      if (!adult.box.checked) { err.textContent = marketErrorText({ code: 'adult_required' }); return; }
-      if (!terms.box.checked) { err.textContent = 'Accept the closed-beta terms to join.'; return; }
+      if (nm.length < 1 || nm.length > 40) { showError(err, marketErrorText({ code: 'name_length' }), name); name.focus(); return; }
+      if (!adult.box.checked) { showError(err, marketErrorText({ code: 'adult_required' }), adult.box); return; }
+      if (!terms.box.checked) { showError(err, 'Accept the closed-beta terms to join.', terms.box); return; }
       submit.disabled = true;
       pendingJoin = { name: nm, avatar: cardAvatar() };
       afterSignIn(body);
@@ -380,7 +381,7 @@ function accountCard(body, me) {
           : 'Your Market account is deleted. The double-check could not reach the server.'),
         backToBoard(),
       ])), (e) => {
-        err.textContent = errText(e);
+        showError(err, errText(e));
         del.disabled = false;
         del.textContent = 'Delete my account';
       });

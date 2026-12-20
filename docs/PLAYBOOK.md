@@ -22,7 +22,7 @@ tool: follow it, and add to it. Max 100 lines; move detail into a `docs/` file a
 - Open items and feature backlog: `docs/PROGRAM.md`. Guards and why each exists: `scripts/README.md`.
 - Look: `DESIGN_SYSTEM.md`, `js/theme.js`, `css/style-base.css`. Navigation: `js/nav-groups.js`.
 - 375 px audit: `tools/audit-375/README.md`. Rollback: `docs/ROLLBACK.md`.
-- Skip: `MASTER_BUILD_PROMPT.md`, `OVERHAUL.md`, `UX_OVERHAUL_PROMPT.md`, `MEKONGING_REFACTOR_*`, `AUDIT_REPORT.md` (history). Never edit `Mekonging Xcode/`.
+- Skip: `docs/archive/MASTER_BUILD_PROMPT.md`, `docs/archive/OVERHAUL.md`, `docs/archive/UX_OVERHAUL_PROMPT.md`, `docs/archive/MEKONGING_REFACTOR_*`, `docs/archive/AUDIT_REPORT.md` (history). Never edit `Mekonging Xcode/`.
 
 ## 3. Run it locally
 ```bash
@@ -63,6 +63,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
 - Overpass and some hosts fail from this machine: test an OSM lane on a dozen places first.
 - Rerun `fetch-place-photos.py` before reviewing: a failed lookup is not "no article".
 - 2026-12-19: Slices list edge cases: offline and stale data, device time zone against the destination, unsaved typed input on update. Before launch run /security-review. Source: one video (tool radar, global rules section 11), ESTIMATED; vet any plugin before install and ask the owner first.
+- 2026-12-20 (MK-D6): `scripts/test-units.mjs` runs under `jsc -m` (state migration, place merges, service worker; `check-units.py` wraps it). A form error goes through `showError(err, text, field)` in `js/field-error.js` (aria-invalid plus aria-describedby). A new CSP host also needs its name in `scripts/check-csp-hosts.py` NAMES and in the Help source list. `docs/LICENCES.md` is generated: `python3 scripts/check-licences.py --write` after a photo or sound change. The 8 history files moved to `docs/archive/`.
 
 ## 8. Needs the owner
 - Supabase SQL is run by the owner in the SQL editor (no Postgres here).

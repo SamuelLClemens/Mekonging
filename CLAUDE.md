@@ -64,7 +64,7 @@ relevant section of the docs below, not the whole repo.
 
 ## Guards (run before every commit; CI runs the same list)
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens css-order font-sizes tap-targets icons emergency-world keepalive uptime freshness border-status visa-days share-tags storage-keys em-dash copy-rules file-sizes innerhtml; do
+for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens css-order font-sizes tap-targets icons emergency-world keepalive uptime freshness border-status visa-days share-tags storage-keys em-dash copy-rules file-sizes innerhtml csp-hosts estimated fact-labels teal-text licences units; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -146,8 +146,8 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 
 ## Docs map (most are history; read only what the task names)
 - `docs/ROLLBACK.md`: uptime check, rollback steps, Supabase backup note. `scripts/README.md`: the guards. `tools/audit-375/README.md`: the one-command 375 px audit. `DESIGN_SYSTEM.md` and `VISUAL_DIRECTION_PROMPT.md`: theme, all four phases merged.
-- `AUDIT_REPORT.md` section 7: the 11 audit slices (all merged). `WORK_ORDER.md`: the 15-item owner list in slices.
-- `BEST_TOOL_PROMPT.md`: the program prompt for session 0. Its output, `docs/PROGRAM.md`, holds the open-item register, the style brief and the feature backlog (T1 to T15); every slice updates it. `MASTER_BUILD_PROMPT.md`, `OVERHAUL.md`, `UX_OVERHAUL_PROMPT.md`, `MEKONGING_REFACTOR_*`: earlier planning, now history.
+- `docs/archive/AUDIT_REPORT.md` section 7: the 11 audit slices (all merged). `WORK_ORDER.md`: the 15-item owner list in slices.
+- `docs/archive/BEST_TOOL_PROMPT.md`: the program prompt for session 0. Its output, `docs/PROGRAM.md`, holds the open-item register, the style brief and the feature backlog (T1 to T15); every slice updates it. `docs/archive/MASTER_BUILD_PROMPT.md`, `docs/archive/OVERHAUL.md`, `docs/archive/UX_OVERHAUL_PROMPT.md`, `docs/archive/MEKONGING_REFACTOR_*`: earlier planning, now history.
 
 ## Open items
 - A full multi-country offline routing engine is wanted by the owner but unscoped (a Valhalla-WASM spike was 10 MB with

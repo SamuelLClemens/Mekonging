@@ -7,6 +7,7 @@
 // The form never touches the journal, the trip plan or the trail itself: it hands { city, first, last,
 // lat, lng, cc } to onSave(), and js/trail.js (editJourneyStop, addTrailStop) decides where that lives.
 import { h } from '../util.js';
+import { showError, clearError } from '../field-error.js';
 import { field, locationSelect, spotForKey } from '../ui-widgets.js';
 import { getLastFix, todayKey } from '../state.js';
 
@@ -49,7 +50,7 @@ export function stopForm({ heading, stop = null, note = '', map, describe, submi
     if (!nameTouched) nameIn.value = p.city || '';
     map.pin({ city: text, lat: p.lat, lng: p.lng });
     if (fly) map.fly(p);
-    err.textContent = '';
+    clearError(err);
     form.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   const fromPoint = (pt) => {
@@ -108,10 +109,10 @@ export function stopForm({ heading, stop = null, note = '', map, describe, submi
 
   function save() {
     const city = nameIn.value.trim();
-    if (!stop && !loc) { err.textContent = 'Choose a place: search, drop a pin on the map, or tap “I am here”.'; return; }
-    if (!city) { err.textContent = 'Name this stop.'; nameIn.focus(); return; }
-    if (!dateIn.value) { err.textContent = 'Set when you arrived.'; return; }
-    if (dateOut.value && dateOut.value < dateIn.value) { err.textContent = 'The leave date is before the arrive date.'; return; }
+    if (!stop && !loc) { showError(err, 'Choose a place: search, drop a pin on the map, or tap “I am here”.'); return; }
+    if (!city) { showError(err, 'Name this stop.', nameIn); nameIn.focus(); return; }
+    if (!dateIn.value) { showError(err, 'Set when you arrived.', dateIn); return; }
+    if (dateOut.value && dateOut.value < dateIn.value) { showError(err, 'The leave date is before the arrive date.', dateOut); return; }
     stopPick();
     onSave({
       city, first: dateIn.value, last: dateOut.value || dateIn.value,

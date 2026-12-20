@@ -4,7 +4,7 @@
 // get there, and see what's worth doing once you land. Reached from Home's
 // nextStopNudgeChip() (home.js) and nothing else builds a second version of any of this:
 // every section below composes an existing tool rather than inventing one (design principle
-// 7, UX_OVERHAUL_PROMPT.md W2).
+// 7, docs/archive/UX_OVERHAUL_PROMPT.md W2).
 //
 // Five sections, in order: where you are (one line) → where next (Explore's own mini
 // itinerary builder, whereNextSection, main.js task #138, reused verbatim) → getting there

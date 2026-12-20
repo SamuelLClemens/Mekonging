@@ -86,7 +86,7 @@ const FIRSTAID_SOURCES = [
   { org: 'IFRC / Red Cross first aid', url: 'https://www.ifrc.org/our-work/health-and-care/first-aid' },
 ];
 const HOSP_SOURCES = [
-  { org: 'Joint Commission International (hospital accreditation)', url: 'https://www.jointcommissioninternational.org' },
+  { org: 'Joint Commission International (accreditation directory: check each hospital there)', url: 'https://www.jointcommissioninternational.org' },
 ];
 // Solo & women travellers — practical, non-alarmist guidance. General advice reflects
 // mainstream travel-safety consensus; per-country notes cover the region's real risks

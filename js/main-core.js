@@ -572,7 +572,7 @@ export function sectionTile(x) {
 }
 
 // Order is home, talk, you, places, explore, market — You sits in the centre slot of the first
-// five, the easiest thumb reach on a phone (UX_OVERHAUL_PROMPT.md §5 W5a); Market was added after
+// five, the easiest thumb reach on a phone (docs/archive/UX_OVERHAUL_PROMPT.md §5 W5a); Market was added after
 // Explore so the five keep their order (docs/EXCHANGE.md §11).
 export const TABS = [
   { id: 'home', hash: '#home', label: 'Home', svg: ICON.home },

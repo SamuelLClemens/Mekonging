@@ -1,6 +1,6 @@
 // Budget & Expenses — categories, budget target, donut chart, spend trend, cash withdrawals,
 // and the "Log an expense" card shared by this screen, My Trip, and Home's quick-spend.
-// Extracted from main.js (module split, see MASTER_BUILD_PROMPT.md / OVERHAUL.md) — a fully
+// Extracted from main.js (module split, see docs/archive/MASTER_BUILD_PROMPT.md / docs/archive/OVERHAUL.md) - a fully
 // contiguous 666-line block with exactly five outside call-in points, none of which touch
 // map/GPS/live-teardown infra, unlike the far more entangled Places screen (deferred).
 import { store, save, addBudgetItem, updateBudgetItem, deleteBudgetItem, addWithdrawal, updateWithdrawal, deleteWithdrawal, todayKey } from '../state.js';
