@@ -64,6 +64,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
 - Rerun `fetch-place-photos.py` before reviewing: a failed lookup is not "no article".
 - 2026-12-19: Slices list edge cases: offline and stale data, device time zone against the destination, unsaved typed input on update. Before launch run /security-review. Source: one video (tool radar, global rules section 11), ESTIMATED; vet any plugin before install and ask the owner first.
 - 2026-12-20 (MK-D6): `scripts/test-units.mjs` runs under `jsc -m` (state migration, place merges, service worker; `check-units.py` wraps it). A form error goes through `showError(err, text, field)` in `js/field-error.js` (aria-invalid plus aria-describedby). A new CSP host also needs its name in `scripts/check-csp-hosts.py` NAMES and in the Help source list. `docs/LICENCES.md` is generated: `python3 scripts/check-licences.py --write` after a photo or sound change. The 8 history files moved to `docs/archive/`.
+- 2026-12-20 (MK-D5): measure speed with `docs/PERF-MK-D5.md` method (375 px, CPU 4x, 1.6 Mbit, gzip server, interleaved, noise stated). One bundled CSS file made FCP worse (1.2 to 2.5 s); preloads equal the eager import graph; MapLibre, precache and photos were already lazy. `_headers` is inert on GitHub Pages.
 
 ## 8. Needs the owner
 - Supabase SQL is run by the owner in the SQL editor (no Postgres here).
