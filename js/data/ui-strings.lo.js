@@ -1096,6 +1096,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'ສິ່ງທີ່ຂາຍພຽງແຕ່ເປັນ “ແບບໂຄເຊີ” ບໍ່ໄດ້ຮັບການຮັບຮອງວ່າເປັນໂຄເຊີ.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'ພາບສະແນບຊັອດຄະແນນຂອງບຸກຄົນທີສາມ, ສຳເນົາຈາກແຕ່ລະເວັບໄຊໃນວັນທີທີ່ສະແດງ. ແຕະເວັບໄຊເພື່ອເບິ່ງຄະແນນປັດຈຸບັນ.',
     'Recording credit:': 'ເຄຣດິດການບັນທຶກສຽງ:',
+    'Kosher options (unverified list)': 'ທາງເລືອກໂຄເຊີ (ລາຍການທີ່ຍັງບໍ່ໄດ້ກວດສອບ)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

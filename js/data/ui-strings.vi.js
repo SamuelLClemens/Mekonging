@@ -1118,6 +1118,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Bất cứ thứ gì chỉ được bán là “kiểu kosher” đều không có chứng nhận kosher.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Ảnh chụp điểm số của bên thứ ba, sao chép từ từng trang vào ngày hiển thị. Chạm vào trang để xem điểm trực tiếp.',
     'Recording credit:': 'Ghi công bản thu:',
+    'Kosher options (unverified list)': 'Lựa chọn kosher (danh sách chưa xác minh)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

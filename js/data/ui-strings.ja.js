@@ -946,7 +946,7 @@ export const STRINGS = {
     'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'このコーシャのリストは未確認で、コミュニティによるリストです(情報提供のみ。お店またはラビにご確認ください)。',
     'Anything sold only as “kosher-style” is not certified kosher.': '「コーシャ風」とだけ販売されているものは、コーシャ認証を受けていません。',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': '第三者のスコアのスナップショットです。表示された日付に各サイトからコピーしました。最新のスコアはサイトをタップしてください。',
-    'Recording credit:': '録音のクレジット:',
+    'Recording credit:': '録音のクレジット:', 'Kosher options (unverified list)': 'コーシャの選択肢（未確認リスト）',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -1132,6 +1132,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Усе, що продається лише як «у кошерному стилі», не має сертифіката кошерності.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Знімки оцінок сторонніх сайтів, скопійовані з кожного сайту на вказану дату. Торкніться сайту, щоб побачити актуальну оцінку.',
     'Recording credit:': 'Автор запису:',
+    'Kosher options (unverified list)': 'Кошерні варіанти (неперевірений список)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

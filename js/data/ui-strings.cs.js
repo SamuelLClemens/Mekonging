@@ -1122,6 +1122,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Cokoli prodávané jen jako „kosher-style“ není certifikované jako košer.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Snímky hodnocení třetích stran, zkopírované z každého webu k uvedenému datu. Klepnutím na web zobrazíte aktuální hodnocení.',
     'Recording credit:': 'Zdroj nahrávky:',
+    'Kosher options (unverified list)': 'Možnosti košer jídla (neověřený seznam)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -1143,7 +1143,7 @@ export const STRINGS = {
     'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Diese Koscher-Liste ist UNGEPRÜFT, eine Community-Liste (nur zur Information; fragen Sie beim Lokal oder bei Ihrem Rabbiner nach).',
     'Anything sold only as “kosher-style” is not certified kosher.': 'Alles, was nur als „koscher-style“ verkauft wird, ist nicht als koscher zertifiziert.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Bewertungs-Momentaufnahmen von Drittanbietern, am angezeigten Datum von der jeweiligen Seite kopiert. Tippen Sie auf eine Seite für die aktuelle Bewertung.',
-    'Recording credit:': 'Aufnahme von:',
+    'Recording credit:': 'Aufnahme von:', 'Kosher options (unverified list)': 'Koschere Optionen (ungeprüfte Liste)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
