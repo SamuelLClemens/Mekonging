@@ -1096,6 +1096,11 @@ export const STRINGS = {
     'Trailblazer': 'ผู้บุกเบิกเส้นทาง', 'Navigator': 'นักนำทาง', 'Globetrotter': 'นักเดินทางรอบโลก',
     'Voyager': 'นักเดินทางไกล', 'Pioneer': 'ผู้บุกเบิก', 'Legend': 'ตำนาน', 'Mekong Master': 'ปรมาจารย์แห่งแม่น้ำโขง',
     'Map tiles need a connection. The list below works offline.': 'แผนที่ต้องใช้อินเทอร์เน็ต รายการด้านล่างใช้งานแบบออฟไลน์ได้',
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'ยังไม่ได้ตรวจสอบ เป็นรายชื่อจากชุมชน (เพื่อเป็นข้อมูลเท่านั้น โปรดสอบถามที่สถานที่นั้นหรือแรบบีของคุณ)',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'รายชื่อโคเชอร์นี้ยังไม่ได้ตรวจสอบ เป็นรายชื่อจากชุมชน (เพื่อเป็นข้อมูลเท่านั้น โปรดสอบถามที่สถานที่นั้นหรือแรบบีของคุณ)',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'สิ่งที่ขายเพียงในชื่อ “สไตล์โคเชอร์” ไม่ได้รับการรับรองว่าเป็นโคเชอร์',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'ภาพรวมคะแนนจากบุคคลที่สาม คัดลอกจากแต่ละเว็บไซต์ในวันที่แสดง แตะที่เว็บไซต์เพื่อดูคะแนนล่าสุด',
+    'Recording credit:': 'เครดิตการบันทึกเสียง:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

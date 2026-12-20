@@ -284,6 +284,7 @@ export function externalRatingsCard(p) {
       ]));
     }
     if (own > 0) card.append(extRow('You', `${starsStr(own)} ${own.toFixed(1)}`));
+    if (ext.length) card.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-1) 0' }, 'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.'));
     ext.forEach((e) => {
       const st = extStars(e.score, e.scale);
       const cnt = e.count ? ` · ${Number(e.count).toLocaleString()} reviews` : '';

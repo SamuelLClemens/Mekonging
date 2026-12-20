@@ -1117,6 +1117,11 @@ export const STRINGS = {
     'Trailblazer': 'Průkopník cest', 'Navigator': 'Navigátor', 'Globetrotter': 'Světoběžník', 'Voyager': 'Cestovatel',
     'Pioneer': 'Průkopník', 'Legend': 'Legenda', 'Mekong Master': 'Mistr Mekongu',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'NEOVĚŘENO, komunitní seznam (informativní; ověřte si u daného místa nebo u svého rabína).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Tento košer seznam je NEOVĚŘENÝ, komunitní seznam (informativní; ověřte si u daného místa nebo u svého rabína).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'Cokoli prodávané jen jako „kosher-style“ není certifikované jako košer.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Snímky hodnocení třetích stran, zkopírované z každého webu k uvedenému datu. Klepnutím na web zobrazíte aktuální hodnocení.',
+    'Recording credit:': 'Zdroj nahrávky:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -1117,6 +1117,11 @@ export const STRINGS = {
     'Trailblazer': 'អ្នកបើកផ្លូវ', 'Navigator': 'អ្នកនាំផ្លូវ', 'Globetrotter': 'អ្នកធ្វើដំណើរជុំវិញពិភពលោក',
     'Voyager': 'អ្នកធ្វើដំណើរឆ្ងាយ', 'Pioneer': 'អ្នកត្រួសត្រាយ', 'Legend': 'រឿងព្រេង',
     'Mekong Master': 'ម្ចាស់ជំនាញមេគង្គ', 'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'មិនទាន់បានផ្ទៀងផ្ទាត់ ជាបញ្ជីរបស់សហគមន៍ (សម្រាប់ព័ត៌មានប៉ុណ្ណោះ សូមសួរកន្លែងនោះ ឬរ៉ាប៊ីរបស់អ្នក)។',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'បញ្ជីអាហារកូស៊ែរនេះមិនទាន់បានផ្ទៀងផ្ទាត់ ជាបញ្ជីរបស់សហគមន៍ (សម្រាប់ព័ត៌មានប៉ុណ្ណោះ សូមសួរកន្លែងនោះ ឬរ៉ាប៊ីរបស់អ្នក)។',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'អ្វីដែលលក់ថាជា «ស្ទីលកូស៊ែរ» ប៉ុណ្ណោះ មិនមានវិញ្ញាបនបត្រកូស៊ែរទេ។',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'រូបថតពិន្ទុរបស់ភាគីទីបី ចម្លងពីគេហទំព័រនីមួយៗនៅថ្ងៃដែលបង្ហាញ។ ចុចលើគេហទំព័រដើម្បីមើលពិន្ទុបច្ចុប្បន្ន។',
+    'Recording credit:': 'ឥណទានសំឡេងថត៖',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

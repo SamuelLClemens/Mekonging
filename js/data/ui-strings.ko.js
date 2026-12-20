@@ -948,6 +948,11 @@ export const STRINGS = {
     'New level: {0}': '새 레벨: {0}', 'Explorer': '탐험가', 'Pathfinder': '길잡이', 'Trailblazer': '길을 여는 사람',
     'Navigator': '항해사', 'Globetrotter': '세계 여행자', 'Voyager': '먼 길의 여행자', 'Pioneer': '개척자', 'Legend': '전설',
     'Mekong Master': '메콩 마스터', 'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': '미확인, 커뮤니티 목록입니다(정보 제공용. 해당 장소나 랍비에게 확인하세요).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': '이 코셔 목록은 미확인 커뮤니티 목록입니다(정보 제공용. 해당 장소나 랍비에게 확인하세요).',
+    'Anything sold only as “kosher-style” is not certified kosher.': '\'코셔 스타일\'로만 판매되는 것은 코셔 인증을 받은 것이 아닙니다.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': '제3자 점수 스냅샷으로, 표시된 날짜에 각 사이트에서 복사했습니다. 실시간 점수는 사이트를 탭하세요.',
+    'Recording credit:': '녹음 출처:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

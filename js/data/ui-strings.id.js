@@ -1136,6 +1136,11 @@ export const STRINGS = {
     'Trailblazer': 'Pembuka jalan', 'Navigator': 'Navigator', 'Globetrotter': 'Pengeliling dunia',
     'Voyager': 'Pengembara', 'Pioneer': 'Perintis', 'Legend': 'Legenda', 'Mekong Master': 'Master Mekong',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'BELUM DIVERIFIKASI, daftar dari komunitas (hanya informasi; tanyakan ke tempatnya atau rabi Anda).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Daftar makanan kosher ini BELUM DIVERIFIKASI, daftar dari komunitas (hanya informasi; tanyakan ke tempatnya atau rabi Anda).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'Apa pun yang dijual hanya sebagai “gaya kosher” tidak bersertifikat kosher.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Cuplikan skor pihak ketiga, disalin dari tiap situs pada tanggal yang ditampilkan. Ketuk situs untuk skor terbaru.',
+    'Recording credit:': 'Kredit rekaman:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

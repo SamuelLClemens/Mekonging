@@ -1108,6 +1108,11 @@ export const STRINGS = {
     'Trailblazer': 'পথ তৈরির কারিগর', 'Navigator': 'নাবিক', 'Globetrotter': 'বিশ্বভ্রমণকারী',
     'Voyager': 'দূরের যাত্রী', 'Pioneer': 'অগ্রদূত', 'Legend': 'কিংবদন্তি', 'Mekong Master': 'মেকং ওস্তাদ',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'অযাচাইকৃত, একটি কমিউনিটি তালিকা (শুধু তথ্যের জন্য; জায়গাটির সঙ্গে বা আপনার র‍্যাবাইয়ের সঙ্গে যাচাই করুন)।',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'এই কোশার তালিকাটি অযাচাইকৃত, একটি কমিউনিটি তালিকা (শুধু তথ্যের জন্য; জায়গাটির সঙ্গে বা আপনার র‍্যাবাইয়ের সঙ্গে যাচাই করুন)।',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'শুধু “কোশার-স্টাইল” হিসেবে বিক্রি হওয়া কিছু প্রত্যয়িত কোশার নয়।',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'তৃতীয় পক্ষের স্কোরের স্ন্যাপশট, দেখানো তারিখে প্রতিটি সাইট থেকে কপি করা। সরাসরি স্কোরের জন্য সাইটে ট্যাপ করুন।',
+    'Recording credit:': 'রেকর্ডিংয়ের কৃতজ্ঞতা:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

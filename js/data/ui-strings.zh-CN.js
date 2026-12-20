@@ -903,6 +903,11 @@ export const STRINGS = {
     'Explorer': '探索者', 'Pathfinder': '寻路者', 'Trailblazer': '开路者', 'Navigator': '领航者', 'Globetrotter': '环球旅行者',
     'Voyager': '远行者', 'Pioneer': '先锋', 'Legend': '传奇', 'Mekong Master': '湄公河大师',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': '未经核实,为社区整理的名单(仅供参考;请向店家或您的拉比确认)。',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': '此犹太洁食名单未经核实,为社区整理的名单(仅供参考;请向店家或您的拉比确认)。',
+    'Anything sold only as “kosher-style” is not certified kosher.': '仅以“洁食风格”出售的食品并未获得洁食认证。',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': '第三方评分快照,于所示日期从各网站复制。点按网站可查看实时评分。',
+    'Recording credit:': '录音来源:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

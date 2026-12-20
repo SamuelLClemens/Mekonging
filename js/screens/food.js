@@ -106,7 +106,8 @@ export function foodScreen(country) {
     const fix = getLastFix();
     const kv = nearestFirst(KOSHER, fix);
     const kc = h('div', { class: 'card allergy-card', style: 'margin: var(--sp-3) 0' }, [h('h2', {}, '✡️ Kosher food & Chabad houses')]);
-    kc.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-0h) 0 var(--sp-2)' }, 'In Thailand, Vietnam, Cambodia and Laos, reliably kosher food is served by Chabad houses. Anything sold only as “kosher-style” is not certified kosher — always confirm supervision with the venue.'));
+    kc.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-0h) 0 var(--sp-0h)' }, 'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).'));
+    kc.append(h('p', { class: 'muted tiny', style: 'margin: 0 0 var(--sp-2)' }, 'Anything sold only as “kosher-style” is not certified kosher.'));
     kv.slice(0, 8).forEach((k) => {
       const km = (fix && fix.lat != null) ? haversineKm(fix, { lat: k.lat, lng: k.lng }) : null;
       kc.append(h('div', { style: 'margin: var(--sp-1h) 0' }, [
@@ -307,7 +308,8 @@ export function dietEatCard(cc, fix, opts) {
     card.append(h('h3', { style: 'margin: var(--sp-3) 0 var(--sp-0h)' }, '✡️ Kosher (Chabad houses)'));
     const kv = nearestFirst(KOSHER.filter((k) => k.cc === cc), fix);
     (kv.length ? kv : nearestFirst(KOSHER, fix)).slice(0, 6).forEach((k) => card.append(venueRow(k.name, k.city, k.offer, kmOf(k), null)));
-    card.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-1h) 0 0' }, 'Reliably kosher food is served by Chabad houses. Anything sold only as “kosher-style” is not certified — always confirm supervision.'));
+    card.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-1h) 0 0' }, 'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).'));
+    card.append(h('p', { class: 'muted tiny', style: 'margin: 0' }, 'Anything sold only as “kosher-style” is not certified kosher.'));
   }
   if (wantHalal) {
     card.append(h('h3', { style: 'margin: var(--sp-3) 0 var(--sp-0h)' }, '🕌 Halal'));

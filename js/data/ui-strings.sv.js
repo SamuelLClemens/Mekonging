@@ -1109,6 +1109,11 @@ export const STRINGS = {
     'Trailblazer': 'Vägröjare', 'Navigator': 'Navigatör', 'Globetrotter': 'Globetrotter', 'Voyager': 'Resenär',
     'Pioneer': 'Pionjär', 'Legend': 'Legend', 'Mekong Master': 'Mekongmästare',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'OVERIFIERAD, en lista från samfundet (endast för information; kontrollera med stället eller din rabbin).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Den här koshera listan är OVERIFIERAD, en lista från samfundet (endast för information; kontrollera med stället eller din rabbin).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'Allt som bara säljs som ”kosher-style” är inte certifierat kosher.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Ögonblicksbilder av betyg från tredje part, kopierade från varje webbplats på det visade datumet. Tryck på en webbplats för aktuellt betyg.',
+    'Recording credit:': 'Inspelning av:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

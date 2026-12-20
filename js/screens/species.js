@@ -2,6 +2,7 @@
 import { h } from '../util.js';
 import { photoBlock } from '../render-utils.js';
 import { say, canSay } from '../tts.js';
+import { SOUNDS } from '../lazy-data.js';
 import { NATURE_GROUPS, getSpecies, hasCall, idPinButton, imageSearch, isNatureLoaded, loadNature, mount, playCall, render, topbar } from '../main.js';
 
 export function speciesScreen(id) {
@@ -63,5 +64,8 @@ export function speciesScreen(id) {
 function callControl(s, label) {
   const status = h('div', { class: 'muted', style: 'font-size:13px;margin-top: var(--sp-1)' });
   const btn = h('button', { class: 'btn ghost', onclick: () => playCall(s, btn, status) }, label || '🔊 Hear its call');
-  return h('div', {}, [btn, status]);
+  // The recordist, licence and source of the bundled clip, visible before it is played (MK-W1).
+  const reg = SOUNDS[s.id];
+  const credit = reg && reg.credit ? h('p', { class: 'muted tiny', style: 'margin: var(--sp-1) 0 0' }, [h('span', {}, 'Recording credit:'), ' ', reg.credit]) : null;
+  return h('div', {}, [btn, credit, status]);
 }

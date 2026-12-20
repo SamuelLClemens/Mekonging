@@ -1054,6 +1054,11 @@ export const STRINGS = {
     'Trailblazer': 'פורץ דרך', 'Navigator': 'נווט', 'Globetrotter': 'מטייל עולמי', 'Voyager': 'נוסע למרחקים',
     'Pioneer': 'חלוץ', 'Legend': 'אגדה', 'Mekong Master': 'מאסטר המקונג',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'לא מאומת, רשימה קהילתית (למידע בלבד; בררו במקום או אצל הרב שלכם).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'רשימת הכשרות הזו אינה מאומתת, והיא רשימה קהילתית (למידע בלבד; בררו במקום או אצל הרב שלכם).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'כל מה שנמכר רק כ״בסגנון כשר״ אינו מוסמך ככשר.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'תצלומי מצב של דירוגים מצד שלישי, שהועתקו מכל אתר בתאריך המוצג. הקישו על אתר לדירוג העדכני.',
+    'Recording credit:': 'קרדיט להקלטה:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

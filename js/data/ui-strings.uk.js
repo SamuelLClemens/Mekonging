@@ -1127,6 +1127,11 @@ export const STRINGS = {
     'Trailblazer': 'Першопроходець', 'Navigator': 'Штурман', 'Globetrotter': 'Підкорювач світу',
     'Voyager': 'Мандрівник', 'Pioneer': 'Піонер', 'Legend': 'Легенда', 'Mekong Master': 'Майстер Меконгу',
     'Map tiles need a connection. The list below works offline.': null,
+    'UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'НЕ ПЕРЕВІРЕНО, список від спільноти (лише для довідки; уточніть у самому закладі або у свого рабина).',
+    'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'Цей список кошерних місць НЕ ПЕРЕВІРЕНИЙ, це список від спільноти (лише для довідки; уточніть у самому закладі або у свого рабина).',
+    'Anything sold only as “kosher-style” is not certified kosher.': 'Усе, що продається лише як «у кошерному стилі», не має сертифіката кошерності.',
+    'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Знімки оцінок сторонніх сайтів, скопійовані з кожного сайту на вказану дату. Торкніться сайту, щоб побачити актуальну оцінку.',
+    'Recording credit:': 'Автор запису:',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
