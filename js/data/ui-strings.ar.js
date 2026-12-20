@@ -1084,6 +1084,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'أي طعام يُباع على أنه «على الطريقة الكوشر» فقط ليس معتمدًا كوشر.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'لقطات تقييم من جهات خارجية، منسوخة من كل موقع في التاريخ المعروض. اضغط على الموقع لرؤية التقييم المباشر.',
     'Recording credit:': 'مصدر التسجيل:',
+    'Kosher options (unverified list)': 'خيارات الطعام الكوشر (قائمة غير موثّقة)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

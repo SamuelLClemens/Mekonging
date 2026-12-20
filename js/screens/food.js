@@ -105,7 +105,7 @@ export function foodScreen(country) {
   if ((store.profile.prefs.diet || []).includes('kosher')) {
     const fix = getLastFix();
     const kv = nearestFirst(KOSHER, fix);
-    const kc = h('div', { class: 'card allergy-card', style: 'margin: var(--sp-3) 0' }, [h('h2', {}, '✡️ Kosher food & Chabad houses')]);
+    const kc = h('div', { class: 'card allergy-card', style: 'margin: var(--sp-3) 0' }, [h('h2', {}, [h('span', { 'aria-hidden': 'true' }, '✡️ '), 'Kosher options (unverified list)'])]);
     kc.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-0h) 0 var(--sp-0h)' }, 'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).'));
     kc.append(h('p', { class: 'muted tiny', style: 'margin: 0 0 var(--sp-2)' }, 'Anything sold only as “kosher-style” is not certified kosher.'));
     kv.slice(0, 8).forEach((k) => {
@@ -305,7 +305,7 @@ export function dietEatCard(cc, fix, opts) {
     card.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-1h) 0 0' }, 'These are verified vegetarian/vegan kitchens. General eateries are not checked — confirm on arrival, especially fish sauce, oyster sauce and egg.'));
   }
   if (wantKosher) {
-    card.append(h('h3', { style: 'margin: var(--sp-3) 0 var(--sp-0h)' }, '✡️ Kosher (Chabad houses)'));
+    card.append(h('h3', { style: 'margin: var(--sp-3) 0 var(--sp-0h)' }, [h('span', { 'aria-hidden': 'true' }, '✡️ '), 'Kosher options (unverified list)']));
     const kv = nearestFirst(KOSHER.filter((k) => k.cc === cc), fix);
     (kv.length ? kv : nearestFirst(KOSHER, fix)).slice(0, 6).forEach((k) => card.append(venueRow(k.name, k.city, k.offer, kmOf(k), null)));
     card.append(h('p', { class: 'muted tiny', style: 'margin: var(--sp-1h) 0 0' }, 'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).'));

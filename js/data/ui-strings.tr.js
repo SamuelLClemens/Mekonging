@@ -1129,6 +1129,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Yalnızca “koşer tarzı” olarak satılan hiçbir şey koşer sertifikalı değildir.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Üçüncü taraf puan anlık görüntüleri, gösterilen tarihte her siteden kopyalandı. Güncel puan için bir siteye dokunun.',
     'Recording credit:': 'Kayıt kaynağı:',
+    'Kosher options (unverified list)': 'Koşer seçenekleri (doğrulanmamış liste)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

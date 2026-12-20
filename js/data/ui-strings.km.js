@@ -1122,6 +1122,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'អ្វីដែលលក់ថាជា «ស្ទីលកូស៊ែរ» ប៉ុណ្ណោះ មិនមានវិញ្ញាបនបត្រកូស៊ែរទេ។',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'រូបថតពិន្ទុរបស់ភាគីទីបី ចម្លងពីគេហទំព័រនីមួយៗនៅថ្ងៃដែលបង្ហាញ។ ចុចលើគេហទំព័រដើម្បីមើលពិន្ទុបច្ចុប្បន្ន។',
     'Recording credit:': 'ឥណទានសំឡេងថត៖',
+    'Kosher options (unverified list)': 'ជម្រើសកូស្ហឺរ (បញ្ជីមិនទាន់បានផ្ទៀងផ្ទាត់)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

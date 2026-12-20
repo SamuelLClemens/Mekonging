@@ -1165,6 +1165,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Anumang ibinebenta lang bilang “kosher-style” ay hindi sertipikadong kosher.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Mga snapshot ng marka mula sa ikatlong panig, kinopya mula sa bawat site sa petsang ipinapakita. I-tap ang site para sa live na marka.',
     'Recording credit:': 'Kredito sa recording:',
+    'Kosher options (unverified list)': 'Mga opsyon sa kosher (hindi pa na-verify na listahan)',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',

@@ -1136,6 +1136,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Lo que se vende solo como «estilo kosher» no está certificado como kosher.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Capturas de puntuaciones de terceros, copiadas de cada sitio en la fecha indicada. Toque un sitio para ver la puntuación actual.',
     'Recording credit:': 'Crédito de la grabación:',
+    'Kosher options (unverified list)': 'Opciones kosher (lista sin verificar)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

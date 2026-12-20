@@ -1113,6 +1113,7 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'শুধু “কোশার-স্টাইল” হিসেবে বিক্রি হওয়া কিছু প্রত্যয়িত কোশার নয়।',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'তৃতীয় পক্ষের স্কোরের স্ন্যাপশট, দেখানো তারিখে প্রতিটি সাইট থেকে কপি করা। সরাসরি স্কোরের জন্য সাইটে ট্যাপ করুন।',
     'Recording credit:': 'রেকর্ডিংয়ের কৃতজ্ঞতা:',
+    'Kosher options (unverified list)': 'কোশার খাবারের বিকল্প (যাচাইহীন তালিকা)',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
