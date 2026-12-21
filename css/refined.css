@@ -320,3 +320,36 @@ html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .
    (:where) so a screen's own ring still wins; the three form-field rules below replace `outline: none` that left only a border change. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .search:focus-visible, .field input:focus-visible, .field select:focus-visible, .ta:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Cartographic medallions (MK-D4, direction B): a line icon in a round stamp, ringed and softly tinted from the section's
+   accent (--medal-accent, set by js/icons.js medalNode). The ink is the accent pulled toward --ink, so the glyph clears 3:1
+   (WCAG 1.4.11) on the tint in every skin; colour is never the only cue, each section also has its own glyph. */
+.medal {
+  --m: var(--medal-accent, var(--teal-deep));
+  --medal-d: 1.75rem;
+  position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
+  width: var(--medal-d); height: var(--medal-d); border-radius: 50%; line-height: 1; font-size: 0.95rem;
+  color: color-mix(in srgb, var(--m) 55%, var(--ink));
+  background: color-mix(in srgb, var(--m) 16%, var(--card));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 62%, transparent);
+}
+.medal .icon { --icon-size: 56%; width: 56%; height: 56%; vertical-align: 0; }
+.medal-lg { --medal-d: min(2.5rem, 56px); }
+.medal-lg::after {
+  content: ''; position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--m) 34%, transparent);
+}
+.medal-lg .icon { --icon-stroke: 1.9; }
+/* a door and the Home headings and chips */
+.tile .ic.medal, .door-grid .tile .ic.medal {
+  width: var(--medal-d); height: var(--medal-d); margin-bottom: 0; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 62%, transparent);
+  background: color-mix(in srgb, var(--m) 16%, var(--card)); color: color-mix(in srgb, var(--m) 55%, var(--ink));
+}
+.tile:hover .ic.medal { background: color-mix(in srgb, var(--m) 26%, var(--card)); }
+.tile .ic.medal svg, .door-grid .tile .ic.medal svg { width: 56%; height: 56%; }
+.hg-t { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.status-chip .status-ic { display: inline-grid; line-height: 1; }
+.home-identify-btn { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); }
+.home-identify-btn .medal { background: color-mix(in srgb, var(--on-fill) 90%, transparent); }
+.just-arrived-chip .medal, .status-chip .medal { --medal-d: 1.75rem; }
+@media (forced-colors: active) { .medal { box-shadow: none; border: 1.5px solid CanvasText; color: CanvasText; background: Canvas; } }
