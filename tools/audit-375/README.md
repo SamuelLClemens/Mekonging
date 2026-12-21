@@ -1,5 +1,7 @@
 # tools/audit-375: the 375 px rendered-screen audit
 
+`docs/AUDIT_375.md`, named below, is now in the owner's private folder (see `docs/PLAYBOOK.md`, section 9).
+
 One command measures every route of a tree at 375 x 812 in headless Chrome, in the light and the dark theme, and prints
 the tables of `docs/AUDIT_375.md`: a headline table, a severity table, the findings that repeat, and one table per route
 with both themes. Q1 (2026-10-19) wrote the driver and used it once; Q2 committed it so every later slice can print its
