@@ -87,6 +87,7 @@ export function topbar(title, backHash) {
     backHash ? h('button', { class: 'back', 'aria-label': 'Back', onclick: () => goBack(backHash) },
       [h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'back-label' }, 'Back')]) : null,
     h('h1', {}, title),
+    h('div', { class: 'topbar-tools' }, [
     // Interface language. The control is the flag of the ACTIVE language, so a traveller who
     // reads no English can still see at a glance which language they are in and that tapping
     // here changes it. `data-no-i18n` keeps the translation pass off the flag itself.
@@ -118,6 +119,7 @@ export function topbar(title, backHash) {
     // Persistent safety anchor: emergency help one tap from every screen (kept as the
     // bold red marker so it stands out from the neutral menu icons).
     onSos ? null : h('button', { class: 'topbar-sos', 'aria-label': 'Emergency help', title: 'Emergency help', onclick: () => go('#sos') }, 'SOS'),
+    ]),
   ]);
 }
 

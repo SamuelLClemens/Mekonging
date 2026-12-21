@@ -551,7 +551,7 @@ function quickAccessRow(phase, stored, ctx) {
   if (ctx.wx && ctx.wx.temp != null) {
     const temp = fmtTemp(ctx.wx.temp);
     if (temp) {
-      wxIc = (wmo(ctx.wx.code) || [])[1] || 'cloud-sun';   // the condition emoji is content, so it stays an emoji
+      const cond = (wmo(ctx.wx.code) || [])[1];   // the condition emoji is content: it rides in the text, the ring keeps the line icon
       let rainNote = '';
       const spot = ctx.near ? (ctx.near.place || ctx.near.spot) : null;
       if (spot) {
@@ -559,7 +559,7 @@ function quickAccessRow(phase, stored, ctx) {
         const today = rec && Array.isArray(rec.daily) ? rec.daily[0] : null;
         if (today && today.rainProb != null && today.rainProb >= 40) rainNote = ` · ☔ ${Math.round(today.rainProb)}%`;
       }
-      wxSub = `${temp}${rainNote}`;
+      wxSub = `${temp}${rainNote}${cond ? ' ' + cond : ''}`;
     }
   }
 
