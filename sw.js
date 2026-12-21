@@ -481,7 +481,7 @@ const PRECACHE = [
 const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
-  'css/refined.css': 'c288180c',
+  'css/refined.css': '3ddb2066',
   'css/style-base.css': '5243fe7d',
   'css/style-i18n.css': '58031be0',
   'css/style-late.css': '4e5e557a',
