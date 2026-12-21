@@ -192,7 +192,7 @@ export function homeFold(label, inner, prefKey, { defaultOpen = true, action = n
   det.addEventListener('toggle', () => { store.profile.prefs[prefKey] = det.open; save(); });
   // With an `icon` the heading is a medallion beside bare words, so js/i18n.js finds the same key as for "<emoji> <words>".
   const sum = h('summary', { class: 'home-group' }, icon
-    ? h('span', { class: 'hg-t' }, [iconNode(icon, 'hg-ic'), label]) : label);
+    ? h('span', { class: 'hg-t' }, [medalNode(icon, 'sm'), label]) : label);
   if (action) {
     action.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); });
     sum.append(action);

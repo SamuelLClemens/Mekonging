@@ -286,7 +286,7 @@ export function wxVizCard(rec, spot, opts) {
   // option is visible and one tap away. `aria-label` carries the unabbreviated name.
   const METRIC_SHORT = { temp: 'Temp', rain: 'Rain', hum: 'Humid', uv: 'UV', feels: 'Feels', wind: 'Wind' };
   const segs = Object.keys(WX_METRICS).map((m) => {
-    const [ic, ...rest] = WX_METRICS[m].label.split(' ');
+    const [, ...rest] = WX_METRICS[m].label.split(' ');
     const b = h('button', {
       type: 'button', class: 'wx-seg', 'data-m': m,
       'aria-pressed': m === wxMetric ? 'true' : 'false',
@@ -296,7 +296,7 @@ export function wxVizCard(rec, spot, opts) {
         segs.forEach((x) => x.setAttribute('aria-pressed', x.dataset.m === m ? 'true' : 'false'));
         paintMetric();
       },
-    }, [h('span', { class: 'wx-seg-ic' }, ic), h('span', { class: 'wx-seg-lbl' }, METRIC_SHORT[m] || m)]);
+    }, [h('span', { class: 'wx-seg-lbl' }, METRIC_SHORT[m] || m)]);
     return b;
   });
   chipsRow.append(h('div', { class: 'wx-metric-seg', role: 'group', 'aria-label': 'Which measurement to colour the forecast by' }, segs));

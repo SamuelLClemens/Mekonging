@@ -10,6 +10,7 @@
 // Neither shows once a fix exists, once permission is granted, or once it has been dismissed.
 import { store, save, getLastFix } from './state.js';
 import { h } from './util.js';
+import { iconNode, medalNode } from './icons.js';
 import { geoPermission, refreshLocation, locationSheet, render } from './main.js';
 
 // primary: false (a visitor still planning) makes the ask an outline button, so Home keeps one filled button; the card itself moves below the first content (home.js).
@@ -25,14 +26,14 @@ export function locationAsk({ primary = true } = {}) {
   if (perm === 'denied' || prefs.geoPrompted) {
     return h('div', { class: 'just-arrived-chip loc-banner' }, [
       h('button', { class: 'ja-main', onclick: () => locationSheet() }, [
-        h('span', { class: 'status-ic' }, '📍'),
+        h('span', { class: 'status-ic' }, medalNode('map-pin', 'sm')),
         h('span', { class: 'status-lbl' }, 'Location is off. Tap to set your city'),
       ]),
       h('button', { class: 'ja-x', 'aria-label': 'Dismiss the location banner', onclick: dismiss }, '✕'),
     ]);
   }
 
-  const ask = h('button', { class: primary ? 'btn block' : 'btn ghost block' }, '📍 Use my location');
+  const ask = h('button', { class: primary ? 'btn block' : 'btn ghost block' }, [iconNode('map-pin', 'btn-ic'), 'Use my location']);
   ask.onclick = async () => {
     ask.textContent = 'Locating…'; ask.disabled = true;
     try { await refreshLocation(); } catch { /* refused or unavailable: the banner takes over */ }
@@ -40,7 +41,7 @@ export function locationAsk({ primary = true } = {}) {
   };
   // data-nofold: mount()'s automatic section folding would give a one-time ask a collapse chevron.
   return h('div', { class: 'card loc-ask', 'data-nofold': '' }, [
-    h('h3', {}, '📍 Where are you?'),
+    h('h3', { class: 'hg-t' }, [medalNode('map-pin', 'sm'), 'Where are you?']),
     h('p', { class: 'muted' }, 'One tap, and weather, near-me and the closest help follow you. It stays on your device.'),
     ask,
     h('button', { class: 'btn ghost block btn-spaced', onclick: dismiss }, 'Not now'),

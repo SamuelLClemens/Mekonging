@@ -443,7 +443,7 @@ function tripTodayCard() {
     line = d === 1 ? 'Tomorrow. Tap for your trip.' : `In ${d} days. Tap for your trip.`;
   } else return null;
   return h('button', { class: 'card trip-today', style: 'text-align:left; width:100%', onclick: () => go('#trip') }, [
-    h('strong', { class: 'hg-t' }, [iconNode('luggage', 'hg-ic'), title]),
+    h('strong', { class: 'hg-t trip-today-t' }, [medalNode('luggage', 'sm'), title]),
     h('p', { class: 'muted', style: 'margin: var(--sp-1) 0 0' }, line),
   ]);
 }

@@ -354,7 +354,16 @@ html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .
 /* The door grid goes to one column when text is enlarged: a column needs 9rem, which only fits twice at normal size. */
 .door-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
 /* One accent for every chip ring, so the row reads as one family. */
-.status-chip .medal, .just-arrived-chip .medal { --m: var(--teal-deep); }
+.status-chip .medal, .just-arrived-chip .medal, .hg-t .medal { --m: var(--teal-deep); }
+.topbar-lang { display: inline-flex; align-items: center; gap: 2px; width: auto; padding-inline: var(--sp-1); }
+.topbar-lang-code { font-size: var(--fs-label); font-weight: 800; letter-spacing: 0.04em; }
+.topbar-sos { font-size: var(--fs-sm); font-weight: 800; color: var(--ink); border: 2px solid var(--magenta); padding-inline: var(--sp-3); letter-spacing: 0.04em; }
+.topbar-sos:hover { background: color-mix(in srgb, var(--magenta) 16%, transparent); }
+.loc-ask h3.hg-t { margin-top: 0; }
+/* Bottom bar labels hold a readable size instead of growing with the page text, so they stay inside their slot. */
+.tabbar button > span:last-child { font-size: min(var(--fs-label), 3.2vw); }
+/* Wide screens: chips and headings step up one size. */
+@media (min-width: 1000px) { .status-lbl { font-size: var(--fs-body); } .home-group { font-size: var(--fs-sm); } .hg-t .medal, .status-chip .medal { --medal-d: 2rem; } }
 .status-chip { flex-wrap: wrap; }
 .status-lbl { min-width: 0; overflow-wrap: anywhere; }
 .status-chip .status-ic { display: inline-grid; line-height: 1; }
@@ -362,3 +371,10 @@ html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .
 .home-identify-btn .medal { background: color-mix(in srgb, var(--on-fill) 90%, transparent); }
 .just-arrived-chip .medal, .status-chip .medal { --medal-d: 1.75rem; }
 @media (forced-colors: active) { .medal { box-shadow: none; border: 1.5px solid CanvasText; color: CanvasText; background: Canvas; } }
+/* Enlarged text: the title keeps a readable width and the controls wrap to a second row, instead of crushing it (rem, so it only bites at large text). */
+.topbar { flex-wrap: wrap; }
+.topbar h1 { flex: 1 1 5rem; }
+/* Same title look as the location card heading; chip and heading rings stay visible on grey and dark cards. */
+.trip-today-t { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--ink); }
+.status-chip .medal, .just-arrived-chip .medal, .hg-t .medal { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--m) 55%, var(--ink)); }
+@media (min-width: 1000px) { .status-chip .status-lbl, .phase-seg .phase-lbl { font-size: var(--fs-body); } }

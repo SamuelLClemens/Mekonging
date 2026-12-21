@@ -29,7 +29,7 @@ import { saveSheet } from './place-ui.js';
 import { verdictFor } from './data/month-verdict.js';
 import * as gamify from './gamify.js';
 import { chipIcon, go, showUndoToast } from './main-core.js';
-import { iconNode } from './icons.js';
+import { iconNode, medalNode } from './icons.js';
 import {
   INDOOR_CATS, OUTDOOR_CATS, PART_META, RAIN_TIER, WET_MONTHS, forecastOutlook, hoursStatusLabel, isOpenNow,
   partOfDay, whoName,
@@ -1095,7 +1095,7 @@ function tripCountdownCard(cc) {
   const start = tripStartISO();
   if (!start) {
     return h('div', { class: 'card companion-card', style: 'margin-top: var(--sp-2)' }, [
-      h('strong', { class: 'hg-t' }, [iconNode('calendar', 'hg-ic'), 'Add your travel dates']),
+      h('strong', { class: 'hg-t' }, [medalNode('calendar', 'sm'), 'Add your travel dates']),
       h('p', { class: 'muted', style: 'margin: var(--sp-1) 0 var(--sp-2)' }, 'Add your first stop with a date and Home counts down the days and surfaces what is still on your checklist.'),
       h('button', { class: 'btn', onclick: () => go('#trip') }, 'Plan your trip'),
     ]);
@@ -1173,7 +1173,7 @@ function planningStageBlock(cc) {
   const tc = tripCountdownCard(cc);   // null once X'd out past trip-start — see tripCountdownCard
   if (tc) wrap.append(tc);
   wrap.append(h('div', { class: 'home-actions', style: 'margin-top: var(--sp-3)' }, [
-    h('button', { class: 'btn ghost', onclick: () => go('#plans') }, '🧭 Trip plans'),
+    h('button', { class: 'btn ghost', onclick: () => go('#plans') }, [iconNode('compass', 'btn-ic'), 'Trip plans']),
     // "Best for Sam", not "Tune 'For you'" (direct request). The old label named the control
     // and not the thing it produces; this one says whose recommendations these are, and it is
     // the same possessive convention the rest of the traveller's own screens now use.
