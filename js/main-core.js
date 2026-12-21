@@ -4,6 +4,7 @@ import { DEFAULT_SKIN, modeFor, resolveSkin } from './theme.js';
 import { clearCountryFailure, countryLoadFailed, getCountry } from './data/regions.js';
 import { getAudioPacks, prefersReducedMotion, store } from './state.js';
 import { h } from './util.js';
+import { medalNode } from './icons.js';
 import { loadData } from './lazy-data.js';
 import { setActiveCountry } from './app-state.js';
 import { setSavedPacks } from './tts.js';
@@ -556,6 +557,14 @@ function accentFor(hash) {
 // The one true tile: a section-coloured icon badge + title + hint, with an optional badge
 // count. Every tile grid (Home tools, personal hub, country hub) uses this so a section's
 // colour and icon are identical wherever it shows.
+// A door's disc: the group's line icon in a medallion (Direction B), else the old emoji disc for a tile that names none.
+function doorMedal(x, accent) {
+  if (!x.icon) return h('span', { class: 'ic', 'aria-hidden': 'true' }, x.ic);
+  const m = medalNode(x.icon, 'lg', accent);
+  m.classList.add('ic');
+  return m;
+}
+
 export function sectionTile(x) {
   // An explicit accent wins: the eight feature-hub doors all live under one route head
   // ('hub'), so accentFor() cannot tell Money from My stuff — the group carries its own.
@@ -567,7 +576,7 @@ export function sectionTile(x) {
   if (accent) attrs.style = `--tile-accent:${accent}`;
   return h('button', attrs, [
     x.badge ? h('span', { class: 'tile-badge', title: `${x.badge} new` }, x.badge > 99 ? '99+' : String(x.badge)) : null,
-    h('span', { class: 'ic', html: x.ic, 'aria-hidden': 'true' }), h('span', { class: 't' }, x.t), h('span', { class: 'd' }, x.d),
+    doorMedal(x, accent), h('span', { class: 't' }, x.t), h('span', { class: 'd' }, x.d),
   ]);
 }
 

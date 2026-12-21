@@ -16,6 +16,7 @@ import { getCachedWeather, nearestSpot, spotKey } from './weather.js';
 import { getLastFix, save, store, unreadInboxCount, unreadMessagesCount } from './state.js';
 import { groupHash, itemLabel, navGroup, navItems, resolveHash, visibleGroups, visibleItems } from './nav-groups.js';
 import { h, money, range, roundEstimate } from './util.js';
+import { iconNode, medalNode } from './icons.js';
 import { jellyInSeason } from './place-ui.js';
 import { seedWeatherKey, wxVizCard } from './weather-ui.js';
 import { verdictFor } from './data/month-verdict.js';
@@ -38,13 +39,14 @@ import { render } from './main.js';
 // ---- Home top: compact phase switch · at-a-glance status · one "Right now" card ----
 // A slim one-line phase switcher — replaces the tall 2×2 selector, the persistent tip banner
 // and the "Not right?" correction line, so actionable content leads instead of chrome.
+const PHASE_ICON = { planning: 'map', traveling: 'compass', post: 'notebook' };
 export function phaseSwitchRow(active, stored, withLabel = true) {
   const short = { planning: 'Planning', traveling: 'Traveling', post: 'Post' };
   const seg = h('div', { class: 'phase-seg compact', role: 'group', 'aria-label': 'Your journey phase' },
     PHASE_ORDER.map((k) => h('button', {
       class: 'phase-btn', 'aria-pressed': active === k ? 'true' : 'false',
       onclick: () => { store.profile.prefs.phase = k; save(); render(); },
-    }, [h('span', { class: 'phase-emoji' }, PHASES[k].emoji), h('span', { class: 'phase-lbl' }, short[k])])));
+    }, [h('span', { class: 'phase-emoji', 'aria-hidden': 'true' }, iconNode(PHASE_ICON[k])), h('span', { class: 'phase-lbl' }, short[k])])));
   // withLabel=false: just the segmented control, no "Looks like"/"Your stage" caption — used
   // inside the collapsed Trip status row on Home, where the summary line already names the
   // stage, so the caption would repeat it.
@@ -182,13 +184,15 @@ export function homeWeatherCard(want) {
 // `defaultOpen: false` is for sections that are worth offering and not worth opening unasked.
 // `action` is an optional control rendered inside the summary (Back to's "Clear"); its click
 // is stopped from reaching the <summary> so pressing it does not also toggle the section.
-export function homeFold(label, inner, prefKey, { defaultOpen = true, action = null } = {}) {
+export function homeFold(label, inner, prefKey, { defaultOpen = true, action = null, icon = null, accent = null } = {}) {
   if (!inner) return null;
   const pref = store.profile.prefs[prefKey];
   const open = pref === undefined ? defaultOpen : pref !== false;
   const det = h('details', { class: 'home-group-d', open: open ? '' : null });
   det.addEventListener('toggle', () => { store.profile.prefs[prefKey] = det.open; save(); });
-  const sum = h('summary', { class: 'home-group' }, label);
+  // With an `icon` the heading is a medallion beside bare words, so js/i18n.js finds the same key as for "<emoji> <words>".
+  const sum = h('summary', { class: 'home-group' }, icon
+    ? h('span', { class: 'hg-t' }, [medalNode(icon, 'sm'), label]) : label);
   if (action) {
     action.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); });
     sum.append(action);
@@ -226,11 +230,11 @@ export function homeRightNowFold(phase, cc) {
     store.profile.prefs.homeRightNowOpen = (store.profile.prefs.rightNowHeadOpen !== false) || (store.profile.prefs.rightNowPicksOpen !== false);
     save();
   }
-  return homeFold('🕒 Right now', card, 'homeRightNowOpen');
+  return homeFold('Right now', card, 'homeRightNowOpen', { icon: 'clock' });
 }
 
 export function homeBudgetFold(cc) {
-  return homeFold('💰 Budget', quickSpendRow(cc), 'homeBudgetOpen');   // one-tap spend (high-value daily action)
+  return homeFold('Budget', quickSpendRow(cc), 'homeBudgetOpen', { icon: 'wallet' });   // one-tap spend (high-value daily action)
 }
 
 // homeScreen() now lives in js/screens/home.js - the Great Split's proof case (docs/archive/OVERHAUL.md
@@ -445,7 +449,7 @@ export function groupDoors(skip = []) {
   const phase = store.profile.prefs.phase || inferPhase();
   const groups = visibleGroups(phase).filter((g) => !skip.includes(g.id));
   return h('div', { class: 'grid door-grid' }, groups.map((g) => sectionTile({
-    ic: g.ic, t: g.title, d: g.blurb, hash: groupHash(g.id), accent: g.accent, badge: groupBadge(g) || null,
+    ic: g.ic, icon: g.icon, t: g.title, d: g.blurb, hash: groupHash(g.id), accent: g.accent, badge: groupBadge(g) || null,
   })));
 }
 
@@ -461,7 +465,7 @@ export function identifyRow() {
   const items = visibleItems(group, phase);
   if (!items.length) return null;
   return h('button', { class: 'btn block home-identify-btn', onclick: () => go('#hub-identify') },
-    `${group.ic} Identify what’s around you →`);
+    [medalNode(group.icon, 'sm', group.accent), 'Identify what’s around you →']);
 }
 
 // The hub itself. Unknown id falls through to the full index rather than an error screen:
@@ -531,7 +535,7 @@ export function hubScreen(id) {
     wrap.append(h('h2', { class: 'home-section', style: 'margin: var(--sp-4) 0 var(--sp-0h)' }, 'Other sections'));
     wrap.append(h('div', { class: 'chips' }, others.map((g) => h('button', {
       class: 'status-chip', onclick: () => go(groupHash(g.id)), 'aria-label': `${g.title}. ${g.intro || g.blurb}`,
-    }, [h('span', { class: 'status-ic' }, g.ic), h('span', { class: 'status-lbl' }, g.title)]))));
+    }, [h('span', { class: 'status-ic' }, medalNode(g.icon, 'sm', g.accent)), h('span', { class: 'status-lbl' }, g.title)]))));
   }
   mount(wrap, '#home');
 }

@@ -30,3 +30,32 @@ export function iconNode(id, cls) {
   svg.append(use);
   return svg;
 }
+
+// Direction B, "cartographic medallions" (MK-D4): a glyph inside a round stamp, ringed and tinted from the section's accent
+// (css/refined.css .medal). `glyph` is a sprite id (drawn as an icon) or, for content that carries meaning such as the
+// weather condition, an emoji (drawn as text). `size` is 'sm' (headings, chips) or 'lg' (the nine doors). The medallion is
+// decorative: the control or heading that holds it carries the name.
+export function medalNode(glyph, size, accent) {
+  const m = document.createElement('span');
+  m.className = 'medal medal-' + (size || 'sm');
+  m.setAttribute('aria-hidden', 'true');
+  const tint = accent || ICON_ACCENT[glyph];
+  if (tint) m.style.setProperty('--medal-accent', tint);
+  if (ID.test(glyph)) m.append(iconNode(glyph));
+  else m.textContent = glyph;
+  return m;
+}
+
+// Chrome emoji -> sprite glyph (the subset Home draws; the full table is NAV_ICONS in scripts/build-icon-sprite.py), and the
+// accent each glyph takes where its section does not name one. Hues are the SECTION_ACCENT ones of js/main-core.js.
+export const EMOJI_ICON = {
+  '📅': 'calendar', '💰': 'wallet', '🌤': 'cloud-sun', '🌦': 'cloud-sun', '📔': 'notebook', '💱': 'arrow-left-right', '⭐': 'star',
+  '🔍': 'search', '💬': 'message-circle', '📥': 'inbox', '👥': 'users', '🏆': 'trophy', '🛬': 'plane-landing', '🧭': 'compass',
+  '🧳': 'luggage', '⚠️': 'triangle-alert', '🚌': 'bus', '📍': 'map-pin',
+};
+export const ICON_ACCENT = {
+  calendar: '#3E7CB1', wallet: '#4C9A6A', 'cloud-sun': '#3FA0C0', notebook: 'var(--role-journal)', 'arrow-left-right': '#4C9A6A',
+  star: '#D98A3D', search: '#E0663A', 'message-circle': '#7A5FB0', inbox: '#4C79C0', users: '#4C79C0', trophy: '#B0567F',
+  'plane-landing': '#E08A2E', compass: '#2FA0A0', luggage: '#2FA0A0', 'triangle-alert': '#D64545', bus: '#7B5EA7',
+  'map-pin': '#1FA98A', clock: '#E08A2E', heart: '#D64545', house: '#E0663A', map: '#6E8FA0', target: '#E0663A',
+};

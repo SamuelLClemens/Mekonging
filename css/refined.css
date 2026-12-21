@@ -320,3 +320,96 @@ html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .
    (:where) so a screen's own ring still wins; the three form-field rules below replace `outline: none` that left only a border change. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .search:focus-visible, .field input:focus-visible, .field select:focus-visible, .ta:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Cartographic medallions (MK-D4, direction B): a line icon in a round stamp, ringed and softly tinted from the section's
+   accent (--medal-accent, set by js/icons.js medalNode). The ink is the accent pulled toward --ink, so the glyph clears 3:1
+   (WCAG 1.4.11) on the tint in every skin; colour is never the only cue, each section also has its own glyph. */
+.medal {
+  --m: var(--medal-accent, var(--teal-deep));
+  --medal-d: 1.75rem;
+  position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
+  width: var(--medal-d); height: var(--medal-d); border-radius: 50%; line-height: 1; font-size: var(--fs-sm);
+  color: color-mix(in srgb, var(--m) 55%, var(--ink));
+  background: color-mix(in srgb, var(--m) 16%, var(--card));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 62%, transparent);
+}
+.medal .icon { --icon-size: 56%; width: 56%; height: 56%; vertical-align: 0; }
+.medal-lg { --medal-d: min(2.5rem, 56px); }
+.medal-lg::after {
+  content: ''; position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--m) 34%, transparent);
+}
+.medal-lg .icon { --icon-stroke: 1.9; }
+/* a door and the Home headings and chips */
+.tile .ic.medal, .door-grid .tile .ic.medal {
+  width: var(--medal-d); height: var(--medal-d); margin-bottom: 0; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 62%, transparent);
+  background: color-mix(in srgb, var(--m) 16%, var(--card)); color: color-mix(in srgb, var(--m) 55%, var(--ink));
+}
+.tile:hover .ic.medal { background: color-mix(in srgb, var(--m) 26%, var(--card)); }
+.tile .ic.medal svg, .door-grid .tile .ic.medal svg { width: 56%; height: 56%; }
+.hg-t { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+/* Headings carry a plain line icon in the text colour (critic, MK-D4): the medallions stay on the doors and chips. */
+.hg-ic { --icon-size: 18px; opacity: 0.85; }
+.btn-ic { margin-inline-end: var(--sp-2); }
+/* The door grid goes to one column when text is enlarged: a column needs 9rem, which only fits twice at normal size. */
+.door-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+/* One accent for every chip ring, so the row reads as one family. */
+.status-chip .medal, .just-arrived-chip .medal, .hg-t .medal { --m: var(--teal-deep); }
+.topbar-lang { display: inline-flex; align-items: center; gap: 2px; width: auto; padding-inline: var(--sp-1); }
+.topbar-lang-code { font-size: var(--fs-label); font-weight: 800; letter-spacing: 0.04em; }
+.topbar-sos { font-size: var(--fs-sm); font-weight: 800; color: var(--ink); border: 2px solid var(--magenta); padding-inline: var(--sp-2); letter-spacing: 0.02em; margin-inline-start: var(--sp-1); }
+.topbar-sos:hover { background: color-mix(in srgb, var(--magenta) 16%, transparent); }
+.loc-ask h3.hg-t { margin-top: 0; }
+/* Bottom bar labels hold a readable size instead of growing with the page text, so they stay inside their slot. */
+.tabbar button > span:last-child { font-size: min(var(--fs-label), 3.2vw); }
+/* Wide screens: chips and headings step up one size. */
+@media (min-width: 1000px) { .status-lbl { font-size: var(--fs-body); } .home-group { font-size: var(--fs-sm); } .hg-t .medal, .status-chip .medal { --medal-d: 2rem; } }
+.status-chip { flex-wrap: wrap; }
+.status-lbl { min-width: 0; overflow-wrap: anywhere; }
+.status-chip .status-ic { display: inline-grid; line-height: 1; }
+.home-identify-btn { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); }
+.home-identify-btn .medal { background: color-mix(in srgb, var(--on-fill) 90%, transparent); }
+.just-arrived-chip .medal, .status-chip .medal { --medal-d: 1.75rem; }
+@media (forced-colors: active) { .medal { box-shadow: none; border: 1.5px solid CanvasText; color: CanvasText; background: Canvas; } }
+/* Enlarged text: the title keeps a readable width and the controls wrap to a second row, instead of crushing it (rem, so it only bites at large text). */
+.topbar { flex-wrap: wrap; }
+.topbar h1 { flex: 1 1 3rem; }
+/* Same title look as the location card heading; chip and heading rings stay visible on grey and dark cards. */
+.trip-today-t { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--ink); }
+.status-chip .medal, .just-arrived-chip .medal, .hg-t .medal { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--m) 55%, var(--ink)); }
+@media (min-width: 1000px) { .status-chip .status-lbl, .phase-seg .phase-lbl { font-size: var(--fs-body); } }
+/* Pass 3 (MK-D4). The topbar controls travel as one group, so at large text they wrap together under the title instead of one by one. */
+.topbar-tools { display: flex; align-items: center; gap: 0; flex: none; margin-inline-start: auto; }
+.topbar { row-gap: var(--sp-1); }
+/* Chips: the icon always sits beside the label, so every chip in a row has the same shape. */
+.status-chip { flex-wrap: nowrap; }
+.status-chip .status-ic { align-self: center; }
+.home-status .status-chip { flex-direction: row; align-items: center; }
+/* Dark skins: heading and chip ink at full text strength. */
+.hg-t, .home-group { color: var(--ink); }
+@media (min-width: 1000px) { .home-status .status-chip, .status-chip .status-lbl { font-size: var(--fs-body); } .status-chip .medal { --medal-d: 2.25rem; } }
+/* An odd last door spans the row on a phone, so the grid has no orphan cell. */
+@media (max-width: 600px) { .door-grid .tile:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.btn:has(> .btn-ic) { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: var(--sp-2); }
+.btn.block:has(> .btn-ic) { display: flex; }
+.btn > .btn-ic { margin-inline-end: 0; flex: none; }
+/* Pass 4 (MK-D4). Topbar glyphs grow with the text, chips share one height, the desktop door grid is balanced. */
+.topbar-ic svg { width: max(22px, 1.4rem); height: max(22px, 1.4rem); }
+.topbar-lang .icon { --icon-size: max(22px, 1.4rem); }
+.home-status .status-chip { min-height: 4.5rem; }
+.home-status .status-chip .status-lbl { overflow-wrap: break-word; }
+@media (min-width: 1000px) {
+  .door-grid { grid-template-columns: repeat(4, 1fr); }
+  .door-grid:has(.tile:nth-child(9)) { grid-template-columns: repeat(3, 1fr); }
+  .door-grid .tile .ic.medal { --medal-d: 2.75rem; }
+  .door-grid .tile { align-items: flex-start; }
+}
+/* Pass 5 (MK-D4). A phone topbar keeps its title: the language button shows its icon only (its name stays in aria-label). */
+@media (max-width: 480px) { .topbar-lang-code { display: none; } }
+/* Door rings take some ink so the grey doors hold their edge on cream. */
+.tile .ic.medal, .door-grid .tile .ic.medal { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 55%, var(--ink)); }
+/* An odd last door on a phone lies down: icon left, words right, half the height. */
+@media (max-width: 600px) {
+  .door-grid .tile:last-child:nth-child(odd) { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-3); align-items: center; }
+  .door-grid .tile:last-child:nth-child(odd) .ic { grid-row: 1 / span 2; }
+}

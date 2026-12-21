@@ -14,6 +14,7 @@ import { getBlob } from './idb.js';
 import { getLastFix, isFixOld, save, store } from './state.js';
 import { h, regionNow } from './util.js';
 import { locationSelect, online, openModal, spotForKey } from './ui-widgets.js';
+import { iconNode } from './icons.js';
 import { ICON, TABS, go, loadScreenMod, meTabLabel } from './main-core.js';
 import {
   focusCitySpot, focusPlace, focusSpot, gpsFocus, heldFocus, refreshLocation, regionFix, setFocusSpot, spotForCity,
@@ -86,6 +87,7 @@ export function topbar(title, backHash) {
     backHash ? h('button', { class: 'back', 'aria-label': 'Back', onclick: () => goBack(backHash) },
       [h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'back-label' }, 'Back')]) : null,
     h('h1', {}, title),
+    h('div', { class: 'topbar-tools' }, [
     // Interface language. The control is the flag of the ACTIVE language, so a traveller who
     // reads no English can still see at a glance which language they are in and that tapping
     // here changes it. `data-no-i18n` keeps the translation pass off the flag itself.
@@ -93,7 +95,7 @@ export function topbar(title, backHash) {
       class: 'topbar-ic topbar-lang', 'data-no-i18n': '',
       'aria-label': `Language: ${lang.name} — tap to change`, title: tUi(`${lang.native} — change language`),
       onclick: () => languageSheet(),
-    }, lang.flag),
+    }, [iconNode('languages'), h('span', { class: 'topbar-lang-code' }, lang.code.toUpperCase())]),
     // Settings: takes the slot that used to hold the online/offline toggle, by request. That
     // icon carried real weight — onboarding no longer asks whether to use data, so it was the
     // only place a traveller could see which mode they were in and change it — so the flip
@@ -116,7 +118,8 @@ export function topbar(title, backHash) {
     onSearch ? null : iconBtn('Search everything', '#search', ICON.search),
     // Persistent safety anchor: emergency help one tap from every screen (kept as the
     // bold red marker so it stands out from the neutral menu icons).
-    onSos ? null : h('button', { class: 'topbar-sos', 'aria-label': 'Emergency help', title: 'Emergency help', onclick: () => go('#sos') }, '🆘'),
+    onSos ? null : h('button', { class: 'topbar-sos', 'aria-label': 'Emergency help', title: 'Emergency help', onclick: () => go('#sos') }, 'SOS'),
+    ]),
   ]);
 }
 

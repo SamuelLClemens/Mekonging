@@ -668,6 +668,8 @@ host to the running app.
 - **Scope.** As T7 recommends: a plan across countries that respects travel times, crossing status (T2) and seasons (T12).
 - **Done when.** Defined by T7's document.
 
+**MK-D4 Home icons, faults left after PR 270 (critic 79 of 85, owner merged, 2026-12-21):** quick-chip text cramped (a lone emoji line); topbar title cut at 375 px; 28 px heading medallions add noise on secondary sections; "Know this country" wraps to two lines; door ring contrast on tints not measured; strings keyed with an emoji in 29 languages; the "Just arrived" em dash string; the 790 px desktop column. The "stamp for each town" feature is separate and not built.
+
 ## 7. How this file is kept
 - A slice that closes an item moves it to a "Closed" list at the end of its section, with the PR and the measured value.
 - A slice that finds an item adds it, measured, with an owner.

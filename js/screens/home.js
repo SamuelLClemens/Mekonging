@@ -43,6 +43,7 @@ import { homeFixLine } from '../fix-age.js';
 import { freshen } from '../fix-refresh.js';
 import { packState, onPackChange, deferPack, resumePack, PACK_BYTES } from '../offline-pack.js';
 import { seedWeatherKey } from '../weather-ui.js';
+import { EMOJI_ICON, ICON_ACCENT, iconNode, medalNode } from '../icons.js';
 // setupRecapCard moved to js/screens/welcome.js with the onboarding flow it belongs to
 // (screen split, mk-v0.539.0). Home is its only caller and shows it once ever, so it is
 // fetched on demand below rather than imported statically — a static import here would pull
@@ -238,8 +239,8 @@ export function homeScreen() {
   // now") are appended separately below, in the requested order, with Weather above them —
   // which a single combined block made impossible.
   if (stageBlock) {
-    if (phase === 'planning') wrap.append(homeFold('🗓 Your trip', stageBlock, 'homeStageOpen'));
-    else if (phase === 'post') wrap.append(homeFold('👋 Welcome back', stageBlock, 'homeStageOpen'));
+    if (phase === 'planning') wrap.append(homeFold('Your trip', stageBlock, 'homeStageOpen', { icon: 'luggage' }));
+    else if (phase === 'post') wrap.append(homeFold('Welcome back', stageBlock, 'homeStageOpen', { icon: 'house' }));
     else wrap.append(stageBlock);
   }
   // The location question for a visitor who is still planning comes here, after the trip card has given something, and as an
@@ -363,16 +364,16 @@ export function homeScreen() {
   // even tile count, which was asked for separately. Planning and post never show that button
   // (identifyRow() is on-the-ground-only, above), so the door stays in the grid for them —
   // dropping it there too would leave Identify unreachable from Home in those two phases.
-  wrap.append(homeFold('🧰 What do you need?', groupDoors(onGround ? ['identify'] : []),
-    'homeDoorsOpen', { defaultOpen: false }));
+  wrap.append(homeFold('What do you need?', groupDoors(onGround ? ['identify'] : []),
+    'homeDoorsOpen', { defaultOpen: false, icon: 'map' }));
 
   // Give back — a calm, opt-in prompt to support the people of the region you are visiting.
   // Closed by default: it is worth offering and it is not today's business, and standing it
   // open on every launch is exactly the kind of permanent scroll this pass exists to remove.
-  wrap.append(homeFold('❤️ Give back', h('div', { class: 'card give-back' }, [
+  wrap.append(homeFold('Give back', h('div', { class: 'card give-back' }, [
     h('p', { class: 'muted', style: 'margin: 0 0 var(--sp-2)' }, 'Support trusted non-profits helping people across Thailand, Vietnam, Cambodia and Laos. The app handles no money — you give directly on each charity’s own site.'),
     h('button', { class: 'btn block', onclick: () => go('#donate') }, 'See causes to support'),
-  ]), 'homeGiveBackOpen', { defaultOpen: false }));
+  ]), 'homeGiveBackOpen', { defaultOpen: false, icon: 'heart' }));
 
   wrap.append(h('p', { class: 'disclaimer' },
     'Works offline. Everything stays on your device — no accounts, no tracking. Prices and rules are guidance with sources; verify locally.'));
@@ -392,7 +393,7 @@ function justArrivedChip(cc) {
   if (store.profile.prefs.justArrivedHidden) return null;
   return h('div', { class: 'just-arrived-chip' }, [
     h('button', { class: 'ja-main', onclick: () => go(`#arrival-${cc}`) }, [
-      h('span', { class: 'status-ic' }, '🛬'),
+      h('span', { class: 'status-ic' }, medalNode('plane-landing', 'sm')),
       h('span', { class: 'status-lbl' }, 'Just arrived — first-hour guide'),
     ]),
     h('button', {
@@ -442,7 +443,7 @@ function tripTodayCard() {
     line = d === 1 ? 'Tomorrow. Tap for your trip.' : `In ${d} days. Tap for your trip.`;
   } else return null;
   return h('button', { class: 'card trip-today', style: 'text-align:left; width:100%', onclick: () => go('#trip') }, [
-    h('strong', {}, `🧳 ${title}`),
+    h('strong', { class: 'hg-t trip-today-t' }, [medalNode('luggage', 'sm'), title]),
     h('p', { class: 'muted', style: 'margin: var(--sp-1) 0 0' }, line),
   ]);
 }
@@ -450,7 +451,7 @@ function tripTodayCard() {
 function nextStopNudgeChip() {
   if (nextStop()) return null;
   return h('button', { class: 'just-arrived-chip ja-main nsn-btn', onclick: () => go('#nextstop') }, [
-    h('span', { class: 'status-ic' }, '🧭'),
+    h('span', { class: 'status-ic' }, medalNode('compass', 'sm')),
     h('span', { class: 'status-lbl' }, 'Planning your next stop…'),
     h('span', { class: 'status-go' }, '→'),
   ]);
@@ -494,7 +495,7 @@ function storageSafetyNudge() {
 function quickAccessRow(phase, stored, ctx) {
   const chip = (ic, label, sub, onclick, extraClass) => h('button', {
     class: 'status-chip' + (extraClass ? ' ' + extraClass : ''), onclick,
-  }, [h('span', { class: 'status-ic' }, ic), h('span', { class: 'status-lbl' }, sub ? `${label} · ${sub}` : label)]);
+  }, [h('span', { class: 'status-ic' }, medalNode(EMOJI_ICON[ic] || ic, 'sm', EMOJI_ICON[ic] ? null : ICON_ACCENT['cloud-sun'])), h('span', { class: 'status-lbl' }, sub ? `${label} · ${sub}` : label)]);
 
   // Calendar — bare label until the trip actually starts (tripStartISO); once it has, a
   // running day count (Day 1, Day 2…) replaces "Calendar" instead. The old Trip status
@@ -546,11 +547,11 @@ function quickAccessRow(phase, stored, ctx) {
 
   // Weather's own figure is richer than liveStatus's ("30°C · ☔ 95%" — today's rain
   // probability as well as the temperature), so it stays computed here.
-  let wxIc = '🌤', wxSub = null;
+  let wxIc = 'cloud-sun', wxSub = null;
   if (ctx.wx && ctx.wx.temp != null) {
     const temp = fmtTemp(ctx.wx.temp);
     if (temp) {
-      wxIc = (wmo(ctx.wx.code) || [])[1] || '🌤';
+      const cond = (wmo(ctx.wx.code) || [])[1];   // the condition emoji is content: it rides in the text, the ring keeps the line icon
       let rainNote = '';
       const spot = ctx.near ? (ctx.near.place || ctx.near.spot) : null;
       if (spot) {
@@ -558,7 +559,7 @@ function quickAccessRow(phase, stored, ctx) {
         const today = rec && Array.isArray(rec.daily) ? rec.daily[0] : null;
         if (today && today.rainProb != null && today.rainProb >= 40) rainNote = ` · ☔ ${Math.round(today.rainProb)}%`;
       }
-      wxSub = `${temp}${rainNote}`;
+      wxSub = `${temp}${rainNote}${cond ? ' ' + cond : ''}`;
     }
   }
 
@@ -598,7 +599,7 @@ function quickAccessRow(phase, stored, ctx) {
   const body = h('div', { style: 'padding-top: var(--sp-2)' });
   body.append(phaseSwitchRow(phase, stored, false));   // the segmented control only — no repeated caption
   body.append(h('div', { class: 'card home-status', style: 'margin-top: var(--sp-2)', role: 'group', 'aria-label': 'Quick access' }, chips));
-  const det = homeFold('⚡ Quick access', body, 'quickAccessOpen');
+  const det = homeFold('Quick access', body, 'quickAccessOpen', { icon: 'target' });
   det.classList.add('quick-access');
   return det;
 }
@@ -666,7 +667,7 @@ function whereYouAreCard(cc, cityName) {
   if (!cityName) return null;
   const inner = cityAboutCard(cc, citySlug(cityName));
   if (!inner) return null;
-  return homeFold('📍 Where you are', inner, 'whereYouAreOpen', { defaultOpen: false });
+  return homeFold('Where you are', inner, 'whereYouAreOpen', { defaultOpen: false, icon: 'map-pin' });
 }
 
 // Stand-in body for the weather fold when no forecast is cached yet. The section must never
@@ -756,5 +757,5 @@ function homeWeatherPending(spot) {
 // split existed; a traveller who collapses it keeps it collapsed next visit, same as Where you
 // are/Quick access already do).
 function weatherFold(inner) {
-  return homeFold('🌦 Weather', inner, 'homeWeatherOpen');
+  return homeFold('Weather', inner, 'homeWeatherOpen', { icon: 'cloud-sun' });
 }

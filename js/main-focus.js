@@ -29,6 +29,7 @@ import { saveSheet } from './place-ui.js';
 import { verdictFor } from './data/month-verdict.js';
 import * as gamify from './gamify.js';
 import { chipIcon, go, showUndoToast } from './main-core.js';
+import { iconNode, medalNode } from './icons.js';
 import {
   INDOOR_CATS, OUTDOOR_CATS, PART_META, RAIN_TIER, WET_MONTHS, forecastOutlook, hoursStatusLabel, isOpenNow,
   partOfDay, whoName,
@@ -985,10 +986,10 @@ export const PHASES = {
 function phaseLead(phase, cc) {
   const A = {
     planning: [
-      { e: '🧭', t: 'Trip plans', h: '#plans', primary: true },
-      { e: '🎯', t: 'Tune “For you”', h: '#foryou' },
-      { e: '🛂', t: 'Entry & visa', h: `#visa-${cc}` },
-      { e: '✅', t: 'Pre-trip checklist', h: '#checklist' },
+      { i: 'compass', t: 'Trip plans', h: '#plans', primary: true },
+      { i: 'target', t: 'Tune “For you”', h: '#foryou' },
+      { i: 'stamp', t: 'Entry & visa', h: `#visa-${cc}` },
+      { i: 'circle-check', t: 'Pre-trip checklist', h: '#checklist' },
     ],
     // Was two separate arrays (arrived / traveling) before the phase merge. Arrived's own
     // distinct entries (Arrival guide, Emergency, Offline map) all stay one tap away without
@@ -996,16 +997,16 @@ function phaseLead(phase, cc) {
     // Explore tile), Emergency lives in the topbar on every screen, and Offline map is an
     // Explore "Getting around" tile.
     traveling: [
-      { e: '🧭', t: 'Things to do', h: `#today-${cc}`, primary: true },
-      { e: '📍', t: 'Near me', h: '#nearby' },
-      { e: '💱', t: 'Currency', h: '#currency' },
-      { e: '✍️', t: 'Journal this', h: '#journal-add' },
+      { i: 'compass', t: 'Things to do', h: `#today-${cc}`, primary: true },
+      { i: 'map-pin', t: 'Near me', h: '#nearby' },
+      { i: 'arrow-left-right', t: 'Currency', h: '#currency' },
+      { i: 'notebook', t: 'Journal this', h: '#journal-add' },
     ],
     post: [
-      { e: '📖', t: 'Build scrapbook', h: '#scrapbook', primary: true },
-      { e: '🗒', t: 'Travel journal', h: '#journal' },
-      { e: '💰', t: 'Trip & budget', h: '#trip' },
-      { e: '📤', t: 'Share with your circle', h: '#circle' },
+      { i: 'notebook', t: 'Build scrapbook', h: '#scrapbook', primary: true },
+      { i: 'notebook', t: 'Travel journal', h: '#journal' },
+      { i: 'wallet', t: 'Trip & budget', h: '#trip' },
+      { i: 'share-2', t: 'Share with your circle', h: '#circle' },
     ],
   }[phase];
   if (!A) return null;
@@ -1014,7 +1015,7 @@ function phaseLead(phase, cc) {
       class: `btn ${x.primary ? '' : 'ghost'}`.trim(),
       style: x.danger ? 'background:var(--magenta)' : null,
       onclick: () => go(x.h),
-    }, `${x.e} ${x.t}`)));
+    }, [iconNode(x.i, 'btn-ic'), x.t])));
 }
 
 // phaseNextBest() used to live here: one prominent phase-aware "next best action" lifted to
@@ -1094,7 +1095,7 @@ function tripCountdownCard(cc) {
   const start = tripStartISO();
   if (!start) {
     return h('div', { class: 'card companion-card', style: 'margin-top: var(--sp-2)' }, [
-      h('strong', {}, '📅 Add your travel dates'),
+      h('strong', { class: 'hg-t' }, [medalNode('calendar', 'sm'), 'Add your travel dates']),
       h('p', { class: 'muted', style: 'margin: var(--sp-1) 0 var(--sp-2)' }, 'Add your first stop with a date and Home counts down the days and surfaces what is still on your checklist.'),
       h('button', { class: 'btn', onclick: () => go('#trip') }, 'Plan your trip'),
     ]);
@@ -1172,12 +1173,12 @@ function planningStageBlock(cc) {
   const tc = tripCountdownCard(cc);   // null once X'd out past trip-start — see tripCountdownCard
   if (tc) wrap.append(tc);
   wrap.append(h('div', { class: 'home-actions', style: 'margin-top: var(--sp-3)' }, [
-    h('button', { class: 'btn ghost', onclick: () => go('#plans') }, '🧭 Trip plans'),
+    h('button', { class: 'btn ghost', onclick: () => go('#plans') }, [iconNode('compass', 'btn-ic'), 'Trip plans']),
     // "Best for Sam", not "Tune 'For you'" (direct request). The old label named the control
     // and not the thing it produces; this one says whose recommendations these are, and it is
     // the same possessive convention the rest of the traveller's own screens now use.
     h('button', { class: 'btn ghost', onclick: () => go('#foryou') },
-      `🎯 ${whoName() ? `Best for ${whoName()}` : 'Best for you'}`),
+      [iconNode('target', 'btn-ic'), whoName() ? `Best for ${whoName()}` : 'Best for you']),
   ]));
   // The weather card that used to sit here is GONE (direct request: it was redundant). Home's
   // own "🌦 Weather" fold already carried the full forecast widget for the SAME city, so the

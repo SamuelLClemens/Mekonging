@@ -42,7 +42,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.734.0';
+const CACHE_VERSION = 'mk-v0.735.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -481,8 +481,8 @@ const PRECACHE = [
 const MANIFEST = {
   '404.html': 'ac7690f5',
   'css/market.css': 'd4a46cd8',
-  'css/refined.css': '75b62d20',
-  'css/style-base.css': 'd38e701b',
+  'css/refined.css': '3ddb2066',
+  'css/style-base.css': '5243fe7d',
   'css/style-i18n.css': '58031be0',
   'css/style-late.css': '4e5e557a',
   'css/style-polish.css': '30cad375',
@@ -492,7 +492,7 @@ const MANIFEST = {
   'icons/icon.svg': 'e45df198',
   'icons/share.png': 'd3286d3f',
   'icons/ui.svg': '8b29a252',
-  'index.html': '0dd2d640',
+  'index.html': 'bc9ab44f',
   'js/app-state.js': 'd1bd5293',
   'js/audio-control.js': '00073798',
   'js/audio-packs.js': 'b4bc59a7',
@@ -732,20 +732,20 @@ const MANIFEST = {
   'js/fix-refresh.js': '95c3fac3',
   'js/gamify.js': '47861980',
   'js/i18n.js': 'f0190ac0',
-  'js/icons.js': '77f14409',
+  'js/icons.js': '21832345',
   'js/idb.js': 'c5e4e32a',
   'js/journey-share.js': 'abc115fa',
   'js/journey-stops.js': '1d5a7385',
   'js/journey.js': '7dfa3480',
   'js/lazy-data.js': 'b606efdc',
-  'js/location-ask.js': '129a3de7',
-  'js/main-core.js': 'b8f8b21f',
-  'js/main-focus.js': '50d7fc92',
-  'js/main-hubs.js': 'a039d2a1',
+  'js/location-ask.js': 'bb510629',
+  'js/main-core.js': '5eab0b84',
+  'js/main-focus.js': 'd7bf07d1',
+  'js/main-hubs.js': '9aa83468',
   'js/main-location.js': 'fac02e54',
-  'js/main-shell.js': 'bfd47dfb',
+  'js/main-shell.js': '29f88537',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '8af775ef',
+  'js/main.js': 'fdca073f',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
@@ -804,7 +804,7 @@ const MANIFEST = {
   'js/screens/food.js': '9c88729b',
   'js/screens/giveback.js': '6ed0573a',
   'js/screens/help.js': '30cfd688',
-  'js/screens/home.js': 'c132c944',
+  'js/screens/home.js': '8a328f11',
   'js/screens/identified.js': '56e1fc3b',
   'js/screens/journal.js': '3c4011df',
   'js/screens/journey-edit.js': '36ca516d',
@@ -860,7 +860,7 @@ const MANIFEST = {
   'js/visits.js': '59d44017',
   'js/walk-route.js': '274ab05e',
   'js/walk-ui.js': '5e67dce2',
-  'js/weather-ui.js': 'c669f786',
+  'js/weather-ui.js': '18fbafaf',
   'js/weather.js': 'ea2ec858',
   'lib/fonts/bevietnampro-700-latin.woff2': 'a193dd87',
   'lib/fonts/bevietnampro-700-vietnamese.woff2': '4f58af2d',

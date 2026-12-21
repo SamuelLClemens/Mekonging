@@ -827,7 +827,7 @@ html[data-theme="dark"] .btn.ghost { color: var(--teal); }
 .door-grid .tile .t { font-size: var(--fs-body); line-height: 1.2; }
 .door-grid .tile .d {
   font-size: var(--fs-sm); line-height: 1.25;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .hub-row {

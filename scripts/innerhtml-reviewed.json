@@ -6,12 +6,6 @@
   "note": "ICON[name] is a lookup into the ICON table of literal SVG strings (js/main-core.js, the ICON_PATH table)."
  },
  {
-  "file": "js/main-core.js",
-  "line": "h('span', { class: 'ic', html: x.ic, 'aria-hidden': 'true' }), h('span', { class: 't' }, x.t), h('span', { class: 'd' }, x.d),",
-  "class": "constant",
-  "note": "x.ic is an emoji or ICON constant from the tile tables (nav-groups, home tiles); no stored or remote text."
- },
- {
   "file": "js/main-shell.js",
   "line": "h('button', { class: 'topbar-ic', 'aria-label': label, title: label, onclick: () => go(target), html: svg });",
   "class": "constant",
