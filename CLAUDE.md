@@ -146,7 +146,7 @@ python3 scripts/check-cache-version.py --base origin/feat/scaffold-bangkok-slice
 
 ## Docs map (most are history; read only what the task names)
 - `docs/ROLLBACK.md`: uptime check, rollback steps, Supabase backup note. `scripts/README.md`: the guards. `tools/audit-375/README.md`: the one-command 375 px audit. `DESIGN_SYSTEM.md` and `VISUAL_DIRECTION_PROMPT.md`: theme, all four phases merged.
-- `docs/archive/AUDIT_REPORT.md` section 7: the 11 audit slices (all merged). `WORK_ORDER.md`: the 15-item owner list in slices.
+- `AUDIT_REPORT.md` (private, see the playbook) section 7: the 11 audit slices (all merged). `WORK_ORDER.md`: the 15-item owner list in slices.
 - `docs/archive/BEST_TOOL_PROMPT.md`: the program prompt for session 0. Its output, `docs/PROGRAM.md`, holds the open-item register, the style brief and the feature backlog (T1 to T15); every slice updates it. `docs/archive/MASTER_BUILD_PROMPT.md`, `docs/archive/OVERHAUL.md`, `docs/archive/UX_OVERHAUL_PROMPT.md`, `docs/archive/MEKONGING_REFACTOR_*`: earlier planning, now history.
 
 ## Open items

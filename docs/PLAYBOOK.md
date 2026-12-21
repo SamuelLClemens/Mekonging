@@ -22,7 +22,7 @@ tool: follow it, and add to it. Max 100 lines; move detail into a `docs/` file a
 - Open items and feature backlog: `docs/PROGRAM.md`. Guards and why each exists: `scripts/README.md`.
 - Look: `DESIGN_SYSTEM.md`, `js/theme.js`, `css/style-base.css`. Navigation: `js/nav-groups.js`.
 - 375 px audit: `tools/audit-375/README.md`. Rollback: `docs/ROLLBACK.md`.
-- Skip: `docs/archive/MASTER_BUILD_PROMPT.md`, `docs/archive/OVERHAUL.md`, `docs/archive/UX_OVERHAUL_PROMPT.md`, `docs/archive/MEKONGING_REFACTOR_*`, `docs/archive/AUDIT_REPORT.md` (history). Never edit `Mekonging Xcode/`.
+- Skip: `docs/archive/MASTER_BUILD_PROMPT.md`, `docs/archive/OVERHAUL.md`, `docs/archive/UX_OVERHAUL_PROMPT.md`, `docs/archive/MEKONGING_REFACTOR_*` (history). Never edit `Mekonging Xcode/`.
 
 ## 3. Run it locally
 ```bash
@@ -81,6 +81,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
   - No `main`: `feat/scaffold-bangkok-slice` is the integration and production branch, merged with merge commits.
   - Pai is deferred until the owner says.
   - 2026-12-20 (MK-W1, owner wording decisions): the kosher list is labelled UNVERIFIED, a community list, no vouching body named; the 47 non-commercial clips stay, each credited with licence and source on the species screen; the 103 rating snapshots stay, labelled third-party snapshots with date and link; "reported JCI-accredited" stays for all hospitals. Claude gives no legal advice.
+  - 2026-12-22: old score and audit files live in the owner's private folder `reports/old-score-files-2026-12-22/mekonging/`, not in this repository. A document that names one means that copy. Never commit a new score or audit report here.
 - Open threads: none recorded yet.
 
 ## 10. End of session
