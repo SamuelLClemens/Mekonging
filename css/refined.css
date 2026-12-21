@@ -328,7 +328,7 @@ html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .
   --m: var(--medal-accent, var(--teal-deep));
   --medal-d: 1.75rem;
   position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
-  width: var(--medal-d); height: var(--medal-d); border-radius: 50%; line-height: 1; font-size: 0.95rem;
+  width: var(--medal-d); height: var(--medal-d); border-radius: 50%; line-height: 1; font-size: var(--fs-sm);
   color: color-mix(in srgb, var(--m) 55%, var(--ink));
   background: color-mix(in srgb, var(--m) 16%, var(--card));
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 62%, transparent);
@@ -348,6 +348,15 @@ html[dir="rtl"] .hub-go, html[dir="rtl"] .travas-edit, html[dir="rtl"] .topbar .
 .tile:hover .ic.medal { background: color-mix(in srgb, var(--m) 26%, var(--card)); }
 .tile .ic.medal svg, .door-grid .tile .ic.medal svg { width: 56%; height: 56%; }
 .hg-t { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+/* Headings carry a plain line icon in the text colour (critic, MK-D4): the medallions stay on the doors and chips. */
+.hg-ic { --icon-size: 18px; opacity: 0.85; }
+.btn-ic { margin-inline-end: var(--sp-2); }
+/* The door grid goes to one column when text is enlarged: a column needs 9rem, which only fits twice at normal size. */
+.door-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+/* One accent for every chip ring, so the row reads as one family. */
+.status-chip .medal, .just-arrived-chip .medal { --m: var(--teal-deep); }
+.status-chip { flex-wrap: wrap; }
+.status-lbl { min-width: 0; overflow-wrap: anywhere; }
 .status-chip .status-ic { display: inline-grid; line-height: 1; }
 .home-identify-btn { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); }
 .home-identify-btn .medal { background: color-mix(in srgb, var(--on-fill) 90%, transparent); }

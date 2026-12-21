@@ -43,7 +43,7 @@ import { homeFixLine } from '../fix-age.js';
 import { freshen } from '../fix-refresh.js';
 import { packState, onPackChange, deferPack, resumePack, PACK_BYTES } from '../offline-pack.js';
 import { seedWeatherKey } from '../weather-ui.js';
-import { EMOJI_ICON, ICON_ACCENT, medalNode } from '../icons.js';
+import { EMOJI_ICON, ICON_ACCENT, iconNode, medalNode } from '../icons.js';
 // setupRecapCard moved to js/screens/welcome.js with the onboarding flow it belongs to
 // (screen split, mk-v0.539.0). Home is its only caller and shows it once ever, so it is
 // fetched on demand below rather than imported statically — a static import here would pull
@@ -443,7 +443,7 @@ function tripTodayCard() {
     line = d === 1 ? 'Tomorrow. Tap for your trip.' : `In ${d} days. Tap for your trip.`;
   } else return null;
   return h('button', { class: 'card trip-today', style: 'text-align:left; width:100%', onclick: () => go('#trip') }, [
-    h('strong', {}, `🧳 ${title}`),
+    h('strong', { class: 'hg-t' }, [iconNode('luggage', 'hg-ic'), title]),
     h('p', { class: 'muted', style: 'margin: var(--sp-1) 0 0' }, line),
   ]);
 }

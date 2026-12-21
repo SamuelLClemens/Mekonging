@@ -16,7 +16,7 @@ import { getCachedWeather, nearestSpot, spotKey } from './weather.js';
 import { getLastFix, save, store, unreadInboxCount, unreadMessagesCount } from './state.js';
 import { groupHash, itemLabel, navGroup, navItems, resolveHash, visibleGroups, visibleItems } from './nav-groups.js';
 import { h, money, range, roundEstimate } from './util.js';
-import { ICON_ACCENT, medalNode } from './icons.js';
+import { iconNode, medalNode } from './icons.js';
 import { jellyInSeason } from './place-ui.js';
 import { seedWeatherKey, wxVizCard } from './weather-ui.js';
 import { verdictFor } from './data/month-verdict.js';
@@ -39,13 +39,14 @@ import { render } from './main.js';
 // ---- Home top: compact phase switch · at-a-glance status · one "Right now" card ----
 // A slim one-line phase switcher — replaces the tall 2×2 selector, the persistent tip banner
 // and the "Not right?" correction line, so actionable content leads instead of chrome.
+const PHASE_ICON = { planning: 'map', traveling: 'compass', post: 'notebook' };
 export function phaseSwitchRow(active, stored, withLabel = true) {
   const short = { planning: 'Planning', traveling: 'Traveling', post: 'Post' };
   const seg = h('div', { class: 'phase-seg compact', role: 'group', 'aria-label': 'Your journey phase' },
     PHASE_ORDER.map((k) => h('button', {
       class: 'phase-btn', 'aria-pressed': active === k ? 'true' : 'false',
       onclick: () => { store.profile.prefs.phase = k; save(); render(); },
-    }, [h('span', { class: 'phase-emoji' }, PHASES[k].emoji), h('span', { class: 'phase-lbl' }, short[k])])));
+    }, [h('span', { class: 'phase-emoji', 'aria-hidden': 'true' }, iconNode(PHASE_ICON[k])), h('span', { class: 'phase-lbl' }, short[k])])));
   // withLabel=false: just the segmented control, no "Looks like"/"Your stage" caption — used
   // inside the collapsed Trip status row on Home, where the summary line already names the
   // stage, so the caption would repeat it.
@@ -191,7 +192,7 @@ export function homeFold(label, inner, prefKey, { defaultOpen = true, action = n
   det.addEventListener('toggle', () => { store.profile.prefs[prefKey] = det.open; save(); });
   // With an `icon` the heading is a medallion beside bare words, so js/i18n.js finds the same key as for "<emoji> <words>".
   const sum = h('summary', { class: 'home-group' }, icon
-    ? h('span', { class: 'hg-t' }, [medalNode(icon, 'sm', accent || ICON_ACCENT[icon]), label]) : label);
+    ? h('span', { class: 'hg-t' }, [iconNode(icon, 'hg-ic'), label]) : label);
   if (action) {
     action.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); });
     sum.append(action);
