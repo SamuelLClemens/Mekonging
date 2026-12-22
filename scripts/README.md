@@ -19,6 +19,13 @@ python3 tools/style-tiles/derive-viz.py --check
 python3 scripts/check-cache-version.py --base feat/scaffold-bangkok-slice
 ```
 
+## Secret scan over the full history
+
+`.github/workflows/secret-scan.yml` runs gitleaks (pinned by checksum) over every commit, on each pull request and each push to
+the integration branch. `check-secrets` reads only the current files; this one also finds a key that was committed and later
+removed. `scripts/test_secret_scan.sh <gitleaks>` proves it can fail on planted fake keys. The one exception in
+`.gitleaks.toml` is the public Supabase publishable key line. If it fires, rotate the key before removing it.
+
 ## Browser smoke test
 
 `python3 tools/smoke/smoke.py` (CI: `.github/workflows/smoke.yml`, on every pull request and push) loads 16 routes as cold deep

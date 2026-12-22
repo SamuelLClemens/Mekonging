@@ -1,0 +1,13 @@
+# Secret scan settings (gitleaks, https://github.com/gitleaks/gitleaks). Default rules stay on.
+[extend]
+useDefault = true
+
+# The Supabase publishable key is public by design (it ships to every browser; row-level security
+# protects the data, see js/market-config.js). The generic rule reads that line as a key. Only the
+# SUPABASE_KEY line holding a publishable key is allowed; a secret key there is still reported.
+[[allowlists]]
+description = "Supabase publishable key, public by design"
+# No "paths" here on purpose: gitleaks 8.30.1 then skips the whole file, even with condition = "AND".
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = ['''^\s*export const SUPABASE_KEY = 'sb_publishable_[A-Za-z0-9_-]{20,}';\s*$''']
