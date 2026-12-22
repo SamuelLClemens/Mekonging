@@ -670,6 +670,26 @@ host to the running app.
 
 **MK-D4 Home icons, faults left after PR 270 (critic 79 of 85, owner merged, 2026-12-21):** quick-chip text cramped (a lone emoji line); topbar title cut at 375 px; 28 px heading medallions add noise on secondary sections; "Know this country" wraps to two lines; door ring contrast on tints not measured; strings keyed with an emoji in 29 languages; the "Just arrived" em dash string; the 790 px desktop column. The "stamp for each town" feature is separate and not built.
 
+## 6b. Ideas saved 2026-12-22 (suggestions, not decisions)
+
+From a tool and idea review. None is planned or built. What other apps do, and what each tool sends over the network, is
+ESTIMATED. Nothing was installed.
+
+| Idea | What it gives | Note |
+|---|---|---|
+| SunCalc (BSD-2) | sunrise and sunset computed on the phone, with no forecast or signal | today's times come with the weather forecast |
+| KDBush (ISC) | very fast "near me" search offline | measure the current search first |
+| pgTAP | database tests that one user cannot read another user's market data | would need a database to run in; see the no local Postgres decision |
+| Organic Maps | study its offline map design | read only, do not add |
+| "Take me back" card | a card to your lodging | builds on Show to driver |
+| "Tried it" list | tick off street foods | |
+| Split costs with a partner | who owes whom | after Splitwise |
+| Medical card as a lock screen picture | readable without unlocking | warn on screen: anyone who holds the phone can read it |
+| "What leaves your device" table | one plain table of what is sent and when | |
+| "New since your last visit" line | stored only on the device | |
+
+Already covered elsewhere: the visa days-left counter (T10), and a "Report a correction" link on fact cards (T1).
+
 ## 7. How this file is kept
 - A slice that closes an item moves it to a "Closed" list at the end of its section, with the PR and the measured value.
 - A slice that finds an item adds it, measured, with an owner.
