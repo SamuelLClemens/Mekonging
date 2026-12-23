@@ -1127,7 +1127,6 @@ export const STRINGS = {
     'Cleared from this phone.': 'Smazáno z tohoto telefonu.',
     'This phone did not save the change.': 'Tento telefon změnu neuložil.',
     'Enter a phone number: digits, with an optional leading +.': 'Zadejte telefonní číslo: číslice, na začátku může být +.',
-    'This phone did not save it. It stays only until you close the app.': 'Tento telefon číslo neuložil. Zůstane jen do zavření aplikace.',
     'Your embassy’s phone number in this country': 'Telefon vašeho velvyslanectví v této zemi',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,

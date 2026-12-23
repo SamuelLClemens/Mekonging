@@ -1063,7 +1063,6 @@ export const STRINGS = {
     'Cleared from this phone.': 'נמחק מהטלפון הזה.',
     'This phone did not save the change.': 'הטלפון הזה לא שמר את השינוי.',
     'Enter a phone number: digits, with an optional leading +.': 'הזינו מספר טלפון: ספרות, אפשר עם + בהתחלה.',
-    'This phone did not save it. It stays only until you close the app.': 'הטלפון הזה לא שמר אותו. הוא יישאר רק עד לסגירת האפליקציה.',
     'Your embassy’s phone number in this country': 'מספר הטלפון של השגרירות שלך במדינה הזו',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,

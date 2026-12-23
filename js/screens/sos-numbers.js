@@ -17,7 +17,7 @@ export function numberRow(cc, e) {
   const list = rec ? rec.sources.map((k) => SOURCES[k]).filter(Boolean) : [];
   const verified = !!rec && !rec.unverified;
   return h('div', { class: 'sos-row' }, [
-    h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${String(e.number).replace(/\s/g, '')}` }, [e.label, ': ', h('span', { dir: 'ltr' }, e.number)]),
+    h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${String(e.number).replace(/\s/g, '')}` }, [h('span', {}, [e.label, ': ', h('span', { dir: 'ltr' }, e.number)])]),
     h('div', { class: 'sos-meta' }, [
       verified ? h('span', { class: 'muted tiny' }, `Checked on ${isolate(rec.checked)}`) : h('strong', { class: 'tiny' }, 'Unverified'),
       sourcesNote(list, verified ? rec.checked : null),
@@ -27,7 +27,7 @@ export function numberRow(cc, e) {
 
 // ---- own embassy number -----------------------------------------------------
 const drafts = {};   // half-typed text survives a repaint of the screen; never written to storage
-const DIGIT_ZEROS = [0x0660, 0x06f0, 0x0966, 0x0e50, 0x0ed0, 0x1040, 0x17e0, 0xff10];
+const DIGIT_ZEROS = [0x0660, 0x06f0, 0x0966, 0x09e6, 0x0e50, 0x0ed0, 0x1040, 0x17e0, 0xff10];
 
 export function savedEmbassy(cc) {
   const all = store.profile.prefs.embassy;
@@ -39,9 +39,11 @@ export function savedEmbassy(cc) {
 export function cleanNumber(raw) {
   const text = Array.from(String(raw || ''), (ch) => {
     const code = ch.codePointAt(0);
+    // Invisible direction marks that come along when a number is copied from a right-to-left page.
+    if (code === 0x061c || code === 0x200e || code === 0x200f || (code >= 0x202a && code <= 0x202e) || (code >= 0x2066 && code <= 0x2069)) return '';
     const zero = DIGIT_ZEROS.find((z) => code >= z && code <= z + 9);
     return zero === undefined ? ch : String(code - zero);
-  }).join('').replace(/\s+/g, ' ').trim();
+  }).join('').replace(/\s+/g, ' ').trim().replace(/^\((\+\d{1,4})\)/, '$1');
   if (!/^\+?[0-9 ().-]+$/.test(text)) return '';
   const digits = text.replace(/\D/g, '').length;
   return digits >= 3 && digits <= 20 ? text : '';
@@ -50,7 +52,7 @@ export function cleanNumber(raw) {
 // What the phone is asked to dial: digits and a leading +. "+66 (0)2" must lose its trunk zero.
 export function dialString(number) {
   const plus = number.startsWith('+');
-  const body = plus ? number.replace(/\(0\)/, '') : number;
+  const body = plus || number.startsWith('00') ? number.replace(/\(\s*0\s*\)/, '') : number;
   return (plus ? '+' : '') + body.replace(/\D/g, '');
 }
 
@@ -79,9 +81,11 @@ export function embassyParts(cc) {
   const call = h('div', {});
   const form = h('div', {});
   let note = '';
+  // The form is rebuilt after Save and Clear, so keyboard and screen reader users land on the result.
+  const focusNote = () => { const p = form.querySelector('[role=status]'); if (p) p.focus({ preventScroll: true }); };
   const paint = () => {
     const saved = savedEmbassy(cc);
-    call.replaceChildren(...(saved ? [h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${dialString(saved)}` }, ['Your embassy', ': ', h('span', { dir: 'ltr' }, saved)])] : []));
+    call.replaceChildren(...(saved ? [h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${dialString(saved)}` }, [h('span', {}, ['Your embassy', ': ', h('span', { dir: 'ltr' }, saved)])])] : []));
     const input = h('input', { id: 'embassy-number', type: 'tel', inputmode: 'tel', dir: 'ltr', autocomplete: 'off', maxlength: '40' });
     input.value = cc in drafts ? drafts[cc] : saved;
     input.addEventListener('input', () => { drafts[cc] = input.value; });
@@ -90,14 +94,16 @@ export function embassyParts(cc) {
       ev.preventDefault();
       const value = cleanNumber(input.value);
       if (!value) { showError(err, 'Enter a phone number: digits, with an optional leading +.', input); retranslate(err); return; }
-      note = keep(cc, value) ? 'Saved on this phone only.' : 'This phone did not save it. It stays only until you close the app.';
+      note = keep(cc, value) ? 'Saved on this phone only.' : 'This phone did not save the change.';
       delete drafts[cc];
       paint();
+      focusNote();
     };
     const clear = () => {
       note = keep(cc, '') ? 'Cleared from this phone.' : 'This phone did not save the change.';
       delete drafts[cc];
       paint();
+      focusNote();
     };
     form.replaceChildren(h('form', { novalidate: '', onsubmit: onSubmit }, [
       h('label', { class: 'tiny', for: 'embassy-number' }, 'Your embassy’s phone number in this country'),
@@ -107,7 +113,7 @@ export function embassyParts(cc) {
         h('button', { class: 'btn', type: 'submit' }, 'Save'),
         saved ? h('button', { class: 'btn ghost', type: 'button', onclick: clear }, 'Clear') : null,
       ]),
-      h('p', { class: 'muted tiny', role: 'status' }, note),
+      h('p', { class: 'muted tiny', role: 'status', tabindex: '-1' }, note),
     ]));
     retranslate(call);
     retranslate(form);

@@ -1150,7 +1150,6 @@ export const STRINGS = {
     'Cleared from this phone.': 'Cancellato da questo telefono.',
     'This phone did not save the change.': 'Questo telefono non ha salvato la modifica.',
     'Enter a phone number: digits, with an optional leading +.': 'Inserisci un numero di telefono: cifre, con + iniziale facoltativo.',
-    'This phone did not save it. It stays only until you close the app.': 'Questo telefono non lo ha salvato. Resta solo finché non chiudi l’app.',
     'Your embassy’s phone number in this country': 'Numero della tua ambasciata in questo paese',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,

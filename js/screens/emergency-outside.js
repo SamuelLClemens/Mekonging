@@ -78,7 +78,7 @@ function callCard(world, entry) {
   const lists112 = nums.some((e) => String(e.number).replace(/\s/g, '') === '112');
   return h('div', { class: 'card sos-card', 'data-nofold': '' }, [
     h('h2', {}, entry ? `📞 ${countryName(world)} — call for help` : '📞 Call for help'),
-    ...nums.map((e) => h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: telHref(e.number) }, [e.label, ': ', h('span', { dir: 'ltr' }, e.number)])),
+    ...nums.map((e) => h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: telHref(e.number) }, [h('span', {}, [e.label, ': ', h('span', { dir: 'ltr' }, e.number)])])),
     lists112 ? null : h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: 'tel:112' }, 'International emergency number: 112'),
     lists112 ? null : h('p', { class: 'muted tiny', style: 'margin: var(--sp-1h) 0 0' }, '112 is answered on most mobile networks worldwide, not all. If it does not connect, ask anyone nearby for the local number.'),
     entry ? h('p', { class: 'muted tiny', 'data-no-mt': '', style: 'margin: var(--sp-1h) 0 0' }, ['Source: ', h('a', { href: entry.src, target: '_blank', rel: 'noopener' }, `${sourceHost(entry.src)} ↗`)]) : null,

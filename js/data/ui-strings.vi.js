@@ -1123,7 +1123,6 @@ export const STRINGS = {
     'Cleared from this phone.': 'Đã xóa khỏi điện thoại này.',
     'This phone did not save the change.': 'Điện thoại này không lưu được thay đổi.',
     'Enter a phone number: digits, with an optional leading +.': 'Nhập số điện thoại: chữ số, có thể bắt đầu bằng +.',
-    'This phone did not save it. It stays only until you close the app.': 'Điện thoại này không lưu được. Số chỉ còn đến khi bạn đóng ứng dụng.',
     'Your embassy’s phone number in this country': 'Số điện thoại đại sứ quán của bạn tại nước này',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,

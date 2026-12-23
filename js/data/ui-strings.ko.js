@@ -957,7 +957,6 @@ export const STRINGS = {
     'Cleared from this phone.': '이 휴대전화에서 삭제했습니다.',
     'This phone did not save the change.': '이 휴대전화에 변경 사항이 저장되지 않았습니다.',
     'Enter a phone number: digits, with an optional leading +.': '전화번호를 입력하세요: 숫자, 앞에 +를 붙일 수 있습니다.',
-    'This phone did not save it. It stays only until you close the app.': '이 휴대전화에 저장되지 않았습니다. 앱을 닫을 때까지만 유지됩니다.',
     'Your embassy’s phone number in this country': '이 나라에 있는 자국 대사관 전화번호',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,

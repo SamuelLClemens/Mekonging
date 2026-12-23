@@ -3,7 +3,7 @@
 
 A record is either verified (3 or more distinct organisations) or says why it is "unverified".
 Fails on: a number without a record, a record without a number, a source key that does not exist,
-a non-https URL, a missing or future read date, or fewer than 3 organisations without a reason.
+a non-https URL, another country's source, a page counted twice, a missing or future read date, or fewer than 3 organisations without a reason.
 """
 import datetime
 import json
@@ -18,8 +18,8 @@ def numbers(text):
     body = text.split('export const EMERGENCY_NUMBERS', 1)[1]
     found = {}
     for cc, block in re.findall(r"^\s*(\w\w):\s*\[(.*?)\]", body, re.S | re.M):
-        found[cc] = re.findall(r"number:\s*['\"]([^'\"]+)['\"]", block)
-    total = len(re.findall(r"\bnumber\s*:", body))
+        found[cc] = re.findall(r"""number["']?\s*:\s*["']([^"']+)["']""", block)
+    total = len(re.findall(r"""\bnumber["']?\s*:""", body))
     if total != sum(len(v) for v in found.values()):
         raise SystemExit('FAIL: could not read every number in emergency-numbers.js (format changed?)')
     return found
@@ -61,7 +61,12 @@ def main():
                 bad.append('%s: unknown source %s' % (where, ', '.join(missing)))
             if not keys:
                 bad.append(where + ': no source')
-            orgs = {sources[k]['org'] for k in keys if k in sources}
+            foreign = [k for k in keys if not k.endswith('-' + cc)]
+            if foreign:
+                bad.append('%s: source %s is about another country' % (where, ', '.join(foreign)))
+            used = [sources[k] for k in keys if k in sources]
+            # one page listed under two names counts once
+            orgs = min({s.get('org') for s in used}, {s.get('url') for s in used}, key=len)
             if len(orgs) < 3 and not r.get('unverified'):
                 bad.append('%s: %d organisation(s), needs 3 or an "unverified" reason' % (where, len(orgs)))
     for line in bad:

@@ -1171,7 +1171,6 @@ export const STRINGS = {
     'Cleared from this phone.': 'Binura sa teleponong ito.',
     'This phone did not save the change.': 'Hindi na-save ng teleponong ito ang pagbabago.',
     'Enter a phone number: digits, with an optional leading +.': 'Maglagay ng numero ng telepono: mga digit, puwedeng may + sa unahan.',
-    'This phone did not save it. It stays only until you close the app.': 'Hindi ito na-save ng teleponong ito. Mananatili lang hanggang isara mo ang app.',
     'Your embassy’s phone number in this country': 'Numero ng telepono ng embahada mo sa bansang ito',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',

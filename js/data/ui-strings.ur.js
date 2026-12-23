@@ -1102,7 +1102,6 @@ export const STRINGS = {
     'Cleared from this phone.': 'اس فون سے مٹا دیا گیا۔',
     'This phone did not save the change.': 'اس فون نے تبدیلی محفوظ نہیں کی۔',
     'Enter a phone number: digits, with an optional leading +.': 'فون نمبر درج کریں: ہندسے، شروع میں + لگا سکتے ہیں۔',
-    'This phone did not save it. It stays only until you close the app.': 'اس فون نے اسے محفوظ نہیں کیا۔ ایپ بند کرنے تک ہی رہے گا۔',
     'Your embassy’s phone number in this country': 'اس ملک میں آپ کے سفارت خانے کا فون نمبر',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,

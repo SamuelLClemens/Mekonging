@@ -1101,7 +1101,6 @@ export const STRINGS = {
     'Saved on this phone only.': 'فقط در همین گوشی ذخیره شد.', 'Cleared from this phone.': 'از این گوشی پاک شد.',
     'This phone did not save the change.': 'این گوشی تغییر را ذخیره نکرد.',
     'Enter a phone number: digits, with an optional leading +.': 'یک شمارهٔ تلفن وارد کنید: رقم‌ها، با + اختیاری در ابتدا.',
-    'This phone did not save it. It stays only until you close the app.': 'این گوشی آن را ذخیره نکرد. فقط تا وقتی برنامه را ببندید می‌ماند.',
     'Your embassy’s phone number in this country': 'شمارهٔ تلفن سفارت شما در این کشور',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,

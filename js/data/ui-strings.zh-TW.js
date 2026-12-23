@@ -911,7 +911,6 @@ export const STRINGS = {
     'Checked on {0}': '查核日期 {0}', 'Saved on this phone only.': '僅儲存在這支手機。', 'Cleared from this phone.': '已從這支手機清除。',
     'This phone did not save the change.': '這支手機未儲存變更。',
     'Enter a phone number: digits, with an optional leading +.': '請輸入電話號碼：數字，開頭可加 +。',
-    'This phone did not save it. It stays only until you close the app.': '這支手機未能儲存。關閉應用程式前仍會保留。',
     'Your embassy’s phone number in this country': '貴國駐當地使館的電話號碼',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
