@@ -1137,6 +1137,12 @@ export const STRINGS = {
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Momentopnamen van scores van derden, gekopieerd van elke site op de getoonde datum. Tik op een site voor de actuele score.',
     'Recording credit:': 'Opname door:',
     'Kosher options (unverified list)': 'Koosjere opties (niet-geverifieerde lijst)',
+    'Unverified': 'Niet geverifieerd', 'Checked on {0}': 'Gecontroleerd op {0}',
+    'Saved on this phone only.': 'Alleen op deze telefoon opgeslagen.',
+    'Cleared from this phone.': 'Van deze telefoon gewist.',
+    'This phone did not save the change.': 'Deze telefoon heeft de wijziging niet opgeslagen.',
+    'Enter a phone number: digits, with an optional leading +.': 'Voer een telefoonnummer in: cijfers, eventueel met + vooraan.',
+    'Your embassy’s phone number in this country': 'Telefoonnummer van je ambassade in dit land',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

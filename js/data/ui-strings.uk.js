@@ -1132,7 +1132,12 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Усе, що продається лише як «у кошерному стилі», не має сертифіката кошерності.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Знімки оцінок сторонніх сайтів, скопійовані з кожного сайту на вказану дату. Торкніться сайту, щоб побачити актуальну оцінку.',
     'Recording credit:': 'Автор запису:',
-    'Kosher options (unverified list)': 'Кошерні варіанти (неперевірений список)',
+    'Kosher options (unverified list)': 'Кошерні варіанти (неперевірений список)', 'Unverified': 'Не перевірено',
+    'Checked on {0}': 'Перевірено {0}', 'Saved on this phone only.': 'Збережено лише на цьому телефоні.',
+    'Cleared from this phone.': 'Видалено з цього телефона.',
+    'This phone did not save the change.': 'Цей телефон не зберіг зміну.',
+    'Enter a phone number: digits, with an optional leading +.': 'Введіть номер телефону: цифри, на початку можна +.',
+    'Your embassy’s phone number in this country': 'Телефон вашого посольства в цій країні',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

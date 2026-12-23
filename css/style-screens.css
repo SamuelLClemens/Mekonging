@@ -1057,7 +1057,11 @@ html[data-theme="dark"] { --key-dot-ring: rgba(255, 255, 255, 0.45); }
 
 /* emergency / SOS */
 .sos-card { border-color: var(--coral); }
-.sos-num { background: var(--coral); font-size: 1.05rem; margin-bottom: var(--sp-2); }
+.sos-num { background: var(--coral); font-size: 1.05rem; margin-bottom: var(--sp-1); }
+.sos-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin: 0 0 var(--sp-5); }
+.sos-meta > * { margin-block: 0; }
+#embassy-number { display: block; width: 100%; margin-top: var(--sp-1); }
+.sos-embassy-actions { display: flex; gap: var(--sp-2); margin-top: var(--sp-2); }
 
 /* accessibility: text size scales the rem-based type */
 html[data-text="s"] { font-size: 15px; }

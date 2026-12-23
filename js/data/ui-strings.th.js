@@ -1102,6 +1102,12 @@ export const STRINGS = {
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'ภาพรวมคะแนนจากบุคคลที่สาม คัดลอกจากแต่ละเว็บไซต์ในวันที่แสดง แตะที่เว็บไซต์เพื่อดูคะแนนล่าสุด',
     'Recording credit:': 'เครดิตการบันทึกเสียง:',
     'Kosher options (unverified list)': 'ตัวเลือกอาหารโคเชอร์ (รายการที่ยังไม่ได้ตรวจสอบ)',
+    'Unverified': 'ยังไม่ได้ยืนยัน', 'Checked on {0}': 'ตรวจสอบเมื่อ {0}',
+    'Saved on this phone only.': 'บันทึกไว้ในโทรศัพท์เครื่องนี้เท่านั้น',
+    'Cleared from this phone.': 'ลบออกจากโทรศัพท์เครื่องนี้แล้ว',
+    'This phone did not save the change.': 'โทรศัพท์เครื่องนี้ไม่ได้บันทึกการเปลี่ยนแปลง',
+    'Enter a phone number: digits, with an optional leading +.': 'ใส่หมายเลขโทรศัพท์: ตัวเลข อาจมี + นำหน้า',
+    'Your embassy’s phone number in this country': 'หมายเลขโทรศัพท์สถานทูตของคุณในประเทศนี้',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

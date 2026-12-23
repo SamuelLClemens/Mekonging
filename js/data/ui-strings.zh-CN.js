@@ -907,7 +907,11 @@ export const STRINGS = {
     'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': '此犹太洁食名单未经核实,为社区整理的名单(仅供参考;请向店家或您的拉比确认)。',
     'Anything sold only as “kosher-style” is not certified kosher.': '仅以“洁食风格”出售的食品并未获得洁食认证。',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': '第三方评分快照,于所示日期从各网站复制。点按网站可查看实时评分。',
-    'Recording credit:': '录音来源:', 'Kosher options (unverified list)': '洁食选项（未核实名单）',
+    'Recording credit:': '录音来源:', 'Kosher options (unverified list)': '洁食选项（未核实名单）', 'Unverified': '未核实',
+    'Checked on {0}': '核对日期 {0}', 'Saved on this phone only.': '仅保存在此手机上。', 'Cleared from this phone.': '已从此手机清除。',
+    'This phone did not save the change.': '此手机未保存更改。',
+    'Enter a phone number: digits, with an optional leading +.': '请输入电话号码：数字，开头可带 +。',
+    'Your embassy’s phone number in this country': '贵国驻当地使馆的电话号码',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

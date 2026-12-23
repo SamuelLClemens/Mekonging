@@ -1113,6 +1113,12 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'जो कुछ केवल “कोशर-स्टाइल” के रूप में बिकता है, वह प्रमाणित कोशर नहीं है।',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'तीसरे पक्ष के स्कोर के स्नैपशॉट, दिखाई गई तारीख को हर साइट से कॉपी किए गए। लाइव स्कोर के लिए साइट पर टैप करें।',
     'Recording credit:': 'रिकॉर्डिंग का श्रेय:', 'Kosher options (unverified list)': 'कोशर विकल्प (असत्यापित सूची)',
+    'Unverified': 'असत्यापित', 'Checked on {0}': 'जाँचा गया {0}',
+    'Saved on this phone only.': 'केवल इस फ़ोन में सहेजा गया।',
+    'Cleared from this phone.': 'इस फ़ोन से मिटा दिया गया।',
+    'This phone did not save the change.': 'इस फ़ोन ने बदलाव नहीं सहेजा।',
+    'Enter a phone number: digits, with an optional leading +.': 'फ़ोन नंबर लिखें: अंक, शुरू में + लगा सकते हैं।',
+    'Your embassy’s phone number in this country': 'इस देश में आपके दूतावास का फ़ोन नंबर',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

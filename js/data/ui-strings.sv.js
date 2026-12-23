@@ -1114,7 +1114,12 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Allt som bara säljs som ”kosher-style” är inte certifierat kosher.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Ögonblicksbilder av betyg från tredje part, kopierade från varje webbplats på det visade datumet. Tryck på en webbplats för aktuellt betyg.',
     'Recording credit:': 'Inspelning av:',
-    'Kosher options (unverified list)': 'Koscheralternativ (overifierad lista)',
+    'Kosher options (unverified list)': 'Koscheralternativ (overifierad lista)', 'Unverified': 'Inte verifierat',
+    'Checked on {0}': 'Kontrollerat {0}', 'Saved on this phone only.': 'Sparat endast på den här telefonen.',
+    'Cleared from this phone.': 'Raderat från den här telefonen.',
+    'This phone did not save the change.': 'Den här telefonen sparade inte ändringen.',
+    'Enter a phone number: digits, with an optional leading +.': 'Ange ett telefonnummer: siffror, eventuellt med + först.',
+    'Your embassy’s phone number in this country': 'Telefonnummer till din ambassad i det här landet',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

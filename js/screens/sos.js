@@ -7,6 +7,7 @@ import { freshen } from '../fix-refresh.js';
 import { HOSP_TAG, EMERGENCIES, EMBASSY } from '../data/emergency.js';
 import { EMERGENCY_NUMBERS } from '../data/emergency-numbers.js';
 import { fixSureness, farCard, outsideScreen } from './emergency-outside.js';
+import { numberRow, embassyParts } from './sos-numbers.js';
 import { loadHospitals, isHospitalsLoaded, sosCare } from '../data/hospitals.js';
 import { loadIslands, islandsLoaded, sameLand } from '../data/islands.js';
 import { showBigPhrase } from '../phrase-ui.js';
@@ -187,12 +188,12 @@ export function sosScreen(cc) {
   // possibility that a traveller collapsed them weeks ago and has to remember that now.
   const nums = h('div', { class: 'card sos-card', 'data-nofold': '' }, [h('h2', {}, [`${c.flag} ${c.name}`, ' — call for help'])]);
   const em = EMERGENCY_NUMBERS[c.id] || [];
-  // `data-no-mt` exempts these from the optional machine-translation pass (js/i18n.js). The
-  // label and the DIGITS used to share one text node ("Tourist Police: 1155"), which the dictionary could never match, so the
-  // labels stayed English in every language (F5). They are two nodes now: the label is looked up by hand-checked key, and the
-  // node holding the digits has no letters, so neither the dictionary nor a translation service ever touches the number.
-  if (em.length) em.forEach((e) => nums.append(h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${String(e.number).replace(/\s/g, '')}` }, [e.label, `: ${e.number}`])));
+  // Each number keeps `data-no-mt` (no machine translation of digits) and carries its sources (sos-numbers.js). The label and the
+  // DIGITS are separate text nodes (F5): the label is looked up by hand-checked key, and the digits have no letters.
+  if (em.length) em.forEach((e) => nums.append(numberRow(c.id, e)));
   else nums.append(h('p', { class: 'muted' }, 'Emergency numbers are being added for this country.'));
+  const embassy = embassyParts(c.id);
+  nums.append(embassy.call);
 
   // (2) Where to go. The full answer — province-level fallback, evacuation chains, the
   // local word for "hospital", the medical card — is its own screen (js/screens/medical.js),
@@ -392,6 +393,7 @@ export function sosScreen(cc) {
   embInner.append(h('p', { class: 'tiny muted', style: 'margin: var(--sp-2) 0 0' }, EMBASSY.note));
   embD.append(embInner);
   emb.append(embD);
+  emb.append(embassy.form);
   emb.append(h('a', { class: 'btn ghost block btn-spaced', href: mapsSearch(`embassy consulate ${c.name}`), target: '_blank', rel: 'noopener' }, `🔎 Find your embassy in ${c.name} ↗`));
 
   // Ordered append — the true order of operations in an emergency.

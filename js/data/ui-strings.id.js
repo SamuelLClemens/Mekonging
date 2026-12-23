@@ -1142,6 +1142,12 @@ export const STRINGS = {
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Cuplikan skor pihak ketiga, disalin dari tiap situs pada tanggal yang ditampilkan. Ketuk situs untuk skor terbaru.',
     'Recording credit:': 'Kredit rekaman:',
     'Kosher options (unverified list)': 'Pilihan kosher (daftar belum diverifikasi)',
+    'Unverified': 'Belum diverifikasi', 'Checked on {0}': 'Dicek {0}',
+    'Saved on this phone only.': 'Hanya disimpan di ponsel ini.',
+    'Cleared from this phone.': 'Dihapus dari ponsel ini.',
+    'This phone did not save the change.': 'Ponsel ini tidak menyimpan perubahan.',
+    'Enter a phone number: digits, with an optional leading +.': 'Masukkan nomor telepon: angka, boleh diawali +.',
+    'Your embassy’s phone number in this country': 'Nomor telepon kedutaan Anda di negara ini',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -1166,6 +1166,12 @@ export const STRINGS = {
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Mga snapshot ng marka mula sa ikatlong panig, kinopya mula sa bawat site sa petsang ipinapakita. I-tap ang site para sa live na marka.',
     'Recording credit:': 'Kredito sa recording:',
     'Kosher options (unverified list)': 'Mga opsyon sa kosher (hindi pa na-verify na listahan)',
+    'Unverified': 'Hindi pa napatunayan', 'Checked on {0}': 'Sinuri noong {0}',
+    'Saved on this phone only.': 'Sa teleponong ito lang naka-save.',
+    'Cleared from this phone.': 'Binura sa teleponong ito.',
+    'This phone did not save the change.': 'Hindi na-save ng teleponong ito ang pagbabago.',
+    'Enter a phone number: digits, with an optional leading +.': 'Maglagay ng numero ng telepono: mga digit, puwedeng may + sa unahan.',
+    'Your embassy’s phone number in this country': 'Numero ng telepono ng embahada mo sa bansang ito',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',
