@@ -1144,6 +1144,13 @@ export const STRINGS = {
     'Anything sold only as “kosher-style” is not certified kosher.': 'Alles, was nur als „koscher-style“ verkauft wird, ist nicht als koscher zertifiziert.',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'Bewertungs-Momentaufnahmen von Drittanbietern, am angezeigten Datum von der jeweiligen Seite kopiert. Tippen Sie auf eine Seite für die aktuelle Bewertung.',
     'Recording credit:': 'Aufnahme von:', 'Kosher options (unverified list)': 'Koschere Optionen (ungeprüfte Liste)',
+    'Unverified': 'Nicht bestätigt', 'Checked on {0}': 'Geprüft am {0}',
+    'Saved on this phone only.': 'Nur auf diesem Telefon gespeichert.',
+    'Cleared from this phone.': 'Von diesem Telefon gelöscht.',
+    'This phone did not save the change.': 'Dieses Telefon hat die Änderung nicht gespeichert.',
+    'Enter a phone number: digits, with an optional leading +.': 'Telefonnummer eingeben: Ziffern, optional mit + am Anfang.',
+    'This phone did not save it. It stays only until you close the app.': 'Dieses Telefon hat sie nicht gespeichert. Sie bleibt nur, bis du die App schließt.',
+    'Your embassy’s phone number in this country': 'Telefonnummer deiner Botschaft in diesem Land',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

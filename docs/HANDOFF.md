@@ -1,22 +1,26 @@
-# Handoff: 2026-12-21
+# Handoff: 2026-12-23
 
 ## Shipped
-- MK-D4 Home icons | `claude/mk-d4-home-icons-39a760` | [PR 270](https://github.com/SamuelLClemens/Mekonging/pull/270), `mk-v0.735.0`. Owner, 2026-12-21: "Merge at 79". One medallion family, line icons on tabs and buttons, SOS as text, larger-text and desktop layout fixes.
+- MK-SOS-SRC | `feat/mk-sos-src` | `mk-v0.736.0` (PR: "MK-SOS-SRC" into `feat/scaffold-bangkok-slice`). The 15 emergency numbers show their sources and check date (14 verified, 1 "Unverified": Phnom Penh tourist police; none changed). The traveller can save, call, change and clear an own embassy number, kept on the phone only. New guard `check-emergency-sources`.
 
 ## Verified
-- Guard loop green locally (contrast 0 fails). `tools/smoke/passes.py` run locally after the last topbar fix; CI result on the PR.
-- Headless Chrome screenshots at 375 and 1440, Hebrew and Arabic, 200 percent text. Fresh critic: 70 to 80, last 79 (target 85 not reached).
+- Full guard loop green; the guard fails on a missing record, two publishers, a future date and an http link.
+- Headless Chrome 375 and 1440 px: save, reload, clear, server stopped plus offline, storage refused, Arabic, German, no exceptions.
 
 ## Not done / known issues
-- Faults from the critic are listed in `docs/PROGRAM.md` (MK-D4 Home icons).
-- The "stamp for each town" feature (`docs/PLAN.md` MK-D4) is not built.
-- No real phone, reduced motion or offline test.
-- Earlier, still true: 13 border sentences are machine-made in 29 languages; `#crossings` status sentences are English; Mae Sai and Cambodia-Vietnam crossings show "not confirmed".
-- Order ("Trust first"): T17c arrival forms, T17d transport fares, then MK-E15 part 3. MK-A3 waits for MK-P3D PR 9.
-- MK-1: Market database down since 2026-12-16; turn `MARKET_PAUSED` off in the release after the owner restores it.
+- Medical and First aid screens show the same numbers without source or "Unverified" (backlog, `docs/IDEAS.md`).
+- No number was test-called. No real phone test. The 8 new strings are machine translations in 29 languages.
+- A backup export contains the saved embassy number (the traveller's own file).
+- MK-D4 Home icons shipped (PR 270); critic faults in `docs/PROGRAM.md`; the "stamp for each town" is not built.
+- 13 border sentences are machine-made in 29 languages; `#crossings` status sentences are English; Mae Sai and Cambodia-Vietnam crossings show "not confirmed".
+- MK-1: Market database down since 2026-12-16; turn `MARKET_PAUSED` off after the owner restores it.
+
+## Next slice (settled 2026-12-23)
+- MK-T17c, then T17d, MK-D2, MK-D3 (undo for small deletes), MK-E15 part 3: the order in `docs/PLAN.md`. A card that lists MK-D2 and D3 first skips T17c and T17d. MK-A3 waits for MK-P3D PR 9.
 
 ## Playbook changes
-- Section 7: run `tools/smoke/passes.py` locally after a topbar or layout change.
+- Section 7: headless Chrome hangs on a second `Page.navigate` of this app; reload in the page.
+- Section 7: a number without a source record fails `check-emergency-sources`.
 
 ## Open decisions (need the owner; details on the owner desk)
 1. Mekonging or Nomadic Almanac first on Cloudflare Pages | recommended: Mekonging. MK-P1b must ship before it (`docs/cloudflare-pages-move.md`).

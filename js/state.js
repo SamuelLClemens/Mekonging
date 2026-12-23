@@ -440,9 +440,11 @@ function hasUserData(s) {
     && Object.values(prefs.phrasePins).some((arr) => Array.isArray(arr) && arr.length);
   const cust = prefs.customPhrases && typeof prefs.customPhrases === 'object'
     && Object.values(prefs.customPhrases).some((arr) => Array.isArray(arr) && arr.length);
+  // The embassy number typed on the SOS screen (js/screens/sos-numbers.js).
+  const emb = prefs.embassy && typeof prefs.embassy === 'object' && Object.keys(prefs.embassy).length;
   return !!(j || b || stops || visits || wd || c || p || col || pd || f
     || stay || areas || contacts || threads || listings || album || board || per || journeys
-    || cells || done || idp || phr || cust || trail || overrides || pnotes);
+    || cells || done || idp || phr || cust || trail || overrides || pnotes || emb);
 }
 
 function load() {

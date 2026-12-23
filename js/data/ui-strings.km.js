@@ -1123,6 +1123,13 @@ export const STRINGS = {
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': 'រូបថតពិន្ទុរបស់ភាគីទីបី ចម្លងពីគេហទំព័រនីមួយៗនៅថ្ងៃដែលបង្ហាញ។ ចុចលើគេហទំព័រដើម្បីមើលពិន្ទុបច្ចុប្បន្ន។',
     'Recording credit:': 'ឥណទានសំឡេងថត៖',
     'Kosher options (unverified list)': 'ជម្រើសកូស្ហឺរ (បញ្ជីមិនទាន់បានផ្ទៀងផ្ទាត់)',
+    'Unverified': 'មិនទាន់ផ្ទៀងផ្ទាត់', 'Checked on {0}': 'បានពិនិត្យ {0}',
+    'Saved on this phone only.': 'បានរក្សាទុកតែក្នុងទូរស័ព្ទនេះ។',
+    'Cleared from this phone.': 'បានលុបចេញពីទូរស័ព្ទនេះ។',
+    'This phone did not save the change.': 'ទូរស័ព្ទនេះមិនបានរក្សាទុកការផ្លាស់ប្តូរទេ។',
+    'Enter a phone number: digits, with an optional leading +.': 'បញ្ចូលលេខទូរស័ព្ទ៖ តួលេខ អាចមាន + នៅខាងមុខ។',
+    'This phone did not save it. It stays only until you close the app.': 'ទូរស័ព្ទនេះមិនបានរក្សាទុកទេ។ វានៅសល់រហូតដល់អ្នកបិទកម្មវិធីប៉ុណ្ណោះ។',
+    'Your embassy’s phone number in this country': 'លេខទូរស័ព្ទស្ថានទូតរបស់អ្នកក្នុងប្រទេសនេះ',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

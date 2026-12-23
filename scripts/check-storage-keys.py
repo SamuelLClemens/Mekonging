@@ -16,6 +16,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ALLOWED = {
     'js/state.js', 'js/weather.js', 'js/translate.js', 'js/i18n.js', 'js/main.js', 'js/main-core.js', 'js/main-shell.js', 'js/currency.js',
     'js/theme-boot.js', 'js/market-api.js', 'js/screens/market-home.js',
+    # reads back and copies state.js's own mk.store keys (the embassy number), which the reset already removes:
+    'js/screens/sos-numbers.js',
     # sessionStorage only (dies with the tab, so the reset has nothing to find):
     'js/market-fixture.js', 'js/market-fixture-listings.js', 'js/pick-hold.js', 'js/screens/market-account.js',
     'js/screens/market-parts.js', 'js/screens/phrasebook.js',

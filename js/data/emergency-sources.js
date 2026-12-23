@@ -1,0 +1,34 @@
+// Where each number in emergency-numbers.js was read, and the day it was read (never a build date).
+// Its own file for the same reason as emergency-numbers.js: a new export must not be added to a module
+// an open tab already holds. A number is verified when 3 or more distinct organisations list it; anything
+// else carries "unverified" with the reason, and the SOS screen says so. Never call a number to test it.
+// Both blocks are strict JSON: scripts/check-emergency-sources.py reads them.
+export const SOURCES = {
+  "uk-th": {"org": "UK Government travel advice", "url": "https://www.gov.uk/foreign-travel-advice/thailand/getting-help"},
+  "ca-th": {"org": "Government of Canada travel advice", "url": "https://travel.gc.ca/destinations/thailand"},
+  "uk-vi": {"org": "UK Government travel advice", "url": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"},
+  "ca-vi": {"org": "Government of Canada travel advice", "url": "https://travel.gc.ca/destinations/vietnam"},
+  "uk-kh": {"org": "UK Government travel advice", "url": "https://www.gov.uk/foreign-travel-advice/cambodia/getting-help"},
+  "ca-kh": {"org": "Government of Canada travel advice", "url": "https://travel.gc.ca/destinations/cambodia"},
+  "uk-la": {"org": "UK Government travel advice", "url": "https://www.gov.uk/foreign-travel-advice/laos/getting-help"},
+  "ca-la": {"org": "Government of Canada travel advice", "url": "https://travel.gc.ca/destinations/laos"},
+  "gov-th": {"org": "Government of Thailand", "url": "https://thailand.go.th/issue-focus-detail/009-017"},
+  "jp-th": {"org": "Ministry of Foreign Affairs of Japan", "url": "https://www.anzen.mofa.go.jp/m/mbemergencycontactnum_007.html"},
+  "jp-kh": {"org": "Ministry of Foreign Affairs of Japan", "url": "https://www.anzen.mofa.go.jp/m/mbemergencycontactnum_004.html"},
+  "cz-th": {"org": "Ministry of Foreign Affairs of the Czech Republic", "url": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/asie/thajsko/cestovani/health_care.html"},
+  "cz-vi": {"org": "Ministry of Foreign Affairs of the Czech Republic", "url": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/asie/vietnam/cestovani/health_care.html"},
+  "cz-kh": {"org": "Ministry of Foreign Affairs of the Czech Republic", "url": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/asie/kambodza/cestovani/health_care.html"},
+  "nz-vi": {"org": "New Zealand Ministry of Foreign Affairs and Trade", "url": "https://www.mfat.govt.nz/en/countries-and-regions/asia/viet-nam/new-zealand-embassy/essential-numbers"},
+  "vnn-vi": {"org": "VietNamNet (news)", "url": "https://vietnamnet.vn/en/new-emergency-hotline-launched-to-receive-disaster-related-information-2443433.html"},
+  "dt-vi": {"org": "DTiNews, from the Vietnam Government Portal (news)", "url": "https://dtinews.dantri.com.vn/print/20160205170755073.htm"},
+  "sg-kh": {"org": "Singapore Ministry of Foreign Affairs", "url": "https://www.mfa.gov.sg/Countries-Regions/C/Cambodia/Travel-Page"},
+  "sg-la": {"org": "Singapore Ministry of Foreign Affairs", "url": "https://www.mfa.gov.sg/Countries-Regions/L/Lao-Peoples-Democratic-Republic/Travel-Page"},
+  "lt-la": {"org": "Laotian Times (news)", "url": "https://laotiantimes.com/?p=19200"}
+};
+
+export const RECORDS = {
+  "th": {"1155": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th", "jp-th", "cz-th"]}, "191": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th", "jp-th", "cz-th"]}, "1669": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th"]}},
+  "vi": {"113": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "114": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "115": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "112": {"checked": "2026-12-23", "sources": ["uk-vi", "vnn-vi", "dt-vi"]}},
+  "kh": {"117": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "118": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "119": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "+855 12 942 484": {"checked": "2026-12-23", "unverified": "Only the UK page lists this number. The Singapore foreign ministry lists a different one for the same police (+855 97 778 0002).", "sources": ["uk-kh"]}},
+  "la": {"1191": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1195": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1190": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "021 251 128": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}}
+};

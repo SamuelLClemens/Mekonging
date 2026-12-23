@@ -946,7 +946,12 @@ export const STRINGS = {
     'This kosher list is UNVERIFIED, a community list (informational; check with the place or your rabbi).': 'このコーシャのリストは未確認で、コミュニティによるリストです(情報提供のみ。お店またはラビにご確認ください)。',
     'Anything sold only as “kosher-style” is not certified kosher.': '「コーシャ風」とだけ販売されているものは、コーシャ認証を受けていません。',
     'Third-party score snapshots, copied from each site on the date shown. Tap a site for its live score.': '第三者のスコアのスナップショットです。表示された日付に各サイトからコピーしました。最新のスコアはサイトをタップしてください。',
-    'Recording credit:': '録音のクレジット:', 'Kosher options (unverified list)': 'コーシャの選択肢（未確認リスト）',
+    'Recording credit:': '録音のクレジット:', 'Kosher options (unverified list)': 'コーシャの選択肢（未確認リスト）', 'Unverified': '未確認',
+    'Checked on {0}': '確認日 {0}', 'Saved on this phone only.': 'この端末にのみ保存しました。',
+    'Cleared from this phone.': 'この端末から消去しました。', 'This phone did not save the change.': 'この端末では変更が保存されませんでした。',
+    'Enter a phone number: digits, with an optional leading +.': '電話番号を入力してください（数字、先頭の+は任意）。',
+    'This phone did not save it. It stays only until you close the app.': 'この端末では保存されませんでした。アプリを閉じるまで保持されます。',
+    'Your embassy’s phone number in this country': 'この国にある自国大使館の電話番号',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

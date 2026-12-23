@@ -66,6 +66,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
 - 2026-12-20 (MK-D6): `scripts/test-units.mjs` runs under `jsc -m` (state migration, place merges, service worker; `check-units.py` wraps it). A form error goes through `showError(err, text, field)` in `js/field-error.js` (aria-invalid plus aria-describedby). A new CSP host also needs its name in `scripts/check-csp-hosts.py` NAMES and in the Help source list. `docs/LICENCES.md` is generated: `python3 scripts/check-licences.py --write` after a photo or sound change. The 8 history files moved to `docs/archive/`.
 - 2026-12-20 (MK-D5): measure speed with `docs/PERF-MK-D5.md` method (375 px, CPU 4x, 1.6 Mbit, gzip server, interleaved, noise stated). One bundled CSS file made FCP worse (1.2 to 2.5 s); preloads equal the eager import graph; MapLibre, precache and photos were already lazy. `_headers` is inert on GitHub Pages.
 - 2026-12-21 (MK-D4): the guard loop does not run `tools/smoke/passes.py`; CI does (keyboard, dialogs, rtl). After a topbar or layout change run `python3 -u tools/smoke/passes.py --only rtl` (about 4 minutes) before pushing.
+- 2026-12-23 (MK-SOS-SRC): headless Chrome hangs on a second `Page.navigate` of this app (same on unchanged code): reload in the page (`location.reload()`). A new or changed number in `js/data/emergency-numbers.js` needs its record in `js/data/emergency-sources.js` (three publishers, date read, or `unverified`).
 
 ## 8. Needs the owner
 - Supabase SQL is run by the owner in the SQL editor (no Postgres here).
