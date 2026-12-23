@@ -5,10 +5,11 @@
 
 ## Verified
 - Full guard loop green; the guard fails on a missing record, two publishers, a future date and an http link.
-- Headless Chrome 375 and 1440 px: save, reload, clear, server stopped plus offline, storage refused, Arabic, German, no exceptions; keyboard, dialogs and rtl passes green.
+- Headless Chrome 375 and 1440 px: save, reload, clear, server stopped plus offline, storage refused, Arabic, German, no exceptions; keyboard, dialogs and rtl passes green; two tabs (a cleared number stays cleared); 200% text (short numbers stay whole, spaced ones may wrap at a space).
 
 ## Not done / known issues
-- Medical and First aid screens show the same numbers without source or "Unverified" (backlog, `docs/IDEAS.md`).
+- The Info, Medical and First aid screens show the same numbers without source or "Unverified", also +855 12 942 484 (backlog, `docs/IDEAS.md`).
+- The embassy field keeps digits as typed: a range such as "123-4567-8" dials every digit up to the length typed, no extension parsing.
 - No number was test-called. No real phone test. The 8 new strings and the 28 filled labels are machine translations, not read by a native speaker.
 - A backup export contains the saved embassy number (the traveller's own file).
 - MK-D4 Home icons shipped (PR 270); critic faults in `docs/PROGRAM.md`; the "stamp for each town" is not built.
