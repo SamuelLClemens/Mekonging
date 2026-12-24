@@ -72,6 +72,9 @@ const EXTRA = [
   ['#market-rooms', 'a Market chip: Rooms'],
   ['#market-rides', 'a Market chip: Rides'],
   ['#market-cash', 'a Market chip: Cash'],
+  ['#market-new', 'the Market: post a listing (the kind picker, or its gate)'],
+  ['#market-new-item', 'the Market: the post form for an item (or its gate)'],
+  ['#market-mine', 'the Market: My listings (or its gate)'],
   ['#welcome', 'onboarding, reachable directly and easy to break unnoticed'],
 ];
 

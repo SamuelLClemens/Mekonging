@@ -22,6 +22,7 @@ import {
   marketErrorText, currentSignInPlace, fixtureMode,
 } from '../market-api.js';
 import { spendSigninLink } from '../market-link.js';
+import { openOwnRoute } from './market-own.js';
 
 const RESEND_WAIT_MS = 60 * 1000;   // Supabase sends one code per address a minute (§5)
 
@@ -352,7 +353,7 @@ function stateLine(me) {
   const p = me.profile;
   const held = p.status === 'review' || (p.status === 'suspended' && !(p.suspended_until && new Date(p.suspended_until) <= new Date()));
   if (held) return 'Your account is under review.';
-  if (me.member) return 'You are in the closed beta. Posting opens in a later update.';
+  if (me.member) return 'You are in the closed beta: you can post and browse.';
   return 'The shared market opens soon. Your account is ready.';
 }
 
@@ -394,6 +395,7 @@ function accountCard(body, me) {
     h('p', { class: 'small muted' }, ['Signed in as ', personal((s && s.email) || '')]),
     h('p', { class: 'tiny muted' }, `Accepted the closed-beta terms (${p.terms_version}).`),
     err,
+    h('button', { class: 'btn block', type: 'button', 'data-act': 'mine', onclick: () => openOwnRoute('#market-mine') }, 'My listings'),
     h('button', { class: 'btn ghost block', type: 'button', onclick: () => signOut().then(() => go('#market')) }, 'Sign out'),
     del,
   ]);

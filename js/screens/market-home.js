@@ -32,8 +32,9 @@ import { boardSection } from './exchange.js';
 import {
   ensureMarketStyles, marketStylesReady, KIND_META, KIND_ORDER, KIND_FOR_SLUG, CATEGORY_LABEL, SORT_LABEL,
   CURRENCY_FOR, cityName, cityCountry, citySelect, today, addDays, dayText, icon, listingCard, skeletonCard,
-  openSheet, setReturn, postSoonSheet,
+  openSheet, setReturn, signInSheet,
 } from './market-parts.js';
+import { ownRoutesReady, openOwnRoute } from './market-own.js';
 
 const PAGE = 24;
 const FRESH_MS = 60 * 1000;   // how long a page of results is reused on Back before it is fetched again
@@ -269,13 +270,6 @@ function boardFold(openByDefault, kind) {
   );
   return det;
 }
-function openBoard(body) {
-  const det = body.querySelector('.mxh-board');
-  if (!det) return;
-  det.open = true;
-  boardOpen = true;
-  det.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-}
 
 // ---- the closed-beta preview ----------------------------------------------------------------------
 const KIND_BLURB = {
@@ -355,7 +349,10 @@ function audienceLine() {
   return h('div', { class: 'mxh-who' }, [
     text,
     signedIn
-      ? h('button', { class: 'btn ghost mxh-who-btn', type: 'button', onclick: () => go('#market-me') }, 'Account')
+      ? h('div', { class: 'mxh-who-btns' }, [
+        h('button', { class: 'btn ghost mxh-who-btn', type: 'button', 'data-act': 'mine', onclick: () => openOwnRoute('#market-mine') }, 'My listings'),
+        h('button', { class: 'btn ghost mxh-who-btn', type: 'button', onclick: () => go('#market-me') }, 'Account'),
+      ])
       : h('button', { class: 'btn ghost mxh-who-btn', type: 'button', onclick: () => { setReturn(location.hash || '#market'); go('#market-signin'); } }, 'Sign in'),
   ]);
 }
@@ -411,7 +408,13 @@ function browse(body) {
   const activeBox = h('div', { class: 'chips mx-chips mxh-active' });
   const grid = h('div', { class: 'mxh-grid', 'aria-live': 'polite', 'aria-busy': 'false' });
   const more = h('div', { class: 'mxh-more-box' });
-  const fab = h('button', { class: 'btn mxh-post', type: 'button', onclick: () => postSoonSheet(() => openBoard(body)) }, [icon('plus'), h('span', {}, 'Post')]);
+  // Post: the form for the kind on screen, or the kind picker. A visitor signs in first and lands on it.
+  const startPost = () => {
+    const to = view.kind ? `#market-new-${view.kind}` : '#market-new';
+    if (ownRoutesReady() && !marketSession()) signInSheet('post', to);
+    else openOwnRoute(to);
+  };
+  const fab = h('button', { class: 'btn mxh-post', type: 'button', onclick: startPost }, [icon('plus'), h('span', {}, 'Post')]);
 
   function applyDraft(d) {
     const kindChanged = d.kind !== view.kind;

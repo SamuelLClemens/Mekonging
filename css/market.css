@@ -1,5 +1,5 @@
 /* The shared Market's screens (docs/EXCHANGE.md §11 and §17, slice M4b-1): #market, its kind
-   routes, the filters and dates sheets, #market-l-<id> and the report sheet.
+   routes, the filters and dates sheets, #market-l-<id> and the report sheet; M4b-2 adds #market-mine and the post form.
 
    Loaded on demand by js/screens/market-parts.js when a Market screen first opens, so css/style.css
    does not grow and nobody who skips the Market parses this. Tokens only: every colour is a theme
@@ -104,6 +104,11 @@
 .mxh-who { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0 0 var(--sp-2); }
 .mxh-who p { margin: 0; font-weight: 700; font-size: var(--fs-sm); color: var(--ink-soft); display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-1h); }
 .mxh-who-btn { flex: none; min-height: 44px; padding: var(--sp-1h) var(--sp-4); }
+/* Signed in, the line carries two buttons: at 375 px they take their own row under the words. */
+.mxh-who:has(.mxh-who-btns) { flex-wrap: wrap; }
+.mxh-who:has(.mxh-who-btns) p { flex: 1 1 12rem; }
+.mxh-who-btns { display: flex; flex: none; gap: var(--sp-2); margin-left: auto; }
+.mxh-who-btns .mxh-who-btn { padding: var(--sp-1h) var(--sp-3); }
 
 .mxh-top {
   position: sticky; top: var(--mxh-stick, 0); z-index: 4; background: var(--bg);
@@ -328,6 +333,86 @@
 .mxr-reasons .mx-tick { border-bottom: 1px solid var(--line); }
 .mxr-note { min-height: 88px; resize: vertical; }
 
+/* ---- My listings (#market-mine, js/screens/market-mine.js) ---- */
+.mxo-body { display: flex; flex-direction: column; gap: var(--sp-3); }
+.mxo-body > * { margin: 0; }
+.mxo-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.mxo-count { margin: 0; font-weight: 700; font-size: var(--fs-sm); color: var(--ink-soft); }
+.mxo-post { flex: none; min-height: 44px; gap: var(--sp-1); padding: var(--sp-1h) var(--sp-4); }
+.mxo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.mxo-row { display: flex; flex-direction: column; gap: var(--sp-1h); margin: 0; min-width: 0; }
+.mxo-row > * { margin: 0; }
+.mxo-head { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.mxo-kind { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mxo-price { margin-left: auto; flex: none; font-weight: 800; color: var(--ink); }
+.mxo-chip { flex: none; }
+.mxo-chip[data-status="open"] { background: color-mix(in srgb, var(--good) 16%, var(--card)); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.mxo-chip[data-status="ended"], .mxo-chip[data-status="closed"] { background: var(--card); border-color: var(--line); }
+.mxo-chip[data-status="hidden"], .mxo-chip[data-status="removed"] { background: color-mix(in srgb, var(--warn) 14%, var(--card)); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.mxo-title { font-size: var(--fs-body); font-weight: 800; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.mxo-meta { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); }
+.mxo-ago { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); color: var(--ink-soft); }
+.mxo-ago .mx-ic { width: 16px; height: 16px; }
+.mxo-note { font-size: var(--fs-sm); color: var(--ink); }
+.mxo-acts { display: flex; gap: var(--sp-2); margin-top: var(--sp-1); }
+.mxo-act { flex: 1 1 0; min-width: 0; justify-content: center; min-height: 44px; padding: var(--sp-1h) var(--sp-2); text-decoration: none; }
+.mxo-skel { display: flex; flex-direction: column; gap: var(--sp-3); }
+.mxo-skel .mxo-row { gap: var(--sp-3); border-style: dashed; box-shadow: none; }
+
+/* ---- the post form (#market-new and #market-new-<kind>, js/screens/market-post.js) ---- */
+.mxn-body { display: flex; flex-direction: column; gap: var(--sp-3); }
+.mxn-body > * { margin: 0; }
+.mxn-h { margin: 0; font-size: var(--fs-h2); line-height: 1.25; color: var(--ink); }
+.mxn-h:focus, .mxn-done h2:focus { outline: none; }
+.mxn-lead { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); color: var(--ink-soft); }
+.mxn-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+.mxn-step {
+  display: flex; align-items: center; gap: var(--sp-1h); min-width: 0; padding: var(--sp-1h) var(--sp-2);
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card);
+  font-size: var(--fs-xs); font-weight: 700; color: var(--ink-soft);
+}
+.mxn-step-n {
+  flex: none; width: 22px; height: 22px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); font-weight: 800; color: var(--ink);
+}
+.mxn-step-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mxn-step[aria-current="step"] { border-color: var(--ink); color: var(--ink); font-weight: 800; }
+.mxn-step[aria-current="step"] .mxn-step-n { background: color-mix(in srgb, var(--sun) 18%, var(--card)); border-color: var(--ink); }
+.mxn-step.is-done .mxn-step-n { background: color-mix(in srgb, var(--good) 16%, var(--card)); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.mxn-top { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
+.mxn-preview { pointer-events: none; min-width: 0; }
+.mxn-intro { min-width: 0; }
+.mxn-form, .mxn-fields { display: flex; flex-direction: column; gap: var(--sp-3); }
+.mxn-fields > * { margin: 0; }
+.mxn-count { align-self: flex-end; }
+.mxn-actions { display: flex; gap: var(--sp-2); }
+.mxn-actions .btn { flex: 1 1 0; justify-content: center; min-height: 52px; }
+.mxn-actions .btn[hidden] { display: none; }
+.mxn-clear { justify-content: center; }
+.mxn-review { display: flex; flex-direction: column; gap: var(--sp-2); }
+.mxn-review > * { margin: 0; }
+.mxn-review-title { font-size: var(--fs-body); font-weight: 800; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.mxn-review-body { white-space: pre-line; overflow-wrap: anywhere; color: var(--ink); }
+.mxn-review-meta { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); }
+.mxn-safety {
+  display: flex; align-items: flex-start; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-md); font-size: var(--fs-sm); color: var(--ink);
+  background: color-mix(in srgb, var(--good) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--good) 35%, var(--line));
+}
+.mxn-safety .mx-ic { color: var(--good); }
+.mxn-kinds { display: flex; flex-direction: column; gap: var(--sp-2); }
+.mxn-kind {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); padding: var(--sp-2);
+  text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-soft);
+}
+.mxn-kind:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+.mxn-kind-art { width: 72px; aspect-ratio: 1; border-radius: var(--r-sm); }
+.mxn-kind-text { display: flex; flex-direction: column; min-width: 0; }
+.mxn-kind-name { font-weight: 800; color: var(--ink); }
+.mxn-kind-lead { font-size: var(--fs-sm); color: var(--ink-soft); }
+.mxn-kind-go { color: var(--ink-soft); }
+.mxn-done-card { width: 200px; max-width: 100%; margin: var(--sp-3) auto var(--sp-2); text-align: left; }
+.mxn-skel { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4) 0; }
+
 /* ---- desktop: more columns in the same frame ---- */
 @media (min-width: 600px) {
   .mxh-closed-art { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -338,10 +423,10 @@
 
 /* ---- motion: press feedback, a quick rise for sheets, a shimmer while loading ---- */
 @media (prefers-reduced-motion: no-preference) {
-  .mxc, .mxh-tile, .mxh-kind, .mxh-chip, .mxh-filter-btn, .mxl-more, .mxl-link {
+  .mxc, .mxh-tile, .mxh-kind, .mxh-chip, .mxh-filter-btn, .mxl-more, .mxl-link, .mxn-kind {
     transition: transform var(--dur-fast, 120ms) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
   }
-  .mxc:active, .mxh-tile:active, .mxh-chip:active, .mxh-filter-btn:active, .mxl-more:active { transform: var(--mx-press); }
+  .mxc:active, .mxh-tile:active, .mxh-chip:active, .mxh-filter-btn:active, .mxl-more:active, .mxn-kind:active { transform: var(--mx-press); }
   .mxl-link:active { background: color-mix(in srgb, var(--ink) 6%, var(--card)); }
   .mxc:hover { box-shadow: var(--shadow); }
   .mx-sheet { animation: mx-rise 0.22s var(--ease); }

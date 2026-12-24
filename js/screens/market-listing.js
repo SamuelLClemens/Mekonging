@@ -19,6 +19,7 @@ import {
   ensureMarketStyles, marketStylesReady, KIND_META, REPORT_LABEL, cityName, cityCountry, countryName, placeText,
   windowText, monthText, agoText, priceText, detailChips, personal, icon, openSheet, setReturn, takeResume, signInSheet,
 } from './market-parts.js';
+import { openOwnRoute } from './market-own.js';
 
 // One flight per id, shared by the double render at start-up.
 let flight = null;   // { id, promise }
@@ -109,7 +110,7 @@ function moreMenu(l) {
   const url = `${location.origin}${location.pathname}#market-l-${l.id}`;
   const kids = [h('h3', {}, 'Listing')];
   kids.push(shareButton('Share this listing', 'Mekonging Market', () => url, 'btn ghost block mxl-menu-btn'));
-  if (l.mine) kids.push(h('p', { class: 'muted' }, 'This is your listing. Close or delete it under My listings, coming in the next update.'));
+  if (l.mine) kids.push(h('button', { class: 'btn ghost block mxl-menu-btn', type: 'button', 'data-act': 'mine', onclick: () => { s.close(); openOwnRoute('#market-mine'); } }, 'Close or delete it in My listings'));
   else kids.push(h('button', { class: 'btn ghost block mxl-menu-btn danger-outline', type: 'button', 'data-act': 'report', onclick: () => { s.close(); startReport(l); } }, 'Report this listing'));
   kids.push(h('button', { class: 'btn ghost block mxl-menu-btn', type: 'button', onclick: () => s.close() }, 'Cancel'));
   const s = openSheet('Listing', [h('div', { class: 'mxl-menu' }, kids)], 'mxm');
@@ -155,6 +156,7 @@ function page(body, l) {
     ]));
   } else {
     kids.push(h('p', { class: 'mx-pill mxl-mine' }, l.status === 'open' ? 'Your listing' : `Your listing · ${l.status === 'hidden' ? 'under review' : l.status}`));
+    kids.push(h('button', { class: 'btn ghost block mxl-own', type: 'button', onclick: () => openOwnRoute('#market-mine') }, 'My listings'));
   }
   kids.push(h('div', { class: 'mxl-safety' }, [icon('shield'), h('p', {}, meta.safety)]));
   kids.push(appLinks(l));

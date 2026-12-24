@@ -225,6 +225,8 @@ const SCREEN_LOADERS = {
   marketaccount: (b) => import('./screens/market-account.js' + b),
   markethome: (b) => import('./screens/market-home.js' + b),
   marketlisting: (b) => import('./screens/market-listing.js' + b),
+  marketmine: (b) => import('./screens/market-mine.js' + b),
+  marketpost: (b) => import('./screens/market-post.js' + b),
   produce: (b) => import('./screens/produce.js' + b),
   schedules: (b) => import('./screens/schedules.js' + b),
   trip: (b) => import('./screens/trip.js' + b),
@@ -288,7 +290,7 @@ const ROUTE_SCREENS = {
   export: ['export'],
   donate: ['giveback'],
   circle: ['circle'], add: ['circle'], in: ['circle'],
-  market: ['exchange', 'marketaccount', 'markethome', 'marketlisting'],   // #exchange and #swap redirect to it (js/market-routes.js)
+  market: ['exchange', 'marketaccount', 'markethome', 'marketlisting', 'marketmine', 'marketpost'],   // #exchange and #swap redirect to it (js/market-routes.js)
   inbox: ['circle'], thread: ['circle'], msg: ['circle'],
   produce: ['produce'], pantry: ['produce'], schedules: ['schedules'], bargain: ['bargain'],
   etiquette: ['etiquette'],
@@ -6254,10 +6256,12 @@ export function render() {
       case 'region': return screenMod('explore').regionScreen(arg);
       case 'nearby': return screenMod('nearby').nearbyScreen();
       case 'currency': return screenMod('currencyscreen').currencyScreen();
-      case 'market':   // docs/EXCHANGE.md §11: accounts, the on-phone cash board, one listing, else the home
+      case 'market':   // docs/EXCHANGE.md §11: accounts, the on-phone cash board, one listing, the traveller's own, else the home
         if (arg === 'signin' || arg === 'me') return screenMod('marketaccount').marketAccountScreen(arg);
         if (arg === 'cash') return screenMod('exchange').marketScreen(arg);
         if (arg.startsWith('l-')) return screenMod('marketlisting').marketListingScreen(arg.slice(2));
+        if (arg === 'mine') return screenMod('marketmine').marketMineScreen();
+        if (arg === 'new' || arg.startsWith('new-')) return screenMod('marketpost').marketPostScreen(arg);
         return screenMod('markethome').marketHomeScreen(arg);   // arg is a kind slug (items, rooms...) or ''
       case 'phrasebook': return screenMod('phrasebook').phrasebookScreen(arg);
       case 'dictionary': return screenMod('phrasebook').dictionaryScreen();
