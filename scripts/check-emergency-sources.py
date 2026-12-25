@@ -43,7 +43,11 @@ MAY_PRINT = {
 }
 # The only files that may hold the digits of an unverified number.
 MAY_HOLD = {'js/data/emergency-numbers.js', 'js/data/emergency-sources.js'}
-READS_NUMBER = re.compile(r"""\.number\b|\[\s*['"]number['"]\s*\]|\{[^{}]*\bnumber\b[^{}]*\}\s*(?:=(?![=>])|\)\s*=>)""")
+_HAS = r"\{[^{}]*\bnumber\b[^{}]*\}"
+READS_NUMBER = re.compile(
+    r"""\.number\b|\[\s*['"]number['"]\s*\]"""
+    r"|(?:\b(?:const|let|var)\s*" + _HAS + r"\s*(?:=(?![=>])|of\b))"           # const { number } = e, for (... of em)
+    r"|(?:\(\s*" + _HAS + r"\s*(?:,\s*\w+\s*)*\)\s*(?:=>|\{))")                # ({ number }, i) => and function f({ number }) {
 
 
 def screen_faults(files, records):
@@ -52,14 +56,14 @@ def screen_faults(files, records):
     unverified = [n for recs in records.values() for n, r in recs.items() if r.get('unverified')]
     for path, text in sorted(files.items()):
         if not path.startswith('js/data/') and path not in MAY_PRINT:
-            for i, line in enumerate(text.splitlines(), 1):
-                if READS_NUMBER.search(line) and not line.lstrip().startswith('//'):
-                    bad.append('%s:%d reads a number field itself; print it with numberRow() so its state shows' % (path, i))
+            code = re.sub(r'(?m)^\s*//.*$', '', text)   # comment lines go, the line count stays
+            for m in READS_NUMBER.finditer(code):          # whole text: a destructuring may span lines
+                bad.append('%s:%d reads a number field itself; print it with numberRow() so its state shows' % (path, code.count('\n', 0, m.start()) + 1))
         if path in MAY_HOLD:
             continue
         for n in unverified:
             # the last eight digits, so "+855 12 ...", "012 ..." and "012-..." all count
-            tail = r'[\s().\u00a0-]*'.join(re.sub(r'\D', '', n)[-8:])
+            tail = r'[\s()./\u00a0\u2010-\u2015-]*'.join(re.sub(r'\D', '', n)[-8:])
             for m in re.finditer(tail, text):
                 bad.append('%s:%d types the unverified number %s without its state' % (path, text.count('\n', 0, m.start()) + 1, n))
     return bad
@@ -73,7 +77,9 @@ def shipped():
 def self_test(records):
     """The screen rules must fire on planted faults, or the guard proves nothing."""
     number = next((n for recs in records.values() for n, r in recs.items() if r.get('unverified')), None)
-    planted = ['call.append(h("a", {}, e.number));', "const x = e['number'];", 'list.map(({ label, number }) => number);']
+    planted = ['call.append(h("a", {}, e.number));', "const x = e['number'];", 'list.map(({ label, number }) => number);',
+               'for (const { number } of em) a(number);', 'function row({ number }) {', 'em.map(({ number }, i) => number);',
+               'const {\n  number,\n} = e;']
     if number:
         national = '0' + re.sub(r'\D', '', number)[-8:]
         planted.append('const s = "Ring %s-%s now";' % (national[:3], national[3:]))

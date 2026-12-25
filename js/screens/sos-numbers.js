@@ -36,7 +36,8 @@ export function savedEmbassy(cc) {
 }
 
 // Splits typed or saved text into the part the phone is asked to dial (`keep`) and the part it is not (`rest`):
-// an extension, a second number, or a range such as "4567-8". `keep` is '' when the text is not a phone number.
+// an extension, or a range such as "4567-8". `keep` is '' when the text is not one phone number: a slash,
+// "or", "24/7" and the like are refused, because the cut could fall inside the number.
 export function splitNumber(raw) {
   const text = Array.from(String(raw || ''), (ch) => {
     const code = ch.codePointAt(0);
@@ -46,15 +47,15 @@ export function splitNumber(raw) {
     const zero = DIGIT_ZEROS.find((z) => code >= z && code <= z + 9);
     return zero === undefined ? ch : String(code - zero);
   }).join('').replace(/\s+/g, ' ').trim().replace(/^\((\+\d{1,4})\)/, '$1');
-  const cut = text.search(/\(?\s*(\bext(ension)?\b|\bext(?=\d)|x(?=\s*\.?\s*\d)|#|,|;|\/|~|\bor\b|\bto\b)/i);
+  const cut = text.search(/\(?\s*(\bext(ension)?\b|\bext(?=\d)|x(?=\s*\.?\s*\d)|#|,|;)/i);
   let head = cut < 0 ? text : text.slice(0, cut);
   head = head.replace(/[\s.(-]+$/, '');
-  // "02 123 4567-8" means two lines. One or two digits after a group of three or more are not part of the number.
-  const range = /^(.*\d{3})\s*-\s*\d{1,2}$/.exec(head);
+  // "02 123 4567-8" means two lines, and "4567 (12)" an extension. A final "-0" is a switchboard digit and stays.
+  const range = /^(.*\d{3})(?:\s*-\s*(?!0$)\d{1,2}|\s*\(\d{1,4}\))$/.exec(head);
   if (range) head = range[1];
   const rest = text.slice(head.length).trim();
   const digits = head.replace(/\D/g, '').length;
-  const ok = /^\+?[0-9 ().-]+$/.test(head) && digits >= 3 && digits <= 20;
+  const ok = /^\+?[0-9 ().-]+$/.test(head) && digits >= 3 && digits <= (head.startsWith('00') ? 17 : 15);   // longer is two numbers
   return ok ? { keep: head, rest } : { keep: '', rest: '' };
 }
 

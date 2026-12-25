@@ -829,7 +829,7 @@ const MANIFEST = {
   'js/screens/settings.js': '6aa64cd2',
   'js/screens/share-journey.js': 'f3a2aeea',
   'js/screens/signtranslate.js': '8a8449ba',
-  'js/screens/sos-numbers.js': '7d91ac5b',
+  'js/screens/sos-numbers.js': 'bef6a45f',
   'js/screens/sos.js': '344c4440',
   'js/screens/species.js': 'd0c48bb4',
   'js/screens/streetfood.js': '0ca4e2ad',

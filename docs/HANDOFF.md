@@ -1,7 +1,7 @@
 # Handoff: 2026-12-25
 
 ## Shipped
-- MK-SOS-2 | `feat/mk-sos-2` | `mk-v0.737.0`. Info, Medical, First aid and the scam hotline show each emergency number with the same state and check date as Emergency (one function, `numberRow`). The embassy field shows "Will dial" and "Not dialled" before saving, and no longer dials extensions or ranges. The guard fails when a screen prints a number without its state. +855 12 942 484 stays "Unverified" (UK and Italy only).
+- MK-SOS-2 | `feat/mk-sos-2` | `mk-v0.737.0`. Info, Medical, First aid and the scam hotline show each emergency number with the same state and check date as Emergency (one function, `numberRow`). The embassy field shows "Will dial" and "Not dialled" before saving, leaves out extensions and ranges, and refuses text with a slash, "or" or two numbers. The guard fails when a screen prints a number without its state. +855 12 942 484 stays "Unverified" (UK and Italy only).
 - MK-SOS-SRC | `feat/mk-sos-src` | `mk-v0.736.0` (PR: "MK-SOS-SRC" into `feat/scaffold-bangkok-slice`). The 15 emergency numbers show their sources and check date (14 verified, 1 "Unverified": Phnom Penh tourist police; none changed). The traveller can save, call, change and clear an own embassy number, kept on the phone only. New guard `check-emergency-sources`. The seven emergency labels that were empty in ar, fa, he, ur are filled (machine-made).
 
 ## Verified
@@ -10,6 +10,7 @@
 - Headless Chrome 375 and 1440 px: save, reload, clear, server stopped plus offline, storage refused, Arabic, German, no exceptions; keyboard, dialogs and rtl passes green; two tabs (a cleared number stays cleared); 200% text (short numbers stay whole, spaced ones may wrap at a space).
 
 ## Not done / known issues
+- Thailand first-aid sentences name four numbers without state (`docs/IDEAS.md`); the guard cannot see every way of writing code.
 - An official notice (reported 2026-09-04) gives 016 654 736 for Cambodia tourist police: not verified, not added (`docs/IDEAS.md`).
 - No number was test-called. No real phone test. The 8 new strings and the 28 filled labels are machine translations, not read by a native speaker.
 - A backup export contains the saved embassy number (the traveller's own file).
