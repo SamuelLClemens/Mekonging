@@ -42,7 +42,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.737.0';
+const CACHE_VERSION = 'mk-v0.738.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -744,7 +744,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '29f88537',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '38949f8e',
+  'js/main.js': '5eaa9b50',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
@@ -829,7 +829,7 @@ const MANIFEST = {
   'js/screens/settings.js': '6aa64cd2',
   'js/screens/share-journey.js': 'f3a2aeea',
   'js/screens/signtranslate.js': '8a8449ba',
-  'js/screens/sos-numbers.js': 'bef6a45f',
+  'js/screens/sos-numbers.js': 'c6a0b933',
   'js/screens/sos.js': '344c4440',
   'js/screens/species.js': 'd0c48bb4',
   'js/screens/streetfood.js': '0ca4e2ad',
