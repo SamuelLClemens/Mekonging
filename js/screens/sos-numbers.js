@@ -55,7 +55,7 @@ export function splitNumber(raw) {
   if (range) head = range[1];
   const rest = text.slice(head.length).trim();
   const digits = head.replace(/\D/g, '').length;
-  const ok = /^\+?[0-9 ().-]+$/.test(head) && digits >= 3 && digits <= (head.startsWith('00') ? 17 : 15);   // longer is two numbers
+  const ok = /^\+?[0-9 ().-]+$/.test(head) && digits >= (rest ? 7 : 3) && digits <= (head.startsWith('00') ? 17 : 15);   // longer is two numbers
   return ok ? { keep: head, rest } : { keep: '', rest: '' };
 }
 
@@ -66,17 +66,18 @@ export function cleanNumber(raw) {
 
 // What the phone is asked to dial: digits and a leading +. "+66 (0)2" must lose its trunk zero.
 export function dialString(number) {
-  const part = splitNumber(number).keep || number;   // a number saved before the split existed may still carry a range
+  const part = splitNumber(number).keep || number;
   const plus = part.startsWith('+');
   const body = plus || part.startsWith('00') ? part.replace(/\(\s*0\s*\)/, '') : part;
   return (plus ? '+' : '') + body.replace(/\D/g, '');
 }
 
 // The line or two that say what will be dialled. Digits stay left to right and are never machine translated.
+const line = (label, value) => h('p', { class: 'tiny' }, [h('span', {}, label), ': ', h('strong', { dir: 'ltr', 'data-no-mt': '' }, value)]);
+const unDialled = (value) => line('Not dialled', value);
 function dialLines(raw, showDial) {
   const { keep, rest } = splitNumber(raw);
   if (!keep) return [];
-  const line = (label, value) => h('p', { class: 'tiny' }, [h('span', {}, label), ': ', h('strong', { dir: 'ltr', 'data-no-mt': '' }, value)]);
   return [showDial ? line('Will dial', dialString(keep)) : null, rest ? line('Not dialled', rest) : null].filter(Boolean);
 }
 
@@ -109,8 +110,9 @@ export function embassyParts(cc) {
   const focusNote = () => { const p = form.querySelector('[role=status]'); if (p) p.focus({ preventScroll: true }); };
   const paint = () => {
     const saved = savedEmbassy(cc);
-    const shown = splitNumber(saved).keep || saved;
-    call.replaceChildren(...(saved ? [h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${dialString(saved)}` }, [h('span', {}, ['Your embassy', ': ', h('span', { dir: 'ltr' }, shown)])]), ...dialLines(saved, false)] : []));
+    const shown = splitNumber(saved).keep;
+    // Text saved by an earlier version that is not one number gets no call link, only a note.
+    call.replaceChildren(...(saved && !shown ? [unDialled(saved)] : saved ? [h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${dialString(saved)}` }, [h('span', {}, ['Your embassy', ': ', h('span', { dir: 'ltr' }, shown)])]), ...dialLines(saved, false)] : []));
     const input = h('input', { id: 'embassy-number', type: 'tel', inputmode: 'tel', dir: 'ltr', autocomplete: 'off', maxlength: '40' });
     input.value = cc in drafts ? drafts[cc] : saved;
     const preview = h('div', { 'aria-live': 'polite' }, dialLines(input.value, true));

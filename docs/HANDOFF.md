@@ -1,7 +1,7 @@
 # Handoff: 2026-12-25
 
 ## Shipped
-- MK-SOS-2 | `feat/mk-sos-2` | `mk-v0.737.0`. Info, Medical, First aid and the scam hotline show each emergency number with the same state and check date as Emergency (one function, `numberRow`). The embassy field shows "Will dial" and "Not dialled" before saving, leaves out extensions and ranges, and refuses text with a slash, "or" or two numbers. The guard fails when a screen prints a number without its state. +855 12 942 484 stays "Unverified" (UK and Italy only).
+- MK-SOS-2 | `feat/mk-sos-2` | `mk-v0.737.0` (PR 274) plus `feat/mk-sos-2-dial` | `mk-v0.738.0`. Info, Medical, First aid and the scam hotline show each emergency number with the same state and check date as Emergency (one function, `numberRow`). The embassy field shows "Will dial" and "Not dialled" before saving, leaves out extensions and ranges, and refuses text with a slash, "or" or two numbers. The guard fails when a screen prints a number without its state. +855 12 942 484 stays "Unverified" (UK and Italy only).
 - MK-SOS-SRC | `feat/mk-sos-src` | `mk-v0.736.0` (PR: "MK-SOS-SRC" into `feat/scaffold-bangkok-slice`). The 15 emergency numbers show their sources and check date (14 verified, 1 "Unverified": Phnom Penh tourist police; none changed). The traveller can save, call, change and clear an own embassy number, kept on the phone only. New guard `check-emergency-sources`. The seven emergency labels that were empty in ar, fa, he, ur are filled (machine-made).
 
 ## Verified
