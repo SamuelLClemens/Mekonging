@@ -23,7 +23,7 @@ export const EMERGENCY_NUMBERS = {
     { label: 'Police', number: '117' },
     { label: 'Fire', number: '118' },
     { label: 'Ambulance / Rescue', number: '119' },
-    { label: 'Tourist Police (Phnom Penh)', number: '+855 12 942 484' },
+    { label: 'Tourist Police', number: '+855 16 654 736' },
   ],
   la: [
     { label: 'Police', number: '1191' },
