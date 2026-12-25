@@ -169,5 +169,30 @@ await test('sw: offline, a navigation is answered from the cached shell, never a
   eq(res.body, '<html>shell</html>', 'body');
 });
 
+// ---- own embassy number (MK-SOS-2) ------------------------------------------------------------------------------
+const { splitNumber, dialString } = await import('../js/screens/sos-numbers.js');
+const arabic = (t) => t.replace(/\d/g, (d) => String.fromCharCode(0x0660 + Number(d)));
+for (const [raw, keep, rest, dial] of [
+  ['02 123 4567-8', '02 123 4567', '-8', '021234567'],
+  ['02 123 4567 ext. 12', '02 123 4567', 'ext. 12', '021234567'],
+  ['02 123 4567 x12', '02 123 4567', 'x12', '021234567'],
+  ['02 123 4567 / 02 765 4321', '', '', ''],
+  ['023/728000', '', '', ''],
+  ['+49 (0)30/8175', '', '', ''],
+  ['02 123 4567 24/7', '', '', ''],
+  ['02 123 4567 - 02 765 4321', '', '', ''],
+  ['+49 30 8175-0', '+49 30 8175-0', '', '+493081750'],
+  ['02 123 4567 (12)', '02 123 4567', '(12)', '021234567'],
+  ['+66 (0)2 123 4567-8', '+66 (0)2 123 4567', '-8', '+6621234567'],
+  ['123-45-67', '123-45-67', '', '1234567'],
+  ['+855 23 728 000', '+855 23 728 000', '', '+85523728000'],
+  [arabic('02 123 4567-8'), '02 123 4567', '-8', '021234567'],
+  ['call the embassy', '', '', ''],
+]) await test('embassy number: ' + JSON.stringify(raw), () => {
+  const r = splitNumber(raw);
+  eq(r.keep, keep, 'kept'); eq(r.rest, rest, 'left out');
+  if (keep) eq(dialString(raw), dial, 'dialled');
+});
+
 out(`${passed} passed, ${failed} failed`);
 out('EXIT ' + (failed ? 1 : 0));

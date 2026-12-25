@@ -911,7 +911,7 @@ export const STRINGS = {
     'Checked on {0}': '核对日期 {0}', 'Saved on this phone only.': '仅保存在此手机上。', 'Cleared from this phone.': '已从此手机清除。',
     'This phone did not save the change.': '此手机未保存更改。',
     'Enter a phone number: digits, with an optional leading +.': '请输入电话号码：数字，开头可带 +。',
-    'Your embassy’s phone number in this country': '贵国驻当地使馆的电话号码',
+    'Your embassy’s phone number in this country': '贵国驻当地使馆的电话号码', 'Will dial': '将拨打', 'Not dialled': '不拨打',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

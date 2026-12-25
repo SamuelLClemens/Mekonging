@@ -1160,6 +1160,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'Ce téléphone n’a pas enregistré la modification.',
     'Enter a phone number: digits, with an optional leading +.': 'Saisissez un numéro de téléphone : des chiffres, avec un + facultatif au début.',
     'Your embassy’s phone number in this country': 'Numéro de votre ambassade dans ce pays',
+    'Will dial': 'Numéro composé', 'Not dialled': 'Non composé',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -911,7 +911,7 @@ export const STRINGS = {
     'Checked on {0}': '查核日期 {0}', 'Saved on this phone only.': '僅儲存在這支手機。', 'Cleared from this phone.': '已從這支手機清除。',
     'This phone did not save the change.': '這支手機未儲存變更。',
     'Enter a phone number: digits, with an optional leading +.': '請輸入電話號碼：數字，開頭可加 +。',
-    'Your embassy’s phone number in this country': '貴國駐當地使館的電話號碼',
+    'Your embassy’s phone number in this country': '貴國駐當地使館的電話號碼', 'Will dial': '將撥打', 'Not dialled': '不撥打',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

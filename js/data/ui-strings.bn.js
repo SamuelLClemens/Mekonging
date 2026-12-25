@@ -1118,7 +1118,8 @@ export const STRINGS = {
     'Cleared from this phone.': 'এই ফোন থেকে মুছে ফেলা হয়েছে।',
     'This phone did not save the change.': 'এই ফোন পরিবর্তনটি সংরক্ষণ করেনি।',
     'Enter a phone number: digits, with an optional leading +.': 'একটি ফোন নম্বর লিখুন: সংখ্যা, শুরুতে ঐচ্ছিক +।',
-    'Your embassy’s phone number in this country': 'এই দেশে আপনার দূতাবাসের ফোন নম্বর',
+    'Your embassy’s phone number in this country': 'এই দেশে আপনার দূতাবাসের ফোন নম্বর', 'Will dial': 'ডায়াল করা হবে',
+    'Not dialled': 'ডায়াল করা হবে না',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

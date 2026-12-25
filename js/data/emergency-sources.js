@@ -21,6 +21,7 @@ export const SOURCES = {
   "nz-vi": {"org": "New Zealand Ministry of Foreign Affairs and Trade", "url": "https://www.mfat.govt.nz/en/countries-and-regions/asia/viet-nam/new-zealand-embassy/essential-numbers"},
   "vnn-vi": {"org": "VietNamNet (news)", "url": "https://vietnamnet.vn/en/new-emergency-hotline-launched-to-receive-disaster-related-information-2443433.html"},
   "dt-vi": {"org": "DTiNews, from the Vietnam Government Portal (news)", "url": "https://dtinews.dantri.com.vn/print/20160205170755073.htm"},
+  "it-kh": {"org": "Italian Ministry of Foreign Affairs", "url": "https://www.viaggiaresicuri.it/schede_paese/pdf/KHM.pdf"},
   "sg-kh": {"org": "Singapore Ministry of Foreign Affairs", "url": "https://www.mfa.gov.sg/Countries-Regions/C/Cambodia/Travel-Page"},
   "sg-la": {"org": "Singapore Ministry of Foreign Affairs", "url": "https://www.mfa.gov.sg/Countries-Regions/L/Lao-Peoples-Democratic-Republic/Travel-Page"},
   "lt-la": {"org": "Laotian Times (news)", "url": "https://laotiantimes.com/?p=19200"}
@@ -29,6 +30,6 @@ export const SOURCES = {
 export const RECORDS = {
   "th": {"1155": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th", "jp-th", "cz-th"]}, "191": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th", "jp-th", "cz-th"]}, "1669": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th"]}},
   "vi": {"113": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "114": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "115": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "112": {"checked": "2026-12-23", "sources": ["uk-vi", "vnn-vi", "dt-vi"]}},
-  "kh": {"117": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "118": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "119": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "+855 12 942 484": {"checked": "2026-12-23", "unverified": "Only the UK page lists this number. The Singapore foreign ministry lists a different one for the same police (+855 97 778 0002).", "sources": ["uk-kh"]}},
+  "kh": {"117": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "118": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "119": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "+855 12 942 484": {"checked": "2026-12-25", "unverified": "Only the UK and Italian foreign ministries list this number. The Singapore foreign ministry lists a different one for the same police (+855 97 778 0002).", "sources": ["uk-kh", "it-kh"]}},
   "la": {"1191": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1195": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1190": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "021 251 128": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}}
 };
