@@ -1172,6 +1172,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'Hindi na-save ng teleponong ito ang pagbabago.',
     'Enter a phone number: digits, with an optional leading +.': 'Maglagay ng numero ng telepono: mga digit, puwedeng may + sa unahan.',
     'Your embassy’s phone number in this country': 'Numero ng telepono ng embahada mo sa bansang ito',
+    'Will dial': 'Idadayal', 'Not dialled': 'Hindi idadayal',
     // ---- end F5 harvest ----
     '{0} of {1} done': '{0} sa {1} ang tapos',
     '{0} points to Explorer': '{0} puntos patungo sa Explorer',

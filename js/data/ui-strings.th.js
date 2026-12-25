@@ -1108,6 +1108,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'โทรศัพท์เครื่องนี้ไม่ได้บันทึกการเปลี่ยนแปลง',
     'Enter a phone number: digits, with an optional leading +.': 'ใส่หมายเลขโทรศัพท์: ตัวเลข อาจมี + นำหน้า',
     'Your embassy’s phone number in this country': 'หมายเลขโทรศัพท์สถานทูตของคุณในประเทศนี้',
+    'Will dial': 'จะโทรไปที่', 'Not dialled': 'จะไม่โทร',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

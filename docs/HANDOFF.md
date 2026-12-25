@@ -1,15 +1,16 @@
-# Handoff: 2026-12-23
+# Handoff: 2026-12-25
 
 ## Shipped
+- MK-SOS-2 | `feat/mk-sos-2` | `mk-v0.737.0`. Info, Medical, First aid and the scam hotline show each emergency number with the same state and check date as Emergency (one function, `numberRow`). The embassy field shows "Will dial" and "Not dialled" before saving, and no longer dials extensions or ranges. The guard fails when a screen prints a number without its state. +855 12 942 484 stays "Unverified" (UK and Italy only).
 - MK-SOS-SRC | `feat/mk-sos-src` | `mk-v0.736.0` (PR: "MK-SOS-SRC" into `feat/scaffold-bangkok-slice`). The 15 emergency numbers show their sources and check date (14 verified, 1 "Unverified": Phnom Penh tourist police; none changed). The traveller can save, call, change and clear an own embassy number, kept on the phone only. New guard `check-emergency-sources`. The seven emergency labels that were empty in ar, fa, he, ur are filled (machine-made).
 
 ## Verified
+- MK-SOS-2: full guard loop, keyboard, dialogs and rtl passes green; headless Chrome 375 and 1440 px in English, Arabic, Hebrew and 200% text; server stopped plus offline; storage refused; two tabs.
 - Full guard loop green; the guard fails on a missing record, two publishers, a future date and an http link.
 - Headless Chrome 375 and 1440 px: save, reload, clear, server stopped plus offline, storage refused, Arabic, German, no exceptions; keyboard, dialogs and rtl passes green; two tabs (a cleared number stays cleared); 200% text (short numbers stay whole, spaced ones may wrap at a space).
 
 ## Not done / known issues
-- The Info, Medical and First aid screens show the same numbers without source or "Unverified", also +855 12 942 484 (backlog, `docs/IDEAS.md`).
-- The embassy field keeps digits as typed: a range such as "123-4567-8" dials every digit up to the length typed, no extension parsing.
+- An official notice (reported 2026-09-04) gives 016 654 736 for Cambodia tourist police: not verified, not added (`docs/IDEAS.md`).
 - No number was test-called. No real phone test. The 8 new strings and the 28 filled labels are machine translations, not read by a native speaker.
 - A backup export contains the saved embassy number (the traveller's own file).
 - MK-D4 Home icons shipped (PR 270); critic faults in `docs/PROGRAM.md`; the "stamp for each town" is not built.
@@ -20,6 +21,7 @@
 - MK-T17c, then T17d, MK-D2, MK-D3 (undo for small deletes), MK-E15 part 3: the order in `docs/PLAN.md`. A card that lists MK-D2 and D3 first skips T17c and T17d. MK-A3 waits for MK-P3D PR 9.
 
 ## Playbook changes
+- Section 7 (2026-12-25): an emergency number is printed only through `numberRow`; the guard enforces it.
 - Section 7: headless Chrome hangs on a second `Page.navigate` of this app; reload in the page.
 - Section 7: a number without a source record fails `check-emergency-sources`.
 

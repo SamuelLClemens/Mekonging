@@ -1138,6 +1138,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'Цей телефон не зберіг зміну.',
     'Enter a phone number: digits, with an optional leading +.': 'Введіть номер телефону: цифри, на початку можна +.',
     'Your embassy’s phone number in this country': 'Телефон вашого посольства в цій країні',
+    'Will dial': 'Буде набрано', 'Not dialled': 'Не буде набрано',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

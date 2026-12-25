@@ -13,6 +13,7 @@ import { getVisa } from '../data/visa.js';
 import { store } from '../state.js';
 import { screenHint, netMode } from '../ui-widgets.js';
 import { sourcesNote, citySlug } from '../render-utils.js';
+import { numberRow } from './sos-numbers.js';
 import { getActiveCountry, setActiveCountry } from '../app-state.js';
 import { go, mount, topbar, focusSpot, countryChips, render } from '../main.js';
 
@@ -117,7 +118,7 @@ function infoScreen(countryId) {
   }
   // emergency numbers
   const em = h('div', { class: 'card' }, [h('h2', {}, 'Emergency numbers')]);
-  info.emergency.forEach((e) => em.append(h('div', { class: 'row-between' }, [h('span', {}, e.label), h('strong', {}, e.number)])));
+  info.emergency.forEach((e) => em.append(numberRow(country.id, e)));
   wrap.append(em);
 
   // sections accordion

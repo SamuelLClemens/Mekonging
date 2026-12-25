@@ -35,25 +35,48 @@ export function savedEmbassy(cc) {
   return typeof v === 'string' ? v : '';
 }
 
-// Returns the number to keep, or '' when the text is not a phone number.
-export function cleanNumber(raw) {
+// Splits typed or saved text into the part the phone is asked to dial (`keep`) and the part it is not (`rest`):
+// an extension, a second number, or a range such as "4567-8". `keep` is '' when the text is not a phone number.
+export function splitNumber(raw) {
   const text = Array.from(String(raw || ''), (ch) => {
     const code = ch.codePointAt(0);
     // Invisible direction marks that come along when a number is copied from a right-to-left page.
     if (code === 0x061c || code === 0x200e || code === 0x200f || (code >= 0x202a && code <= 0x202e) || (code >= 0x2066 && code <= 0x2069)) return '';
+    if ((code >= 0x2010 && code <= 0x2015) || code === 0x2212) return '-';   // the typographic dashes and the minus sign
     const zero = DIGIT_ZEROS.find((z) => code >= z && code <= z + 9);
     return zero === undefined ? ch : String(code - zero);
   }).join('').replace(/\s+/g, ' ').trim().replace(/^\((\+\d{1,4})\)/, '$1');
-  if (!/^\+?[0-9 ().-]+$/.test(text)) return '';
-  const digits = text.replace(/\D/g, '').length;
-  return digits >= 3 && digits <= 20 ? text : '';
+  const cut = text.search(/\(?\s*(\bext(ension)?\b|\bext(?=\d)|x(?=\s*\.?\s*\d)|#|,|;|\/|~|\bor\b|\bto\b)/i);
+  let head = cut < 0 ? text : text.slice(0, cut);
+  head = head.replace(/[\s.(-]+$/, '');
+  // "02 123 4567-8" means two lines. One or two digits after a group of three or more are not part of the number.
+  const range = /^(.*\d{3})\s*-\s*\d{1,2}$/.exec(head);
+  if (range) head = range[1];
+  const rest = text.slice(head.length).trim();
+  const digits = head.replace(/\D/g, '').length;
+  const ok = /^\+?[0-9 ().-]+$/.test(head) && digits >= 3 && digits <= 20;
+  return ok ? { keep: head, rest } : { keep: '', rest: '' };
+}
+
+// Returns the number to keep, or '' when the text is not a phone number.
+export function cleanNumber(raw) {
+  return splitNumber(raw).keep;
 }
 
 // What the phone is asked to dial: digits and a leading +. "+66 (0)2" must lose its trunk zero.
 export function dialString(number) {
-  const plus = number.startsWith('+');
-  const body = plus || number.startsWith('00') ? number.replace(/\(\s*0\s*\)/, '') : number;
+  const part = splitNumber(number).keep || number;   // a number saved before the split existed may still carry a range
+  const plus = part.startsWith('+');
+  const body = plus || part.startsWith('00') ? part.replace(/\(\s*0\s*\)/, '') : part;
   return (plus ? '+' : '') + body.replace(/\D/g, '');
+}
+
+// The line or two that say what will be dialled. Digits stay left to right and are never machine translated.
+function dialLines(raw, showDial) {
+  const { keep, rest } = splitNumber(raw);
+  if (!keep) return [];
+  const line = (label, value) => h('p', { class: 'tiny' }, [h('span', {}, label), ': ', h('strong', { dir: 'ltr', 'data-no-mt': '' }, value)]);
+  return [showDial ? line('Will dial', dialString(keep)) : null, rest ? line('Not dialled', rest) : null].filter(Boolean);
 }
 
 // Writes now, then overwrites the two other copies, so a cleared number is not brought back from them.
@@ -85,10 +108,16 @@ export function embassyParts(cc) {
   const focusNote = () => { const p = form.querySelector('[role=status]'); if (p) p.focus({ preventScroll: true }); };
   const paint = () => {
     const saved = savedEmbassy(cc);
-    call.replaceChildren(...(saved ? [h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${dialString(saved)}` }, [h('span', {}, ['Your embassy', ': ', h('span', { dir: 'ltr' }, saved)])])] : []));
+    const shown = splitNumber(saved).keep || saved;
+    call.replaceChildren(...(saved ? [h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${dialString(saved)}` }, [h('span', {}, ['Your embassy', ': ', h('span', { dir: 'ltr' }, shown)])]), ...dialLines(saved, false)] : []));
     const input = h('input', { id: 'embassy-number', type: 'tel', inputmode: 'tel', dir: 'ltr', autocomplete: 'off', maxlength: '40' });
     input.value = cc in drafts ? drafts[cc] : saved;
-    input.addEventListener('input', () => { drafts[cc] = input.value; });
+    const preview = h('div', { 'aria-live': 'polite' }, dialLines(input.value, true));
+    input.addEventListener('input', () => {
+      drafts[cc] = input.value;
+      preview.replaceChildren(...dialLines(input.value, true));
+      retranslate(preview);
+    });
     const err = h('p', { class: 'form-error tiny', role: 'alert' });
     const onSubmit = (ev) => {
       ev.preventDefault();
@@ -108,6 +137,7 @@ export function embassyParts(cc) {
     form.replaceChildren(h('form', { novalidate: '', onsubmit: onSubmit }, [
       h('label', { class: 'tiny', for: 'embassy-number' }, 'Your embassy’s phone number in this country'),
       input,
+      preview,
       err,
       h('div', { class: 'sos-embassy-actions' }, [
         h('button', { class: 'btn', type: 'submit' }, 'Save'),

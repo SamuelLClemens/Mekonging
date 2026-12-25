@@ -1124,6 +1124,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'Điện thoại này không lưu được thay đổi.',
     'Enter a phone number: digits, with an optional leading +.': 'Nhập số điện thoại: chữ số, có thể bắt đầu bằng +.',
     'Your embassy’s phone number in this country': 'Số điện thoại đại sứ quán của bạn tại nước này',
+    'Will dial': 'Sẽ gọi', 'Not dialled': 'Không gọi',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

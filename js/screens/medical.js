@@ -36,6 +36,7 @@ import { fixSureness, farCard, outsideScreen } from './emergency-outside.js';
 import { oldFixNote } from '../fix-age.js';
 import { freshen } from '../fix-refresh.js';
 import { EMERGENCY_NUMBERS } from '../data/emergency-numbers.js';
+import { numberRow } from './sos-numbers.js';
 import { loadIslands, islandsLoaded, islandAt, sameLand } from '../data/islands.js';
 import { islandCareFor, ISLAND_CARE_SOURCES } from '../data/island-care.js';
 import {
@@ -219,7 +220,7 @@ export function hospitalScreen(cc) {
     infoTip('Emergency numbers are free from any phone, need no credit, and on most networks work with no SIM card. If nobody answers in English, keep the line open and hand the phone to anyone nearby.'),
   ])]);
   const em = EMERGENCY_NUMBERS[active] || [];
-  if (em.length) em.forEach((e) => call.append(h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: `tel:${String(e.number).replace(/\s/g, '')}` }, [h('span', {}, [e.label, ': ', h('span', { dir: 'ltr' }, e.number)])])));
+  if (em.length) em.forEach((e) => call.append(numberRow(active, e)));
   else call.append(h('p', { class: 'muted' }, 'Emergency numbers are being added for this country.'));
   wrap.append(call);
 

@@ -1101,7 +1101,8 @@ export const STRINGS = {
     'Cleared from this phone.': 'ລຶບອອກຈາກໂທລະສັບນີ້ແລ້ວ.',
     'This phone did not save the change.': 'ໂທລະສັບນີ້ບໍ່ໄດ້ບັນທຶກການປ່ຽນແປງ.',
     'Enter a phone number: digits, with an optional leading +.': 'ປ້ອນເບີໂທລະສັບ: ຕົວເລກ, ຈະມີ + ຢູ່ຂ້າງໜ້າກໍໄດ້.',
-    'Your embassy’s phone number in this country': 'ເບີໂທສະຖານທູດຂອງທ່ານໃນປະເທດນີ້',
+    'Your embassy’s phone number in this country': 'ເບີໂທສະຖານທູດຂອງທ່ານໃນປະເທດນີ້', 'Will dial': 'ຈະໂທຫາ',
+    'Not dialled': 'ຈະບໍ່ໂທ',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

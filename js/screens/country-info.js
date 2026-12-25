@@ -17,6 +17,7 @@
 // anything calls it — it currently has no callers anywhere in the app (checked before this
 // split, not a side effect of it). Left as found rather than wired in or deleted; a pure
 // module move is not the place to make that call.
+import { numberRow } from './sos-numbers.js';
 import { h } from '../util.js';
 import { factFooter } from '../fact-fresh.js';
 import { getCountry, boardsForCountry } from '../data/regions.js';
@@ -292,11 +293,8 @@ function scamsScreen(cc) {
   wrap.append(countryChips((id) => go(`#scams-${id}`), getActiveCountry()));
 
   const s = scamsFor(getActiveCountry());
-  if (s && s.hotline) {
-    // data-no-mt: same reasoning as the SOS numbers — label and dialable digits share a text
-    // node, so this one stays exactly as written. See js/i18n.js.
-    wrap.append(h('a', { class: 'btn block', 'data-no-mt': '', style: 'margin: var(--sp-2) 0', href: `tel:${String(s.hotline.number).replace(/\s/g, '')}` }, `🚔 ${s.hotline.label}: ${s.hotline.number}`));
-  }
+  // The same row as the Emergency screen: the number is shown with its check state (js/screens/sos-numbers.js).
+  if (s && s.hotline) wrap.append(numberRow(getActiveCountry(), s.hotline));
 
   if (s && s.top && s.top.length) {
     s.top.forEach((x) => {

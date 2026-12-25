@@ -1128,6 +1128,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'Tento telefon změnu neuložil.',
     'Enter a phone number: digits, with an optional leading +.': 'Zadejte telefonní číslo: číslice, na začátku může být +.',
     'Your embassy’s phone number in this country': 'Telefon vašeho velvyslanectví v této zemi',
+    'Will dial': 'Vytočí se', 'Not dialled': 'Nevytočí se',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

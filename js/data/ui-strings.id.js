@@ -1148,6 +1148,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'Ponsel ini tidak menyimpan perubahan.',
     'Enter a phone number: digits, with an optional leading +.': 'Masukkan nomor telepon: angka, boleh diawali +.',
     'Your embassy’s phone number in this country': 'Nomor telepon kedutaan Anda di negara ini',
+    'Will dial': 'Akan dipanggil', 'Not dialled': 'Tidak dipanggil',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
