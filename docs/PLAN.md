@@ -2,10 +2,10 @@
 
 ## Plan of 2026-12-27: read this first (planning only)
 
-Why: the owner, word for word, relayed by the consolidation chat on 2026-12-26: "i want a new plan for each project using the new tools and tips and tricks that we now have and I want to improve everything but using these". Brief: `/Users/zim/HQ/briefs/planning-2026-12-26.md`. Everything below this section stays as it was: it is the record of earlier plans and every open item in it is still open. Where this section and an older one differ on order, this section wins, because it follows the newer owner answers quoted here.
+Why: the owner, word for word, relayed by the consolidation chat on 2026-12-26: "i want a new plan for each project using the new tools and tips and tricks that we now have and I want to improve everything but using these". Brief: the CEO's planning brief of 2026-12-26. Everything below this section stays as it was: it is the record of earlier plans and every open item in it is still open. Where this section and an older one differ on order, this section wins, because it follows the newer owner answers quoted here.
 
 ### Verdict: change (keep the app, finish a short list, then stop adding)
-- My reading. Google Maps and Wanderlog (the competitors named in `/Users/zim/HQ/TOOLBOX.md`) already cover maps and trip planning better than one person can. What they lack is what Mekonging has: emergency numbers, entry rules and border facts for four countries, each with sources and a check date, working with no signal.
+- My reading. Google Maps and Wanderlog (the competitors named in the owner's private tool list) already cover maps and trip planning better than one person can. What they lack is what Mekonging has: emergency numbers, entry rules and border facts for four countries, each with sources and a check date, working with no signal.
 - The app is at version 0.739 with many open threads, and no one knows how many people use it: there is no visit count. More features would add upkeep without proof of use.
 - So: spend the remaining work on trust, safety and one clean release, then stop. This matches the owner's grill answer of 2026-12-25 (`docs/PROGRAM.md`, "Owner answers"), quoted in short: "Then stop adding."
 
