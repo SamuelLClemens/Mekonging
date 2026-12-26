@@ -65,6 +65,13 @@ The first six answered one form, from the planning session; the last three answe
 | F6: how long a hand-picked place holds | **For the session** (the owner's own words, not one of the three rules offered: a time, a distance, until asked) | "when you close the app it should go back to using your location ... if they want to look at things from different places [to] plan, that works for the session until then close the session or choose to go back themselves". The hold ends when the app is closed, or when the traveller taps a control that asks for the phone's own position (`refreshLocation()`). No clock, no distance. |
 | F6: when a hold ends by itself, should the app say so | **One line on Home** (recommended) | `Your pick of Pai ended. Showing Chiang Mai.`, once, with a close button, in the first session after the app was closed, and only when the place Home now names differs from the pick. |
 
+### Owner answers (2026-12-25, the grill in the CEO session)
+Vault note: `00-Inbox/2026-12-25 Grill Mekonging.md`. Verdict shown to the owner: keep it, stop adding.
+- Free for travellers.
+- Now: one small safety fix (MK-SOS-2, shipped `mk-v0.738.0`; its follow-up MK-SOS-KH, the Cambodia tourist police number, `mk-v0.739.0`).
+- In Mekonging's turn, after ZimplyTax, in this order: safety items; arrival forms (MK-T17c); transport prices (MK-T17d); a big phrase button; "Take me back"; the owner's phone test with a checklist; an anonymous, country-level visit count with an off switch and a privacy line; release. Then stop adding.
+- After 100 visitors a month: the other languages (about 29) and the Market. Restoring the paused Market database needs its own yes then.
+
 ## 2. The merged release order
 
 Releasing slices stack, one at a time, each from the merged tip. The owner's queue is unchanged except where the form said.

@@ -80,6 +80,9 @@ def self_test(records):
     planted = ['call.append(h("a", {}, e.number));', "const x = e['number'];", 'list.map(({ label, number }) => number);',
                'for (const { number } of em) a(number);', 'function row({ number }) {', 'em.map(({ number }, i) => number);',
                'const {\n  number,\n} = e;']
+    if not number:   # every number verified: plant one, so the typed-digits rule is still tested
+        number = '+855 99 000 000'
+        records = dict(records, zz={number: {'unverified': 'self-test'}})
     if number:
         national = '0' + re.sub(r'\D', '', number)[-8:]
         planted.append('const s = "Ring %s-%s now";' % (national[:3], national[3:]))
