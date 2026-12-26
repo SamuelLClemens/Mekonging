@@ -1,18 +1,18 @@
 # Handoff: 2026-12-25
 
 ## Shipped
-- MK-SOS-KH | `claude/mk-sos-kh-tourist-police` | `mk-v0.739.0` (PR pending). Cambodia tourist police now +855 16 654 736, verified by three publishers (AKP, Phnom Penh Post via ANN, Croatian foreign ministry; one ministry notice behind all three); it replaces +855 12 942 484. All 15 numbers verified. The guard plants an unverified number in its self-test when none is left.
+- MK-SOS-KH | `claude/mk-sos-kh-tourist-police` | `mk-v0.739.0` (PR 276). Cambodia tourist police now +855 16 654 736, verified by three publishers (AKP, Phnom Penh Post via ANN, Croatian foreign ministry; one ministry notice behind all three); it replaces +855 12 942 484. All 15 numbers verified. The guard plants an unverified number in its self-test when none is left.
 - MK-SOS-2 | `feat/mk-sos-2` | `mk-v0.737.0` (PR 274) plus `feat/mk-sos-2-dial` | `mk-v0.738.0`. Info, Medical, First aid and the scam hotline show each emergency number with the same state and check date as Emergency (one function, `numberRow`). The embassy field shows "Will dial" and "Not dialled" before saving, leaves out extensions and ranges, and refuses text with a slash, "or" or two numbers. The guard fails when a screen prints a number without its state. +855 12 942 484 stays "Unverified" (UK and Italy only).
 - MK-SOS-SRC | `feat/mk-sos-src` | `mk-v0.736.0` (PR: "MK-SOS-SRC" into `feat/scaffold-bangkok-slice`). The 15 emergency numbers show their sources and check date (14 verified, 1 "Unverified": Phnom Penh tourist police; none changed). The traveller can save, call, change and clear an own embassy number, kept on the phone only. New guard `check-emergency-sources`. The seven emergency labels that were empty in ar, fa, he, ur are filled (machine-made).
 
 ## Verified
+- MK-SOS-KH, 2026-12-27: all guards and `jsc` validator green; smoke passes 0 defects (rtl 40 of 40); headless Chrome 375 px on `#sos-kh`, `#info-kh` and `#firstaid` shows +855 16 654 736, checked, Sources (3), `tel:+85516654736`, no overflow, old number on no screen (Cambodia has no scam hotline entry); two blind checkers. No number called.
 - MK-SOS-2: full guard loop, keyboard, dialogs and rtl passes green; headless Chrome 375 and 1440 px in English, Arabic, Hebrew and 200% text; server stopped plus offline; storage refused; two tabs.
 - Full guard loop green; the guard fails on a missing record, two publishers, a future date and an http link.
 - Headless Chrome 375 and 1440 px: save, reload, clear, server stopped plus offline, storage refused, Arabic, German, no exceptions; keyboard, dialogs and rtl passes green; two tabs (a cleared number stays cleared); 200% text (short numbers stay whole, spaced ones may wrap at a space).
 
 ## Not done / known issues
 - Thailand first-aid sentences name four numbers without state (`docs/IDEAS.md`); the guard cannot see every way of writing code.
-- MK-SOS-KH: the 375 px screen check (SOS, Info, Medical, First aid, scam hotline), the full test run and the push wait for the CEO's "window over".
 - No number was test-called. No real phone test. The 8 new strings and the 28 filled labels are machine translations, not read by a native speaker.
 - A backup export contains the saved embassy number (the traveller's own file).
 - MK-D4 Home icons shipped (PR 270); critic faults in `docs/PROGRAM.md`; the "stamp for each town" is not built.
