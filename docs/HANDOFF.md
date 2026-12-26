@@ -17,6 +17,7 @@
 - A backup export contains the saved embassy number (the traveller's own file).
 - MK-D4 Home icons shipped (PR 270); critic faults in `docs/PROGRAM.md`; the "stamp for each town" is not built.
 - 13 border sentences are machine-made in 29 languages; `#crossings` status sentences are English; Mae Sai and Cambodia-Vietnam crossings show "not confirmed".
+- Unshipped work kept, never delete without the owner (consolidation list 2026-12-26, checked in git): worktree `a4a-market-post` has uncommitted Market edits from 2026-12-04 (6 changed, 2 new files); worktree `goofy-feynman-fcfdf7` stops mid-merge with conflicts in `js/main.js`, `sw.js`, `scripts/check-place-fields.py`; MK-D4 directions A, B, C in three agent worktrees; branches `rescue/72d63a4a`, `rescue/7dcbf59c`, `claude/vibrant-swartz-c343c8`, `feat/mk-sos-src`, `feat/mk-sos-2`, `feat/mk-sos-2-dial` hold local commits.
 - MK-1: Market database down since 2026-12-16; turn `MARKET_PAUSED` off after the owner restores it.
 
 ## Next slice (settled 2026-12-23)
