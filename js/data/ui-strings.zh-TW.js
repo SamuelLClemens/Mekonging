@@ -912,6 +912,7 @@ export const STRINGS = {
     'This phone did not save the change.': '這支手機未儲存變更。',
     'Enter a phone number: digits, with an optional leading +.': '請輸入電話號碼：數字，開頭可加 +。',
     'Your embassy’s phone number in this country': '貴國駐當地使館的電話號碼', 'Will dial': '將撥打', 'Not dialled': '不撥打',
+    'Poison Center': null, 'Marine Department': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

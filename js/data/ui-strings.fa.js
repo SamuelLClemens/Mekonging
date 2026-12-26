@@ -1103,7 +1103,8 @@ export const STRINGS = {
     'This phone did not save the change.': 'این گوشی تغییر را ذخیره نکرد.',
     'Enter a phone number: digits, with an optional leading +.': 'یک شمارهٔ تلفن وارد کنید: رقم‌ها، با + اختیاری در ابتدا.',
     'Your embassy’s phone number in this country': 'شمارهٔ تلفن سفارت شما در این کشور',
-    'Will dial': 'شماره‌گیری می‌شود', 'Not dialled': 'شماره‌گیری نمی‌شود',
+    'Will dial': 'شماره‌گیری می‌شود', 'Not dialled': 'شماره‌گیری نمی‌شود', 'Poison Center': null,
+    'Marine Department': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

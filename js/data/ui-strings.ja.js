@@ -951,7 +951,7 @@ export const STRINGS = {
     'Cleared from this phone.': 'この端末から消去しました。', 'This phone did not save the change.': 'この端末では変更が保存されませんでした。',
     'Enter a phone number: digits, with an optional leading +.': '電話番号を入力してください（数字、先頭の+は任意）。',
     'Your embassy’s phone number in this country': 'この国にある自国大使館の電話番号', 'Will dial': '発信する番号',
-    'Not dialled': '発信されない部分',
+    'Not dialled': '発信されない部分', 'Poison Center': null, 'Marine Department': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
