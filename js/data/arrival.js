@@ -10,7 +10,7 @@ export const ARRIVAL = {
       { org: 'Wikivoyage: Bangkok', url: 'https://en.wikivoyage.org/wiki/Bangkok' },
     ],
     options: [
-      { mode: '🚆 Airport Rail Link (BKK)', detail: 'Suvarnabhumi basement to Phaya Thai (BTS) / Makkasan (MRT), ~30 min into the city.', fare: '~15–45 THB', tip: 'Beats rush-hour traffic; then hop on the BTS/MRT.', estimated: true, unchecked: true },
+      { mode: '🚆 Airport Rail Link (BKK)', detail: 'Suvarnabhumi basement to Phaya Thai (BTS) / Makkasan (MRT), ~30 min into the city.', fare: '~35–45 THB', tip: 'Beats rush-hour traffic; then hop on the BTS/MRT.', estimated: true },
       { mode: '🚕 Public taxi queue', detail: 'Both airports: take a ticket at the official taxi rank on the arrivals level below.', fare: 'Meter + 50 THB airport surcharge + tolls (~250–400 THB to the centre)', tip: 'Insist on the meter.', estimated: true, unchecked: true },
       { mode: '🚌 Don Muang airport bus (A1)', detail: 'To a BTS station, about 20 min.', fare: '~30 THB', tip: 'A3 and A4 buses run into the centre for ~50 THB.', estimated: true },
       { mode: '📱 Grab / Bolt', detail: 'Fixed up-front price; meet your driver at the ride-hail pickup point.', fare: '~300–500 THB', tip: 'Handy at night or with luggage and children.', estimated: true, unchecked: true },
@@ -119,7 +119,7 @@ export const ARRIVAL = {
     ],
     options: [
       { mode: '🚌 Airport shuttle bus', detail: 'To the city station; ask at the desk about hotel drop-off.', fare: '~US$8 per person', tip: 'Allow an hour or more.', estimated: true },
-      { mode: '🛺 Tuk-tuk', detail: 'Agree the fare first; drivers may have to meet you outside.', fare: '~US$11–20', tip: 'The new airport is far out.', estimated: true },
+      { mode: '🛺 Tuk-tuk', detail: 'Agree the fare first; drivers may have to meet you outside.', fare: '~US$15–20', tip: 'The new airport is far out.', estimated: true },
       { mode: '🚕 Airport taxi', detail: 'Official transport desk in arrivals.', fare: '~US$30–40 per car', tip: 'The road toll rose in November 2026, so fares may still move.', estimated: true },
       { mode: '📱 Grab / PassApp', detail: 'App cars and tuk-tuks.', fare: 'Price shown in the app', tip: 'Compare it with the desk.' },
     ],
@@ -137,7 +137,7 @@ export const ARRIVAL = {
     options: [
       { mode: '🚌 Airport Express Bus', detail: 'To Kouch Kanong Roundabout along Monivong Boulevard, about 05:30–23:30.', fare: '1,500 riel (~US$0.40)', tip: 'No change is given, so carry small riel notes.' },
       { mode: '📱 PassApp / Grab', detail: 'App cars; allow 45–60 min.', fare: '~US$10–20', tip: 'The price shows before you book.', estimated: true },
-      { mode: '🛺 Tuk-tuk', detail: 'Agree the fare first.', fare: '~US$8–15', tip: 'Drivers may have to meet you outside the terminal.', estimated: true },
+      { mode: '🛺 Tuk-tuk', detail: 'Agree the fare first.', fare: '~US$10–15', tip: 'One guide says tuk-tuks may not enter the airport, so you may have to walk out to one.', estimated: true },
       { mode: '🚕 Airport taxi', detail: 'From the arrivals area.', fare: '~US$25–35', tip: 'Agree the fare first.', estimated: true },
     ],
     scam: 'Agree the fare before setting off; keep small, clean US dollar notes for change.',
@@ -151,7 +151,7 @@ export const ARRIVAL = {
       { org: 'Wikivoyage: Vientiane', url: 'https://en.wikivoyage.org/wiki/Vientiane' },
     ],
     options: [
-      { mode: '🚌 Airport shuttle bus', detail: 'To city-centre hotels and the Central Bus Station, roughly hourly, about 08:20–19:30.', fare: '40,000 LAK', tip: 'Buy at the information desk; children pay half.' },
+      { mode: '🚌 Airport shuttle bus', detail: 'To city-centre hotels and the Central Bus Station, roughly hourly, about 08:20–19:30 by one timetable.', fare: '40,000 LAK', tip: 'Buy at the information desk.' },
       { mode: '🚕 Airport taxi', detail: 'Fixed-price coupon desk just outside arrivals.', fare: '~57,000 LAK (sedan)', tip: 'Buy the coupon at the desk rather than from touts.', estimated: true },
       { mode: '📱 Loca (app)', detail: 'Laos’s local ride-hail app.', fare: '~100,000 LAK', tip: 'Can cost more than the coupon taxi; check before booking.', estimated: true },
     ],

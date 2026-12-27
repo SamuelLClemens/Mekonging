@@ -1528,7 +1528,7 @@ export const ROUTES_TH = [
           "currency": "USD"
         },
         "freq": "Multiple daily",
-        "comfort": "With borders closed in 2026, flying is the only practical option and lands directly at Phnom Penh (PNH); far quicker than the 12+ hour overland alternative.",
+        "comfort": "With borders closed in 2026, flying is the only practical option and lands directly at Phnom Penh (KTI); far quicker than the 12+ hour overland alternative.",
         "bookVia": "AirAsia, Cambodia Angkor Air, Bangkok Airways, Vietjet",
         "recommended": true,
         "notes": "Currently the sole viable route. Phnom Penh is well served from Bangkok by full-service and budget carriers."

@@ -68,7 +68,7 @@ function arrivalScreen(arg) {
       o.tip ? h('div', { class: 'list-note' }, o.tip) : null,
     ])));
     if (arr.scam) t.append(h('p', { class: 'disclaimer', style: 'margin-bottom: 0' }, `⚠️ ${arr.scam}`));
-    t.append(sourcesNote(arr.sources, arr.checked), factFooter(`arrival_${cc}`, arr.sources.length ? arr.checked : null));
+    t.append(...[sourcesNote(arr.sources, arr.checked), factFooter(`arrival_${cc}`, arr.checked)].filter(Boolean));
     wrap.append(t);
   }
 

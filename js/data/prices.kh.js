@@ -10,10 +10,10 @@ export const PRICES_KH = {
     { org: "Smart Axiata", url: "https://www.smart.com.kh" }
   ],
   items: [
-    { id: "airport-city-phnompenh", label: "Phnom Penh airport to city centre", fair: { low: 7, typical: 12, high: 20 }, unit: "one way (USD)",
-      notes: "Phnom Penh now uses Techo International Airport (opened 2025), roughly 20-25 km south of the riverside, so fares run higher than the old in-town airport. App tuk-tuks are cheapest; air-conditioned cars cost a few dollars more.",
-      scamNote: "Curbside drivers may quote a flat 25-40 USD and claim it is the fixed airport rate, or refuse to use a meter.",
-      betterOption: "Book a Grab or PassApp car/tuk-tuk in the app so the price is set before you ride." },
+    { id: "airport-city-phnompenh", label: "Phnom Penh airport to city centre", fair: { low: 10, typical: 17, high: 26 }, unit: "one way (USD)",
+      notes: "Phnom Penh now uses Techo International Airport (opened 2025), roughly 20-25 km south of the riverside, so fares run higher than the old in-town airport. App cars cost about 10-26 USD, depending on size; one guide says tuk-tuks may not enter the airport.",
+      scamNote: "Curbside drivers may quote a flat 25-40 USD, well above the app price, and claim it is the fixed airport rate.",
+      betterOption: "Book a Grab or PassApp car in the app so the price is set before you ride." },
     { id: "airport-city-siemreap", label: "Siem Reap airport to town", fair: { low: 8, typical: 15, high: 22 }, unit: "one way (USD)",
       notes: "Siem Reap-Angkor International Airport is about 40 km east of town; the distance, not a scam, is why this is dearer than other transfers. Many hotels include a free or low-cost pickup.",
       scamNote: "Airport taxi desks sometimes push a 30-40 USD private car as the only option.",

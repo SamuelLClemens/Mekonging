@@ -205,7 +205,7 @@ function getAroundSection(cc) {
   rentDet.append(h('p', { class: 'tiny muted', style: 'margin-top: var(--sp-2)' }, `Reminder: ${g.name} drives on the ${g.drivesOn}. An International Driving Permit plus your home licence keeps you legal and insured.`));
   wrap.append(rentDet);
   // The date covers the ride apps and rentals only; each route card below carries its own.
-  wrap.append(h('p', { class: 'tiny muted' }, 'This date covers ride apps and rentals only. Daily rates are estimates.'));
+  wrap.append(h('p', { class: 'tiny muted' }, 'This date covers ride apps and rentals only. Both are estimates, and some daily rates are older figures.'));
   wrap.append(sourcesNote(g.sources, g.checked), factFooter(`transport_${cc}`, g.checked));
 
   // City transit — a stored, offline line list for the metro cities (plus an honest note
