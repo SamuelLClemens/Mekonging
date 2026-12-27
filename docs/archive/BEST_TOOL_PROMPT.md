@@ -1,7 +1,7 @@
 # Mekonging: the program prompt (open work, style upgrade, best travel tool for the four countries)
 
 Written 2026-10-25 against `origin/feat/scaffold-bangkok-slice` at 1e98e6f (`mk-v0.649.0`, PR #133 merged, no PR open).
-Paste everything below the line into a fresh Claude Code session opened in `/Users/zim/Claude Code/Mekong`.
+Paste everything below the line into a fresh Claude Code session opened in `~/Claude Code/Mekong`.
 
 Model guidance for the owner:
 - **Session 0 (this prompt): Opus 5.5.** It plans, designs and decides; it changes documents only.

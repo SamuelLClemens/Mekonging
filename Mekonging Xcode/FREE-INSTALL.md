@@ -19,7 +19,7 @@ for the App Store, plus Xcode (already installed).
 2. **Prepare the app content.** Open the **Terminal** app, paste this line, press Return:
 
    ```bash
-   bash "/Users/zim/Desktop/Claude Code/Mekong/Mekonging Xcode/sync-web.sh"
+   bash "$HOME/Desktop/Claude Code/Mekong/Mekonging Xcode/sync-web.sh"
    ```
 
 3. **Open the project.** In Finder, double-click:

@@ -11,7 +11,7 @@ lever in this project.
 
 A session starts like this and needs nothing else pasted in:
 
-> Read `/Users/zim/Claude Code/Mekong/WORK_ORDER.md`. Do **Slice C** only. Stop when its
+> Read `~/Claude Code/Mekong/WORK_ORDER.md`. Do **Slice C** only. Stop when its
 > acceptance criteria are met and report what you verified versus what you assumed.
 
 Slices are independent and may run in any order **except** where "Blocked by" says otherwise.
