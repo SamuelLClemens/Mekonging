@@ -1,10 +1,11 @@
 # Handoff: 2026-12-27
 
 ## Shipped
-- MK-T17c | PR 281, merge b45f4fc, `mk-v0.742.0`, live. Arrival form card on `#arrival-<cc>` (`js/data/arrival-forms.js`), link from `#visa-<cc>`, sources in `docs/SOURCES-ARRIVAL-2026-12-27.md`. Bumrungrad 1378 labelled "Estimated" (only the hospital publishes it); 1623 keeps its three sources. Vietnam card no longer called mandatory.
-- Earlier: MK-SOS-4 (PR 280, `mk-v0.741.0`).
+- MK-T17d | PR 282, merge de5fcf2, `mk-v0.743.0`, live. Phnom Penh arrivals name Techo (KTI); 12 airport cards and 4 transport sections carry check dates and sources; weak fares labelled "Estimated". Sources in `docs/SOURCES-FARES-2026-12-27.md`.
+- Earlier: MK-T17c (PR 281, merge b45f4fc, `mk-v0.742.0`).
 
 ## Verified
+- MK-T17d, 2026-12-27: guards and six CI checks green; headless Chrome at 375 and 1440 px (all airport and transport views: date shown, no overflow, no stray "null"). Live: `sw.js` reports `mk-v0.743.0`, the new airport data is served. A second agent's findings were fixed; it did not re-check the fixes. The screens were not opened on the live site.
 - MK-T17c, 2026-12-27: guards, `jsc` and CI green; a separate checker passed the screens at 375 and 1440 px before merge (one internal note fixed after it). Live check by the same checker at 375 px: passed.
 
 ## Unbuilt ideas
@@ -13,7 +14,9 @@
 - Find two more independent publishers for Bumrungrad 1378 (German Embassy doctor list, not opened).
 - Recheck: Vietnam card status (US Embassy says mandatory, UK government says not), Laos expansion beyond four entry points, reported Thai-Cambodian land border closure.
 - Arrival screens carry two "Report a correction" buttons; `info.kh.js` verify link points at evisa.gov.kh; new card labels are English only.
-- Airport fares (`js/data/arrival.js`) are no longer in the freshness register; MK-T17d must add them.
+- Fares still marked as older estimates: Bangkok taxi and Grab, Phuket, Da Nang, Krabi. Vietnam and Laos rental rates not compared (`docs/PROGRAM.md`).
+- Route cards, bus and ferry data, and hub bus and train details were not rechecked.
+- The main checkout still shows `docs/IDEAS.md` as modified; that line is merged now (PR 282).
 
 ## Not done / known issues
 - MK-T17c not checked: keyboard only, a second language, clicking the official links, and a second reading of the facts against the sources. No rows added to `check_register.py` (none exist for arrival forms, 1378 or Bumrungrad).
