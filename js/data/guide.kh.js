@@ -39,7 +39,7 @@ export const GUIDE_KH = {
   laws: [
     {
       title: "Cambodia e-Arrival card (CeA), mandatory by air",
-      body: "All travellers arriving by air at Phnom Penh (Techo), Siem Reap Angkor and Sihanoukville international airports must complete the free Cambodia e-Arrival card before boarding. It combines the old paper immigration, health and customs declarations into one online submission at the only official portal, arrival.gov.kh, and may be filed within 7 days before arrival. Keep the confirmation QR code on your phone or printed. The card is genuinely free, so ignore look-alike third-party sites that charge a fee. Land border crossings currently still use paper forms."
+      body: "All travellers arriving by air at Phnom Penh (Techo), Siem Reap Angkor and Sihanoukville international airports must complete the Cambodia e-Arrival card before landing (best done before you fly). It combines the old paper immigration, health and customs declarations into one online submission at the only official portal, arrival.gov.kh, and may be filed within 7 days before arrival. Keep the confirmation QR code on your phone or printed. The card is free (Estimated), so ignore look-alike third-party sites that charge a fee. Land border crossings are reported to use paper forms still (estimated)."
     },
     {
       title: "E-visa, single entry, 30 days, about US$30",

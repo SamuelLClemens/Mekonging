@@ -233,6 +233,7 @@ function visaScreen(cc) {
   if (fresh) wrap.append(fresh);
   wrap.append(factFooter(`visa_${cc}`, v.asOf));
   wrap.append(h('p', {}, v.summary));
+  wrap.append(h('button', { class: 'btn ghost block btn-spaced', onclick: () => go(`#arrival-${cc}`) }, '🛬 Arrival form'));
   (v.options || []).forEach((o) => {
     const card = h('div', { class: 'card' });
     card.append(h('div', { class: 'row-between' }, [h('h3', {}, VISA_TYPE[o.type] || o.type), o.fee ? h('span', { class: 'cat-tag' }, o.fee) : null]));
