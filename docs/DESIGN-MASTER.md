@@ -11,7 +11,7 @@ here was re-measured by this consolidation.
 ## 1. Purpose and status
 
 - Product: an offline travel companion for four countries (Thailand, Vietnam, Cambodia, Laos). First
-  job: find essential help with no signal, emergency first (`/Users/zim/Claude Code/reports/design-upgrade-plan-2026-12-18.md`, site table).
+  job: find essential help with no signal, emergency first (`~/Claude Code/reports/design-upgrade-plan-2026-12-18.md`, site table).
 - Stack facts that bound every design slice (from `docs/AUDIT-2026-12-09.md`, `docs/HANDOFF.md`): static
   site on GitHub Pages, hash routes, ES modules loaded per screen, service worker with a precache,
   integration and production branch `feat/scaffold-bangkok-slice` (there is no `main`), version line
@@ -369,25 +369,25 @@ MK-PH (real-phone check: Home Screen update, safe areas, airplane mode).
 
 | Path | Used for |
 |---|---|
-| `/Users/zim/Claude Code/Mekong/docs/AUDIT-2026-12-09.md` | 20-row score sheet, plan MK-13 to MK-17, owner steps |
-| `/Users/zim/Claude Code/Mekong/docs/audit-2026-12-04.md` | N-01 to N-11, status of the 40 earlier findings, fixes PR 202 and 203 |
-| `/Users/zim/Claude Code/Mekong/docs/AUDIT_375.md` | 375 px sweep, tap size, contrast, credits plate (partly read: head, severity table) |
-| `/Users/zim/Claude Code/Mekong/docs/AUDIT_FABLE.md` | F-19 to F-22, F-32 to F-34 (design-related parts only) |
-| `/Users/zim/Claude Code/Mekong/docs/PLAN.md` | Owner decisions D-01 to D-09, S1 tokens, A1 to A5, harvests (design parts only) |
-| `/Users/zim/Claude Code/Mekong/docs/HANDOFF.md` | MK-13, MK-10, MK-P8, MK-P5, MK-P1, MK-P7 handoffs |
-| `/Users/zim/Claude Code/Mekong/DESIGN_SYSTEM.md` | Gate record and direction decisions (first 40 lines only) |
+| `~/Claude Code/Mekong/docs/AUDIT-2026-12-09.md` | 20-row score sheet, plan MK-13 to MK-17, owner steps |
+| `~/Claude Code/Mekong/docs/audit-2026-12-04.md` | N-01 to N-11, status of the 40 earlier findings, fixes PR 202 and 203 |
+| `~/Claude Code/Mekong/docs/AUDIT_375.md` | 375 px sweep, tap size, contrast, credits plate (partly read: head, severity table) |
+| `~/Claude Code/Mekong/docs/AUDIT_FABLE.md` | F-19 to F-22, F-32 to F-34 (design-related parts only) |
+| `~/Claude Code/Mekong/docs/PLAN.md` | Owner decisions D-01 to D-09, S1 tokens, A1 to A5, harvests (design parts only) |
+| `~/Claude Code/Mekong/docs/HANDOFF.md` | MK-13, MK-10, MK-P8, MK-P5, MK-P1, MK-P7 handoffs |
+| `~/Claude Code/Mekong/DESIGN_SYSTEM.md` | Gate record and direction decisions (first 40 lines only) |
 
 ### 9.2 Shared sources (read, all outside the repo)
 
 | Path | Used for |
 |---|---|
-| `/Users/zim/Claude Code/reports/design-upgrade-plan-2026-12-18.md` | Method, scorecard, MK-DESIGN2 brief, owner decisions of 2026-12-18 |
-| `/Users/zim/Claude Code/reports/design-leaders-2026-12-10.md` | General leaders and reference numbers |
-| `/Users/zim/Claude Code/reports/ui-libraries-lessons-2026-12-17.md` | Dependency rule, written-design-brief method |
-| `/Users/zim/Claude Code/docs/DESIGN-CHECKLIST.md` | Verification table and audit scoring (written for another project; see 3.2) |
-| `/Users/zim/.claude/projects/-Users-zim-Claude-Code/memory/design-model-best-designed-sites.md` | Rule: name leaders before design |
-| `/Users/zim/.claude/projects/-Users-zim-Claude-Code/memory/design-loop-fresh-critic.md` | Method and 2026-12-18 owner decisions |
-| `/Users/zim/.claude/projects/-Users-zim-Claude-Code/memory/design-brief-and-choiceful-libraries.md` | Per-project DESIGN.md, dependency check |
+| `~/Claude Code/reports/design-upgrade-plan-2026-12-18.md` | Method, scorecard, MK-DESIGN2 brief, owner decisions of 2026-12-18 |
+| `~/Claude Code/reports/design-leaders-2026-12-10.md` | General leaders and reference numbers |
+| `~/Claude Code/reports/ui-libraries-lessons-2026-12-17.md` | Dependency rule, written-design-brief method |
+| `~/Claude Code/docs/DESIGN-CHECKLIST.md` | Verification table and audit scoring (written for another project; see 3.2) |
+| `~/.claude/projects/-Users-<user>-Claude-Code/memory/design-model-best-designed-sites.md` | Rule: name leaders before design |
+| `~/.claude/projects/-Users-<user>-Claude-Code/memory/design-loop-fresh-critic.md` | Method and 2026-12-18 owner decisions |
+| `~/.claude/projects/-Users-<user>-Claude-Code/memory/design-brief-and-choiceful-libraries.md` | Per-project DESIGN.md, dependency check |
 
 ### 9.3 Named in sources, not read here
 

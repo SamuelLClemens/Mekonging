@@ -40,7 +40,7 @@
 
 ## Next session prompt
 > Model: Sonnet. Effort: medium.
-> Open in: /Users/zim/Claude Code/Mekong (fresh worktree from `origin/feat/scaffold-bangkok-slice`, `--no-track`).
+> Open in: ~/Claude Code/Mekong (fresh worktree from `origin/feat/scaffold-bangkok-slice`, `--no-track`).
 > Read CLAUDE.md, docs/HANDOFF.md and the MK-T17 entry in docs/PLAN.md. Build MK-T17c: the arrival forms of the four countries, each fact with three agreeing sources or the word "Estimated", a check date on every record, and a sources file like `docs/SOURCES-BORDERS-2026-12-17.md`.
 > Done when: the PR is merged on green and the arrival-form screens are checked live at 375 px.
 > Out of scope: transport fares (T17d), the Market, any account or DNS change.
