@@ -37,10 +37,12 @@ def numbers(text):
 def card_numbers(text):
     """{topic id: (cc, [numbers])} from js/data/card-numbers.js."""
     body = text.split('export const CARD_NUMBERS', 1)[1]
+    body = re.sub(r'/\*.*?\*/', '', body, flags=re.S)
+    body = re.sub(r'(?m)^\s*//.*$|\s//.*$', '', body)  # a commented-out row is no row
     found = {}
     for tid, cc, rows in re.findall(r"""['"]([\w-]+)['"]\s*:\s*\{\s*cc:\s*['"](\w\w)['"],\s*rows:\s*\[(.*?)\]\s*\}""", body, re.S):
         found[tid] = (cc, re.findall(r"""number["']?\s*:\s*["']([^"']+)["']""", rows))
-    if len(re.findall(r"""\bnumber["']?\s*:""", body)) != sum(len(v[1]) for v in found.values()):
+    if len(re.findall(r"""\blabel\b""", body)) != sum(len(v[1]) for v in found.values()):
         raise SystemExit('FAIL: could not read every row in card-numbers.js (format changed?)')
     return found
 
@@ -48,8 +50,9 @@ def card_numbers(text):
 # A phone number written in a sentence: a short code of 3 or 4 digits (1669, 191, 911), a national number
 # (02 123 4567) or an international one (+66 2 123 4567). Not a number joined to a range dash, a decimal point,
 # a degree sign or a slash (100-120 per minute, 100.4 F, 24/7), not one followed by a unit (300 mg), and not a year.
-PHONE = re.compile(r"(?<!\d[.,])(?<![\d/\u2010-\u2015-])(\+\d[\d ()-]{6,}\d|0\d{1,2}[ -]?\d{3}[ -]?\d{3,4}|\d{3,4})"
-                   r"(?![.,]\d)(?![\d/\u00b0\u2010-\u2015-])(?!\s*(?:mg|mcg|ml|mL|cm|mm|kg|g|m|km|%|per|times|minutes?|hours?|days?|years?|pushes)\b)")
+PHONE = re.compile(r"(?<!\d[.,\u2010-\u2015-])(?<!\d)(\+\d[\d ().-]{6,}\d|1-\d{3}-\d{3}-\d{4}"
+                   r"|\(?0\d{1,2}\)?[ .-]?\d{3}[ .-]?\d{3,4}|\d{3,4})"
+                   r"(?![.,\u2010-\u2015-]\d)(?![\d\u00b0])(?!\s*(?:mg|mcg|ml|mL|cm|mm|kg|g|m|km|%|per|times|minutes?|hours?|days?|years?|pushes)\b)")
 TOPIC_TEXT = ('t', 'lead', 'now', 'then', 'avoid', 'note')
 
 
@@ -152,7 +155,8 @@ def self_test(records):
     if screen_faults({'js/screens/planted.js': 'em.forEach((e) => call.append(numberRow(cc, e)));'}, records):
         raise SystemExit('FAIL: self-test, the guard refused numberRow()')
     # MK-SOS-3: an unknown number in a card fails; rates, doses, temperatures, years and ranges do not.
-    for s in ['Call 1555 now.', 'a hotline (1555, 24/7)', 'Ring 911 from a US phone.', 'Call 02 123 4567.', 'Dial +66 2 123 4567.']:
+    for s in ['Call 1555 now.', 'a hotline (1555, 24/7)', 'Call 1555/191.', 'Call 1-800-222-1222.', 'Call (02) 123-4567.',
+              'Call 02.123.4567.', 'Dial the 1555-hotline.', 'Ring 911 from a US phone.', 'Call 02 123 4567.', 'Dial +66 2 123 4567.']:
         if not card_faults({'planted': [s]}, {}, records):
             raise SystemExit('FAIL: self-test, the card rule missed: ' + s)
     for s in ['100\u2013120 per minute', '150\u2013500 mg, 300 mg', 'as of 2026', 'above 100.4\u00b0F', '1 year', '24/7', '30 minutes', '1,000 people', 'dose 2.5 ml']:
