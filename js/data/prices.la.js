@@ -8,7 +8,7 @@ export const PRICES_LA = {
     { org: "Unitel Laos", url: "https://www.unitel.com.la" }
   ],
   items: [
-    { id: "taxi-airport-city", label: "Wattay Airport (Vientiane) to city centre", fair: { low: 60000, typical: 90000, high: 120000 }, unit: "one way, per car",
+    { id: "taxi-airport-city", label: "Wattay Airport (Vientiane) to city centre", fair: { low: 57000, typical: 75000, high: 120000 }, unit: "one way, per car",
       notes: "Roughly 4 km. Official airport taxi desk uses fixed fares; pay inside, not to touts at the kerb.",
       scamNote: "Drivers quoting a flat 200,000-300,000 LAK or pricing per person rather than per car.",
       betterOption: "Use the airport taxi counter for the posted fixed price, or pre-book a hotel pickup." },

@@ -28,3 +28,14 @@ Date: 2026-12-27. Branch `claude/mk-t17d-fares`. Base: `origin/feat/scaffold-ban
 
 ## Not in this slice
 `routes.*.js`, `bus.js`, `ferries.js` (they carry their own dates), the market database, MK-D2.
+
+## Checker findings and answers (plan attack, 2026-12-27)
+
+1. A transport footer date would cover route cards too: fixed, the date sits under the get-around block with a line that says it covers ride apps and rentals only.
+2. `check-freshness.py` reads only the oldest date: fixed, `check-fact-labels.py` counts a date per airport and country; the airport card passes its own date.
+3. A new fact id needs a SCREENS entry: added (`airport`).
+4. Estimates and sources are per fare: done.
+5. Edited lines lose em dashes: guard passes.
+6. Phnom Penh hub code, name and coordinates: fixed (KTI, coordinates from Wikipedia); Siem Reap coordinates fixed too.
+7. Other copies: Vientiane price-list taxi aligned; the rest overlap the new ranges. `routes.th.js` still says PNH (route data, follow-up).
+8. Laos Grab contradiction: fixed.

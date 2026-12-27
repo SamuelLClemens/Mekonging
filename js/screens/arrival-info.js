@@ -62,10 +62,13 @@ function arrivalScreen(arg) {
     const t = h('div', { class: 'card' }, [h('h2', {}, `🚕 ${arr.airport}`)]);
     arr.options.forEach((o) => t.append(h('div', { class: 'board-row' }, [
       h('strong', {}, o.mode),
+      o.estimated ? h('span', { class: 'cat-tag' }, 'Estimated') : null,
+      o.unchecked ? h('div', { class: 'tiny muted' }, 'No current price page found; an older figure.') : null,
       h('div', { class: 'tiny muted' }, `${o.detail}${o.fare ? ` · 💰 ${o.fare}` : ''}`),
       o.tip ? h('div', { class: 'list-note' }, o.tip) : null,
     ])));
     if (arr.scam) t.append(h('p', { class: 'disclaimer', style: 'margin-bottom: 0' }, `⚠️ ${arr.scam}`));
+    t.append(sourcesNote(arr.sources, arr.checked), factFooter(`arrival_${cc}`, arr.sources.length ? arr.checked : null));
     wrap.append(t);
   }
 
@@ -112,7 +115,7 @@ function arrivalScreen(arg) {
     wrap.append(you);
   }
 
-  wrap.append(factFooter(`arrival_${cc}`, null));
+  if (!arr) wrap.append(factFooter(`arrival_${cc}`, null));
   mount(wrap, 'home');
 }
 
