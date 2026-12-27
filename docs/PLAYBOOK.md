@@ -68,6 +68,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
 - 2026-12-21 (MK-D4): the guard loop does not run `tools/smoke/passes.py`; CI does (keyboard, dialogs, rtl). After a topbar or layout change run `python3 -u tools/smoke/passes.py --only rtl` (about 4 minutes) before pushing.
 - 2026-12-23 (MK-SOS-SRC): headless Chrome hangs on a second `Page.navigate` of this app (same on unchanged code): reload in the page (`location.reload()`). A new or changed number in `js/data/emergency-numbers.js` needs its record in `js/data/emergency-sources.js` (three publishers, date read, or `unverified`).
 - 2026-12-25 (MK-SOS-2): print an emergency number only through `numberRow(cc, e)` in `js/screens/sos-numbers.js` (it adds the state and check date); `check-emergency-sources` fails on any other way.
+- 2026-12-27 (MK-SOS-4): `check-emergency-sources` reads emergency numbers in sentences (short codes need a cue word in place, route and pool files). Long hospital and business phones are not read.
 
 ## 8. Needs the owner
 - Supabase SQL is run by the owner in the SQL editor (no Postgres here).
