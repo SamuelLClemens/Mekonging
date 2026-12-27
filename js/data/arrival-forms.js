@@ -33,7 +33,7 @@ export const ARRIVAL_FORMS = {
     sources: [
       { org: 'GOV.UK: Vietnam entry requirements', url: 'https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements' },
       { org: 'Vietnam Tourism: the pre-arrival declaration', url: 'https://www.vietnamtourism.com/en/vietnam-digital-arrival-card-what-the-pre-arrival' },
-      { org: 'US Embassy in Vietnam: notice (seen as search text only)', url: 'https://vn.usembassy.gov/notice-implementation-of-pre-arrival-declaration-for-international-visitors-arriving-at-airports-in-vietnam/' },
+      { org: 'US Embassy in Vietnam: notice', url: 'https://vn.usembassy.gov/notice-implementation-of-pre-arrival-declaration-for-international-visitors-arriving-at-airports-in-vietnam/' },
     ],
   },
   kh: {

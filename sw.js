@@ -496,7 +496,7 @@ const MANIFEST = {
   'js/currency.js': '3200bcd5',
   'js/data/accessibility.js': '48f9da6c',
   'js/data/allergens.js': 'df832414',
-  'js/data/arrival-forms.js': 'ea9724fe',
+  'js/data/arrival-forms.js': 'ddd4fcc7',
   'js/data/arrival.js': '2d70ab12',
   'js/data/atms.js': 'c35febfd',
   'js/data/basemap.js': '9427d471',
