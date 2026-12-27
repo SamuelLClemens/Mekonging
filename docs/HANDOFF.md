@@ -5,7 +5,7 @@
 - Earlier: MK-SOS-4 (PR 280, `mk-v0.741.0`).
 
 ## Verified
-- MK-T17c, 2026-12-27: guards, `jsc` and CI green; a separate checker passed the screens at 375 and 1440 px before merge (one internal note fixed after it). Live check: see the report to the CEO chat.
+- MK-T17c, 2026-12-27: guards, `jsc` and CI green; a separate checker passed the screens at 375 and 1440 px before merge (one internal note fixed after it). Live check by the same checker at 375 px: passed.
 
 ## Unbuilt ideas
 - chats: local_a7aabcff-5b1f-43e2-be61-378551f86ce0 and the MK-T17c manager chat
@@ -16,6 +16,9 @@
 - Airport fares (`js/data/arrival.js`) are no longer in the freshness register; MK-T17d must add them.
 
 ## Not done / known issues
+- MK-T17c not checked: keyboard only, a second language, clicking the official links, and a second reading of the facts against the sources. No rows added to `check_register.py` (none exist for arrival forms, 1378 or Bumrungrad).
+- Sources not reopened or seen as search text only: US Embassy Vietnam notice and US Embassy Laos (403), German Embassy doctor list, the guide.la claim that Australian and Canadian advice accepts a paper form, a possible separate Vietnam health declaration.
+- Unverified ideas for later: a 2026-03-19 notice said Vientiane Rescue limited dispatch in a fuel shortage; Thai short codes may not dial from a roaming SIM, so show a +66 number beside each.
 - The sentence guard proves a number is recorded for the country, not that the sentence gives it the right service.
 - One of the three sources for 1623 is a 2015 article. `sw.js` is at its file-size ceiling.
 - 1199 and 1367 labels are machine-made in th and vi, null elsewhere. Machine translations not read by a native speaker. No real phone test.
