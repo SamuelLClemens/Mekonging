@@ -15,6 +15,7 @@ import { h } from '../util.js';
 import { store, save, getLastFix } from '../state.js';
 import { getCountry } from '../data/regions.js';
 import { EMERGENCY_NUMBERS } from '../data/emergency-numbers.js';
+import { CARD_NUMBERS } from '../data/card-numbers.js';
 import { numberRow } from './sos-numbers.js';
 import { infoTip, foldable, readAloudBar } from '../ui-widgets.js';
 import { sourcesNote } from '../render-utils.js';
@@ -51,6 +52,15 @@ function topicNode(topic, view) {
     if (topic.now && topic.now.length) {
       inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, 'Right now')]));
       inner.append(h('ul', { class: 'sos-aid' }, topic.now.map((li) => h('li', {}, li))));
+    }
+    // MK-SOS-3: each number the card names, with its state, under its country's name (every card shows in every country).
+    const named = CARD_NUMBERS[topic.id];
+    if (named) {
+      const land = getCountry(named.cc);
+      inner.append(h('div', { class: 'card-nums' }, [
+        land ? h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, land.name)]) : null,
+        ...named.rows.map((e) => numberRow(named.cc, e)),
+      ]));
     }
     if (topic.then && topic.then.length) {
       inner.append(h('p', { class: 'tiny', style: 'margin: var(--sp-2) 0 0' }, [h('strong', {}, 'Then')]));

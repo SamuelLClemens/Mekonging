@@ -1119,7 +1119,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'এই ফোন পরিবর্তনটি সংরক্ষণ করেনি।',
     'Enter a phone number: digits, with an optional leading +.': 'একটি ফোন নম্বর লিখুন: সংখ্যা, শুরুতে ঐচ্ছিক +।',
     'Your embassy’s phone number in this country': 'এই দেশে আপনার দূতাবাসের ফোন নম্বর', 'Will dial': 'ডায়াল করা হবে',
-    'Not dialled': 'ডায়াল করা হবে না',
+    'Not dialled': 'ডায়াল করা হবে না', 'Poison Center': null, 'Marine Department': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

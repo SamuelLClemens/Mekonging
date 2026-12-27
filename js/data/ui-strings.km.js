@@ -1129,7 +1129,7 @@ export const STRINGS = {
     'This phone did not save the change.': 'ទូរស័ព្ទនេះមិនបានរក្សាទុកការផ្លាស់ប្តូរទេ។',
     'Enter a phone number: digits, with an optional leading +.': 'បញ្ចូលលេខទូរស័ព្ទ៖ តួលេខ អាចមាន + នៅខាងមុខ។',
     'Your embassy’s phone number in this country': 'លេខទូរស័ព្ទស្ថានទូតរបស់អ្នកក្នុងប្រទេសនេះ',
-    'Will dial': 'នឹងហៅទៅ', 'Not dialled': 'មិនហៅទេ',
+    'Will dial': 'នឹងហៅទៅ', 'Not dialled': 'មិនហៅទេ', 'Poison Center': null, 'Marine Department': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
