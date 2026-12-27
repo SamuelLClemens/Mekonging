@@ -22,6 +22,10 @@ export const GUIDE_VI = {
       body: "Your passport must be valid for at least six months beyond your date of entry and have blank pages. Keep the passport you entered on with you, as it is required for domestic flights and hotel check-in. Hotels and licensed homestays register guests with local police automatically; if staying in a private home, you may need to register your stay locally."
     },
     {
+      title: "Online arrival declaration",
+      body: "Flying into a major airport: the online pre-arrival declaration at prearrival.immigration.gov.vn is officially optional, but airlines or officers may ask for it, so fill it in (estimated)."
+    },
+    {
       title: "E-visa (90-day, single or multiple entry)",
       body: "Vietnam offers an electronic visa to citizens of all countries and territories. Since August 2023 the e-visa is valid for up to 90 days as either single or multiple entry, applied for online at the official portal evisa.gov.vn. Indicative government fees are about USD 25 for single entry and USD 50 for multiple entry. Apply only through the official site; many lookalike third-party sites overcharge. The e-visa is accepted at over 80 designated air, land, and sea entry points."
     },

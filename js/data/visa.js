@@ -1,7 +1,7 @@
 // Tourist ENTRY / VISA guidance per country. Rules DEPEND ON NATIONALITY and change
 // often — every screen makes that explicit and links to the official portal. Produced by
 // a research + adversarial-verify workflow (WebSearch): official e-visa URLs were checked
-// as genuine government domains, and mandatory new arrival forms (Vietnam Digital Arrival
+// as genuine government domains, and new arrival forms (Vietnam Digital Arrival
 // Card, Laos LDIF) and pending reforms were caught. Guidance only; confirm officially.
 export const VISA = {
   "th": {
@@ -87,14 +87,14 @@ export const VISA = {
   },
   "vi": {
     "exemption": { "days": 45, "countries": 24 },
-    "summary": "Vietnam entry rules depend on nationality; confirm officially. Many use the 90-day e-visa (open to all nationalities); 24 countries (mostly European, plus Japan and South Korea) get 45 days visa-free, most ASEAN 30. Since 15 April 2026 a free Digital Arrival Card is mandatory at major airports.",
+    "summary": "Vietnam entry rules depend on nationality; confirm officially. Many use the 90-day e-visa (open to all nationalities); 24 countries (mostly European, plus Japan and South Korea) get 45 days visa-free, most ASEAN 30. The online arrival card for major airports is officially optional, but airlines or officers may ask for it, so fill it in.",
     "options": [
       {
         "type": "visa-free",
         "who": "24 countries: Germany, France, Italy, Spain, UK, Russia, Denmark, Sweden, Norway, Finland, Japan, South Korea (to 14 March 2028); Belgium, Bulgaria, Croatia, Czechia, Hungary, Luxembourg, Netherlands, Poland, Romania, Slovakia, Slovenia, Switzerland (to 14 August 2028)",
         "duration": "45 days",
         "fee": "Free",
-        "howApply": "No application; enter via an international checkpoint (air, land or sea). Passport valid 6+ months. Digital Arrival Card required at enforced airports."
+        "howApply": "No application; enter via an international checkpoint (air, land or sea). Passport valid 6+ months. At major airports you may be asked for the Digital Arrival Card: officially optional, but fill it in."
       },
       {
         "type": "visa-free",
@@ -136,7 +136,7 @@ export const VISA = {
       "name": "Vietnam National Electronic Visa System (Immigration Department, Ministry of Public Security)",
       "url": "https://evisa.gov.vn/"
     },
-    "landBorderNotes": "The e-visa is accepted at 27+ approved land gates (e.g. Moc Bai/Cambodia, Lao Bao/Laos) — confirm your exact gate is listed. Visa-on-arrival pre-approval letters are air-airports only, not land. Carry small USD cash for incidental fees. The free Digital Arrival Card is enforced at major airports, not yet all land gates — verify.",
+    "landBorderNotes": "The e-visa is accepted at 27+ approved land gates (e.g. Moc Bai/Cambodia, Lao Bao/Laos); confirm your exact gate is listed. Visa-on-arrival pre-approval letters are air-airports only, not land. Carry small USD cash for incidental fees. The Digital Arrival Card for major airports is officially optional but may be asked for; it is not confirmed for land gates.",
     "overstay": "Under Decree 282 (from 15 Dec 2025): 1-15 days ~VND 500,000-2,000,000 (~USD 19-76) plus warning; longer overstays escalate to ~VND 40,000,000, with deportation and entry bans possible.",
     "scams": [
       "Third-party 'official-looking' reseller websites that mimic the government portal and charge inflated fees or hidden service charges — apply only at evisa.gov.vn.",

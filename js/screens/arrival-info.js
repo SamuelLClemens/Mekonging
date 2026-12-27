@@ -8,6 +8,7 @@ import { h, titleCase } from '../util.js';
 import { factFooter } from '../fact-fresh.js';
 import { getCountry } from '../data/regions.js';
 import { getArrival } from '../data/arrival.js';
+import { ARRIVAL_FORMS } from '../data/arrival-forms.js';
 import { getEssentials } from '../data/essentials.js';
 import { getVisa } from '../data/visa.js';
 import { store } from '../state.js';
@@ -39,6 +40,18 @@ function arrivalScreen(arg) {
   wrap.append(topbar('Just arrived', '#home'));
   wrap.append(screenHint(`Your first hour in ${c ? c.name : 'the country'} — cash, a SIM, and the cheapest safe way from the airport into town. It all works offline.`));
   wrap.append(countryChips((id) => { arrivalPick = ''; go(`#arrival-${id}`); }, cc));
+  const form = ARRIVAL_FORMS[cc];
+  if (form) {
+    const fc = h('div', { class: 'card stack-2', 'data-nofold': '' }, [h('h2', {}, '🛬 Arrival form'), h('strong', {}, form.name)]);
+    form.facts.forEach((f) => fc.append(h('p', {}, [
+      h('span', {}, f.text),
+      f.estimated ? ' ' : '',
+      f.estimated ? h('span', { class: 'cat-tag' }, 'Estimated') : '',
+    ])));
+    fc.append(h('a', { class: 'btn block', href: form.url, target: '_blank', rel: 'noopener' }, 'Official form ↗'));
+    fc.append(sourcesNote(form.sources, form.checked), factFooter(`arrival_${cc}`, form.checked));
+    wrap.append(fc);
+  }
   if (gws.length > 1) {
     const gwRow = h('div', { class: 'chips' });
     gws.forEach((s) => gwRow.append(h('button', { class: 'chip', 'aria-pressed': s === activeGw ? 'true' : 'false', onclick: () => { arrivalPick = s; render(); } }, `🛫 ${GW_NAME[s] || titleCase(s.replace(/-/g, ' '))}`)));
