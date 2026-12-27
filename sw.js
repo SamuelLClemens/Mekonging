@@ -510,7 +510,7 @@ const MANIFEST = {
   'js/data/bus.th.js': '980c275d',
   'js/data/bus.vi.js': '5d5283cf',
   'js/data/card-numbers.js': '1b572761',
-  'js/data/checklist.js': 'b2c7db41',
+  'js/data/checklist.js': 'f283132a',
   'js/data/closed-crossings.js': '6805c0b4',
   'js/data/diet.js': '832527d8',
   'js/data/drivetimes.js': 'b543e68d',

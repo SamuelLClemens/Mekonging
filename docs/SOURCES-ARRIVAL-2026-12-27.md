@@ -68,6 +68,7 @@ Ea = https://www.easia-travel.com/travel-news/laos/laos-introduces-digital-immig
 - Expansion to all checkpoints in 2026: announced (I, Ea) but NOT confirmed; A says the Department notice still lists four.
 
 ## App text problems
+Fixed in MK-T17c: points 1 and 2, the "rejects earlier submissions" claim in point 3, and a matching 24-to-72-hour claim in `js/data/checklist.js`. The other points were left as they are.
 1. guide.kh.js:42 "must complete ... before boarding": not supported. Sources say within 7 days before arrival, and C says tablets are available at immigration. Say "before you land (best before you fly)".
 2. js/data/visa.js:90, 97, 139 say the Vietnam card is "mandatory"/"required"/"enforced" at major airports. Official status is voluntary (GOV.UK, MPS and embassy notices via vietnamtourism). This is the main error. Reword to "officially optional, may be asked for". guide.vi.js does not mention the card at all.
 3. guide.th.js:39: core correct. Missing the transit and Border Pass exemptions (ESTIMATED). "The system rejects earlier submissions" was not verified. "Free" is ESTIMATED.
