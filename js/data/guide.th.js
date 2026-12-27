@@ -36,7 +36,7 @@ export const GUIDE_TH = {
   laws: [
     {
       title: "Thailand Digital Arrival Card (TDAC) — mandatory",
-      body: "Every foreign national arriving by air, land or sea must file the free online Thailand Digital Arrival Card before entry; it replaced the old paper TM6 form. Submit it only at the official portal tdac.immigration.go.th within 72 hours (3 days) before arrival, and you must file a new one for each entry, even on a short trip. Keep the confirmation QR code (printed or on your phone) to show on arrival. The card is genuinely free, so ignore third-party sites that charge a fee."
+      body: "Every foreign national arriving by air, land or sea must file the online Thailand Digital Arrival Card before entry; it replaced the old paper TM6 form. Submit it only at the official portal tdac.immigration.go.th within 72 hours (3 days) before arrival, and you must file a new one for each entry, even on a short trip. Keep the confirmation QR code (printed or on your phone) to show on arrival. The card is free (Estimated), so ignore third-party sites that charge a fee."
     },
     {
       title: "Visa exemption: 30 days since September 2026",
