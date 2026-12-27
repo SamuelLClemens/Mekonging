@@ -26,12 +26,19 @@ export const SOURCES = {
   "hr-kh": {"org": "Ministry of Foreign and European Affairs of Croatia", "url": "https://mvep.gov.hr/informacije-za-gradjane-244593/konzularne-informacije-22730/preporuke-za-putovanja-22854/upozorenja/245044?country=61"},
   "sg-kh": {"org": "Singapore Ministry of Foreign Affairs", "url": "https://www.mfa.gov.sg/Countries-Regions/C/Cambodia/Travel-Page"},
   "sg-la": {"org": "Singapore Ministry of Foreign Affairs", "url": "https://www.mfa.gov.sg/Countries-Regions/L/Lao-Peoples-Democratic-Republic/Travel-Page"},
-  "lt-la": {"org": "Laotian Times (news)", "url": "https://laotiantimes.com/?p=19200"}
+  "lt-la": {"org": "Laotian Times (news)", "url": "https://laotiantimes.com/?p=19200"},
+  "ukh-la": {"org": "UK Government travel advice", "url": "https://www.gov.uk/foreign-travel-advice/laos/health"},
+  "jclao-la": {"org": "J&C Expat Services (Laos)", "url": "https://jclao.com/vientiane-rescue-call-1623-opens-additional-centre-in-hadxaifong/"},
+  "uk-cn": {"org": "UK Government travel advice", "url": "https://www.gov.uk/foreign-travel-advice/china/getting-help"},
+  "ca-cn": {"org": "Government of Canada travel advice", "url": "https://travel.gc.ca/destinations/china"},
+  "jp-cn": {"org": "Ministry of Foreign Affairs of Japan", "url": "https://www.anzen.mofa.go.jp/m/mbemergencycontactnum_009.html"},
+  "cz-cn": {"org": "Ministry of Foreign Affairs of the Czech Republic", "url": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/asie/cina/cestovani/health_care.html"}
 };
 
 export const RECORDS = {
   "th": {"199": {"checked": "2026-12-27", "sources": ["uk-th", "ca-th", "jp-th"]}, "1367": {"checked": "2026-12-27", "sources": ["rama-th", "who-th", "naewna-th"]}, "1199": {"checked": "2026-12-27", "sources": ["md-th", "mot-th", "nation-th", "pattayamail-th"]}, "1155": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th", "jp-th", "cz-th"]}, "191": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th", "jp-th", "cz-th"]}, "1669": {"checked": "2026-12-23", "sources": ["uk-th", "ca-th", "gov-th"]}},
   "vi": {"113": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "114": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "115": {"checked": "2026-12-23", "sources": ["uk-vi", "ca-vi", "nz-vi", "cz-vi"]}, "112": {"checked": "2026-12-23", "sources": ["uk-vi", "vnn-vi", "dt-vi"]}},
   "kh": {"117": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "118": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "119": {"checked": "2026-12-23", "sources": ["uk-kh", "ca-kh", "jp-kh", "cz-kh", "sg-kh"]}, "+855 16 654 736": {"checked": "2026-12-25", "sources": ["akp-kh", "ppp-kh", "hr-kh"]}},
-  "la": {"1191": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1195": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1190": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "021 251 128": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}}
+  "la": {"1623": {"checked": "2026-12-27", "sources": ["sg-la", "ukh-la", "jclao-la"]}, "1191": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1195": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "1190": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}, "021 251 128": {"checked": "2026-12-23", "sources": ["uk-la", "ca-la", "sg-la", "lt-la"]}},
+  "cn": {"120": {"checked": "2026-12-27", "sources": ["uk-cn", "ca-cn", "jp-cn", "cz-cn"]}}
 };

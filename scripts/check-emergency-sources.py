@@ -13,6 +13,16 @@ MK-SOS-3: no first-aid card names a number in its sentences without a row for it
 which the screen prints with numberRow(). Fails when a phone-shaped token in a topic's text (js/data/firstaid.js:
 title, lead, now, then, avoid, note) has no row on that card, when a row's topic does not exist, or when a card
 number has no record here.
+
+MK-SOS-4: every other sentence that names an emergency number (phrasebook notes, scams, country guides, island
+care, checklist, species screen, and any new file) is read too. A phone-shaped token in a sentence that speaks
+of police, ambulance, fire, rescue, a hotline or an emergency, or that says "call 1669", needs a record for that
+file's country in js/data/emergency-sources.js. A file with such a sentence and no country in SENTENCE_CC fails.
+Place, route and pool files: only a 3 or 4 digit number beside a cue word counts, so their hospital and business
+phone lines are NOT read, and a number typed there without a cue is missed. The rule proves that a number is one the
+country's records hold, not that the sentence gives it the right service.
+Not read: translation files, the country lists for the rest of the world (js/data/emergency-world*, their own
+source line), and a number in a sentence with none of those words.
 """
 import datetime
 import json
@@ -92,6 +102,89 @@ def card_faults(tops, cards, records):
     return bad
 
 
+# The country a file's sentences are about. A file with sections per country is split at each one instead.
+SENTENCE_CC = {
+    'js/data/phrasebook.lo.js': 'la', 'js/data/phrasebook.km.js': 'kh', 'js/data/phrasebook.vi.js': 'vi',
+    'js/data/phrasebook.th.js': 'th', 'js/data/phrasebook.zh.js': 'cn',
+    'js/data/guide.th.js': 'th', 'js/data/guide.vi.js': 'vi', 'js/data/guide.kh.js': 'kh', 'js/data/guide.la.js': 'la',
+    'js/data/info.th.js': 'th', 'js/data/info.vi.js': 'vi', 'js/data/info.kh.js': 'kh', 'js/data/info.la.js': 'la',
+    'js/data/island-care.js': 'th', 'js/data/nature.js': 'th',
+}
+BY_SECTION = {'js/data/scams.js', 'js/data/checklist.js'}
+SECTION = re.compile(r'''(?m)(?:^ {2}|"(?=(?:th|vi|kh|la)"))(th|vi|kh|la)"?:\s*[\[{]''')
+# Read elsewhere or not sentences: translations, the rest-of-world numbers, the number tables, the first-aid cards.
+NOT_SENTENCES = re.compile(r'js/data/(ui-strings|safety-text|safety-data|gazetteer|emergency-world|emergency-numbers|'
+                           r'emergency-sources|card-numbers|firstaid\.js)|\.geo\.js$|^js/screens/emergency-outside\.js$')
+ABOUT_EMERGENCY = re.compile(r'(?i)\b(police|ambulances?|fire|emergency|hotline|helpline|rescue|poison)\b'
+                             r'|\b(call|dial|ring)\b[^.]{0,20}?(?<![\d.,])\d{3,4}(?![\d.,]| \d)')
+STRING = re.compile(r''''((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`([^`]*)`''')
+
+
+# Place, route and pool files are full of years, prices and business phones: there only a 3 or 4 digit number that
+# stands alone and sits beside a cue word counts. Their longer (hospital and business) lines are not read.
+NOISY = re.compile(r'js/data/(places\.(th|vi|kh|la)(\.ext)?|(bus|routes)\.(th)|pools|ferries)\.js$')
+SHORT = re.compile(r'(?<![\d.,+])\d{3,4}(?![\d%]|[.,]\d)')
+CUE_BEFORE = re.compile(r'(?i)\b(police|ambulance|fire|emergency|medical|dial|call|rescue|hotline|helpline)'
+                        r'(\s+(line|number)(\s+is)?)?\s*[:=]?\s*$')
+CUE_AFTER = re.compile(r'(?i)^\s+((police|ambulance|fire)\b|(for|reaches)( an?| the)?( national| general| tourist)?'
+                       r' (police|ambulance|fire|medical|tourist)\b)')
+# A private line that only its owner publishes: (file, number) -> the page that shows it.
+PRIVATE_LINES = {
+    ('js/data/places.th.ext.js', '1378'): 'https://www.bumrungrad.com/en/contact-us/contact-details (read 2026-12-27)',
+}
+
+
+def cued(sentence):
+    return [m.group(0) for m in SHORT.finditer(sentence)
+            if not re.fullmatch(r'(19|20)\d\d', m.group(0))   # a year: "a 1970 fire"
+            and not re.search(r'\d[ ()/-]+$', sentence[:m.start()]) and not re.match(r'[ ()/-]+\d', sentence[m.end():])
+            and (CUE_BEFORE.search(sentence[:m.start()]) or CUE_AFTER.match(sentence[m.end():]))]
+
+
+def sentence_numbers(text, noisy=False):
+    """The phone-shaped tokens of every sentence in the file's strings that is about an emergency."""
+    text = re.sub(r'(?m)^\s*//.*$', '', re.sub(r'(?s)/\*.*?\*/', '', text))
+    out = []
+    for m in STRING.finditer(text):
+        s = next(g for g in m.groups() if g is not None)
+        s = re.sub(r'\\u([0-9a-fA-F]{4})', lambda u: chr(int(u.group(1), 16)), s)
+        if s.startswith('http'):
+            continue
+        for part in re.split(r'(?<=[.!?;])\s+', s):
+            if noisy:
+                out += cued(part)
+            elif ABOUT_EMERGENCY.search(part):
+                out += phone_tokens(part)
+    return out
+
+
+def sentence_faults(files, records):
+    """(faults, {cc: numbers named})."""
+    bad, named = [], {}
+    digits = lambda n: re.sub(r'\D', '', n)
+    for path, text in sorted(files.items()):
+        if NOT_SENTENCES.search(path):
+            continue
+        noisy = NOISY.match(path)
+        if path in BY_SECTION:
+            parts = SECTION.split(text)
+            chunks = [(None, parts[0])] + list(zip(parts[1::2], parts[2::2]))
+        else:
+            chunks = [(noisy.group(2) or noisy.group(5) if noisy else SENTENCE_CC.get(path), text)]
+        for cc, chunk in chunks:
+            have = {digits(n): n for n in records.get(cc, {})}
+            for tok in sentence_numbers(chunk, bool(noisy)):
+                if (path, tok) in PRIVATE_LINES:
+                    continue
+                if cc is None:
+                    bad.append('%s names %s and has no country in SENTENCE_CC' % (path, tok))
+                elif digits(tok) not in have:
+                    bad.append('%s names %s with no %s source record' % (path, tok, cc))
+                else:
+                    named.setdefault(cc, set()).add(have[digits(tok)])
+    return bad, named
+
+
 def block(text, name):
     m = re.search(r'export const %s = (\{.*?\n\});' % name, text, re.S)
     if not m:
@@ -166,6 +259,35 @@ def self_test(records):
         raise SystemExit('FAIL: self-test, the card rule refused a number with a row')
 
 
+def sentence_self_test():
+    recs = {'la': {'1191': {}}, 'th': {'1155': {}}}
+    lo = 'js/data/phrasebook.lo.js'
+    for text in ["note: 'Police is 191 (1191 from mobiles).'", "note: 'Ambulance number is 195.'", "d: 'Call 1555 first'",
+                 "note: 'Police \\u2014 dial 1555'", 'const a = `Emergency:\n 1555`;']:
+        if not sentence_faults({lo: text}, recs)[0]:
+            raise SystemExit('FAIL: self-test, the sentence rule missed: ' + text)
+    for text in ["note: 'Police number is 1191.'", "h: 'Police took the town in 1975. Room 850 costs 300 THB.'", "// police 1555"]:
+        if sentence_faults({lo: text}, recs)[0]:
+            raise SystemExit('FAIL: self-test, the sentence rule fired on: ' + text)
+    if not sentence_faults({'js/data/new.js': "x: 'Police 1191'"}, recs)[0]:
+        raise SystemExit('FAIL: self-test, a file with no country passed')
+    if not sentence_faults({'js/data/scams.js': "  th: {\n a: 'Police 1191'\n }"}, recs)[0]:
+        raise SystemExit("FAIL: self-test, another country's number passed")
+    la, th = 'js/data/places.la.ext.js', 'js/data/places.th.ext.js'
+    noise = ["Scooters of 125cc and under need no licence, but police checkpoints are common.",
+             'A 100-bed private hospital with a 24-hour emergency department.', 'The 180-bed option with mobile ICU ambulances.',
+             'Built in 1827, a 1970 fire damaged it, rebuilt 1867 to 1871.', '400 THB for a session and 600 THB for the fire class.',
+             'Hospital at 888 Phetkasem Road is a 24-hour emergency centre.', 'Emergency Department (458 Minh Khai): 024 3974 3556.',
+             'Call (021) 214 894 / 020 58 585 808 first.', 'Fire temples and ~220 steps.']
+    for text in noise:
+        if sentence_faults({th: '"%s"' % text}, recs)[0]:
+            raise SystemExit('FAIL: self-test, the place rule fired on: ' + text)
+    for text in ['Police 195 is near.', 'Dial 1555 now.', 'Do not wait for a 1555 ambulance.', '1555 for the Tourist Police.',
+                 'Its ambulance line is 1555.', 'Emergency numbers: 1155 for Tourist Police, 1555 for police.']:
+        if not sentence_faults({la: '"%s"' % text}, recs)[0]:
+            raise SystemExit('FAIL: self-test, the place rule missed: ' + text)
+
+
 def main():
     nums = numbers((ROOT / 'js/data/emergency-numbers.js').read_text(encoding='utf-8'))
     src = (ROOT / 'js/data/emergency-sources.js').read_text(encoding='utf-8')
@@ -179,6 +301,11 @@ def main():
     in_app = {cc: list(v) for cc, v in nums.items()}
     for cc, listed in cards.values():
         in_app.setdefault(cc, []).extend(n for n in listed if n not in in_app.get(cc, []))
+    files = shipped()
+    sentence_bad, named = sentence_faults(files, records)
+    bad += sentence_bad
+    for cc, listed in named.items():
+        in_app.setdefault(cc, []).extend(n for n in sorted(listed) if n not in in_app.get(cc, []))
     for cc, listed in nums.items():
         for n in listed:
             if n not in records.get(cc, {}):
@@ -208,7 +335,8 @@ def main():
             if len(orgs) < 3 and not r.get('unverified'):
                 bad.append('%s: %d organisation(s), needs 3 or an "unverified" reason' % (where, len(orgs)))
     self_test(records)
-    bad += screen_faults(shipped(), records)
+    sentence_self_test()
+    bad += screen_faults(files, records)
     bad += card_faults(topics((ROOT / 'js/data/firstaid.js').read_text(encoding='utf-8')), cards, records)
     for line in bad:
         print('FAIL:', line)
@@ -216,7 +344,7 @@ def main():
         return 1
     total = sum(len(v) for v in nums.values())
     open_ = sum(1 for recs in records.values() for r in recs.values() if r.get('unverified'))
-    print('PASS: %d emergency numbers and %d card numbers have source records (%d unverified), no screen prints one without its state' % (total, sum(len(v[1]) for v in cards.values()), open_))
+    print('PASS: %d emergency numbers, %d card numbers and %d named in sentences have source records (%d unverified), no screen prints one without its state' % (total, sum(len(v[1]) for v in cards.values()), sum(len(v) for v in named.values()), open_))
     return 0
 
 

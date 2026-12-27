@@ -76,7 +76,7 @@ export const GUIDE_TH = {
     },
     {
       title: "General safety and emergencies",
-      body: "Thailand is generally safe for tourists, but stay alert to common scams (gem and tailor scams, rigged jet-ski and motorbike-rental damage claims, and overpriced 'closed temple' tuk-tuk tours). Most travel advisories caution against non-essential travel to the far-southern provinces of Yala, Pattani, Narathiwat and parts of Songkhla because of a long-running insurgency. The tourist police hotline is 1155 and the general emergency number is 191; carry comprehensive travel and medical insurance, and remember that motorbike accidents are a leading cause of injury to visitors — always wear a helmet, which is also legally required."
+      body: "Thailand is generally safe for tourists, but stay alert to common scams (gem and tailor scams, rigged jet-ski and motorbike-rental damage claims, and overpriced 'closed temple' tuk-tuk tours). Most travel advisories caution against non-essential travel to the far-southern provinces of Yala, Pattani, Narathiwat and parts of Songkhla because of a long-running insurgency. The tourist police hotline is 1155 and the police number is 191; carry comprehensive travel and medical insurance, and remember that motorbike accidents are a leading cause of injury to visitors - always wear a helmet, which is also legally required."
     }
   ],
 
