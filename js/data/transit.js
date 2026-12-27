@@ -12,11 +12,11 @@
 export const TRANSPORT_HUBS = [
   // ============================ THAILAND — AIRPORTS ============================
   { id: 'h-th-bkk', cc: 'th', city: 'Bangkok', type: 'airport', code: 'BKK', name: 'Suvarnabhumi Airport', coords: { lat: 13.690, lng: 100.750 },
-    into: 'Airport Rail Link to Phaya Thai (~30 min, ~45 THB) links to the BTS/MRT; or take a metered taxi from the public rank on Level 1 (meter + 50 THB airport fee + tolls). Ignore drivers touting a flat fare inside the terminal.' },
+    into: 'Airport Rail Link to Phaya Thai (~30 min, ~45 THB, estimate) links to the BTS/MRT; or take a metered taxi from the public rank on Level 1 (meter + 50 THB airport fee + tolls, estimate). Ignore drivers touting a flat fare inside the terminal.' },
   { id: 'h-th-dmk', cc: 'th', city: 'Bangkok', type: 'airport', code: 'DMK', name: 'Don Mueang Airport', coords: { lat: 13.912, lng: 100.607 },
     into: 'SRT Red Line train or A1/A2 bus to Mo Chit (BTS/MRT); or a metered taxi from the rank. Allow extra time for the cross-city transfer if connecting with BKK.' },
   { id: 'h-th-cnx', cc: 'th', city: 'Chiang Mai', type: 'airport', code: 'CNX', name: 'Chiang Mai Airport', coords: { lat: 18.767, lng: 98.963 },
-    into: '~10–15 min to the Old City by airport taxi or Grab (~150–200 THB).' },
+    into: '~10–15 min to the Old City by airport taxi or Grab (~150 THB, estimate).' },
   { id: 'h-th-hkt', cc: 'th', city: 'Phuket', type: 'airport', code: 'HKT', name: 'Phuket Airport', coords: { lat: 8.113, lng: 98.317 },
     into: 'Airport bus, shared minibus or metered taxi/Grab; 45–90 min to the main beaches. Agree the fare or use the meter.' },
   { id: 'h-th-kbv', cc: 'th', city: 'Krabi', type: 'airport', code: 'KBV', name: 'Krabi Airport', coords: { lat: 8.099, lng: 98.986 },
@@ -139,10 +139,10 @@ export const TRANSPORT_HUBS = [
     note: 'Speedboats and wooden boats to the Cham Islands (weather permitting).' },
 
   // ============================ CAMBODIA — AIRPORTS ============================
-  { id: 'h-kh-pnh', cc: 'kh', city: 'Phnom Penh', type: 'airport', code: 'PNH', name: 'Phnom Penh International Airport', coords: { lat: 11.546, lng: 104.844 },
-    into: '~30–45 min to the riverside; airport shuttle bus, Grab/PassApp or a fixed-fare taxi. A new Techo airport further south is being phased in — check your ticket.' },
-  { id: 'h-kh-sai', cc: 'kh', city: 'Siem Reap', type: 'airport', code: 'SAI', name: 'Siem Reap–Angkor International Airport', coords: { lat: 13.500, lng: 104.400 },
-    into: 'The new airport (opened 2023) is ~40–50 km east of town — allow 45–60 min by fixed-fare airport taxi/van or hotel pickup. The old in-town airport (REP) is closed.' },
+  { id: 'h-kh-pnh', cc: 'kh', city: 'Phnom Penh', type: 'airport', code: 'KTI', name: 'Techo International Airport', coords: { lat: 11.363, lng: 104.917 },
+    into: '~20 km south; Airport Express Bus, PassApp/Grab or a taxi, ~45–60 min. The old Phnom Penh airport (PNH) closed in September 2025.' },
+  { id: 'h-kh-sai', cc: 'kh', city: 'Siem Reap', type: 'airport', code: 'SAI', name: 'Siem Reap–Angkor International Airport', coords: { lat: 13.375, lng: 104.221 },
+    into: 'About 50 km east of town; allow an hour or more by airport shuttle bus, taxi or tuk-tuk. The old in-town airport (REP) is closed.' },
   { id: 'h-kh-kos', cc: 'kh', city: 'Sihanoukville', type: 'airport', code: 'KOS', name: 'Sihanoukville International Airport', coords: { lat: 10.579, lng: 103.637 },
     into: 'Gateway to the southern coast and islands; taxi/tuk-tuk into town and to the ferry piers.' },
 
@@ -164,7 +164,7 @@ export const TRANSPORT_HUBS = [
 
   // ============================ LAOS — AIRPORTS ============================
   { id: 'h-la-vte', cc: 'la', city: 'Vientiane', type: 'airport', code: 'VTE', name: 'Wattay International Airport', coords: { lat: 17.988, lng: 102.563 },
-    into: '~4 km / 15 min to the centre; airport taxi (fixed fare) or Grab/Loca ride-hail.' },
+    into: '~4 km / 15 min to the centre; airport shuttle bus, coupon taxi or the Loca app.' },
   { id: 'h-la-lpq', cc: 'la', city: 'Luang Prabang', type: 'airport', code: 'LPQ', name: 'Luang Prabang International Airport', coords: { lat: 19.897, lng: 102.161 },
     into: '~4 km / 10 min to the peninsula; airport minivan or taxi.' },
   { id: 'h-la-pkz', cc: 'la', city: 'Pakse', type: 'airport', code: 'PKZ', name: 'Pakse International Airport', coords: { lat: 15.132, lng: 105.781 },
@@ -287,9 +287,14 @@ export const TRANSIT_SOURCES = [
 // The Man in Seat 61, 12Go Asia, and each country's civil-aviation carriers (2026-07).
 export const GET_AROUND = {
   th: {
+    checked: '2026-12-27',
+    sources: [
+      { org: 'Wikivoyage: Thailand', url: 'https://en.wikivoyage.org/wiki/Thailand' },
+      { org: 'Wikivoyage: Bangkok', url: 'https://en.wikivoyage.org/wiki/Bangkok' },
+    ],
     name: 'Thailand', drivesOn: 'left',
     rentalPrices: {
-      note: 'Approximate daily rates, mid-2026 — islands, airports and peak season run higher. Weekly and monthly hire is much cheaper per day. Always confirm before renting.',
+      note: 'Estimated daily rates; islands, airports and peak season run higher. Weekly and monthly hire is much cheaper per day. Always confirm before renting.',
       rows: [
         { city: 'Bangkok', scooter: '250–350 THB', car: '1,200–1,800 THB' },
         { city: 'Chiang Mai', scooter: '150–250 THB', car: '900–1,400 THB' },
@@ -335,9 +340,15 @@ export const GET_AROUND = {
     ],
   },
   vi: {
+    checked: '2026-12-27',
+    sources: [
+      { org: 'Wikivoyage: Vietnam', url: 'https://en.wikivoyage.org/wiki/Vietnam' },
+      { org: 'Wikivoyage: Ho Chi Minh City', url: 'https://en.wikivoyage.org/wiki/Ho_Chi_Minh_City' },
+      { org: 'Wikivoyage: Hanoi', url: 'https://en.wikivoyage.org/wiki/Hanoi' },
+    ],
     name: 'Vietnam', drivesOn: 'right',
     rentalPrices: {
-      note: 'Approximate daily rates, mid-2026. Cars are usually hired WITH a driver in Vietnam, so the car figure is the car-and-driver day rate. Confirm before hiring.',
+      note: 'Estimated daily rates; no current price page was found. Cars are usually hired WITH a driver in Vietnam, so the car figure is the car-and-driver day rate. Confirm before hiring.',
       rows: [
         { city: 'Hanoi', scooter: '120,000–200,000 VND', car: '1.2–1.8M VND (with driver)' },
         { city: 'Ho Chi Minh City', scooter: '120,000–180,000 VND', car: '1.2–1.8M VND (with driver)' },
@@ -383,9 +394,14 @@ export const GET_AROUND = {
     ],
   },
   kh: {
+    checked: '2026-12-27',
+    sources: [
+      { org: 'Wikivoyage: Cambodia', url: 'https://en.wikivoyage.org/wiki/Cambodia' },
+      { org: 'Wikivoyage: Phnom Penh', url: 'https://en.wikivoyage.org/wiki/Phnom_Penh' },
+    ],
     name: 'Cambodia', drivesOn: 'right',
     rentalPrices: {
-      note: 'Approximate daily rates, mid-2026 in US dollars (widely used alongside riel). Confirm before hiring. Remember: motorbikes may not be driven by tourists in Siem Reap town.',
+      note: 'Estimated daily rates in US dollars (widely used alongside riel). Confirm before hiring. Remember: motorbikes may not be driven by tourists in Siem Reap town.',
       rows: [
         { city: 'Phnom Penh', scooter: '$5–8', car: '$35–50 (with driver)' },
         { city: 'Siem Reap', scooter: 'bicycle/e-bike $2–8', car: 'tuk-tuk day hire $15–25' },
@@ -428,9 +444,14 @@ export const GET_AROUND = {
     ],
   },
   la: {
+    checked: '2026-12-27',
+    sources: [
+      { org: 'Wikivoyage: Laos', url: 'https://en.wikivoyage.org/wiki/Laos' },
+      { org: 'Wikivoyage: Vientiane', url: 'https://en.wikivoyage.org/wiki/Vientiane' },
+    ],
     name: 'Laos', drivesOn: 'right',
     rentalPrices: {
-      note: 'Approximate daily rates, mid-2026. Bicycles are the cheapest way around the small towns. Confirm before hiring; fuel up in town before rural loops.',
+      note: 'Estimated daily rates. Bicycles are the cheapest way around the small towns. Confirm before hiring; fuel up in town before rural loops.',
       rows: [
         { city: 'Luang Prabang', scooter: '50,000–100,000 LAK', car: 'bicycle 20,000–30,000 LAK' },
         { city: 'Vang Vieng', scooter: '60,000–100,000 LAK', car: '—' },

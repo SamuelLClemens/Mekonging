@@ -28,7 +28,8 @@ SCREENS = {
     'prices_la': ('js/screens/prices.js', 'verified'),
     'schedules': ('js/screens/schedules.js', 'SCHEDULES_VERIFIED'),
     'arrival': ('js/screens/arrival-info.js', 'sourcesNote('),
-    'transport': ('js/screens/transport.js', 'sourcesNote('),
+    'airport': ('js/screens/arrival-info.js', 'arr.checked'),
+    'transport': ('js/screens/transport.js', 'g.checked'),
 }
 facts = json.loads((ROOT / 'scripts/volatile-facts.json').read_text(encoding='utf-8'))['facts']
 errors = []
@@ -46,6 +47,14 @@ for f in facts:
         errors.append(f"B: {screen} no longer renders the date of '{f['id']}' ({key})")
     if not f.get('pattern') and not re.search(r'estimated|not checked', src, re.I) and 'sourcesNote(' not in src:
         errors.append(f"B: '{f['id']}' has no check date and {screen} shows no estimated label")
+# every airport record and every country's get-around block carries its own date
+arrival = (ROOT / 'js/data/arrival.js').read_text(encoding='utf-8')
+if len(re.findall(r"\n    airport: ", arrival)) != len(re.findall(r"\n    checked: '", arrival)):
+    errors.append('D: an airport record in js/data/arrival.js has no check date')
+transit = (ROOT / 'js/data/transit.js').read_text(encoding='utf-8')
+around = transit[transit.index('export const GET_AROUND'):]
+if len(re.findall(r"checked: '", around)) < 4:
+    errors.append('D: a GET_AROUND country in js/data/transit.js has no check date')
 ru = (ROOT / 'js/render-utils.js').read_text(encoding='utf-8')
 if not re.search(r'sourceCount\(sources\) < 3', ru):
     errors.append('C: js/render-utils.js no longer labels a place under 3 sources as estimated')

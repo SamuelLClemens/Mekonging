@@ -42,7 +42,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.742.0';
+const CACHE_VERSION = 'mk-v0.743.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -497,7 +497,7 @@ const MANIFEST = {
   'js/data/accessibility.js': '48f9da6c',
   'js/data/allergens.js': 'df832414',
   'js/data/arrival-forms.js': 'ddd4fcc7',
-  'js/data/arrival.js': '2d70ab12',
+  'js/data/arrival.js': '29811454',
   'js/data/atms.js': 'c35febfd',
   'js/data/basemap.js': '9427d471',
   'js/data/bestof.js': '911f4546',
@@ -601,8 +601,8 @@ const MANIFEST = {
   'js/data/places.vi.ext.js': '4165d9b0',
   'js/data/places.vi.js': 'b54fa694',
   'js/data/pools.js': '71dabab2',
-  'js/data/prices.kh.js': '8d3bdbfa',
-  'js/data/prices.la.js': 'fd1f0638',
+  'js/data/prices.kh.js': 'a9e17795',
+  'js/data/prices.la.js': 'ef7d5649',
   'js/data/prices.th.js': 'ac1b92d2',
   'js/data/prices.vi.js': '81abd019',
   'js/data/produce.js': '761626c9',
@@ -614,7 +614,7 @@ const MANIFEST = {
   'js/data/regions.vi.js': '28be48aa',
   'js/data/routes.kh.js': 'ca424101',
   'js/data/routes.la.js': '508d0ec7',
-  'js/data/routes.th.js': 'f7183448',
+  'js/data/routes.th.js': '6708b52e',
   'js/data/routes.vi.js': '047ad6d1',
   'js/data/safety-data.ar.js': '720658e4',
   'js/data/safety-data.bn.js': '3dfe8355',
@@ -685,7 +685,7 @@ const MANIFEST = {
   'js/data/trails.la.js': 'e4ee5cd9',
   'js/data/trails.th.js': '629ff4ff',
   'js/data/trails.vi.js': '12eb523a',
-  'js/data/transit.js': '8b400be6',
+  'js/data/transit.js': 'a4ebd8af',
   'js/data/ui-strings.ar.js': 'aaef9f3f',
   'js/data/ui-strings.bn.js': '548f4771',
   'js/data/ui-strings.cs.js': '01465d45',
@@ -744,7 +744,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '29f88537',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '31c3bf22',
+  'js/main.js': '76c1cb03',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
@@ -778,7 +778,7 @@ const MANIFEST = {
   'js/refresh-app.js': '78fa26ba',
   'js/reminders.js': '3339daaa',
   'js/render-utils.js': '2470562c',
-  'js/screens/arrival-info.js': '0f5482d6',
+  'js/screens/arrival-info.js': 'f78d8714',
   'js/screens/bargain.js': '0e891fc2',
   'js/screens/bestlist.js': 'ec371b8e',
   'js/screens/bestof.js': 'd2201062',
@@ -834,7 +834,7 @@ const MANIFEST = {
   'js/screens/species.js': 'd0c48bb4',
   'js/screens/streetfood.js': '0ca4e2ad',
   'js/screens/today.js': 'f7380a55',
-  'js/screens/transport.js': 'd05eee60',
+  'js/screens/transport.js': 'c6e0530e',
   'js/screens/trip-recap.js': '41d9b262',
   'js/screens/trip.js': '600962b1',
   'js/screens/vault.js': '95b72a64',

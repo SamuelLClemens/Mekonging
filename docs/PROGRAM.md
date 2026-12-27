@@ -697,6 +697,10 @@ ESTIMATED. Nothing was installed.
 
 Already covered elsewhere: the visa days-left counter (T10), and a "Report a correction" link on fact cards (T1).
 
+Follow-ups from MK-T17d (2026-12-27, suggestions, not decisions):
+- `js/data/routes.th.js` still names the old Phnom Penh airport code PNH; route cards were not part of the slice.
+- Find price pages for the fares shown as older estimates (Bangkok rail link and taxi, Phuket, Da Nang, Krabi) and for Vietnam and Laos rental rates.
+
 ## 7. How this file is kept
 - A slice that closes an item moves it to a "Closed" list at the end of its section, with the PR and the measured value.
 - A slice that finds an item adds it, measured, with an owner.

@@ -9,6 +9,7 @@
     { "id": "prices_la", "kind": "everyday prices", "days": 180, "file": "js/data/prices.la.js", "pattern": "verified: \"([0-9-]+)\"" },
     { "id": "schedules", "kind": "timetable hours", "days": 365, "file": "js/data/schedules.js", "pattern": "SCHEDULES_VERIFIED = '([0-9-]+)'" },
     { "id": "arrival", "kind": "arrival and entry forms", "days": 90, "file": "js/data/arrival-forms.js", "pattern": "checked: '([0-9-]+)'" },
-    { "id": "transport", "kind": "fares and ride-hailing apps", "days": 180, "file": "js/data/transit.js", "pattern": null }
+    { "id": "airport", "kind": "airport to town fares", "days": 180, "file": "js/data/arrival.js", "pattern": "checked: '(\\d{4}-\\d{2}-\\d{2})'" },
+    { "id": "transport", "kind": "fares and ride-hailing apps", "days": 180, "file": "js/data/transit.js", "pattern": "checked: '(\\d{4}-\\d{2}-\\d{2})'" }
   ]
 }

@@ -3,6 +3,11 @@
 Loaded every session through `@docs/PLAYBOOK.md` in `CLAUDE.md`. It is this project's working
 tool: follow it, and add to it. Max 100 lines; move detail into a `docs/` file and link it.
 
+## The project in one minute
+Mekonging (www.mekonging.com) is an offline-first travel web app for Thailand, Vietnam, Cambodia and Laos: plain ES
+modules, no build, served by GitHub Pages from `feat/scaffold-bangkok-slice`. A merge goes live. The market database is
+paused. Facts need 3 sources or the word Estimated, and a check date. Open work is in `docs/PLAN.md`.
+
 ## How to use it
 - Start: it is already in context. Follow section 1, then the read map (section 2). Do not explore.
 - During: the same turn the owner states an idea, decision or rule, write it down (section 9).

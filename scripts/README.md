@@ -217,3 +217,5 @@ organisation's own page) or files the record under `open` with the reason. `--in
 `sources` array in place, keeping its format (the files use one-line, per-entry and per-key arrays),
 and fails if a decided record is still homepage-only. Then lower the baselines in `check-sources.py`
 and bump the version. TAT, Michelin and 12Go block curl; open their pages in the in-app browser.
+
+- `check-fact-labels.py` also counts check dates (MK-T17d): every airport record in `js/data/arrival.js` and every country block of `GET_AROUND` carries its own `checked` date, because `check-freshness.py` reads only the oldest date it finds.

@@ -1,20 +1,26 @@
 # Handoff: 2026-12-27
 
 ## Shipped
-- MK-SOS-4 | `claude/mk-sos-4-sentence-numbers` | PR 280, merge 74ddfa9, `mk-v0.741.0`, live. Fixed: Lao phrasebook police 1191 and ambulance 1195 (were 191, 195); Cambodia checklist tourist police +855 16 654 736 (was 1288, a human trafficking line); Thai checklist and guide "police 191"; Bumrungrad general line 02 066 8888. `check-emergency-sources` now reads emergency numbers inside sentences; new records 1623 (la) and 120 (cn).
-- MK-SOS-3 (`mk-v0.740.0`), MK-SOS-KH (PR 276), MK-SOS-2 (PR 274): number rows with check date and sources on every screen that prints an emergency number; all guarded.
+- MK-T17c | PR 281, merge b45f4fc, `mk-v0.742.0`, live. Arrival form card on `#arrival-<cc>` (`js/data/arrival-forms.js`), link from `#visa-<cc>`, sources in `docs/SOURCES-ARRIVAL-2026-12-27.md`. Bumrungrad 1378 labelled "Estimated" (only the hospital publishes it); 1623 keeps its three sources. Vietnam card no longer called mandatory.
+- Earlier: MK-SOS-4 (PR 280, `mk-v0.741.0`).
 
 ## Verified
-- MK-SOS-4, 2026-12-27: full guard loop and `jsc` green, CI green; live headless Chrome 375 and 1440 px on `#phrasebook-lo`, `#checklist-kh`, `#info-th`, `#place-th-ext-bangkok-health-hospitals` shows the new text and none of the old. No number called.
+- MK-T17c, 2026-12-27: guards, `jsc` and CI green; a separate checker passed the screens at 375 and 1440 px before merge (one internal note fixed after it). Live check by the same checker at 375 px: passed.
 
 ## Unbuilt ideas
-- chat: local_a7aabcff-5b1f-43e2-be61-378551f86ce0
+- chats: local_a7aabcff-5b1f-43e2-be61-378551f86ce0 and the MK-T17c manager chat
 - Read and check long hospital and business phone lines in place, route and pool records (`docs/IDEAS.md`).
-- Find a second publisher for Bumrungrad 1378, or label it "Estimated".
+- Find two more independent publishers for Bumrungrad 1378 (German Embassy doctor list, not opened).
+- Recheck: Vietnam card status (US Embassy says mandatory, UK government says not), Laos expansion beyond four entry points, reported Thai-Cambodian land border closure.
+- Arrival screens carry two "Report a correction" buttons; `info.kh.js` verify link points at evisa.gov.kh; new card labels are English only.
+- Airport fares (`js/data/arrival.js`) are no longer in the freshness register; MK-T17d must add them.
 
 ## Not done / known issues
+- MK-T17c not checked: keyboard only, a second language, clicking the official links, and a second reading of the facts against the sources. No rows added to `check_register.py` (none exist for arrival forms, 1378 or Bumrungrad).
+- Sources not reopened or seen as search text only: US Embassy Vietnam notice and US Embassy Laos (403), German Embassy doctor list, the guide.la claim that Australian and Canadian advice accepts a paper form, a possible separate Vietnam health declaration.
+- Unverified ideas for later: a 2026-03-19 notice said Vientiane Rescue limited dispatch in a fuel shortage; Thai short codes may not dial from a roaming SIM, so show a +66 number beside each.
 - The sentence guard proves a number is recorded for the country, not that the sentence gives it the right service.
-- 1378 rests on one publisher (the hospital); one of the three sources for 1623 is a 2015 article.
+- One of the three sources for 1623 is a 2015 article. `sw.js` is at its file-size ceiling.
 - 1199 and 1367 labels are machine-made in th and vi, null elsewhere. Machine translations not read by a native speaker. No real phone test.
 - A backup export contains the saved embassy number (the traveller's own file).
 - MK-D4: critic faults in `docs/PROGRAM.md`; "stamp for each town" not built.
@@ -23,10 +29,10 @@
 - MK-1: Market database down since 2026-12-16; turn `MARKET_PAUSED` off after the owner restores it.
 
 ## Next slice (settled 2026-12-23)
-- MK-T17c, then T17d, MK-D2, MK-D3 (undo for small deletes), MK-E15 part 3: the order in `docs/PLAN.md`. A card that lists MK-D2 and D3 first skips T17c and T17d. MK-A3 waits for MK-P3D PR 9.
+- MK-T17d transport fares, then the order in `docs/PLAN.md`. Weekly usage was 84% at this session's start: check before starting.
 
 ## Playbook changes
-- Section 7 (2026-12-27): sentence numbers are guarded; long phones are not.
+- None.
 
 ## Open decisions (need the owner; details on the owner desk)
 1. Mekonging or Nomadic Almanac first on Cloudflare Pages | recommended: Mekonging. MK-P1b must ship before it (`docs/cloudflare-pages-move.md`).
@@ -41,7 +47,7 @@
 ## Next session prompt
 > Model: Sonnet. Effort: medium.
 > Open in: ~/Claude Code/Mekong (fresh worktree from `origin/feat/scaffold-bangkok-slice`, `--no-track`).
-> These notes are on `origin/claude/mk-sos-4-handoff`, not merged: cherry-pick its one commit into the next slice branch.
-> Read CLAUDE.md, docs/HANDOFF.md and the MK-T17 entry in docs/PLAN.md. Build MK-T17c: the arrival forms of the four countries, each fact with three agreeing sources or the word "Estimated", a check date on every record, and a sources file like `docs/SOURCES-BORDERS-2026-12-17.md`.
-> Done when: the PR is merged on green and the arrival-form screens are checked live at 375 px.
-> Out of scope: transport fares (T17d), the Market, any account or DNS change.
+> These notes are on `origin/claude/mk-t17c-handoff`, not merged: cherry-pick its one commit into the next slice branch.
+> Read CLAUDE.md, docs/HANDOFF.md and the MK-T17 entry in docs/PLAN.md. Build MK-T17d: transport fares, each fact with three agreeing sources or the word "Estimated", a check date on every record, and a sources file.
+> Done when: merged on green and the changed screens checked live at 375 px.
+> Out of scope: the Market, any account, DNS or live database change.
