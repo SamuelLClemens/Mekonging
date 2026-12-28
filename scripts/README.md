@@ -9,7 +9,7 @@ Twenty-seven guards, plus the content validator below. Each one exists because t
 them; each prints one line and exits non-zero on failure.
 
 ```bash
-for g in js-syntax imports lazy-data preloads ui-strings month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes tap-targets icons emergency-world keepalive uptime freshness border-status visa-days share-tags estimated csp-hosts storage-keys em-dash copy-rules innerhtml; do
+for g in js-syntax imports lazy-data preloads ui-strings safety-translations month-arrays contrast skins spacing place-dupes undefined net-gates sources secrets market-sql offline-boot offline-screens font-sizes tap-targets icons emergency-world keepalive uptime freshness border-status visa-days share-tags estimated csp-hosts storage-keys em-dash copy-rules innerhtml; do
   printf '%-14s ' "$g"; python3 scripts/check-$g.py | tail -1
 done
 python3 scripts/check-place-fields.py --assert
@@ -54,6 +54,7 @@ list above, so a new guard goes in both places.
 | `check-lazy-data` | a route reading a lazy data module it does not gate | the read succeeds against an empty default, so a visa screen with no visa rules still looks like a visa screen |
 | `check-preloads` | `<link rel=modulepreload>` drifting from the real eager graph | cold-start cost, and the list is hand-kept |
 | `check-ui-strings` | the 29 language tables disagreeing on keys; `scripts/ui-strings-review.json` disagreeing with them; counts the `null` values (a gap shown as English); F5c: a key with `{0}` slots is a pattern, so its value must hold the same slots, a pattern needs fixed text to be found by, each word of it must still occur in the code, and no string in `js/data/`, nor a fixed string in the code with no key of its own, may be one a text-wide pattern would rewrite | a missing key falls back to English silently; F5 made `null` the honest form of a gap and added the register. `--assert-complete th,vi,km,lo` fails while any of those still has a null. A pattern that fits prose it was not written for (F5c's `Step {0} of {1}` fitted an etiquette sentence) would translate half of it with no signal |
+| `check-safety-translations` | a translated safety string that lost or changed a number, gained a number of three or more digits, changed a `{0}` slot or is empty; an entry line it cannot read | MK-SAFE-TR (2026-12-28): 29 languages of emergency and first-aid text are machine-made and unread. It does not judge meaning, units or negations. Reviewed exceptions are in the script |
 | `check-month-arrays` | a month claimed by an array but not by the record's own prose | the two are written by different hands and drift |
 | `check-place-fields` | inconsistent figures, broken afterDark contract; with `--assert` also coverage floors (photos 262, localName 373, zero records without sources) | F-18: nothing failed when coverage dropped |
 | `check-place-dupes` | duplicate ids, new name collisions | a merged place silently deletes travellers' saved data |
