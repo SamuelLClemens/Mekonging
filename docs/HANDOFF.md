@@ -1,5 +1,13 @@
 # Handoff: 2026-12-27
 
+## MK-SRC-LINKS (2026-12-28)
+
+- `docs/SOURCES-LINKS-2026-12-28.md`: 136 safety, visa and border source entries checked. No 404 or 410; no link changed.
+- Not verified (bot challenge): `www.evisa.gov.kh` and the bangkok.diplo.de doctor list PDF.
+- Open: links in the emergency-world and first-aid data, and whether each page still states the cited figure.
+- Looked at, no change made: the two "Report a correction" buttons on arrival screens sit under two separate cards with their own check dates (both send `arrival_<cc>`); the `info.kh.js` evisa.gov.kh verify link is the official e-Visa site.
+- MK-SAFE-TR first half merged as PR #283 (no version bump, live stayed mk-v0.743.0).
+
 ## MK-SAFE-TR, first half (2026-12-28)
 - New guard `check-safety-translations` (CI). 18,908 translated safety strings in 58 files keep their numbers and slots; no translation fault was found, no shipped file changed, no version bump. It fails on a planted wrong number, a dropped number and an empty value.
 - Open: the blind critic read of each language (step 2 of the plan) is not done, and no native speaker has read the text. Organisation names, units, negations and range order are not checked.
