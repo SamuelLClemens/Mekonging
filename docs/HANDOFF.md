@@ -1,5 +1,12 @@
 # Handoff: 2026-12-27
 
+## Session close 2026-12-28 (PRs 283 to 286 merged, live mk-v0.745.0)
+
+- 286 also fixed: "Reset everything" could leave the erased data in the backup slot (`resetAll()` in `js/state.js`), and recovery now counts `profile.stay` as traveller data.
+- Not checked: real phone, screenshot, 200% text, axe, native-speaker review. 286 had one blind checker, not two, and no separate `/security-review`; nobody re-reviewed its fixes.
+- Open: the secret-scan self-test (`scripts/test_secret_scan.sh`) uses random values and failed once; give it fixed ones.
+- Nothing is running and no helper is open. Start nothing new before the owner says.
+
 ## MK-TAKE-ME-BACK (2026-12-28, mk-v0.745.0)
 
 - SOS "call for help" card: "Take me back to where I sleep" (`js/take-me-back.js`). The traveller types the name and address once; it then shows large with "Please take me to this address" in the local language.
