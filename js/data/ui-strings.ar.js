@@ -1092,6 +1092,7 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': 'أدخل رقم هاتف: أرقام، ويمكن أن يبدأ بعلامة +.',
     'Your embassy’s phone number in this country': 'رقم هاتف سفارتك في هذا البلد', 'Will dial': 'سيتم الاتصال بـ',
     'Not dialled': 'لن يتم الاتصال به', 'Poison Center': null, 'Marine Department': null,
+    '🆘 Show “Help!” to a local': null, 'Estimated phrase: not yet checked by a native speaker.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

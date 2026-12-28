@@ -194,6 +194,9 @@ export function sosScreen(cc) {
   else nums.append(h('p', { class: 'muted' }, 'Emergency numbers are being added for this country.'));
   const embassy = embassyParts(c.id);
   nums.append(embassy.call);
+  // One tap to a large help phrase. Not found in 3 sources for every language (2026-12-28), so the card says it is an estimate.
+  const helpPhrase = emCat && emCat.phrases.find((p) => /^help\b/i.test(p.en));
+  if (helpPhrase) nums.append(h('button', { class: 'btn block btn-spaced', onclick: () => showBigPhrase({ ...helpPhrase, note: 'Estimated phrase: not yet checked by a native speaker.' }, book.locale) }, '🆘 Show “Help!” to a local'));
 
   // (2) Where to go. The full answer — province-level fallback, evacuation chains, the
   // local word for "hospital", the medical card — is its own screen (js/screens/medical.js),

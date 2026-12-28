@@ -57261,7 +57261,15 @@
   {"lang": "zh-TW", "key": "Cleared from this phone.", "machine": true, "date": "2026-12-23", "group": "screens"},
   {"lang": "zh-TW", "key": "This phone did not save the change.", "machine": true, "date": "2026-12-23", "group": "screens"},
   {"lang": "zh-TW", "key": "Enter a phone number: digits, with an optional leading +.", "machine": true, "date": "2026-12-23", "group": "screens"},
-  {"lang": "zh-TW", "key": "Your embassy’s phone number in this country", "machine": true, "date": "2026-12-23", "group": "screens"}
+  {"lang": "zh-TW", "key": "Your embassy’s phone number in this country", "machine": true, "date": "2026-12-23", "group": "screens"},
+  {"lang": "km", "key": "🆘 Show “Help!” to a local", "machine": true, "date": "2026-12-28", "group": "screens"},
+  {"lang": "km", "key": "Estimated phrase: not yet checked by a native speaker.", "machine": true, "date": "2026-12-28", "group": "screens"},
+  {"lang": "lo", "key": "🆘 Show “Help!” to a local", "machine": true, "date": "2026-12-28", "group": "screens"},
+  {"lang": "lo", "key": "Estimated phrase: not yet checked by a native speaker.", "machine": true, "date": "2026-12-28", "group": "screens"},
+  {"lang": "th", "key": "🆘 Show “Help!” to a local", "machine": true, "date": "2026-12-28", "group": "screens"},
+  {"lang": "th", "key": "Estimated phrase: not yet checked by a native speaker.", "machine": true, "date": "2026-12-28", "group": "screens"},
+  {"lang": "vi", "key": "🆘 Show “Help!” to a local", "machine": true, "date": "2026-12-28", "group": "screens"},
+  {"lang": "vi", "key": "Estimated phrase: not yet checked by a native speaker.", "machine": true, "date": "2026-12-28", "group": "screens"}
  ],
  "backTranslation": [
   {"lang": "th", "key": "Insurer, policy 12345", "back": "Insurance company, policy 12345", "verdict": "same", "note": "", "date": "2026-10-28"},

@@ -1109,7 +1109,8 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': 'ใส่หมายเลขโทรศัพท์: ตัวเลข อาจมี + นำหน้า',
     'Your embassy’s phone number in this country': 'หมายเลขโทรศัพท์สถานทูตของคุณในประเทศนี้',
     'Will dial': 'จะโทรไปที่', 'Not dialled': 'จะไม่โทร', 'Poison Center': 'ศูนย์พิษวิทยา',
-    'Marine Department': 'กรมเจ้าท่า',
+    'Marine Department': 'กรมเจ้าท่า', '🆘 Show “Help!” to a local': '🆘 แสดงคำว่า “ช่วยด้วย” ให้คนท้องถิ่นดู',
+    'Estimated phrase: not yet checked by a native speaker.': 'วลีโดยประมาณ: ยังไม่ได้ตรวจโดยเจ้าของภาษา',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

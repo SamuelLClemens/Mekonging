@@ -1130,6 +1130,8 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': 'បញ្ចូលលេខទូរស័ព្ទ៖ តួលេខ អាចមាន + នៅខាងមុខ។',
     'Your embassy’s phone number in this country': 'លេខទូរស័ព្ទស្ថានទូតរបស់អ្នកក្នុងប្រទេសនេះ',
     'Will dial': 'នឹងហៅទៅ', 'Not dialled': 'មិនហៅទេ', 'Poison Center': null, 'Marine Department': null,
+    '🆘 Show “Help!” to a local': '🆘 បង្ហាញពាក្យ “ជួយផង” ដល់អ្នកស្រុក',
+    'Estimated phrase: not yet checked by a native speaker.': 'ឃ្លាប៉ាន់ស្មាន៖ អ្នកនិយាយភាសាកំណើតមិនទាន់ពិនិត្យទេ។',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -1103,6 +1103,8 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': 'ປ້ອນເບີໂທລະສັບ: ຕົວເລກ, ຈະມີ + ຢູ່ຂ້າງໜ້າກໍໄດ້.',
     'Your embassy’s phone number in this country': 'ເບີໂທສະຖານທູດຂອງທ່ານໃນປະເທດນີ້', 'Will dial': 'ຈະໂທຫາ',
     'Not dialled': 'ຈະບໍ່ໂທ', 'Poison Center': null, 'Marine Department': null,
+    '🆘 Show “Help!” to a local': '🆘 ສະແດງຄຳວ່າ “ຊ່ວຍດ້ວຍ” ໃຫ້ຄົນທ້ອງຖິ່ນເບິ່ງ',
+    'Estimated phrase: not yet checked by a native speaker.': 'ປະໂຫຍກໂດຍປະມານ: ຍັງບໍ່ໄດ້ກວດໂດຍເຈົ້າຂອງພາສາ.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
