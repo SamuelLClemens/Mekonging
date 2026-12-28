@@ -16,7 +16,7 @@ export function takeMeBack(phrase, locale) {
   const show = () => {
     inner.replaceChildren(
       ...(phrase ? [h('div', { class: 'bp-en' }, phrase.en), h('div', { class: 'bp-roman', lang: locale, 'data-no-mt': '' }, phrase.script)] : []),
-      h('h2', { dir: 'auto', 'data-no-mt': '', 'data-no-i18n': '', style: 'white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.75rem; line-height: 1.35' }, saved()),
+      h('h2', { dir: 'auto', 'data-no-mt': '', 'data-no-i18n': '', style: 'white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-h1); line-height: 1.35' }, saved()),
       h('div', { class: 'bp-actions' }, [h('button', { class: 'btn ghost', onclick: () => edit() }, 'Edit'), done()]),
     );
   };

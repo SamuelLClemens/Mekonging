@@ -848,7 +848,7 @@ const MANIFEST = {
   'js/speech-input.js': '1e07ad61',
   'js/state.js': '8a8fc6bb',
   'js/svg-pan-zoom.js': '6c2048a4',
-  'js/take-me-back.js': 'a48b3a5e',
+  'js/take-me-back.js': '5e48eb68',
   'js/theme-boot.js': '96c9fd57',
   'js/theme.js': 'd91d1534',
   'js/trail.js': '55c2193d',
