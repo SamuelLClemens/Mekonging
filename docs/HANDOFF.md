@@ -3,7 +3,7 @@
 ## MK-WORLD-ESTIMATED (2026-12-28, mk-v0.747.0)
 
 - Checked: the four countries' emergency numbers already meet the 3-source rule (`js/data/emergency-sources.js`; `check-emergency-sources.py` passes, 0 unverified), Lao police 1191 included.
-- Changed: numbers outside the four countries (`emergency-world.*.js`, one or two government pages each) now say "Estimated: fewer than 3 sources." They were not re-checked.
+- Changed: numbers outside the four countries (`emergency-world.*.js`, one or two government pages each) and the international 112 button now say "Estimated: fewer than 3 sources." They were not re-checked.
 
 ## Session close 2026-12-28 (PRs 283 to 286 merged, live mk-v0.745.0)
 

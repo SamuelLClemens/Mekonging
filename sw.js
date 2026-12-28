@@ -790,7 +790,7 @@ const MANIFEST = {
   'js/screens/country-info.js': '52853752',
   'js/screens/currency-screen.js': 'dd142f21',
   'js/screens/danger.js': '933381a0',
-  'js/screens/emergency-outside.js': '92205f93',
+  'js/screens/emergency-outside.js': '60e16afe',
   'js/screens/etiquette.js': '8beb93ed',
   'js/screens/events.js': 'ca7b9dff',
   'js/screens/exchange.js': 'a1df3dfc',

@@ -68,6 +68,10 @@ function coordsLabel(fix) {
   return `${dir(fix.lat, 'N', 'S')}, ${dir(fix.lng, 'E', 'W')}`;
 }
 
+// This app asks 3 sources of a checked number. The table cites one or two government pages a country, and the
+// international 112 has no source record, so every number on this screen says so.
+const estimated = () => h('p', { class: 'tiny', style: 'margin: var(--sp-1h) 0 0' }, h('strong', {}, 'Estimated: fewer than 3 sources.'));
+
 // `data-no-mt` on the number and the coordinates: the optional machine-translation pass (js/i18n.js)
 // must never regroup digits on the one screen where a mangled string could get somebody hurt.
 // With the country's table entry the card is the same shape as the four countries': one tap-to-call button per number
@@ -81,8 +85,7 @@ function callCard(world, entry) {
     ...nums.map((e) => h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: telHref(e.number) }, [h('span', {}, [e.label, ': ', h('span', { dir: 'ltr' }, e.number)])])),
     lists112 ? null : h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: 'tel:112' }, 'International emergency number: 112'),
     lists112 ? null : h('p', { class: 'muted tiny', style: 'margin: var(--sp-1h) 0 0' }, '112 is answered on most mobile networks worldwide, not all. If it does not connect, ask anyone nearby for the local number.'),
-    // The table cites one or two government pages a country, under the three this app asks of a checked number.
-    entry ? h('p', { class: 'tiny', style: 'margin: var(--sp-1h) 0 0' }, h('strong', {}, 'Estimated: fewer than 3 sources.')) : null,
+    estimated(),
     entry ? h('p', { class: 'muted tiny', 'data-no-mt': '', style: 'margin: var(--sp-1h) 0 0' }, ['Source: ', h('a', { href: entry.src, target: '_blank', rel: 'noopener' }, `${sourceHost(entry.src)} ↗`)]) : null,
   ]);
 }
@@ -93,6 +96,7 @@ export function farCard(near, countryName) {
   return h('div', { class: 'card sos-card', 'data-nofold': '', 'data-far': '' }, [
     h('p', { style: 'margin: 0 0 var(--sp-1h)' }, `Far from any place this app lists (${km} km from ${near.spot.city}). If you are not in ${countryName}, the numbers below may not work.`),
     h('a', { class: 'btn block sos-num', 'data-no-mt': '', href: 'tel:112' }, 'International emergency number: 112'),
+    estimated(),
   ]);
 }
 
