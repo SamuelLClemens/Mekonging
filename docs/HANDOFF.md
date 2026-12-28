@@ -1,5 +1,10 @@
 # Handoff: 2026-12-27
 
+## MK-SAFE-TR, first half (2026-12-28)
+- New guard `check-safety-translations` (CI). 18,908 translated safety strings in 58 files keep their numbers and slots; no translation fault was found, no shipped file changed, no version bump. It fails on a planted wrong number, a dropped number and an empty value.
+- Open: the blind critic read of each language (step 2 of the plan) is not done, and no native speaker has read the text. Organisation names, units, negations and range order are not checked.
+- The Lao police note named in the brief was already fixed by MK-SOS-4 (`phrasebook.lo.js` reads 1191).
+
 ## Shipped
 - MK-T17d | PR 282, merge de5fcf2, `mk-v0.743.0`, live. Phnom Penh arrivals name Techo (KTI); 12 airport cards and 4 transport sections carry check dates and sources; weak fares labelled "Estimated". Sources in `docs/SOURCES-FARES-2026-12-27.md`.
 - Earlier: MK-T17c (PR 281, merge b45f4fc, `mk-v0.742.0`).
