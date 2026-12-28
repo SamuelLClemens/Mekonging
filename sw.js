@@ -81,8 +81,7 @@ const MEDIA_CACHE = 'mk-media-v1';
 // 404 must not abort the whole install (see the resilient addAll below).
 const CRITICAL = ['index.html'];
 const PRECACHE = [
-  'index.html',
-  'manifest.webmanifest',
+  'index.html', 'manifest.webmanifest',
   'css/style-base.css',
   'css/style-screens.css',
   'css/style-polish.css',
@@ -428,8 +427,7 @@ const PRECACHE = [
   'js/screens/schedules.js',
   'js/screens/search.js',
   'js/screens/signtranslate.js',
-  'js/take-me-back.js',
-  'js/screens/sos.js',
+  'js/take-me-back.js', 'js/screens/sos.js',
   'js/screens/species.js',
   'js/screens/streetfood.js',
   'js/screens/today.js',
@@ -846,9 +844,9 @@ const MANIFEST = {
   'js/screens/you.js': 'fafce739',
   'js/social.js': '7dc01292',
   'js/speech-input.js': '1e07ad61',
-  'js/state.js': '8a8fc6bb',
+  'js/state.js': '6cf9d9ce',
   'js/svg-pan-zoom.js': '6c2048a4',
-  'js/take-me-back.js': '5e48eb68',
+  'js/take-me-back.js': '94505f4f',
   'js/theme-boot.js': '96c9fd57',
   'js/theme.js': 'd91d1534',
   'js/trail.js': '55c2193d',
