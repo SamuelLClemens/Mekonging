@@ -1140,6 +1140,8 @@ export const STRINGS = {
     'Your embassy’s phone number in this country': 'Телефон вашого посольства в цій країні',
     'Will dial': 'Буде набрано', 'Not dialled': 'Не буде набрано', 'Poison Center': null, 'Marine Department': null,
     '🆘 Show “Help!” to a local': null, 'Estimated phrase: not yet checked by a native speaker.': null,
+    '🛏 Take me back to where I sleep': null, 'Take me back': null, 'Name and address of where you sleep': null,
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

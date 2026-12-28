@@ -913,7 +913,9 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': '请输入电话号码：数字，开头可带 +。',
     'Your embassy’s phone number in this country': '贵国驻当地使馆的电话号码', 'Will dial': '将拨打', 'Not dialled': '不拨打',
     'Poison Center': null, 'Marine Department': null, '🆘 Show “Help!” to a local': null,
-    'Estimated phrase: not yet checked by a native speaker.': null,
+    'Estimated phrase: not yet checked by a native speaker.': null, '🛏 Take me back to where I sleep': null,
+    'Take me back': null, 'Name and address of where you sleep': null,
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

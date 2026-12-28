@@ -1128,6 +1128,9 @@ export const STRINGS = {
     'Marine Department': 'Cục Hàng hải Thái Lan',
     '🆘 Show “Help!” to a local': '🆘 Cho người địa phương xem chữ “Cứu tôi!”',
     'Estimated phrase: not yet checked by a native speaker.': 'Câu ước lượng: chưa được người bản xứ kiểm tra.',
+    '🛏 Take me back to where I sleep': '🛏 Đưa tôi về chỗ ở', 'Take me back': 'Đưa tôi về',
+    'Name and address of where you sleep': 'Tên và địa chỉ nơi bạn ở',
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': 'Chỉ lưu trên điện thoại này và trong tệp sao lưu của bạn. Xóa nội dung trong ô để gỡ bỏ.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

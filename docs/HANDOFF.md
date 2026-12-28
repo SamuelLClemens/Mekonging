@@ -1,5 +1,11 @@
 # Handoff: 2026-12-27
 
+## MK-TAKE-ME-BACK (2026-12-28, mk-v0.745.0)
+
+- SOS "call for help" card: "Take me back to where I sleep" (`js/take-me-back.js`). The traveller types the name and address once; it then shows large with "Please take me to this address" in the local language.
+- Stored in `profile.stay` on the device. It is also in the traveller's own full backup file, and the screen says so. It never enters a URL, log, analytics or online translation (`data-no-mt`). Keep it that way.
+- No visit count (still waits). Approved by the owner on 2026-12-28 (relayed from the CEO chat).
+
 ## MK-SOS-PHRASE (2026-12-28, mk-v0.744.0)
 
 - One tap on the SOS "call for help" card shows the country's "Help!" phrase large (`js/screens/sos.js`), labelled estimated.

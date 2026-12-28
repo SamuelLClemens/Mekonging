@@ -959,7 +959,9 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': '전화번호를 입력하세요: 숫자, 앞에 +를 붙일 수 있습니다.',
     'Your embassy’s phone number in this country': '이 나라에 있는 자국 대사관 전화번호', 'Will dial': '걸리는 번호',
     'Not dialled': '걸리지 않는 부분', 'Poison Center': null, 'Marine Department': null, '🆘 Show “Help!” to a local': null,
-    'Estimated phrase: not yet checked by a native speaker.': null,
+    'Estimated phrase: not yet checked by a native speaker.': null, '🛏 Take me back to where I sleep': null,
+    'Take me back': null, 'Name and address of where you sleep': null,
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

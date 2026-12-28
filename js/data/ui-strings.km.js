@@ -1132,6 +1132,9 @@ export const STRINGS = {
     'Will dial': 'នឹងហៅទៅ', 'Not dialled': 'មិនហៅទេ', 'Poison Center': null, 'Marine Department': null,
     '🆘 Show “Help!” to a local': '🆘 បង្ហាញពាក្យ “ជួយផង” ដល់អ្នកស្រុក',
     'Estimated phrase: not yet checked by a native speaker.': 'ឃ្លាប៉ាន់ស្មាន៖ អ្នកនិយាយភាសាកំណើតមិនទាន់ពិនិត្យទេ។',
+    '🛏 Take me back to where I sleep': '🛏 នាំខ្ញុំត្រឡប់ទៅកន្លែងស្នាក់នៅ', 'Take me back': 'នាំខ្ញុំត្រឡប់វិញ',
+    'Name and address of where you sleep': 'ឈ្មោះ និងអាសយដ្ឋានកន្លែងស្នាក់នៅ',
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': 'រក្សាទុកតែក្នុងទូរស័ព្ទនេះ និងក្នុងឯកសារបម្រុងទុករបស់អ្នកប៉ុណ្ណោះ។ លុបអក្សរក្នុងប្រអប់ដើម្បីដកចេញ។',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

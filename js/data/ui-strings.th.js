@@ -1111,6 +1111,9 @@ export const STRINGS = {
     'Will dial': 'จะโทรไปที่', 'Not dialled': 'จะไม่โทร', 'Poison Center': 'ศูนย์พิษวิทยา',
     'Marine Department': 'กรมเจ้าท่า', '🆘 Show “Help!” to a local': '🆘 แสดงคำว่า “ช่วยด้วย” ให้คนท้องถิ่นดู',
     'Estimated phrase: not yet checked by a native speaker.': 'วลีโดยประมาณ: ยังไม่ได้ตรวจโดยเจ้าของภาษา',
+    '🛏 Take me back to where I sleep': '🛏 พาฉันกลับที่พัก', 'Take me back': 'พาฉันกลับ',
+    'Name and address of where you sleep': 'ชื่อและที่อยู่ของที่พัก',
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': 'บันทึกไว้ในโทรศัพท์เครื่องนี้ และในไฟล์สำรองของคุณเท่านั้น ลบข้อความในช่องเพื่อลบข้อมูล',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -444,7 +444,8 @@ function hasUserData(s) {
   const emb = prefs.embassy && typeof prefs.embassy === 'object' && Object.keys(prefs.embassy).length;
   return !!(j || b || stops || visits || wd || c || p || col || pd || f
     || stay || areas || contacts || threads || listings || album || board || per || journeys
-    || cells || done || idp || phr || cust || trail || overrides || pnotes || emb);
+    || cells || done || idp || phr || cust || trail || overrides || pnotes || emb
+    || profile.stay);
 }
 
 function load() {
@@ -626,6 +627,7 @@ export function wipeDeviceStorage() {
 
 export function resetAll() {
   wipeDeviceStorage();
+  _lastWritten = null;   // or the first save after a reset writes the erased data into the backup slot
   const fresh = defaults();
   Object.keys(fresh).forEach((k) => { store[k] = fresh[k]; });   // from defaults(), so a new key cannot be forgotten
   save();

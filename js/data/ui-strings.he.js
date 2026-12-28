@@ -1066,7 +1066,9 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': 'הזינו מספר טלפון: ספרות, אפשר עם + בהתחלה.',
     'Your embassy’s phone number in this country': 'מספר הטלפון של השגרירות שלך במדינה הזו', 'Will dial': 'יחויג',
     'Not dialled': 'לא יחויג', 'Poison Center': null, 'Marine Department': null, '🆘 Show “Help!” to a local': null,
-    'Estimated phrase: not yet checked by a native speaker.': null,
+    'Estimated phrase: not yet checked by a native speaker.': null, '🛏 Take me back to where I sleep': null,
+    'Take me back': null, 'Name and address of where you sleep': null,
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
