@@ -11,6 +11,7 @@ import { numberRow, embassyParts } from './sos-numbers.js';
 import { loadHospitals, isHospitalsLoaded, sosCare } from '../data/hospitals.js';
 import { loadIslands, islandsLoaded, sameLand } from '../data/islands.js';
 import { showBigPhrase } from '../phrase-ui.js';
+import { takeMeBack } from '../take-me-back.js';
 import { h } from '../util.js';
 import { sourcesNote } from '../render-utils.js';
 import { readAloudBar, infoTip } from '../ui-widgets.js';
@@ -197,6 +198,8 @@ export function sosScreen(cc) {
   // One tap to a large help phrase. Not found in 3 sources for every language (2026-12-28), so the card says it is an estimate.
   const helpPhrase = emCat && emCat.phrases.find((p) => /^help\b/i.test(p.en));
   if (helpPhrase) nums.append(h('button', { class: 'btn block btn-spaced', onclick: () => showBigPhrase({ ...helpPhrase, note: 'Estimated phrase: not yet checked by a native speaker.' }, book.locale) }, '🆘 Show “Help!” to a local'));
+  const ridePhrase = book && book.categories.flatMap((cat) => cat.phrases).find((p) => p.en === 'Please take me to this address');
+  nums.append(h('button', { class: 'btn ghost block btn-spaced', onclick: () => takeMeBack(ridePhrase, book && book.locale) }, '🛏 Take me back to where I sleep'));
 
   // (2) Where to go. The full answer — province-level fallback, evacuation chains, the
   // local word for "hospital", the medical card — is its own screen (js/screens/medical.js),

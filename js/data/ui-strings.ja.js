@@ -952,7 +952,9 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': '電話番号を入力してください（数字、先頭の+は任意）。',
     'Your embassy’s phone number in this country': 'この国にある自国大使館の電話番号', 'Will dial': '発信する番号',
     'Not dialled': '発信されない部分', 'Poison Center': null, 'Marine Department': null, '🆘 Show “Help!” to a local': null,
-    'Estimated phrase: not yet checked by a native speaker.': null,
+    'Estimated phrase: not yet checked by a native speaker.': null, '🛏 Take me back to where I sleep': null,
+    'Take me back': null, 'Name and address of where you sleep': null,
+    'Saved on this phone only, and in your own backup file. Clear the box to remove it.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
