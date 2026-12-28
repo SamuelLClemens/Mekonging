@@ -1114,6 +1114,7 @@ export const STRINGS = {
     '🛏 Take me back to where I sleep': '🛏 พาฉันกลับที่พัก', 'Take me back': 'พาฉันกลับ',
     'Name and address of where you sleep': 'ชื่อและที่อยู่ของที่พัก',
     'Saved on this phone only, and in your own backup file. Clear the box to remove it.': 'บันทึกไว้ในโทรศัพท์เครื่องนี้ และในไฟล์สำรองของคุณเท่านั้น ลบข้อความในช่องเพื่อลบข้อมูล',
+    'Estimated: fewer than 3 sources.': 'ค่าประมาณ: มีแหล่งอ้างอิงไม่ถึง 3 แหล่ง',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

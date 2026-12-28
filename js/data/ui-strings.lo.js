@@ -1108,6 +1108,7 @@ export const STRINGS = {
     '🛏 Take me back to where I sleep': '🛏 ພາຂ້ອຍກັບໄປບ່ອນພັກ', 'Take me back': 'ພາຂ້ອຍກັບ',
     'Name and address of where you sleep': 'ຊື່ ແລະ ທີ່ຢູ່ຂອງບ່ອນພັກ',
     'Saved on this phone only, and in your own backup file. Clear the box to remove it.': 'ບັນທຶກໄວ້ໃນໂທລະສັບນີ້ ແລະ ໃນໄຟລ໌ສຳຮອງຂອງທ່ານເທົ່ານັ້ນ. ລຶບຂໍ້ຄວາມໃນຊ່ອງເພື່ອເອົາອອກ.',
+    'Estimated: fewer than 3 sources.': 'ຄ່າປະມານ: ມີແຫຼ່ງອ້າງອີງບໍ່ຮອດ 3 ແຫຼ່ງ.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

@@ -1131,6 +1131,7 @@ export const STRINGS = {
     '🛏 Take me back to where I sleep': '🛏 Đưa tôi về chỗ ở', 'Take me back': 'Đưa tôi về',
     'Name and address of where you sleep': 'Tên và địa chỉ nơi bạn ở',
     'Saved on this phone only, and in your own backup file. Clear the box to remove it.': 'Chỉ lưu trên điện thoại này và trong tệp sao lưu của bạn. Xóa nội dung trong ô để gỡ bỏ.',
+    'Estimated: fewer than 3 sources.': 'Ước tính: dưới 3 nguồn.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
