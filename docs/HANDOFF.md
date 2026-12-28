@@ -1,5 +1,11 @@
 # Handoff: 2026-12-27
 
+## MK-SOS-PHRASE (2026-12-28, mk-v0.744.0)
+
+- One tap on the SOS "call for help" card shows the country's "Help!" phrase large (`js/screens/sos.js`), labelled estimated.
+- Why estimated: only the Thai phrase was found in a public phrasebook; 3 sources were not found for any language.
+- Approved by the owner on 2026-12-28 (relayed from the CEO chat).
+
 ## MK-SRC-LINKS (2026-12-28)
 
 - `docs/SOURCES-LINKS-2026-12-28.md`: 136 safety, visa and border source entries checked. No 404 or 410; no link changed.

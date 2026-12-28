@@ -1126,6 +1126,8 @@ export const STRINGS = {
     'Your embassy’s phone number in this country': 'Số điện thoại đại sứ quán của bạn tại nước này',
     'Will dial': 'Sẽ gọi', 'Not dialled': 'Không gọi', 'Poison Center': 'Trung tâm chống độc',
     'Marine Department': 'Cục Hàng hải Thái Lan',
+    '🆘 Show “Help!” to a local': '🆘 Cho người địa phương xem chữ “Cứu tôi!”',
+    'Estimated phrase: not yet checked by a native speaker.': 'Câu ước lượng: chưa được người bản xứ kiểm tra.',
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

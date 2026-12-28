@@ -1105,6 +1105,7 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': 'فون نمبر درج کریں: ہندسے، شروع میں + لگا سکتے ہیں۔',
     'Your embassy’s phone number in this country': 'اس ملک میں آپ کے سفارت خانے کا فون نمبر',
     'Will dial': 'ڈائل ہوگا', 'Not dialled': 'ڈائل نہیں ہوگا', 'Poison Center': null, 'Marine Department': null,
+    '🆘 Show “Help!” to a local': null, 'Estimated phrase: not yet checked by a native speaker.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,

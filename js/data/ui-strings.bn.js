@@ -1120,6 +1120,7 @@ export const STRINGS = {
     'Enter a phone number: digits, with an optional leading +.': 'একটি ফোন নম্বর লিখুন: সংখ্যা, শুরুতে ঐচ্ছিক +।',
     'Your embassy’s phone number in this country': 'এই দেশে আপনার দূতাবাসের ফোন নম্বর', 'Will dial': 'ডায়াল করা হবে',
     'Not dialled': 'ডায়াল করা হবে না', 'Poison Center': null, 'Marine Department': null,
+    '🆘 Show “Help!” to a local': null, 'Estimated phrase: not yet checked by a native speaker.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
