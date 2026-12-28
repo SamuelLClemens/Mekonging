@@ -1149,6 +1149,7 @@ export const STRINGS = {
     'Estimated phrase: not yet checked by a native speaker.': null, '🛏 Take me back to where I sleep': null,
     'Take me back': null, 'Name and address of where you sleep': null,
     'Saved on this phone only, and in your own backup file. Clear the box to remove it.': null,
+    'Estimated: fewer than 3 sources.': null,
     // ---- end F5 harvest ----
     '{0} of {1} done': null,
     '{0} points to Explorer': null,
