@@ -4,7 +4,8 @@
 
 - 286 also fixed: "Reset everything" could leave the erased data in the backup slot (`resetAll()` in `js/state.js`), and recovery now counts `profile.stay` as traveller data.
 - Not checked: real phone, screenshot, 200% text, axe, native-speaker review. 286 had one blind checker, not two, and no separate `/security-review`; nobody re-reviewed its fixes.
-- Open: the secret-scan self-test (`scripts/test_secret_scan.sh`) uses random values and failed once; give it fixed ones.
+- mk-v0.746.0: a cleared saved place no longer returns from the backup slot. The secret-scan self-test now uses fixed values.
+- Open (older than 286, not fixed): "Reset everything" is undone by a second open tab, which writes its old data back.
 - Nothing is running and no helper is open. Start nothing new before the owner says.
 
 ## MK-TAKE-ME-BACK (2026-12-28, mk-v0.745.0)

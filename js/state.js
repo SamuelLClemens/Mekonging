@@ -445,7 +445,7 @@ function hasUserData(s) {
   return !!(j || b || stops || visits || wd || c || p || col || pd || f
     || stay || areas || contacts || threads || listings || album || board || per || journeys
     || cells || done || idp || phr || cust || trail || overrides || pnotes || emb
-    || profile.stay);
+    || typeof profile.stay === 'string');   // a cleared one counts too, or the backup brings the old address back
 }
 
 function load() {
