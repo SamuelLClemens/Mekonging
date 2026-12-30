@@ -7,10 +7,10 @@
 export const ESSENTIALS = {
   th: {
     currency: 'THB',
-    note: 'Thailand runs on 7-Eleven, but supermarkets and fresh markets are far cheaper for anything you buy more than once. By law, alcohol is sold only 11:00–14:00 and 17:00–24:00.',
+    note: 'Thailand runs on 7-Eleven, but supermarkets and fresh markets are far cheaper for anything you buy more than once. By law, shops generally sell alcohol only from 11:00 to 24:00.',
     items: [
       { icon: '💧', item: 'Drinking water', cheapest: 'Refill your bottle at blue coin machines on most streets, or buy 1.5 L at 7-Eleven, Lotus’s or Big C. Avoid single small bottles at tourist stalls.', price: '≈1 THB/L refill · 600 ml ≈7–15 THB · 1.5 L ≈14–20 THB', tip: 'Do not drink tap water. Use bottled or filtered water only.' },
-      { icon: '🍺', item: 'Beer', cheapest: 'A large bottle of Chang / Leo / Singha from a 7-Eleven or supermarket, or a local shop (ร้านขายของชำ). Bars charge 2–4× more.', price: 'Large bottle ≈55–75 THB in shops', tip: 'Shops do not sell it from 14:00 to 17:00, so buy before then.' },
+      { icon: '🍺', item: 'Beer', cheapest: 'A large bottle of Chang / Leo / Singha from a 7-Eleven or supermarket, or a local shop (ร้านขายของชำ). Bars charge 2–4× more.', price: 'Large bottle ≈55–75 THB in shops', tip: 'Shops generally sell it from 11:00 to 24:00. The old afternoon break ended in 2026.' },
       { icon: '🛒', item: 'Snacks & staples', cheapest: 'Makro, Big C and Lotus’s beat convenience stores by 20–40%; fresh markets are cheapest for fruit and veg.', price: '', tip: 'Buy multipacks of water/snacks at a supercentre for a beach or island trip.' },
       { icon: '📶', item: 'SIM / data', cheapest: 'AIS, TrueMove H or dtac tourist SIMs. They are cheaper at in-town shops and 7-Eleven than at the airport counter.', price: 'Tourist data SIM ≈100–350 THB', tip: 'Bring your passport; staff register the SIM for you.', esim: 'eSIM: a travel eSIM (Airalo, Holafly and similar) gives data the moment you land; AIS and TrueMove also sell local eSIMs in their apps. You need an unlocked phone that supports eSIM. For a longer stay, a physical tourist SIM is usually cheaper.' },
       { icon: '💵', item: 'Cash', cheapest: 'ATMs charge a fixed ≈220 THB foreign-card fee per withdrawal, so take out the maximum each time. SuperRich / Vasu give the best exchange rates.', price: 'ATM fee ≈220 THB/withdrawal', tip: 'Some travel debit cards refund this fee, which helps here.' },
@@ -18,7 +18,7 @@ export const ESSENTIALS = {
   },
   vi: {
     currency: 'VND',
-    note: 'Vietnam’s cheapest options are local: neighbourhood minimarts (Bách Hóa Xanh, WinMart+) and street markets undercut tourist shops, and bia hơi is the cheapest cold beer in the world.',
+    note: 'Vietnam’s cheapest options are local: neighbourhood minimarts (Bách Hóa Xanh, WinMart+) and street markets undercut tourist shops, and bia hơi is a very cheap cold beer.',
     items: [
       { icon: '💧', item: 'Drinking water', cheapest: 'Buy from a local minimart or market, not a hotel fridge; big bottles are far cheaper per litre.', price: '500 ml ≈5,000–10,000 VND · 1.5 L ≈10,000–15,000 VND', tip: 'Tap water is not safe to drink; stick to bottled or filtered.' },
       { icon: '🍺', item: 'Beer', cheapest: 'Bia hơi, fresh draught beer poured on street corners in the north, is very cheap. Next cheapest are cans of Saigon, 333 or Hà Nội from a minimart.', price: 'Bia hơi ≈8,000–20,000 VND/glass · can ≈12,000–22,000 VND', tip: 'Bia hơi is freshest early evening when the keg is new.' },

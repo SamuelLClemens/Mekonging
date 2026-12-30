@@ -42,7 +42,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.749.0';
+const CACHE_VERSION = 'mk-v0.750.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -521,7 +521,7 @@ const MANIFEST = {
   'js/data/emergency-world.europe.js': 'a9bdba6e',
   'js/data/emergency-world.oceania.js': '159b4d11',
   'js/data/emergency.js': '5bec3690',
-  'js/data/essentials.js': '99c6b770',
+  'js/data/essentials.js': 'e3328502',
   'js/data/etiquette.js': '2327452b',
   'js/data/events.kh.js': '0ed577a7',
   'js/data/events.la.js': '97150590',
@@ -743,7 +743,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '29f88537',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': 'c8f11894',
+  'js/main.js': 'b1f9ed0c',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
