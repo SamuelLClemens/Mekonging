@@ -440,7 +440,7 @@ function calendarFormScreen(editId, prefill) {
   const type = selectEl(TYPES, existing ? existing.type : (pf.type || 'plan'), (val) => { if (!title.value.trim() && CAL_DEFAULT_TITLE[val]) title.value = CAL_DEFAULT_TITLE[val]; }, 'Entry type');
   const title = h('input', { 'aria-label': 'Title', type: 'text', placeholder: 'e.g. Grand Palace visit / Bun cha lunch', value: existing ? existing.title : (CAL_DEFAULT_TITLE[pf.type] || '') });
   const place = h('input', { 'aria-label': 'Where', type: 'text', placeholder: 'Where', value: existing ? (existing.place || '') : '' });
-  const cost = h('input', { 'aria-label': 'Cost', type: 'number', inputmode: 'decimal', placeholder: 'Cost', value: existing ? (existing.cost || '') : '' });
+  const cost = h('input', { 'aria-label': 'Cost', type: 'number', 'data-keep': '', inputmode: 'decimal', placeholder: 'Cost', value: existing ? (existing.cost || '') : '' });
   const cur = selectEl(['THB', 'VND', 'KHR', 'LAK', 'USD', 'EUR', 'GBP', 'ILS'], existing ? (existing.currency || (c ? c.currency : 'THB')) : (c ? c.currency : 'THB'), () => {}, 'Currency');
   const note = h('textarea', { 'aria-label': 'Details', class: 'ta', placeholder: 'Plan details, or a review once you have been' });
   if (existing) note.value = existing.note || '';
@@ -462,7 +462,7 @@ function calendarFormScreen(editId, prefill) {
     const finalTitle = title.value.trim() || CAL_DEFAULT_TITLE[type.value] || '';
     if (!finalTitle) { notice('Add a title.'); return; }
     const fields = { date: date.value, time: time.value, type: type.value, title: finalTitle, place: place.value.trim(), cost: cost.value, currency: cur.value, rating: st.rating, note: note.value.trim(), remind: Number(remind.value) };
-    if (editing) updateCalendarItem(editId, fields); else addCalendarItem(fields);
+    if (!(editing && updateCalendarItem(editId, fields))) addCalendarItem(fields);   // gone (reset in another tab): add it as new
     reminders.tick();
     go('#calendar');
   } }, editing ? 'Save changes' : 'Save'));

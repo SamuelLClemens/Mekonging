@@ -23,8 +23,13 @@ const def = (k, v) => Object.defineProperty(globalThis, k, { value: v, writable:
 const mem = new Map();
 def('localStorage', { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => { mem.set(k, String(v)); }, removeItem: (k) => { mem.delete(k); }, key: (i) => [...mem.keys()][i] || null, get length() { return mem.size; } });
 def('window', globalThis);
-def('addEventListener', () => {});
-def('document', { addEventListener() {}, hidden: false, visibilityState: 'visible' });
+const heard = {};   // event name -> handlers, so a test can wake the tab
+const on = (t, f) => { (heard[t] = heard[t] || []).push(f); };
+const emit = (t, ev = {}) => (heard[t] || []).forEach((f) => f(ev));
+def('addEventListener', on);
+def('dispatchEvent', (e) => emit(e.type, e));
+def('CustomEvent', class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } });
+def('document', { addEventListener: on, hidden: false, visibilityState: 'visible' });
 def('navigator', {});
 
 class FakeURL {
@@ -91,6 +96,126 @@ await test('state: a file that is not JSON, or not an object, is refused and the
   eq(importData('42').ok, false, 'number');
   eq(importData('null').ok, false, 'null');
   eq(JSON.stringify(store), before, 'store changed');
+});
+
+// ---- 1b. a second open tab after a reset or restore (MK-RESET-1) -------------------------------------------------
+const { resetAll, flushSaveNow } = state;
+const stored = () => JSON.parse(mem.get('mk.store'));
+const epoch = () => mem.get('mk.epoch');
+let replacedLog = [];
+on('mk:replaced', (e) => replacedLog.push(e.detail.reset));
+// What another tab leaves behind: its own store, and a token this tab has not seen.
+const otherTab = (token, favorites) => { mem.set('mk.store', JSON.stringify({ version: CURRENT, favorites })); mem.set('mk.epoch', token); replacedLog = []; };
+
+await test('tabs: a stale tab does not write after a reset, and adopts the stored data in place', () => {
+  importData(JSON.stringify({ version: CURRENT, favorites: ['old'], profile: { name: 'Old' } }));
+  const profile = store.profile, favorites = store.favorites;
+  otherTab('r1.0', []);
+  flushSaveNow();
+  eq(stored().favorites, [], 'the stale tab wrote its old data back');
+  eq(store.favorites, [], 'not adopted');
+  ok(store.profile === profile && store.favorites === favorites, 'nested objects were swapped, not refilled');
+  eq(replacedLog, [true], 'mk:replaced');
+  store.favorites.push('new'); flushSaveNow();
+  eq(stored().favorites, ['new'], 'the tab can write again afterwards');
+});
+await test('tabs: two resets in a row each write a new token, and the second reaches a stale tab', () => {
+  resetAll(); const first = epoch();
+  resetAll(); const second = epoch();
+  ok(first && second && first !== second, 'token did not change');
+  store.favorites.push('mine'); flushSaveNow();
+  eq(stored().favorites, ['mine'], 'the resetting tab saves');
+  otherTab('r2.0', []); flushSaveNow();
+  otherTab('r3.0', []); flushSaveNow();
+  eq([store.favorites, stored().favorites], [[], []], 'stale after the second');
+});
+await test('tabs: a quota error on restore keeps the old stored data and token', () => {
+  importData(JSON.stringify({ version: CURRENT, favorites: ['keep'] }));
+  const token = epoch(), raw = mem.get('mk.store'), set = localStorage.setItem;
+  localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+  let r;
+  try { r = importData(JSON.stringify({ version: CURRENT, favorites: ['restored'] })); } finally { localStorage.setItem = set; }
+  eq(r.ok, false, 'reported as restored');
+  eq(mem.get('mk.store'), raw, 'old data lost');
+  eq(epoch(), token, 'token changed');
+});
+await test('tabs: a restore writes a new token that is not marked as a reset, and never takes one from the file', () => {
+  resetAll(); const before = epoch();
+  const r = importData(JSON.stringify({ version: CURRENT, favorites: ['b'], 'mk.epoch': 'from-file', epoch: 'from-file' }));
+  ok(r.ok, 'import refused');
+  ok(epoch() !== before && epoch() !== 'from-file', 'token ' + epoch());
+  eq(epoch().split('.')[0], before.split('.')[0], 'reset part');
+  eq(stored().favorites, ['b'], 'restore not written');
+});
+await test('tabs: a woken tab adopts on pageshow, visibility and storage events, before writing anything', () => {
+  for (const [name, ev] of [['pageshow', {}], ['visibilitychange', {}], ['storage', { key: 'mk.epoch', newValue: 'x' }]]) {
+    store.favorites.push('stale');
+    otherTab(`${name}.0`, [name]);
+    emit(name, ev);
+    eq([store.favorites, stored().favorites], [[name], [name]], name);
+  }
+});
+await test('tabs: a missing token is written back, not treated as a change', () => {
+  const token = epoch();
+  mem.delete('mk.epoch'); replacedLog = [];
+  store.favorites.push('z'); flushSaveNow();
+  ok(stored().favorites.includes('z'), 'not written');
+  eq([epoch(), replacedLog], [token, []], 'token');
+});
+
+await test('tabs: a failed restore leaves this tab holding the old data it had', () => {
+  importData(JSON.stringify({ version: CURRENT, favorites: ['keep'] }));
+  const favorites = store.favorites, set = localStorage.setItem;
+  localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+  try { importData(JSON.stringify({ version: CURRENT, favorites: ['restored'] })); } finally { localStorage.setItem = set; }
+  ok(store.favorites === favorites, 'not reverted');
+  eq(store.favorites, ['keep'], 'memory');
+});
+await test('tabs: with storage refused altogether a restore still works for the session', () => {
+  const saved = [...mem], set = localStorage.setItem;
+  mem.clear();
+  localStorage.setItem = () => { throw new Error('refused'); };
+  let r;
+  try { r = importData(JSON.stringify({ version: CURRENT, favorites: ['session'] })); } finally { localStorage.setItem = set; saved.forEach(([k, v]) => mem.set(k, v)); }
+  eq([r.ok, store.favorites], [true, ['session']], 'restore');
+});
+await test('tabs: a refused token write does not stop the restoring tab from saving', () => {
+  const set = localStorage.setItem;
+  localStorage.setItem = (k, v) => { if (k === 'mk.epoch') throw new Error('quota'); set(k, v); };
+  try {
+    importData(JSON.stringify({ version: CURRENT, favorites: ['a'] }));
+    store.favorites.push('b'); flushSaveNow();
+  } finally { localStorage.setItem = set; }
+  eq(stored().favorites, ['a', 'b'], 'not written');
+});
+await test('tabs: restoring an empty backup removes the older backup copy', () => {
+  importData(JSON.stringify({ version: CURRENT, favorites: ['old'] }));
+  importData(JSON.stringify({ version: CURRENT }));
+  eq(mem.has('mk.store.bak'), false, '.bak left');
+});
+await test('tabs: a Market token refresh that crosses a reset is not kept', async () => {
+  const api = await import('../js/market-api.js');
+  mem.set('mk-market-auth', JSON.stringify({ access_token: 'a', refresh_token: 'r', user_id: 'u', expires_at: 0 }));
+  def('fetch', async () => { resetAll(); return { ok: true, status: 200, text: async () => JSON.stringify({ access_token: 'n', refresh_token: 'n', user: { id: 'u' } }) }; });
+  await api.marketMe().catch(() => {});
+  eq([mem.has('mk-market-auth'), api.marketSession()], [false, null], 'session came back');
+});
+await test('tabs: replaced data locks the private calendar again', async () => {
+  const personal = await import('../js/personal.js');
+  ok(await personal.setPin('1234'), 'pin');
+  const pinHash = store.personal.pinHash;
+  mem.set('mk.store', JSON.stringify({ version: CURRENT, personal: { pinHash } })); mem.set('mk.epoch', 'p.0');
+  flushSaveNow();
+  eq(personal.isUnlocked(), false, 'still unlocked');
+});
+await test('unsaved: a marked form or a typed entry amount counts, an untouched one does not', async () => {
+  const { hasUnsavedText } = await import('../js/update-toast.js');
+  const amount = { tagName: 'INPUT', value: '40', getAttribute: (k) => (k === 'type' ? 'number' : 'decimal'), hasAttribute: (k) => k === 'data-keep' };
+  const root = (marked) => ({ querySelector: () => (marked ? {} : null), querySelectorAll: () => [amount] });
+  eq(hasUnsavedText(root(false)), false, 'untouched');
+  emit('input', { target: amount });
+  eq(hasUnsavedText(root(false)), true, 'typed amount');
+  eq(hasUnsavedText({ querySelector: () => ({}), querySelectorAll: () => [] }), true, 'marked form');
 });
 
 // ---- 2. place merges --------------------------------------------------------------------------------------------

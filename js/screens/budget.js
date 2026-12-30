@@ -276,7 +276,7 @@ function withdrawalTargetEditor() {
   const custom = store.profile.prefs.withdrawalCap;
   const det = h('details', { class: 'budget-set' });
   det.append(h('summary', {}, custom ? '✎ Change cash budget' : '＋ Set a separate cash budget'));
-  const amt = h('input', { type: 'number', inputmode: 'decimal', placeholder: `Amount in ${home}`, value: custom ? custom.amount : '' });
+  const amt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', placeholder: `Amount in ${home}`, value: custom ? custom.amount : '' });
   det.append(field(`Cash budget (${home})`, amt));
   det.append(h('div', { class: 'row-between', style: 'margin-top: var(--sp-1h)' }, [
     custom ? h('button', { class: 'btn ghost', onclick: () => { setWithdrawalTarget(null); render(); } }, 'Clear') : h('span', {}, ''),
@@ -354,7 +354,7 @@ function budgetWithdrawalsCard() {
   if (unknown) card.append(h('p', { class: 'muted tiny', style: 'margin: 0 0 var(--sp-2)' }, 'Some withdrawals use a currency with no cached rate — refresh in Currency to include them.'));
   card.append(withdrawalTargetEditor());
 
-  const wAmt = h('input', { type: 'number', inputmode: 'decimal', placeholder: 'Amount', 'aria-label': 'Withdrawal amount' });
+  const wAmt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', placeholder: 'Amount', 'aria-label': 'Withdrawal amount' });
   const wCur = currencySelect(home);
   const wDate = h('input', { type: 'date', value: todayISO() });
   const wNote = h('input', { type: 'text', placeholder: 'e.g. Bangkok airport ATM', 'aria-label': 'Note' });
@@ -381,7 +381,7 @@ function budgetWithdrawalsCard() {
 // amount, currency, note, or date can be corrected, not only deleted.
 function withdrawalRow(w) {
   if (editWithdrawalId === w.id) {
-    const amt = h('input', { type: 'number', inputmode: 'decimal', value: w.amount });
+    const amt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', value: w.amount });
     const cur = currencySelect(w.currency || homeCurrency());
     const dt = h('input', { type: 'date', value: w.date || todayISO() });
     const note = h('input', { type: 'text', value: w.note || '', placeholder: 'e.g. Bangkok airport ATM' });
@@ -424,7 +424,7 @@ function budgetSetupEditor() {
   const dates = store.profile.prefs.tripDates || {};
   const det = h('details', { class: 'budget-set' });
   det.append(h('summary', {}, (t || dates.start) ? '✎ Change budget & dates' : '＋ Set your budget & trip dates'));
-  const amt = h('input', { type: 'number', inputmode: 'decimal', placeholder: `Amount in ${home}`, value: t ? t.amount : '' });
+  const amt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', placeholder: `Amount in ${home}`, value: t ? t.amount : '' });
   const per = selectEl(['Whole trip', 'Per day'], t && t.per === 'day' ? 'Per day' : 'Whole trip', () => {}, 'Budget applies to');
   const startEl = h('input', { type: 'date', value: dates.start || '' });
   const isUndecided = !!(dates.start && !dates.end);

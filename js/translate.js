@@ -82,6 +82,7 @@ function isConfigured() {
 const CACHE_KEY = 'mk.translate.cache.v1';
 const CACHE_CAP = 600;
 let _cache = null;
+if (typeof window !== 'undefined') window.addEventListener('mk:replaced', () => { _cache = null; });
 
 function cacheLoad() {
   if (_cache) return _cache;

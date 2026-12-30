@@ -119,7 +119,7 @@ function givingCalculator() {
     body.innerHTML = '';
     if (g.method === 'trip') {
       const logged = loggedWithdrawalsHome();
-      const amt = h('input', { type: 'number', inputmode: 'decimal', min: '0', placeholder: `Cash withdrawn in ${home}`, value: logged != null ? logged : '' });
+      const amt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', min: '0', placeholder: `Cash withdrawn in ${home}`, value: logged != null ? logged : '' });
       body.append(field(`Cash withdrawn (${home})${logged != null ? ' — from your logged withdrawals' : ''}`, amt));
       const pctRow = h('div', { class: 'chips', style: 'margin-top: var(--sp-1h)' }, [0.5, 1, 2, 5].map((p) =>
         h('button', { class: 'chip', 'aria-pressed': g.pct === p ? 'true' : 'false', onclick: (e) => { g.pct = p; save(); press(pctRow, e.currentTarget); calc(); } }, `${p}%`)));
@@ -128,7 +128,7 @@ function givingCalculator() {
       const calc = () => { const n = parseFloat(amt.value) || 0; setResult(n * (g.pct / 100), `${g.pct}% of ${fmt(n)}. Many travellers give around 1% of what they withdraw on a trip.`); };
       amt.addEventListener('input', calc); calc();
     } else if (g.method === 'day') {
-      const days = h('input', { type: 'number', inputmode: 'numeric', min: '0', placeholder: 'Days in the region', value: g.days || '' });
+      const days = h('input', { type: 'number', 'data-keep': '', inputmode: 'numeric', min: '0', placeholder: 'Days in the region', value: g.days || '' });
       body.append(field('Days in the region', days));
       const perRow = h('div', { class: 'chips', style: 'margin-top: var(--sp-1h)' }, [1, 2, 5, 10].map((p) =>
         h('button', { class: 'chip', 'aria-pressed': g.perDay === p ? 'true' : 'false', onclick: (e) => { g.perDay = p; save(); press(perRow, e.currentTarget); calc(); } }, `${money(p, home)}/day`)));
@@ -136,7 +136,7 @@ function givingCalculator() {
       const calc = () => { const d = parseFloat(days.value) || 0; g.days = days.value; setResult(d * g.perDay, `${money(g.perDay, home)} × ${d || 0} day${d === 1 ? '' : 's'}. A small daily amount adds up over a trip.`); };
       days.addEventListener('input', () => { save(); calc(); }); calc();
     } else {
-      const inc = h('input', { type: 'number', inputmode: 'decimal', min: '0', placeholder: `Your monthly income in ${home}` });
+      const inc = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', min: '0', placeholder: `Your monthly income in ${home}` });
       body.append(field(`Monthly income (${home}) — not saved`, inc));
       const pctRow = h('div', { class: 'chips', style: 'margin-top: var(--sp-1h)' }, [0.5, 1, 2].map((p) =>
         h('button', { class: 'chip', 'aria-pressed': g.incPct === p ? 'true' : 'false', onclick: (e) => { g.incPct = p; save(); press(pctRow, e.currentTarget); calc(); } }, `${p}% of a month`)));

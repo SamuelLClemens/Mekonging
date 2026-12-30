@@ -411,7 +411,7 @@ function journalFormScreen(editId) {
   entryPhotoKeys(existing).forEach((k) => { const o = { key: k, url: null }; st.photos.push(o); getBlob(k).then((b) => { if (b) { o.url = URL.createObjectURL(b); renderThumbs(); } }).catch(() => {}); });
   const camIn = h('input', { type: 'file', accept: 'image/*', capture: 'environment', style: 'display:none' });
   const libIn = h('input', { type: 'file', accept: 'image/*', multiple: '', style: 'display:none' });
-  const addFiles = (inp) => { (inp.files ? [...inp.files] : []).forEach((f) => st.photos.push({ file: f, url: URL.createObjectURL(f) })); inp.value = ''; renderThumbs(); };
+  const addFiles = (inp) => { if (inp.files && inp.files.length) wrap.setAttribute('data-unsaved', ''); (inp.files ? [...inp.files] : []).forEach((f) => st.photos.push({ file: f, url: URL.createObjectURL(f) })); inp.value = ''; renderThumbs(); };
   camIn.onchange = () => addFiles(camIn);
   libIn.onchange = () => addFiles(libIn);
   renderThumbs();
@@ -441,6 +441,7 @@ function journalFormScreen(editId) {
   const stopBtn = h('button', { class: 'chip jr-rec-stop', style: 'display:none', onclick: () => stopRec() }, '⏹ Stop');
   async function startRec() {
     if (recording) return;
+    wrap.setAttribute('data-unsaved', '');
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
     catch { recStatus.textContent = 'Microphone unavailable or blocked — you can still type your entry.'; return; }
@@ -541,8 +542,17 @@ function journalFormScreen(editId) {
     } else if (st.audio && st.audio.key) { audioKey = st.audio.key; } else { audioKey = null; }
     if (existing && existing.audioKey && existing.audioKey !== audioKey) delBlob(existing.audioKey);
     const fields = { title: title.value.trim() || 'Untitled', text: text.value, place: place.value.trim(), coords: st.coords, photoKeys: finalKeys, weather: weather.value.trim(), audioKey };
-    if (editing) { updateJournalEntry(editId, fields); go(`#journal-entry-${editId}`); }
+    wrap.removeAttribute('data-unsaved');
+    if (editing && updateJournalEntry(editId, fields)) go(`#journal-entry-${editId}`);
     else {
+      if (editing) {   // the entry is gone (reset in another tab): save it as new, keeping only media that still exists
+        const has = async (k) => !!(k && await getBlob(k).catch(() => null));
+        const kept = [];
+        for (const k of finalKeys) if (await has(k)) kept.push(k);
+        fields.photoKeys = kept;
+        fields.audioKey = (await has(audioKey)) ? audioKey : null;
+        fields.ts = existing.ts;
+      }
       const before = levelInfo(contributionPoints(store)).level;
       addJournalEntry(fields);
       const level = newLevel(before);

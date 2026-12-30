@@ -459,13 +459,59 @@ function load() {
   return out;
 }
 
+// A second open tab must not write its old store back over a "Reset everything" or a restore (MK-RESET-1). Both
+// write a new token under EPOCH_KEY, "<last reset>.<this write>"; each tab remembers the one it loaded with and,
+// on finding another, adopts the stored data instead of writing.
+const EPOCH_KEY = 'mk.epoch';
+const readEpoch = () => { try { return localStorage.getItem(EPOCH_KEY); } catch { return null; } };   // refused storage: not different
+const writeEpoch = () => { try { localStorage.setItem(EPOCH_KEY, _epoch); } catch { /* storage refused */ } };
+const resetPart = (t) => String(t || '0').split('.')[0];
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+let _epoch = readEpoch();   // read before load(), so a reset between the two is still noticed
+
 export const store = load();
 
 let _saveTimer = null;
 let _lastWritten = null;   // the last JSON we wrote to KEY — known-good, so backups need no re-parse
 
+function replaced(reset) {
+  if (typeof window !== 'undefined' && window.dispatchEvent && typeof CustomEvent === 'function') {
+    window.dispatchEvent(new CustomEvent('mk:replaced', { detail: { reset } }));
+  }
+}
+
+// Empties and refills the live objects rather than swapping them: open forms hold references into the store.
+function refill(to, from) {
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  if (Array.isArray(to)) to.length = 0;
+  else Object.keys(to).forEach((k) => { if (!own(from, k)) delete to[k]; });
+  Object.keys(from).forEach((k) => {
+    if (k === '__proto__') return;   // from a hand-edited backup: never walk into a prototype
+    const a = own(to, k) ? to[k] : null, b = from[k];
+    if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) refill(a, b);
+    else to[k] = b;
+  });
+}
+
+// True when another tab has reset or restored since this one loaded; the stored data is then adopted and the
+// caller must not write. No token in storage is not a difference.
+function adoptIfStale() {
+  const t = readEpoch();
+  if (!t || t === _epoch) return false;
+  const reset = resetPart(t) !== resetPart(_epoch);
+  _epoch = t;
+  if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
+  if (_mirrorTimer) { clearTimeout(_mirrorTimer); _mirrorTimer = null; }
+  _lastWritten = null;
+  refill(store, load());
+  replaced(reset);
+  return true;
+}
+
 function flushSave() {
   if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
+  if (adoptIfStale()) return;
+  if (_epoch && !readEpoch()) writeEpoch();
   try {
     const next = JSON.stringify(store);
     // Roll the previous good copy into the backup slot BEFORE overwriting, so a failed/partial
@@ -503,6 +549,7 @@ export function flushSaveNow() { flushSave(); }
 if (typeof window !== 'undefined' && window.addEventListener) {
   // An embassy number cleared in one tab must not come back when another tab saves its older copy.
   window.addEventListener('storage', (ev) => {
+    if (adoptIfStale()) return;
     if (ev.key !== KEY || !ev.newValue) return;
     try {
       const all = JSON.parse(ev.newValue).profile.prefs.embassy;
@@ -511,7 +558,11 @@ if (typeof window !== 'undefined' && window.addEventListener) {
   });
   window.addEventListener('pagehide', flushSave);
   window.addEventListener('beforeunload', flushSave);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushSave();
+    else if (document.visibilityState === 'visible') adoptIfStale();
+  });
+  window.addEventListener('pageshow', () => { adoptIfStale(); });
 }
 
 // First-use stamp for the app-wide storage-eviction nudge (Safari's 7-day whole-origin
@@ -530,6 +581,7 @@ function mirrorStore() {
   if (_mirrorTimer) return;                       // coalesce bursts of saves into one write
   _mirrorTimer = setTimeout(() => {
     _mirrorTimer = null;
+    if (adoptIfStale()) return;
     try { putMeta('store', JSON.stringify(store)).catch(() => {}); } catch { /* ignore */ }
   }, 600);
 }
@@ -543,6 +595,7 @@ export async function ensureDurability() {
   try {
     if (!hasUserData(store)) {
       const mj = await getMeta('store');
+      if (adoptIfStale()) return { recovered: false };
       if (mj) {
         const rec = migrate(JSON.parse(mj));
         if (hasUserData(rec)) {
@@ -552,7 +605,7 @@ export async function ensureDurability() {
           return { recovered: true };
         }
       }
-    } else {
+    } else if (!adoptIfStale()) {
       mirrorStore();   // keep the mirror current with whatever loaded
     }
   } catch { /* recovery is best-effort */ }
@@ -598,9 +651,30 @@ export function importData(text) {
   try { parsed = JSON.parse(text); } catch { return { ok: false, error: 'That file is not a valid backup.' }; }
   if (!parsed || typeof parsed !== 'object') return { ok: false, error: 'That backup could not be read.' };
   const migrated = migrate(parsed);
+  adoptIfStale();   // this restore replaces whatever another tab did, and must be allowed to write
+  const before = { ...store };
   Object.keys(store).forEach((k) => { delete store[k]; });
   Object.assign(store, migrated);
-  save();
+  flushSave();
+  // Only a write that is really in storage tells the other tabs to drop what they hold. No error text: the
+  // screen already says it could not restore the file.
+  let held = null;
+  try { held = localStorage.getItem(KEY); } catch { /* storage refused */ }
+  const written = held === JSON.stringify(store);
+  if (!written && held) {   // an older store survives the failed write: go back to it
+    if (_mirrorTimer) { clearTimeout(_mirrorTimer); _mirrorTimer = null; }
+    Object.keys(store).forEach((k) => { delete store[k]; });
+    Object.assign(store, before);
+    return { ok: false };
+  }
+  // With nothing stored at all (storage refused) the restore holds for this session and no tab is told.
+  if (written) {
+    // An empty restore must not let load() fall back to the older backup copy.
+    if (!hasUserData(store)) { try { localStorage.removeItem(BAK); } catch { /* storage refused */ } }
+    _epoch = `${resetPart(readEpoch() || _epoch)}.${newId()}`;
+    writeEpoch();
+    _epoch = readEpoch() || _epoch;   // a refused token write must not leave this tab looking stale
+  }
   return { ok: true, counts: {
     journal: (store.journal.entries || []).length,
     budget: (store.trip.budgetLog || []).length,
@@ -630,7 +704,10 @@ export function resetAll() {
   _lastWritten = null;   // or the first save after a reset writes the erased data into the backup slot
   const fresh = defaults();
   Object.keys(fresh).forEach((k) => { store[k] = fresh[k]; });   // from defaults(), so a new key cannot be forgotten
-  save();
+  _epoch = `${newId()}.0`;
+  writeEpoch();
+  flushSave();
+  replaced(true);
 }
 
 // --- pre-trip checklist ------------------------------------------------------

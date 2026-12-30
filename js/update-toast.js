@@ -25,6 +25,7 @@ function isTextField(el) {
   if (!el || !el.tagName) return false;
   if (el.tagName === 'TEXTAREA') return true;
   if (el.tagName !== 'INPUT') return false;
+  if (el.hasAttribute('data-keep')) return true;   // a typed amount that is part of an entry
   if (!TEXT_TYPES.has((el.getAttribute('type') || '').toLowerCase())) return false;
   // A search box or an amount is a query, not something to lose.
   const mode = (el.getAttribute('inputmode') || '').toLowerCase();
@@ -36,7 +37,8 @@ if (typeof document !== 'undefined') {
 }
 
 // True while a field that was typed in is still on screen and still holds text.
-function hasUnsavedText(root = document) {
+export function hasUnsavedText(root = document) {
+  if (root.querySelector('[data-unsaved]')) return true;   // a form holding a picked photo or a recording
   for (const el of root.querySelectorAll('textarea, input')) {
     if (edited.has(el) && !el.disabled && !el.readOnly && el.value.trim()) return true;
   }
