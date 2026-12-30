@@ -1,5 +1,5 @@
 // Airport → town transport for the region's main arrival points. The cheapest reliable
-// option first, then convenient ones, each with a rough fare (guidance — fares drift) and
+// option first, then convenient ones, each with a rough fare (guidance: fares drift) and
 // the scam to sidestep. Keyed by the app's city slug so the arrival assistant can match
 // wherever the traveller lands. Fares are local currency unless noted.
 export const ARRIVAL = {
@@ -76,9 +76,9 @@ export const ARRIVAL = {
       { org: 'VinWonders: Hanoi airport buses', url: 'https://vinwonders.com/en/wonderpedia/news/hanoi-airport-bus/' },
     ],
     options: [
-      { mode: '🚌 Bus 86', detail: 'Express bus to the Old Quarter / Hanoi station.', fare: '~45,000–50,000 VND', tip: 'Sources give either fare, and from 25 to 45 minutes between buses.', estimated: true },
+      { mode: '🚌 Bus 86', detail: 'Express bus to the Old Quarter / Hanoi station.', fare: '~45,000–50,000 VND', tip: 'Sources differ on the fare and on the wait between buses, which is 25 to 45 minutes.', estimated: true },
       { mode: '📱 Grab / Be', detail: 'Fixed app price; use the designated pickup area.', fare: '~250,000–350,000 VND', tip: 'Removes the fare argument.', estimated: true },
-      { mode: '🚕 Metered taxi', detail: 'Stick to Mai Linh or Taxi Group from the rank.', fare: '~350,000–450,000 VND', tip: 'Agree it is on the meter.', estimated: true, unchecked: true },
+      { mode: '🚕 Metered taxi', detail: 'Stick to Mai Linh or Taxi Group from the rank.', fare: '~350,000–450,000 VND', tip: 'Make sure the meter is used.', estimated: true, unchecked: true },
     ],
     scam: 'Avoid unmarked “taxis” touting inside arrivals; overcharging and rigged meters are common. Use bus 86 or Grab.',
   },
@@ -103,7 +103,7 @@ export const ARRIVAL = {
       { org: 'Wikivoyage: Da Nang', url: 'https://en.wikivoyage.org/wiki/Da_Nang' },
     ],
     options: [
-      { mode: '📱 Grab', detail: 'Short ride into the city or to My Khe beach.', fare: '~60,000–120,000 VND', tip: 'To Hoi An expect ~300,000–450,000 VND by car (estimate).', estimated: true, unchecked: true },
+      { mode: '📱 Grab', detail: 'Short ride into the city or to My Khe beach.', fare: '~60,000–120,000 VND', tip: 'To Hoi An, expect ~300,000–450,000 VND by car (estimate).', estimated: true, unchecked: true },
       { mode: '🚕 Metered taxi', detail: 'Mai Linh / Vinasun from the rank.', fare: '~80,000–150,000 VND', tip: 'Confirm the meter is running.', estimated: true, unchecked: true },
       { mode: '🚐 Shuttle bus to Hoi An', detail: 'About 45 min.', fare: '~130,000 VND per person', tip: 'A cheaper way to Hoi An than a car.', estimated: true },
     ],
@@ -155,7 +155,7 @@ export const ARRIVAL = {
       { mode: '🚕 Airport taxi', detail: 'Fixed-price coupon desk just outside arrivals.', fare: '~57,000 LAK (sedan)', tip: 'Buy the coupon at the desk rather than from touts.', estimated: true },
       { mode: '📱 Loca (app)', detail: 'Laos’s local ride-hail app.', fare: '~100,000 LAK', tip: 'Can cost more than the coupon taxi; check before booking.', estimated: true },
     ],
-    scam: 'Use the official coupon desk; drivers who approach you may ask about double.',
+    scam: 'Use the official coupon desk; drivers who approach you may ask about twice as much.',
   },
   'luang-prabang': {
     airport: 'Luang Prabang (LPQ), ~4 km from the peninsula',
