@@ -1,4 +1,4 @@
-// Vietnam traveller guide — deep history + current (2026) laws & safety.
+// Vietnam traveller guide: deep history + current (2026) laws & safety.
 // All figures are guidance ranges; verify against the cited authorities before travel.
 export const GUIDE_VI = {
   country: "vi",
@@ -34,7 +34,7 @@ export const GUIDE_VI = {
       body: "Citizens of 24 countries, including the United Kingdom, France, Germany, Italy, Spain, the Netherlands, Poland, Switzerland, Japan, South Korea, Russia, Denmark, Sweden, Norway and Finland, may enter visa-free for up to 45 days. Other nationalities have shorter or no exemptions and should obtain an e-visa. Overstaying any permitted period results in fines and possible deportation, so confirm your exact allowance before arrival."
     },
     {
-      title: "Drugs — extremely severe penalties",
+      title: "Drugs: extremely severe penalties",
       body: "Vietnam enforces some of the harshest drug laws in the world. Possession, use, transport, and trafficking are prosecuted aggressively under Penal Code Articles 247-251, with sentences ranging up to life imprisonment. Following amendments effective 1 July 2025, the death penalty was removed for drug transport, but trafficking large quantities can still attract life imprisonment. Cannabis is illegal, and cannabis-based medicines legal abroad may not be brought in. Do not carry, use, or accept any illegal substance under any circumstances."
     },
     {
@@ -50,7 +50,7 @@ export const GUIDE_VI = {
       body: "Travellers aged 18 and over may bring, duty-free: 1.5 litres of spirits above 20% alcohol, or 2 litres below 20%, or 3 litres of beer; plus 200 cigarettes, 20 cigars, or 250 grams of tobacco; plus other personal goods up to about VND 10 million in value. Exceeding these allowances makes the goods liable to duty. Antiques, items of cultural or historical value, and certain agricultural products face strict export and import controls."
     },
     {
-      title: "Driving — licence and IDP enforcement",
+      title: "Driving: licence and IDP enforcement",
       body: "To drive legally you need a valid licence plus an International Driving Permit issued under the 1968 Vienna Convention; Vietnam does not recognise the older 1949 Geneva Convention permit that the United States, Australia, Canada, and several others issue. Your IDP must carry the 'A' motorcycle endorsement to ride anything above 50cc. Police checkpoints are common; riding without a valid licence typically brings fines of roughly VND 2-4 million and bike impoundment, and uninsured riders may void any travel-insurance medical cover."
     },
     {
@@ -71,13 +71,13 @@ export const GUIDE_VI = {
     }
   ],
   sources: [
-    { org: "U.S. Department of State — Vietnam Travel Advisory & Country Information", url: "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Vietnam.html" },
-    { org: "Government of Canada — Travel Advice for Vietnam", url: "https://travel.gc.ca/destinations/vietnam" },
-    { org: "Australian Government — Smartraveller: Vietnam", url: "https://www.smartraveller.gov.au/destinations/asia/vietnam" },
+    { org: "U.S. Department of State: Vietnam Travel Advisory & Country Information", url: "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Vietnam.html" },
+    { org: "Government of Canada: Travel Advice for Vietnam", url: "https://travel.gc.ca/destinations/vietnam" },
+    { org: "Australian Government: Smartraveller: Vietnam", url: "https://www.smartraveller.gov.au/destinations/asia/vietnam" },
     { org: "Vietnam National Electronic Visa Portal (Immigration Department)", url: "https://evisa.gov.vn/" },
     { org: "General Department of Vietnam Customs", url: "https://www.customs.gov.vn/" },
-    { org: "VnExpress International — e-cigarette ban penalties", url: "https://e.vnexpress.net/news/news/e-cigarette-users-face-up-to-190-fines-in-vietnam-5001033.html" },
-    { org: "Al Jazeera — Vietnam ends death penalty for drugs and other offences (2025)", url: "https://www.aljazeera.com/news/2025/6/25/vietnam-ends-death-penalty-for-crimes-against-the-state-bribery-drugs" },
-    { org: "Death Penalty Information Center — Vietnam eliminates death penalty for eight offenses", url: "https://deathpenaltyinfo.org/vietnam-eliminates-death-penalty-for-eight-offenses" }
+    { org: "VnExpress International: e-cigarette ban penalties", url: "https://e.vnexpress.net/news/news/e-cigarette-users-face-up-to-190-fines-in-vietnam-5001033.html" },
+    { org: "Al Jazeera: Vietnam ends death penalty for drugs and other offences (2025)", url: "https://www.aljazeera.com/news/2025/6/25/vietnam-ends-death-penalty-for-crimes-against-the-state-bribery-drugs" },
+    { org: "Death Penalty Information Center: Vietnam eliminates death penalty for eight offenses", url: "https://deathpenaltyinfo.org/vietnam-eliminates-death-penalty-for-eight-offenses" }
   ]
 };
