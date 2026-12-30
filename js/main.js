@@ -26,6 +26,7 @@ import { h } from './util.js';
 // region chooser needs the raw bestM/avoidM to spot a PLACE that disagrees with its region,
 // which is a different question from placeWhen's "what does this one place say".
 import { closeAllModals, stopAllReaders, online } from './ui-widgets.js';
+import { hasUnsavedText } from './update-toast.js';
 import { stop as stopSpeak } from './tts.js';
 import { maybeRefreshRates } from './currency.js';
 import { maybeRefreshWeather } from './weather.js';
@@ -345,7 +346,7 @@ const ROUTE_DATA = {
 
 // Shown on the Help screen and stamped into feedback messages. Keep in sync with
 // CACHE_VERSION in sw.js on each release.
-export const APP_VERSION = 'mk-v0.750.0';
+export const APP_VERSION = 'mk-v0.751.0';
 
 // In-app back stack so "‹ Back" returns to the screen you actually came FROM, not a
 // hardcoded parent (fixes "I opened this from Search and Back sent me somewhere I never
@@ -824,6 +825,9 @@ try { initFixRefresh({ takeFix, startWatch: startLocationWatch, redraw: redrawFi
 try {
   ensureDurability().then((r) => { if (r && r.recovered) render(); }).catch(() => {});
 } catch { /* durability is best-effort */ }
+
+// Another tab reset or restored (js/state.js): redraw, unless that would throw away typed text.
+window.addEventListener('mk:replaced', () => { if (!hasUnsavedText()) render(); });
 
 // Fire any due reminders (missed while away) + schedule this session's near-future ones,
 // and the optional daily journaling nudge. Best-effort + in-app; see js/reminders.js.

@@ -137,6 +137,8 @@ export function available() {
 export async function isInitialised() { try { return !!(await idbGet(CONFIG_ID)); } catch { return false; } }
 export function isUnlocked() { return !!cryptoKey; }
 export function lock() { cryptoKey = null; }
+// "Reset everything", here or in another tab, deletes the vault: the key in memory goes with it.
+if (typeof window !== 'undefined') window.addEventListener('mk:replaced', (e) => { if (e.detail && e.detail.reset) lock(); });
 
 // Set up a brand-new vault. Generates a random DEK, wraps it with the passcode, and
 // immediately mints a recovery code (wrapped separately). The recovery code is RETURNED

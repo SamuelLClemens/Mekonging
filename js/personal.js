@@ -70,6 +70,8 @@ async function sha256(s) {
 export function hasPin() { return !!p().pinHash; }
 export function isUnlocked() { return !hasPin() || _unlocked; }
 export function lock() { _unlocked = false; }
+// Data replaced by a reset or restore in any tab asks for its own PIN again.
+if (typeof window !== 'undefined') window.addEventListener('mk:replaced', lock);
 export async function setPin(pin) {
   const s = String(pin || '').trim();
   if (!/^\d{4,8}$/.test(s)) return false;

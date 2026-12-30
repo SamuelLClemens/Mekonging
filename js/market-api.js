@@ -107,6 +107,8 @@ function errorCode(status, data, path) {
 // `live` keeps a session usable for this page even where storage refuses writes (some private
 // browsing modes); it is lost on reload there, which is the honest outcome.
 let live = null;
+let replacedCount = 0;
+if (typeof window !== 'undefined') window.addEventListener('mk:replaced', () => { live = null; replacedCount += 1; });
 
 function validSession(s) {
   return !!s && typeof s.access_token === 'string' && typeof s.refresh_token === 'string' && typeof s.user_id === 'string' && !!s.user_id;
@@ -177,8 +179,9 @@ async function call(path, { method = 'POST', body, token } = {}) {
 let refreshing = null;
 function refresh(s) {
   if (!refreshing) {
+    const at = replacedCount;
     refreshing = call('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh_token } })
-      .then((d) => keepSession(d))
+      .then((d) => (at === replacedCount ? keepSession(d) : { access_token: d.access_token }))   // reset meanwhile: not kept, still good to sign out with
       .catch((e) => {
         if (e.code === 'signed_out') forgetMarketSession();
         throw e;

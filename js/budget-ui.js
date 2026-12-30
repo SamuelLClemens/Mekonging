@@ -190,7 +190,7 @@ function expTitlePicker(catPicker, opts = {}) {
 }
 
 export function expenseAddCard(opts = {}) {
-  const bAmt = h('input', { 'aria-label': 'Amount', type: 'number', inputmode: 'decimal', placeholder: 'Amount' });
+  const bAmt = h('input', { 'aria-label': 'Amount', type: 'number', 'data-keep': '', inputmode: 'decimal', placeholder: 'Amount' });
   const bCur = currencySelect(opts.currency || 'THB');
   const bDate = h('input', { 'aria-label': 'Date', type: 'date', value: todayISO() });
   const bCat = expCatPicker('other');
@@ -281,7 +281,7 @@ let editExpenseId = null;
 
 export function budgetLogRow(b) {
   if (editExpenseId === b.id) {
-    const amt = h('input', { type: 'number', inputmode: 'decimal', value: b.amount });
+    const amt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', value: b.amount });
     const cur = currencySelect(b.currency || 'THB');
     const dt = h('input', { type: 'date', value: b.date || todayISO() });
     const cat = expCatPicker(expCatOf(b));

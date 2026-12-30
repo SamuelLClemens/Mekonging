@@ -130,7 +130,7 @@ export function tripScreen() {
             h('label', { class: 'trip-date-lbl' }, ['Leave (optional)', dt2]),
           ])]),
         h('div', { class: 'chips' }, [
-          h('button', { class: 'btn', onclick: () => { updateStop(s.id, { title: t.value.trim() || s.title, date: dt.value, endDate: dt2.value }); editStopId = null; go('#trip'); } }, 'Save'),
+          h('button', { class: 'btn', onclick: () => { const f = { title: t.value.trim() || s.title, date: dt.value, endDate: dt2.value }; if (!updateStop(s.id, f)) addStop({ ...f, country: s.country }); editStopId = null; go('#trip'); } }, 'Save'),
           h('button', { class: 'btn ghost', onclick: () => { editStopId = null; render(); } }, 'Cancel'),
         ]),
       ]));

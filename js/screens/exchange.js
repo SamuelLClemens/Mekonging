@@ -174,7 +174,7 @@ function buildBBForm(cat) {
   let collect, valid, firstEl;
   if (cat === 'swap') {
     const haveSel = currencySelect(c ? c.currency : 'THB');
-    const haveAmt = h('input', { type: 'number', inputmode: 'decimal', placeholder: 'Amount', min: '0' });
+    const haveAmt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', placeholder: 'Amount', min: '0' });
     const wantSel = currencySelect(homeCurrency());
     const calc = h('p', { class: 'muted small swap-calc' });
     const upd = () => calc.replaceChildren(...swapCalcNodes(parseFloat(haveAmt.value) || 0, haveSel.value, wantSel.value));
@@ -188,7 +188,7 @@ function buildBBForm(cat) {
     const toIn = h('input', { type: 'text', placeholder: 'To (e.g. Chiang Mai)', maxLength: 40 });
     const whenIn = h('input', { type: 'text', placeholder: 'When (e.g. Sat 9am)', maxLength: 40 });
     const seatsIn = h('input', { type: 'number', placeholder: 'Seats', min: '0' });
-    const priceAmt = h('input', { type: 'number', placeholder: 'Cost share (optional)', min: '0' });
+    const priceAmt = h('input', { type: 'number', 'data-keep': '', placeholder: 'Cost share (optional)', min: '0' });
     const priceCur = currencySelect(c ? c.currency : 'THB');
     card.append(field('From', fromIn), field('To', toIn), field('When', whenIn), field('Seats', seatsIn), field('Cost share', priceAmt), field('Currency', priceCur));
     firstEl = toIn;
@@ -198,7 +198,7 @@ function buildBBForm(cat) {
     const kindSel = h('select', { 'aria-label': 'Kind' }, Object.entries(HOUSE_KIND).map(([v, l]) => h('option', { value: v }, l)));
     const titleIn = h('input', { type: 'text', placeholder: 'Short title (e.g. Spare room, 2 nights)', maxLength: 80 });
     const whenIn = h('input', { type: 'text', placeholder: 'Dates (optional)', maxLength: 40 });
-    const priceAmt = h('input', { type: 'number', placeholder: 'Price / split (optional)', min: '0' });
+    const priceAmt = h('input', { type: 'number', 'data-keep': '', placeholder: 'Price / split (optional)', min: '0' });
     const priceCur = currencySelect(c ? c.currency : 'THB');
     card.append(field('Type', kindSel), field('Title', titleIn), field('Dates', whenIn), field('Price', priceAmt), field('Currency', priceCur));
     firstEl = titleIn;
@@ -207,7 +207,7 @@ function buildBBForm(cat) {
   } else {
     const subSel = h('select', { 'aria-label': 'What is it' }, bbSubKinds(cat).map(([v, l]) => h('option', { value: v }, l)));
     const titleIn = h('input', { type: 'text', placeholder: 'What is it', maxLength: 80 });
-    const priceAmt = h('input', { type: 'number', inputmode: 'decimal', placeholder: 'Price (blank = free / offers)', min: '0' });
+    const priceAmt = h('input', { type: 'number', 'data-keep': '', inputmode: 'decimal', placeholder: 'Price (blank = free / offers)', min: '0' });
     const priceCur = currencySelect(c ? c.currency : 'THB');
     card.append(field('Item', subSel), field('Title', titleIn), field('Price', priceAmt), field('Currency', priceCur));
     firstEl = titleIn;
