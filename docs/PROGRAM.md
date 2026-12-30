@@ -704,6 +704,8 @@ Follow-ups from MK-T17d (2026-12-27, suggestions, not decisions):
 - **MK-EDIT-1** (2026-12-30, owner yes relayed by the CEO chat): editing pass on site content, one batch of the most-read pages, plain and correct wording, no fact added or changed without 3 sources. Batch 1 in review (branch `claude/mk-edit-1`): `js/data/arrival.js`, `essentials.js`, `scams.js`, wording only. Chosen by reach, not readership (no figures): the first-day screens Just arrived and Common scams.
   - Not checked, not changed (each needs 3 sources): the Thai alcohol sales hours in `essentials.js` (the afternoon ban may have been lifted); the `dtac` brand name; the claim that bia hơi is the cheapest cold beer in the world.
   Batch 2 (branch `claude/mk-edit-2`, mk-v0.749.0): punctuation only, long dashes removed from the Thailand and Cambodia Country guide text and the four traveller guides (TH, KH, LA, VN), including source titles. No fact changed.
+  Batches 1 and 2 merged and live (PR 291, 292). Fact check 2026-12-30: the Thai afternoon alcohol sales ban ended (TAT News 29 May 2026, Nation Thailand 29 May 2026, Baker McKenzie alert), so `essentials.js` now says 11:00 to 24:00; `dtac` is still sold as a tourist SIM brand (no change); the "cheapest beer in the world" claim had no source and is gone.
+  - [ ] Backlog (not started): long dashes remain in place data, safety texts, first aid and screen titles such as the history screens. Screen titles are interface strings, so every language must follow.
 
 ## 7. How this file is kept
 - A slice that closes an item moves it to a "Closed" list at the end of its section, with the PR and the measured value.
