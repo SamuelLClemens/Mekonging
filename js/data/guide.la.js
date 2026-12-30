@@ -37,7 +37,7 @@ export const GUIDE_LA = {
       body: "Since 1 September 2025 Laos has an online arrival and departure form, the Lao Digital Immigration Form. It covers four entry points: Vientiane, Luang Prabang and Pakse airports, and the Friendship Bridge from Nong Khai, Thailand. Complete it within three days before you arrive and again before you leave, at the official site, www.immigration.gov.la. Australian and Canadian advice says a paper form is still accepted; UK advice says the online form replaces it at these four."
     },
     {
-      title: "Drugs — extremely severe penalties",
+      title: "Drugs: extremely severe penalties",
       body: "Laos treats possession, use, trafficking, and manufacture of drugs as very serious crimes that can result in lengthy prison terms or the death penalty. Do not assume tolerance: be aware that some restaurants and bars advertise \"happy,\" \"special,\" or \"opium\" pizzas, shakes, or teas. These are illegal, can be laced with unknown substances, and have caused tourist deaths and arrests. Avoid them entirely."
     },
     {
@@ -45,7 +45,7 @@ export const GUIDE_LA = {
       body: "Laos prohibits the import, sale, possession, and use of e-cigarettes, vape liquids, and heated-tobacco products regardless of nicotine content. Devices are confiscated at airports and land borders, and travellers risk fines (reported on the order of USD 200) or detention. Do not pack any vaping hardware in carry-on or checked luggage; leave it at home."
     },
     {
-      title: "UXO — stay on cleared paths",
+      title: "UXO: stay on cleared paths",
       body: "Unexploded ordnance from the war contaminates large rural areas, including parts of Xieng Khouang (the Plain of Jars), Savannakhet, Salavan, Khammouane, Sekong, Champasak, Houaphanh, Attapeu, and others. Main jar sites and tourist trails are cleared and marked, often with white-painted markers. Never step off marked paths, never enter uncleared jungle without a certified local guide, and never touch or pick up unknown metal objects on the ground."
     },
     {
@@ -73,11 +73,11 @@ export const GUIDE_LA = {
     { org: "Department of Immigration, Lao PDR: visa extension", url: "https://immigration.gov.la/en/services/1" },
     { org: "Department of Immigration, Lao PDR: online form (LDIF)", url: "https://immigration.gov.la/en/news" },
     { org: "Official Lao eVisa Portal (Ministry of Foreign Affairs)", url: "https://laoevisa.gov.la/faq" },
-    { org: "U.S. Department of State — Laos Country Information", url: "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Laos.html" },
-    { org: "UK Foreign, Commonwealth & Development Office — Laos travel advice", url: "https://www.gov.uk/foreign-travel-advice/laos/entry-requirements" },
-    { org: "Australian Government — Smartraveller: Laos", url: "https://www.smartraveller.gov.au/destinations/asia/laos" },
-    { org: "UNESCO World Heritage Centre — Plain of Jars", url: "https://whc.unesco.org/en/list/1587/" },
-    { org: "COPE (Cooperative Orthotic & Prosthetic Enterprise) — UXO in Laos", url: "https://copelaos.org/" },
-    { org: "Tobacco Control Laws — Lao PDR e-cigarette policy", url: "https://www.tobaccocontrollaws.org/legislation/lao-pdr/e-cigarettes/main-policies" }
+    { org: "U.S. Department of State: Laos Country Information", url: "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Laos.html" },
+    { org: "UK Foreign, Commonwealth & Development Office: Laos travel advice", url: "https://www.gov.uk/foreign-travel-advice/laos/entry-requirements" },
+    { org: "Australian Government: Smartraveller: Laos", url: "https://www.smartraveller.gov.au/destinations/asia/laos" },
+    { org: "UNESCO World Heritage Centre: Plain of Jars", url: "https://whc.unesco.org/en/list/1587/" },
+    { org: "COPE (Cooperative Orthotic & Prosthetic Enterprise): UXO in Laos", url: "https://copelaos.org/" },
+    { org: "Tobacco Control Laws: Lao PDR e-cigarette policy", url: "https://www.tobaccocontrollaws.org/legislation/lao-pdr/e-cigarettes/main-policies" }
   ]
 };

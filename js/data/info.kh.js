@@ -83,7 +83,7 @@ export const INFO_KH = {
       'Carry small US dollars and riel for fuel, and keep your passport rather than surrendering it as a deposit.',
     ], verifyAt: { org: 'Ministry of Public Works and Transport', url: 'https://www.mpwt.gov.kh' } },
     { id: 'beach-safety', title: 'Beach & jellyfish safety', body: [
-      'The southern coast and islands — Sihanoukville, Koh Rong and Koh Rong Samloem — sit on the calmer Gulf of Thailand, but rip currents can still form, especially in the May to October wet season.',
+      'The southern coast and islands (Sihanoukville, Koh Rong and Koh Rong Samloem) sit on the calmer Gulf of Thailand, but rip currents can still form, especially in the May to October wet season.',
       'Jellyfish stings occur and box jellyfish are present in Gulf waters; treat a sting by dousing with vinegar, removing tentacles without bare skin, and seeking medical help for any severe reaction.',
       'Sandflies on some island beaches leave intensely itchy bites, so use repellent and avoid sitting on the sand at dusk. Power and clinics are limited on the islands, so carry a basic first-aid kit.',
     ], verifyAt: { org: 'Ministry of Tourism Cambodia', url: 'https://www.tourismcambodia.org' } },

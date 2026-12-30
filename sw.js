@@ -42,7 +42,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.748.0';
+const CACHE_VERSION = 'mk-v0.749.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -543,10 +543,10 @@ const MANIFEST = {
   'js/data/gazetteer.th.js': 'ebd2e63d',
   'js/data/gazetteer.vi.js': '659445ce',
   'js/data/geo.js': '2d39fc13',
-  'js/data/guide.kh.js': '2418aa87',
-  'js/data/guide.la.js': '7c19addb',
-  'js/data/guide.th.js': 'ecb12acc',
-  'js/data/guide.vi.js': '161676d5',
+  'js/data/guide.kh.js': '86f9e7a8',
+  'js/data/guide.la.js': 'eb286e91',
+  'js/data/guide.th.js': '9b6fc00b',
+  'js/data/guide.vi.js': '73b3c561',
   'js/data/history.cities.kh.js': 'da378a20',
   'js/data/history.cities.la.js': '79db723c',
   'js/data/history.cities.th.js': '148b2c5d',
@@ -558,9 +558,9 @@ const MANIFEST = {
   'js/data/hospitals.la.js': 'dd68732d',
   'js/data/hospitals.th.js': 'be16af8e',
   'js/data/hospitals.vi.js': '6bc2db75',
-  'js/data/info.kh.js': '3e5e0608',
+  'js/data/info.kh.js': '30636e9c',
   'js/data/info.la.js': 'b7b08ac0',
-  'js/data/info.th.js': '113ba282',
+  'js/data/info.th.js': '48dfc09f',
   'js/data/info.vi.js': '7648a39b',
   'js/data/island-care.js': '1535d890',
   'js/data/islands.geo.js': '87d3c91c',
@@ -743,7 +743,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '29f88537',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '9bdccf26',
+  'js/main.js': 'c8f11894',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
