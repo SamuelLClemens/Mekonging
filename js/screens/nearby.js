@@ -6,7 +6,8 @@
 // food.js into the eager graph and undo the extraction entirely. A screen split only pays if
 // nothing eager reaches into the module afterwards.
 import { h, geolocate, haversineKm, bearing, compass, fmtDistance } from '../util.js';
-import { store, getLastFix, setLastFix } from '../state.js';
+import { store, getLastFix, setLastFix, isFixOld } from '../state.js';
+import { oldFixNote } from '../fix-age.js';
 import { getActiveCountry, setActiveCountry } from '../app-state.js';
 import { getCountry, allPlaces } from '../data/regions.js';
 import { attrTag, driveLabel, withinNear, withinDayTrip, rankNearMe } from '../render-utils.js';
@@ -66,8 +67,10 @@ export function nearbyScreen() {
     const nb = nearestSpotGlobal(f); if (nb && nb.km <= OUTSIDE_KM) setFocusSpot(nb.spot);   // remember where they are for weather/today (F3: not from outside the region)
     const cName = getCountry(country) ? getCountry(country).name : '';
     status.innerHTML = '';
+    const old = isFixOld(f);   // MK-NEAR-1: an old fix never says where the traveller is now
+    const lead = info ? [old ? 'Near your old location: ' : info.near ? 'You are near ' : 'You are in ', h('span', {}, info.city)] : old ? null : 'You are here';
     status.append(
-      h('strong', {}, info ? [info.near ? 'You are near ' : 'You are in ', h('span', {}, info.city)] : 'You are here'),   // two nodes: the sentence is a key, the city stays (F5e)
+      lead ? h('strong', {}, lead) : '',   // two nodes: the sentence is a key, the city stays (F5e)
       (info && cName) ? h('span', { class: 'muted' }, ` · ${cName}${info.km > 60 ? ` (${fmtDistance(info.km)} away)` : ''}`) : null,
     );
 
@@ -79,6 +82,8 @@ export function nearbyScreen() {
       .map((p) => ({ p, km: haversineKm(f, p.coords) })).sort((a, b) => a.km - b.km);
 
     body.innerHTML = '';
+    const oldNote = oldFixNote({ fix: f, after: () => paint(getLastFix()) });
+    if (oldNote) body.append(oldNote);
     // Featured (open by default) while still "fresh off the plane": on the ground and the
     // Just arrived chip has not been dismissed. Used to check the now-removed 'arrived'
     // phase value directly; the dismissible chip (justArrivedChip, js/screens/home.js) is
