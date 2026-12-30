@@ -91,6 +91,7 @@ Or `preview_start {name:'mekong'}`. A worktree needs its own launch entry in the
   - 2026-12-20 (MK-W1, owner wording decisions): the kosher list is labelled UNVERIFIED, a community list, no vouching body named; the 47 non-commercial clips stay, each credited with licence and source on the species screen; the 103 rating snapshots stay, labelled third-party snapshots with date and link; "reported JCI-accredited" stays for all hospitals. Claude gives no legal advice.
   - 2026-12-22: old score and audit files live in the owner's private folder `reports/old-score-files-2026-12-22/mekonging/`, not in this repository. A document that names one means that copy. Never commit a new score or audit report here.
   - 2026-12-25 (grill): free for travellers; safety items, arrival forms, transport prices, phrase button, "Take me back", phone test, anonymous country-level visit count (off switch, privacy line), release, then stop. Languages and the Market wait for 100 visitors a month (`docs/PROGRAM.md` section 1).
+  - 2026-12-30: owner approved MK-EDIT-1, an editing pass on the content (relayed by the CEO chat).
 - Open threads: none recorded yet.
 
 ## 10. End of session

@@ -701,6 +701,8 @@ Follow-ups from MK-T17d (2026-12-27, suggestions, not decisions):
 - `js/data/routes.th.js` still names the old Phnom Penh airport code PNH; route cards were not part of the slice.
 - Find price pages for the fares shown as older estimates (Bangkok rail link and taxi, Phuket, Da Nang, Krabi) and for Vietnam and Laos rental rates.
 
+- **MK-EDIT-1** (2026-12-30, owner yes relayed by the CEO chat): editing pass on site content, one batch of the most-read pages, plain and correct wording, no fact added or changed without 3 sources. Not started; brief in `docs/HANDOFF.md`.
+
 ## 7. How this file is kept
 - A slice that closes an item moves it to a "Closed" list at the end of its section, with the PR and the measured value.
 - A slice that finds an item adds it, measured, with an owner.
