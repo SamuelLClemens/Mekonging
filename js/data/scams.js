@@ -1,10 +1,10 @@
-// Common tourist scams per country — the ones travellers report most, written so a newcomer
+// Common tourist scams per country: the ones travellers report most, written so a newcomer
 // can recognise the setup and sidestep it. These are overwhelmingly about MONEY, not danger:
 // a calm "no, thank you" and agreeing prices in advance defuses almost all of them.
 //
 // Web-verified July 2026 against reputable travel-safety and official sources (US Embassy
 // Thailand "Common Scams to Avoid", World Nomads, and established travel-safety guides);
-// per-item sources are listed on each country. Guidance only — situations vary; when in doubt,
+// per-item sources are listed on each country. Guidance only: situations vary; when in doubt,
 // walk away. Keyed by the app's country id (th/vi/kh/la) so scamsScreen() can look them up.
 export const SCAMS = {
   th: {
@@ -13,17 +13,17 @@ export const SCAMS = {
       {
         title: 'Gem / jewellery “government sale”',
         how: 'A driver or friendly stranger says there is a one-day government- or royal-sponsored gem sale where you can buy jewels to resell for profit. The stones are near-worthless glass or synthetic.',
-        avoid: 'Thailand’s government and royal family run no gem or jewellery shops — ignore the claim entirely. Never buy gems to “resell back home”.',
+        avoid: 'Thailand’s government and royal family run no gem or jewellery shops, so ignore the claim. Never buy gems to “resell back home”.',
       },
       {
         title: '“It’s closed today” tuk-tuk detour',
         how: 'A tuk-tuk driver says your temple or palace is shut for a holiday or renovation and offers a cheap city tour that ends at commission shops (gems, tailors, travel agents).',
-        avoid: 'Check opening hours yourself — the Grand Palace and major temples open daily. Agree the fare first or use Grab/Bolt, and decline shop stops.',
+        avoid: 'Check opening hours yourself. The Grand Palace and major temples open daily. Agree the fare first or use Grab/Bolt, and decline shop stops.',
       },
       {
         title: 'Jet-ski / motorbike damage deposit',
         how: 'On return, the renter points out “new” scratches that were already there and demands a large repair fee, sometimes holding your passport until you pay.',
-        avoid: 'Film the vehicle from every angle before you take it. Never leave your passport as a deposit — offer a photocopy or a cash deposit instead.',
+        avoid: 'Film the vehicle from every angle before you take it. Never leave your passport as a deposit. Offer a photocopy or a cash deposit instead.',
       },
       {
         title: '“Meter broken” taxi',
@@ -42,9 +42,9 @@ export const SCAMS = {
       },
     ],
     sources: [
-      { org: 'U.S. Embassy Thailand — Common Scams to Avoid', url: 'https://th.usembassy.gov/common-scams-to-avoid/' },
-      { org: 'Thailand Insider Guide — Scams in Thailand (2026)', url: 'https://thailandinsiderguide.com/en/travel-essentials/scams-in-thailand/' },
-      { org: 'Hotels.com Go Guides — Phuket Best-Known Scams', url: 'https://www.hotels.com/go/thailand/phuket-best-known-scams' },
+      { org: 'U.S. Embassy Thailand: Common Scams to Avoid', url: 'https://th.usembassy.gov/common-scams-to-avoid/' },
+      { org: 'Thailand Insider Guide: Scams in Thailand (2026)', url: 'https://thailandinsiderguide.com/en/travel-essentials/scams-in-thailand/' },
+      { org: 'Hotels.com Go Guides: Phuket Best-Known Scams', url: 'https://www.hotels.com/go/thailand/phuket-best-known-scams' },
     ],
     asOf: '2026-07-21',
   },
@@ -52,22 +52,22 @@ export const SCAMS = {
     top: [
       {
         title: 'Rigged meter / look-alike taxi',
-        how: 'A taxi meter runs fast, or a car painted to mimic a trusted brand overcharges — most often on the ride from the airport.',
+        how: 'A taxi meter runs fast, or a car painted to look like a trusted brand overcharges. This happens most often on the ride from the airport.',
         avoid: 'Use Grab, Be or Green SM (the price shows up front), or stick to green Mai Linh / white Vinasun taxis. Agree the fare before moving.',
       },
       {
         title: 'Fake “I’m your driver” at the airport',
         how: 'A driver approaches inside arrivals claiming to be your booked ride-hail or hotel car, then charges a large fixed fee.',
-        avoid: 'Book in the real Grab/Be app yourself and match the driver’s name and plate. Never get into a car that approached you — only the one you called.',
+        avoid: 'Book in the real Grab/Be app yourself and match the driver’s name and plate. Get into only the car you called, never one that approached you.',
       },
       {
         title: 'Money-switch / short-change',
         how: 'A driver or vendor swaps the 500,000₫ note you handed over for a similar-looking blue 20,000₫ note and says you still owe them.',
-        avoid: 'Pay with small notes or the exact amount, and count aloud as you hand money over. The 500k and 20k notes are both blue — check carefully.',
+        avoid: 'Pay with small notes or the exact amount, and count aloud as you hand money over. The 500k and 20k notes are both blue, so check carefully.',
       },
       {
         title: 'Motorbike-rental damage claim',
-        how: 'On return the shop says you caused scratches and demands repair money — common in Hanoi, Ho Chi Minh City, Hoi An and Da Lat.',
+        how: 'On return the shop says you caused scratches and demands repair money. This is common in Hanoi, Ho Chi Minh City, Hoi An and Da Lat.',
         avoid: 'Photograph and film every existing scratch at pickup. Never surrender your passport as a deposit; offer a cash deposit or copy.',
       },
       {
@@ -77,9 +77,9 @@ export const SCAMS = {
       },
     ],
     sources: [
-      { org: 'World-travel safety guides — Scams in Vietnam (2026)', url: 'https://www.backpackerswanderlust.com/scams-in-vietnam/' },
-      { org: 'Digit — Tourist Scams in Vietnam', url: 'https://www.godigit.com/international-travel-insurance/tourist-scams/tourist-scams-in-vietnam' },
-      { org: 'Asia Tour Advisor — Scams in Vietnam', url: 'https://www.asiatouradvisor.com/get-inspired/vietnam/scams-in-vietnam/' },
+      { org: 'World-travel safety guides: Scams in Vietnam (2026)', url: 'https://www.backpackerswanderlust.com/scams-in-vietnam/' },
+      { org: 'Digit: Tourist Scams in Vietnam', url: 'https://www.godigit.com/international-travel-insurance/tourist-scams/tourist-scams-in-vietnam' },
+      { org: 'Asia Tour Advisor: Scams in Vietnam', url: 'https://www.asiatouradvisor.com/get-inspired/vietnam/scams-in-vietnam/' },
     ],
     asOf: '2026-07-21',
   },
@@ -97,8 +97,8 @@ export const SCAMS = {
       },
       {
         title: 'Fake monks',
-        how: 'People dressed as monks approach tourists selling “blessed” bracelets or charms; the cash goes to organised gangs, not a temple.',
-        avoid: 'Genuine monks do not solicit tourists for money — decline politely and walk on.',
+        how: 'People dressed as monks approach tourists to sell “blessed” bracelets or charms; the cash goes to organised gangs, not a temple.',
+        avoid: 'Genuine monks do not ask tourists for money. Decline politely and walk on.',
       },
       {
         title: 'ATM “help with fees” / skimming',
@@ -113,13 +113,13 @@ export const SCAMS = {
       {
         title: 'Poipet border overcharge',
         how: 'At the Thailand–Cambodia land crossing, touts or officials demand payment in Thai baht or add a fake “stamp fee” above the official visa price.',
-        avoid: 'Get an e-visa at evisa.gov.kh beforehand, or pay only the posted fee at the official counter — not at “pre-border visa offices”.',
+        avoid: 'Get an e-visa at evisa.gov.kh beforehand, or pay only the posted fee at the official counter, not at “pre-border visa offices”.',
       },
     ],
     sources: [
-      { org: 'World Nomads — Avoiding Rip-offs and Scams in Cambodia', url: 'https://www.worldnomads.com/travel-safety/southeast-asia/cambodia/avoiding-rip-offs-and-scams-in-cambodia' },
-      { org: 'Hotels.com Go Guides — Common Scams in Cambodia', url: 'https://sg.hotels.com/go/cambodia/cambodia-common-scams' },
-      { org: 'Travel Sense Asia — Typical Travel Scams in Cambodia', url: 'https://travelsense.asia/10-typical-travel-scams-cambodia-avoid/' },
+      { org: 'World Nomads: Avoiding Rip-offs and Scams in Cambodia', url: 'https://www.worldnomads.com/travel-safety/southeast-asia/cambodia/avoiding-rip-offs-and-scams-in-cambodia' },
+      { org: 'Hotels.com Go Guides: Common Scams in Cambodia', url: 'https://sg.hotels.com/go/cambodia/cambodia-common-scams' },
+      { org: 'Travel Sense Asia: Typical Travel Scams in Cambodia', url: 'https://travelsense.asia/10-typical-travel-scams-cambodia-avoid/' },
     ],
     asOf: '2026-07-21',
   },
@@ -137,7 +137,7 @@ export const SCAMS = {
       },
       {
         title: 'Overpriced / fake bus tickets',
-        how: 'Agents at guesthouses or stations sell counterfeit or inflated tickets — for example Vientiane–Luang Prabang at 200,000 kip versus the usual ~150,000.',
+        how: 'Agents at guesthouses or stations sell fake or overpriced tickets, for example Vientiane–Luang Prabang at 200,000 kip versus the usual ~150,000.',
         avoid: 'Buy at the official station or a trusted operator, check for the government stamp, and compare against local prices.',
       },
       {
@@ -157,9 +157,9 @@ export const SCAMS = {
       },
     ],
     sources: [
-      { org: 'Girls Wanderlust — Most Common Laos Tourist Scams', url: 'https://girlswanderlust.com/how-to-avoid-the-most-common-laos-tourist-scams/' },
-      { org: 'Vivu Travel — Scams and Tourist Traps in Laos', url: 'https://www.vivutravel.com/laos-travel-guide/scams-and-tourist-traps-in-laos-and-how-to-avoid' },
-      { org: 'Backpackers Wanderlust — Scams in Laos (2026)', url: 'https://www.backpackerswanderlust.com/scams-in-laos/' },
+      { org: 'Girls Wanderlust: Most Common Laos Tourist Scams', url: 'https://girlswanderlust.com/how-to-avoid-the-most-common-laos-tourist-scams/' },
+      { org: 'Vivu Travel: Scams and Tourist Traps in Laos', url: 'https://www.vivutravel.com/laos-travel-guide/scams-and-tourist-traps-in-laos-and-how-to-avoid' },
+      { org: 'Backpackers Wanderlust: Scams in Laos (2026)', url: 'https://www.backpackerswanderlust.com/scams-in-laos/' },
     ],
     asOf: '2026-07-21',
   },

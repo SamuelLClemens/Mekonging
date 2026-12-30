@@ -701,7 +701,8 @@ Follow-ups from MK-T17d (2026-12-27, suggestions, not decisions):
 - `js/data/routes.th.js` still names the old Phnom Penh airport code PNH; route cards were not part of the slice.
 - Find price pages for the fares shown as older estimates (Bangkok rail link and taxi, Phuket, Da Nang, Krabi) and for Vietnam and Laos rental rates.
 
-- **MK-EDIT-1** (2026-12-30, owner yes relayed by the CEO chat): editing pass on site content, one batch of the most-read pages, plain and correct wording, no fact added or changed without 3 sources. Not started; brief in `docs/HANDOFF.md`.
+- **MK-EDIT-1** (2026-12-30, owner yes relayed by the CEO chat): editing pass on site content, one batch of the most-read pages, plain and correct wording, no fact added or changed without 3 sources. Batch 1 in review (branch `claude/mk-edit-1`): `js/data/arrival.js`, `essentials.js`, `scams.js`, wording only. Chosen by reach, not readership (no figures): the first-day screens Just arrived and Common scams.
+  - Not checked, not changed (each needs 3 sources): the Thai alcohol sales hours in `essentials.js` (the afternoon ban may have been lifted); the `dtac` brand name; the claim that bia hơi is the cheapest cold beer in the world.
 
 ## 7. How this file is kept
 - A slice that closes an item moves it to a "Closed" list at the end of its section, with the PR and the measured value.

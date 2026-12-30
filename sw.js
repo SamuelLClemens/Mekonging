@@ -42,7 +42,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.747.0';
+const CACHE_VERSION = 'mk-v0.748.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -496,7 +496,7 @@ const MANIFEST = {
   'js/data/accessibility.js': '48f9da6c',
   'js/data/allergens.js': 'df832414',
   'js/data/arrival-forms.js': 'ddd4fcc7',
-  'js/data/arrival.js': '29811454',
+  'js/data/arrival.js': '83d051b7',
   'js/data/atms.js': 'c35febfd',
   'js/data/basemap.js': '9427d471',
   'js/data/bestof.js': '911f4546',
@@ -521,7 +521,7 @@ const MANIFEST = {
   'js/data/emergency-world.europe.js': 'a9bdba6e',
   'js/data/emergency-world.oceania.js': '159b4d11',
   'js/data/emergency.js': '5bec3690',
-  'js/data/essentials.js': '090595cc',
+  'js/data/essentials.js': '99c6b770',
   'js/data/etiquette.js': '2327452b',
   'js/data/events.kh.js': '0ed577a7',
   'js/data/events.la.js': '97150590',
@@ -673,7 +673,7 @@ const MANIFEST = {
   'js/data/safety-text.vi.js': '807f27e9',
   'js/data/safety-text.zh-CN.js': '56aa205e',
   'js/data/safety-text.zh-TW.js': 'fe33b65c',
-  'js/data/scams.js': '69bfed4a',
+  'js/data/scams.js': '098e28eb',
   'js/data/scenic.kh.js': '67589f36',
   'js/data/scenic.la.js': '96ac2687',
   'js/data/scenic.th.js': '66f960b2',
@@ -743,7 +743,7 @@ const MANIFEST = {
   'js/main-location.js': 'fac02e54',
   'js/main-shell.js': '29f88537',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': 'c53f5cd5',
+  'js/main.js': '9bdccf26',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
