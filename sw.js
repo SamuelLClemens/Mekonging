@@ -42,7 +42,7 @@
 // The build id. No longer names a cache, but still the string a traveller reads in Settings and
 // quotes in a bug report (js/main.js APP_VERSION must match), still what the update toast turns
 // on, and still what scripts/check-cache-version.py checks moved when shipped code moved.
-const CACHE_VERSION = 'mk-v0.751.0';
+const CACHE_VERSION = 'mk-v0.752.0';
 const SHELL_CACHE = 'mk-shell';
 const MANIFEST_KEY = '__mk_manifest__'; // reconcile()'s stored manifest; not a real file
 const TILE_CACHE = 'mk-tiles-v1';
@@ -740,10 +740,10 @@ const MANIFEST = {
   'js/main-core.js': '5eab0b84',
   'js/main-focus.js': 'd7bf07d1',
   'js/main-hubs.js': '9aa83468',
-  'js/main-location.js': 'fac02e54',
+  'js/main-location.js': 'e86b6d9e',
   'js/main-shell.js': '29f88537',
   'js/main-things.js': '2ff70dff',
-  'js/main.js': '297805c2',
+  'js/main.js': 'c2c457cd',
   'js/map-core.js': 'a83a4c7a',
   'js/map-pins.js': 'ad6ea46d',
   'js/map-tiles.js': '3f500cc5',
@@ -813,7 +813,7 @@ const MANIFEST = {
   'js/screens/market-listing.js': '0d258974',
   'js/screens/market-parts.js': 'af8dd274',
   'js/screens/medical.js': '6a205158',
-  'js/screens/nearby.js': 'edfe911a',
+  'js/screens/nearby.js': 'dec70e8a',
   'js/screens/nextstop.js': '244f43a6',
   'js/screens/phrasebook.js': 'b23c45ac',
   'js/screens/places-detail.js': '42b391f3',

@@ -226,7 +226,7 @@ export function takeFix(next) {
   // F8: a screen that showed an old location (or none) must show the new one even when the traveller has not moved. Emergency and the
   // hospital screen are redrawn for that case only, never on a plain move, so a screen being read in an emergency is not rebuilt
   // under a finger.
-  const fixScreen = hash === '' || hash === '#' || hash === '#home' || hash === '#sos' || hash === '#hospital';
+  const fixScreen = hash === '' || hash === '#' || hash === '#home' || hash === '#nearby' || hash === '#sos' || hash === '#hospital';
   if ((moved && (hash === '' || hash === '#' || hash === '#home' || hash === '#nearby' || hash === '#explore' || hash.startsWith('#places'))) || (wasOld && fixScreen)) render();
 }
 export function startLocationWatch() {
@@ -294,8 +294,8 @@ function logOpenLocation() {
 let _geoPerm = 'unknown';
 export function geoPermission() { return _geoPerm; }
 function redrawHome() { const hh = location.hash || ''; if (hh === '' || hh === '#' || hh === '#home') render(); }
-// F8: a new failure, or a fresh fix after an old one, changes what Home, Emergency and the hospital screen say. Only those redraw.
-export function redrawFixNotes() { const hh = location.hash || ''; if (hh === '' || hh === '#' || hh === '#home' || hh === '#sos' || hh === '#hospital') render(); }
+// F8: a new failure, or a fresh fix after an old one, changes what Home, Near me, Emergency and the hospital screen say. Only those redraw.
+export function redrawFixNotes() { const hh = location.hash || ''; if (hh === '' || hh === '#' || hh === '#home' || hh === '#nearby' || hh === '#sos' || hh === '#hospital') render(); }
 
 export function initLocation() {
   if (typeof navigator === 'undefined' || !navigator.geolocation) return;
